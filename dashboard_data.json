@@ -1,41 +1,40 @@
 {
- "generated_at": "2026-12-22T03:11:42+00:00",
- "as_of": "2026-12-22",
+ "generated_at": "2026-12-23T02:09:39+00:00",
+ "as_of": "2026-12-23",
  "macro": {
-  "ust_10y": 5.01,
-  "ust_2y": 4.81,
-  "tbill_3m": 4.303,
-  "ust_30y": 5.399,
-  "vix": 17.0,
-  "dxy": 106.279,
-  "wti": 81.54,
-  "spread_2s10s": 0.169,
-  "eurusd": 1.0707
+  "ust_10y": 5.011,
+  "ust_2y": 4.86,
+  "tbill_3m": 4.33,
+  "ust_30y": 5.41,
+  "vix": 17.35,
+  "dxy": 106.17,
+  "wti": 84.18,
+  "spread_2s10s": 0.15,
+  "eurusd": null
  },
  "macro_chg": {
-  "ust_10y": "+3.1bps",
-  "ust_2y": "+0.0bps",
-  "tbill_3m": "+1.3bps",
-  "vix": "-0.39",
-  "dxy": "-0.01",
-  "wti": "+0.4%",
-  "spread_2s10s": "+0.8bps",
-  "eurusd": "+0.0003"
+  "ust_10y": "+0.1bps",
+  "ust_2y": "+5.0bps",
+  "tbill_3m": "+2.7bps",
+  "vix": "+0.35",
+  "dxy": "+0.01",
+  "wti": "+2.7%",
+  "spread_2s10s": "-1.9bps"
  },
  "macro_as_of": {
-  "ust_10y": "2026-12-21",
-  "ust_2y": "2026-12-18",
-  "tbill_3m": "2026-12-21",
-  "ust_30y": "2026-12-21",
-  "vix": "2026-12-21",
-  "dxy": "2026-12-21",
-  "wti": "2026-12-21",
-  "spread_2s10s": "2026-12-18"
+  "ust_10y": "2026-12-22",
+  "ust_2y": "2026-12-21",
+  "tbill_3m": "2026-12-22",
+  "ust_30y": "2026-12-22",
+  "vix": "2026-12-22",
+  "dxy": "2026-12-22",
+  "wti": "2026-12-22",
+  "spread_2s10s": "2026-12-21"
  },
  "rates": {
   "dcf_rf": 5.01,
   "dcf_rf_source": "UST 10Y",
-  "cash_rf": 4.3,
+  "cash_rf": 4.33,
   "cash_rf_source": "UST 3M bill"
  },
  "tickers": {
@@ -326,8 +325,8 @@
     "var_95": -4.51,
     "cvar": -6.71,
     "beta": 3.0,
-    "sharpe": -0.57,
-    "sortino": -0.9,
+    "sharpe": -0.52,
+    "sortino": -0.82,
     "max_drawdown": -50.09,
     "vol_21d": 130.5,
     "vol_63d": 82.0
@@ -848,13 +847,13 @@
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 8.51,
-    "fwd_pe_median": 25.65,
-    "ev_ebitda": 13.8,
-    "ev_ebitda_median": 23.05,
-    "ev_sales": 9.28,
-    "ev_sales_median": 10.25,
-    "peg": 0.12,
+    "fwd_pe": 8.12,
+    "fwd_pe_median": 25.62,
+    "ev_ebitda": 13.15,
+    "ev_ebitda_median": 23.03,
+    "ev_sales": 8.85,
+    "ev_sales_median": 10.24,
+    "peg": 0.11,
     "peg_median": 1.76,
     "fcf_yield": 3.74,
     "fcf_yield_median": 2.25,
@@ -935,9 +934,9 @@
     ],
     "insider": {
      "purchases": 2236134,
-     "sales": 5243102,
-     "net_shares": -3006968,
-     "net_pct": -0.3
+     "sales": 4358102,
+     "net_shares": -2121968,
+     "net_pct": -0.2
     },
     "short": {
      "pct_float": 1.44,
@@ -1283,9 +1282,9 @@
     "var_95": -3.22,
     "cvar": -4.37,
     "beta": 0.94,
-    "sharpe": -0.37,
-    "sortino": -0.59,
-    "max_drawdown": -30.04,
+    "sharpe": -0.3,
+    "sortino": -0.48,
+    "max_drawdown": -28.09,
     "vol_21d": 38.7,
     "vol_63d": 33.0
    },
@@ -1805,14 +1804,14 @@
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 18.95,
-    "fwd_pe_median": 20.43,
-    "ev_ebitda": 16.9,
-    "ev_ebitda_median": 21.5,
-    "ev_sales": 10.03,
-    "ev_sales_median": 9.87,
+    "fwd_pe": 18.94,
+    "fwd_pe_median": 20.21,
+    "ev_ebitda": 16.91,
+    "ev_ebitda_median": 21.16,
+    "ev_sales": 10.04,
+    "ev_sales_median": 9.64,
     "peg": 0.91,
-    "peg_median": 1.37,
+    "peg_median": 1.36,
     "fcf_yield": 1.76,
     "fcf_yield_median": 3.24,
     "growth": 20.77,
@@ -2234,8 +2233,8 @@
     "var_95": -4.53,
     "cvar": -6.33,
     "beta": 1.66,
-    "sharpe": 0.03,
-    "sortino": 0.04,
+    "sharpe": 0.05,
+    "sortino": 0.07,
     "max_drawdown": -51.86,
     "vol_21d": 52.7,
     "vol_63d": 50.8
@@ -2756,14 +2755,14 @@
    "vs_sector": {
     "etf": "XLI",
     "peers": 1,
-    "fwd_pe": 18.06,
-    "fwd_pe_median": 37.45,
-    "ev_ebitda": 17.94,
-    "ev_ebitda_median": 32.01,
-    "ev_sales": 3.91,
-    "ev_sales_median": 7.07,
-    "peg": 0.95,
-    "peg_median": 2.62,
+    "fwd_pe": 17.84,
+    "fwd_pe_median": 37.3,
+    "ev_ebitda": 17.75,
+    "ev_ebitda_median": 31.9,
+    "ev_sales": 3.87,
+    "ev_sales_median": 7.05,
+    "peg": 0.94,
+    "peg_median": 2.61,
     "fcf_yield": 3.61,
     "fcf_yield_median": 2.22,
     "growth": 11.19,
@@ -2906,12 +2905,12 @@
    "price_change_pct": 1.41,
    "market_cap_b": 1847.0,
    "rating": "BUY",
-   "price_target": 841.31,
+   "price_target": 840.88,
    "composite_score": 64.0,
    "dcf": {
-    "bear": 162.77,
-    "base": 262.2,
-    "bull": 394.76,
+    "bear": 162.88,
+    "base": 262.43,
+    "bull": 395.21,
     "wacc": 9.9,
     "terminal_growth": 2.5,
     "fcf_yield": 1.6,
@@ -2922,127 +2921,127 @@
      {
       "wacc": 7.9,
       "tg": 1.5,
-      "value": 318.66
+      "value": 318.96
      },
      {
       "wacc": 8.9,
       "tg": 1.5,
-      "value": 271.7
+      "value": 271.94
      },
      {
       "wacc": 9.9,
       "tg": 1.5,
-      "value": 235.98
+      "value": 236.19
      },
      {
       "wacc": 10.9,
       "tg": 1.5,
-      "value": 207.92
+      "value": 208.11
      },
      {
       "wacc": 11.9,
       "tg": 1.5,
-      "value": 185.3
+      "value": 185.47
      },
      {
       "wacc": 7.9,
       "tg": 2.0,
-      "value": 341.89
+      "value": 342.2
      },
      {
       "wacc": 8.9,
       "tg": 2.0,
-      "value": 288.25
+      "value": 288.51
      },
      {
       "wacc": 9.9,
       "tg": 2.0,
-      "value": 248.26
+      "value": 248.48
      },
      {
       "wacc": 10.9,
       "tg": 2.0,
-      "value": 217.31
+      "value": 217.51
      },
      {
       "wacc": 11.9,
       "tg": 2.0,
-      "value": 192.67
+      "value": 192.84
      },
      {
       "wacc": 7.9,
       "tg": 2.5,
-      "value": 369.41
+      "value": 369.75
      },
      {
       "wacc": 8.9,
       "tg": 2.5,
-      "value": 307.39
+      "value": 307.67
      },
      {
       "wacc": 9.9,
       "tg": 2.5,
-      "value": 262.2
+      "value": 262.43
      },
      {
       "wacc": 10.9,
       "tg": 2.5,
-      "value": 227.82
+      "value": 228.03
      },
      {
       "wacc": 11.9,
       "tg": 2.5,
-      "value": 200.81
+      "value": 200.99
      },
      {
       "wacc": 7.9,
       "tg": 3.0,
-      "value": 402.55
+      "value": 402.93
      },
      {
       "wacc": 8.9,
       "tg": 3.0,
-      "value": 329.77
+      "value": 330.07
      },
      {
       "wacc": 9.9,
       "tg": 3.0,
-      "value": 278.15
+      "value": 278.41
      },
      {
       "wacc": 10.9,
       "tg": 3.0,
-      "value": 239.66
+      "value": 239.88
      },
      {
       "wacc": 11.9,
       "tg": 3.0,
-      "value": 209.87
+      "value": 210.06
      },
      {
       "wacc": 7.9,
       "tg": 3.5,
-      "value": 443.23
+      "value": 443.64
      },
      {
       "wacc": 8.9,
       "tg": 3.5,
-      "value": 356.3
+      "value": 356.63
      },
      {
       "wacc": 9.9,
       "tg": 3.5,
-      "value": 296.6
+      "value": 296.88
      },
      {
       "wacc": 10.9,
       "tg": 3.5,
-      "value": 253.11
+      "value": 253.34
      },
      {
       "wacc": 11.9,
       "tg": 3.5,
-      "value": 220.01
+      "value": 220.21
      }
     ]
    },
@@ -3156,14 +3155,14 @@
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 162.77,
-     "mid": 262.2,
-     "high": 394.76
+     "low": 162.88,
+     "mid": 262.43,
+     "high": 395.21
     },
     {
      "method": "Analyst Consensus Target",
      "low": 685.0,
-     "mid": 841.31,
+     "mid": 840.88,
      "high": 1050.0
     },
     {
@@ -3185,8 +3184,8 @@
     "var_95": -4.05,
     "cvar": -6.0,
     "beta": 1.18,
-    "sharpe": 0.3,
-    "sortino": 0.47,
+    "sharpe": 0.32,
+    "sortino": 0.49,
     "max_drawdown": -28.73,
     "vol_21d": 49.3,
     "vol_63d": 44.4
@@ -3702,22 +3701,22 @@
     "revenue_growth_yoy": 26.1,
     "net_margin": 31.1,
     "pe_ttm": 24.5,
-    "eps_next_yr": 33.71
+    "eps_next_yr": 33.69
    },
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 20.32,
-    "fwd_pe_median": 18.84,
-    "ev_ebitda": 16.17,
-    "ev_ebitda_median": 18.71,
-    "ev_sales": 7.78,
-    "ev_sales_median": 7.37,
-    "peg": 1.25,
+    "fwd_pe": 20.59,
+    "fwd_pe_median": 18.83,
+    "ev_ebitda": 16.38,
+    "ev_ebitda_median": 18.69,
+    "ev_sales": 7.88,
+    "ev_sales_median": 7.36,
+    "peg": 1.27,
     "peg_median": null,
     "fcf_yield": 1.55,
     "fcf_yield_median": 0.55,
-    "growth": 21.96,
+    "growth": 21.99,
     "growth_median": 27.89,
     "margin": 31.14,
     "margin_median": 50.03,
@@ -3727,7 +3726,7 @@
     "net_debt_ebitda_median": -0.62
    },
    "sentiment": {
-    "eps_next_fy": 33.71,
+    "eps_next_fy": 33.69,
     "rev_30d": -0.6,
     "rev_90d": -0.4,
     "up_30d": 2,
@@ -4136,8 +4135,8 @@
     "var_95": -3.34,
     "cvar": -5.02,
     "beta": 1.18,
-    "sharpe": -0.07,
-    "sortino": -0.09,
+    "sharpe": -0.06,
+    "sortino": -0.08,
     "max_drawdown": -34.65,
     "vol_21d": 46.6,
     "vol_63d": 43.6
@@ -4658,18 +4657,18 @@
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 18.84,
-    "fwd_pe_median": 20.32,
-    "ev_ebitda": 18.71,
-    "ev_ebitda_median": 16.17,
-    "ev_sales": 7.37,
-    "ev_sales_median": 7.78,
+    "fwd_pe": 18.83,
+    "fwd_pe_median": 20.59,
+    "ev_ebitda": 18.69,
+    "ev_ebitda_median": 16.38,
+    "ev_sales": 7.36,
+    "ev_sales_median": 7.88,
     "peg": null,
-    "peg_median": 1.25,
+    "peg_median": 1.27,
     "fcf_yield": 0.55,
     "fcf_yield_median": 1.55,
     "growth": 27.89,
-    "growth_median": 21.96,
+    "growth_median": 21.99,
     "margin": 50.03,
     "margin_median": 31.14,
     "roe": 44.29,
@@ -4800,3597 +4799,6 @@
     "fcf_margin": 4.2
    }
   },
-  "BLK": {
-   "name": "BlackRock, Inc.",
-   "sector": "Financial Services",
-   "price": 1117.8,
-   "price_change": 11.49,
-   "price_change_pct": 1.04,
-   "market_cap_b": 173.0,
-   "rating": "BUY",
-   "price_target": 1372.78,
-   "composite_score": 56.0,
-   "dcf": {
-    "bear": 371.88,
-    "base": 521.36,
-    "bull": 694.9,
-    "wacc": 10.2,
-    "terminal_growth": 2.5,
-    "fcf_yield": 2.8,
-    "rf": 5.01,
-    "fcf_basis": "ttm",
-    "fcf_through": "2026-09-30",
-    "grid": [
-     {
-      "wacc": 8.2,
-      "tg": 1.5,
-      "value": 621.67
-     },
-     {
-      "wacc": 9.2,
-      "tg": 1.5,
-      "value": 538.99
-     },
-     {
-      "wacc": 10.2,
-      "tg": 1.5,
-      "value": 475.38
-     },
-     {
-      "wacc": 11.2,
-      "tg": 1.5,
-      "value": 424.93
-     },
-     {
-      "wacc": 12.2,
-      "tg": 1.5,
-      "value": 383.96
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.0,
-      "value": 661.57
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.0,
-      "value": 567.81
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.0,
-      "value": 496.97
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.0,
-      "value": 441.58
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.0,
-      "value": 397.09
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.5,
-      "value": 708.47
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.5,
-      "value": 600.92
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.5,
-      "value": 521.36
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.5,
-      "value": 460.14
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.5,
-      "value": 411.58
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.0,
-      "value": 764.39
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.0,
-      "value": 639.38
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.0,
-      "value": 549.15
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.0,
-      "value": 480.96
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.0,
-      "value": 427.64
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.5,
-      "value": 832.2
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.5,
-      "value": 684.58
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.5,
-      "value": 581.08
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.5,
-      "value": 504.49
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.5,
-      "value": 445.55
-     }
-    ]
-   },
-   "reverse_dcf": {
-    "implied_growth": 16.2,
-    "consensus_growth": 10.8,
-    "stretched": true,
-    "sensitivity": [
-     {
-      "wacc": 8.2,
-      "tg": 1.5,
-      "implied": 13.0
-     },
-     {
-      "wacc": 9.2,
-      "tg": 1.5,
-      "implied": 15.2
-     },
-     {
-      "wacc": 10.2,
-      "tg": 1.5,
-      "implied": 17.3
-     },
-     {
-      "wacc": 11.2,
-      "tg": 1.5,
-      "implied": 19.3
-     },
-     {
-      "wacc": 12.2,
-      "tg": 1.5,
-      "implied": 21.2
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.0,
-      "implied": 12.3
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.0,
-      "implied": 14.6
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.0,
-      "implied": 16.8
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.0,
-      "implied": 18.8
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.0,
-      "implied": 20.7
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.5,
-      "implied": 11.5
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.5,
-      "implied": 13.9
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.5,
-      "implied": 16.2
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.5,
-      "implied": 18.3
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.5,
-      "implied": 20.3
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.0,
-      "implied": 10.6
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.0,
-      "implied": 13.2
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.0,
-      "implied": 15.6
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.0,
-      "implied": 17.7
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.0,
-      "implied": 19.8
-     }
-    ]
-   },
-   "football": [
-    {
-     "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 371.88,
-     "mid": 521.36,
-     "high": 694.9
-    },
-    {
-     "method": "Analyst Consensus Target",
-     "low": 1250.0,
-     "mid": 1372.78,
-     "high": 1450.0
-    },
-    {
-     "method": "52-Week Range",
-     "low": 917.39,
-     "mid": 1079.75,
-     "high": 1242.12
-    }
-   ],
-   "residual_income": null,
-   "factors": {
-    "valuation": 29.0,
-    "growth": 71.0,
-    "quality": 36.0,
-    "momentum": 69.0,
-    "consensus": 61.0
-   },
-   "risk": {
-    "var_95": -2.84,
-    "cvar": -4.07,
-    "beta": 0.98,
-    "sharpe": 0.22,
-    "sortino": 0.33,
-    "max_drawdown": -20.21,
-    "vol_21d": 27.9,
-    "vol_63d": 28.2
-   },
-   "price_history": [
-    {
-     "date": "2026-06-24",
-     "price": 972.64
-    },
-    {
-     "date": "2026-06-25",
-     "price": 962.07
-    },
-    {
-     "date": "2026-06-26",
-     "price": 954.93
-    },
-    {
-     "date": "2026-06-29",
-     "price": 940.54
-    },
-    {
-     "date": "2026-06-30",
-     "price": 951.82
-    },
-    {
-     "date": "2026-07-01",
-     "price": 970.45
-    },
-    {
-     "date": "2026-07-02",
-     "price": 985.64
-    },
-    {
-     "date": "2026-07-06",
-     "price": 1000.96
-    },
-    {
-     "date": "2026-07-07",
-     "price": 999.2
-    },
-    {
-     "date": "2026-07-08",
-     "price": 980.31
-    },
-    {
-     "date": "2026-07-09",
-     "price": 1009.35
-    },
-    {
-     "date": "2026-07-10",
-     "price": 1025.61
-    },
-    {
-     "date": "2026-07-13",
-     "price": 1021.11
-    },
-    {
-     "date": "2026-07-14",
-     "price": 1015.05
-    },
-    {
-     "date": "2026-07-15",
-     "price": 1082.32
-    },
-    {
-     "date": "2026-07-16",
-     "price": 1076.04
-    },
-    {
-     "date": "2026-07-17",
-     "price": 1061.34
-    },
-    {
-     "date": "2026-07-20",
-     "price": 1043.43
-    },
-    {
-     "date": "2026-07-21",
-     "price": 1027.72
-    },
-    {
-     "date": "2026-07-22",
-     "price": 1045.92
-    },
-    {
-     "date": "2026-07-23",
-     "price": 1026.65
-    },
-    {
-     "date": "2026-07-24",
-     "price": 1044.97
-    },
-    {
-     "date": "2026-07-27",
-     "price": 1051.38
-    },
-    {
-     "date": "2026-07-28",
-     "price": 1086.43
-    },
-    {
-     "date": "2026-07-29",
-     "price": 1068.26
-    },
-    {
-     "date": "2026-07-30",
-     "price": 1087.24
-    },
-    {
-     "date": "2026-07-31",
-     "price": 1079.34
-    },
-    {
-     "date": "2026-08-03",
-     "price": 1115.21
-    },
-    {
-     "date": "2026-08-04",
-     "price": 1119.67
-    },
-    {
-     "date": "2026-08-05",
-     "price": 1122.09
-    },
-    {
-     "date": "2026-08-06",
-     "price": 1117.86
-    },
-    {
-     "date": "2026-08-07",
-     "price": 1124.88
-    },
-    {
-     "date": "2026-08-10",
-     "price": 1119.94
-    },
-    {
-     "date": "2026-08-11",
-     "price": 1137.2
-    },
-    {
-     "date": "2026-08-12",
-     "price": 1149.15
-    },
-    {
-     "date": "2026-08-13",
-     "price": 1170.85
-    },
-    {
-     "date": "2026-08-14",
-     "price": 1161.84
-    },
-    {
-     "date": "2026-08-17",
-     "price": 1135.49
-    },
-    {
-     "date": "2026-08-18",
-     "price": 1142.65
-    },
-    {
-     "date": "2026-08-19",
-     "price": 1147.18
-    },
-    {
-     "date": "2026-08-20",
-     "price": 1128.27
-    },
-    {
-     "date": "2026-08-21",
-     "price": 1144.83
-    },
-    {
-     "date": "2026-08-24",
-     "price": 1160.73
-    },
-    {
-     "date": "2026-08-25",
-     "price": 1164.72
-    },
-    {
-     "date": "2026-08-26",
-     "price": 1161.32
-    },
-    {
-     "date": "2026-08-27",
-     "price": 1155.74
-    },
-    {
-     "date": "2026-08-28",
-     "price": 1152.68
-    },
-    {
-     "date": "2026-08-31",
-     "price": 1143.9
-    },
-    {
-     "date": "2026-09-01",
-     "price": 1116.67
-    },
-    {
-     "date": "2026-09-02",
-     "price": 1095.86
-    },
-    {
-     "date": "2026-09-03",
-     "price": 1114.74
-    },
-    {
-     "date": "2026-09-04",
-     "price": 1110.92
-    },
-    {
-     "date": "2026-09-08",
-     "price": 1089.84
-    },
-    {
-     "date": "2026-09-09",
-     "price": 1066.61
-    },
-    {
-     "date": "2026-09-10",
-     "price": 1057.03
-    },
-    {
-     "date": "2026-09-11",
-     "price": 1074.19
-    },
-    {
-     "date": "2026-09-14",
-     "price": 1060.22
-    },
-    {
-     "date": "2026-09-15",
-     "price": 1053.31
-    },
-    {
-     "date": "2026-09-16",
-     "price": 1032.0
-    },
-    {
-     "date": "2026-09-17",
-     "price": 1048.63
-    },
-    {
-     "date": "2026-09-18",
-     "price": 1064.37
-    },
-    {
-     "date": "2026-09-21",
-     "price": 1084.76
-    },
-    {
-     "date": "2026-09-22",
-     "price": 1061.27
-    },
-    {
-     "date": "2026-09-23",
-     "price": 1055.53
-    },
-    {
-     "date": "2026-09-24",
-     "price": 1068.03
-    },
-    {
-     "date": "2026-09-25",
-     "price": 1080.82
-    },
-    {
-     "date": "2026-09-28",
-     "price": 1065.84
-    },
-    {
-     "date": "2026-09-29",
-     "price": 1062.54
-    },
-    {
-     "date": "2026-09-30",
-     "price": 1052.94
-    },
-    {
-     "date": "2026-10-01",
-     "price": 1058.98
-    },
-    {
-     "date": "2026-10-02",
-     "price": 1054.28
-    },
-    {
-     "date": "2026-10-05",
-     "price": 1061.06
-    },
-    {
-     "date": "2026-10-06",
-     "price": 1073.97
-    },
-    {
-     "date": "2026-10-07",
-     "price": 1064.23
-    },
-    {
-     "date": "2026-10-08",
-     "price": 1059.97
-    },
-    {
-     "date": "2026-10-09",
-     "price": 1076.92
-    },
-    {
-     "date": "2026-10-12",
-     "price": 1078.44
-    },
-    {
-     "date": "2026-10-13",
-     "price": 1060.73
-    },
-    {
-     "date": "2026-10-14",
-     "price": 1068.36
-    },
-    {
-     "date": "2026-10-15",
-     "price": 1115.12
-    },
-    {
-     "date": "2026-10-16",
-     "price": 1128.65
-    },
-    {
-     "date": "2026-10-19",
-     "price": 1118.92
-    },
-    {
-     "date": "2026-10-20",
-     "price": 1122.98
-    },
-    {
-     "date": "2026-10-21",
-     "price": 1143.79
-    },
-    {
-     "date": "2026-10-22",
-     "price": 1131.54
-    },
-    {
-     "date": "2026-10-23",
-     "price": 1112.6
-    },
-    {
-     "date": "2026-10-26",
-     "price": 1121.96
-    },
-    {
-     "date": "2026-10-27",
-     "price": 1130.31
-    },
-    {
-     "date": "2026-10-28",
-     "price": 1152.03
-    },
-    {
-     "date": "2026-10-29",
-     "price": 1170.3
-    },
-    {
-     "date": "2026-10-30",
-     "price": 1141.74
-    },
-    {
-     "date": "2026-11-02",
-     "price": 1161.25
-    },
-    {
-     "date": "2026-11-03",
-     "price": 1155.45
-    },
-    {
-     "date": "2026-11-04",
-     "price": 1218.18
-    },
-    {
-     "date": "2026-11-05",
-     "price": 1164.75
-    },
-    {
-     "date": "2026-11-06",
-     "price": 1172.91
-    },
-    {
-     "date": "2026-11-09",
-     "price": 1208.57
-    },
-    {
-     "date": "2026-11-10",
-     "price": 1215.97
-    },
-    {
-     "date": "2026-11-11",
-     "price": 1220.11
-    },
-    {
-     "date": "2026-11-12",
-     "price": 1210.46
-    },
-    {
-     "date": "2026-11-13",
-     "price": 1216.73
-    },
-    {
-     "date": "2026-11-16",
-     "price": 1191.92
-    },
-    {
-     "date": "2026-11-17",
-     "price": 1174.7
-    },
-    {
-     "date": "2026-11-18",
-     "price": 1163.3
-    },
-    {
-     "date": "2026-11-19",
-     "price": 1130.07
-    },
-    {
-     "date": "2026-11-20",
-     "price": 1096.15
-    },
-    {
-     "date": "2026-11-23",
-     "price": 1138.74
-    },
-    {
-     "date": "2026-11-24",
-     "price": 1140.24
-    },
-    {
-     "date": "2026-11-25",
-     "price": 1136.09
-    },
-    {
-     "date": "2026-11-27",
-     "price": 1161.06
-    },
-    {
-     "date": "2026-11-30",
-     "price": 1157.92
-    },
-    {
-     "date": "2026-12-01",
-     "price": 1160.56
-    },
-    {
-     "date": "2026-12-02",
-     "price": 1161.71
-    },
-    {
-     "date": "2026-12-03",
-     "price": 1152.51
-    },
-    {
-     "date": "2026-12-04",
-     "price": 1138.92
-    },
-    {
-     "date": "2026-12-07",
-     "price": 1128.3
-    },
-    {
-     "date": "2026-12-08",
-     "price": 1135.08
-    },
-    {
-     "date": "2026-12-09",
-     "price": 1139.51
-    },
-    {
-     "date": "2026-12-10",
-     "price": 1091.06
-    },
-    {
-     "date": "2026-12-11",
-     "price": 1087.12
-    },
-    {
-     "date": "2026-12-14",
-     "price": 1072.26
-    },
-    {
-     "date": "2026-12-15",
-     "price": 1061.13
-    },
-    {
-     "date": "2026-12-16",
-     "price": 1082.6
-    },
-    {
-     "date": "2026-12-17",
-     "price": 1093.04
-    },
-    {
-     "date": "2026-12-18",
-     "price": 1106.31
-    },
-    {
-     "date": "2026-12-21",
-     "price": 1117.8
-    }
-   ],
-   "commentary": null,
-   "financials": {
-    "revenue_growth_yoy": 19.1,
-    "net_margin": 24.2,
-    "pe_ttm": 25.0,
-    "eps_next_yr": 64.25
-   },
-   "vs_sector": {
-    "etf": "XLF",
-    "peers": 7,
-    "fwd_pe": 17.4,
-    "fwd_pe_median": 11.14,
-    "ev_ebitda": 15.09,
-    "ev_ebitda_median": null,
-    "ev_sales": 6.34,
-    "ev_sales_median": null,
-    "peg": 1.48,
-    "peg_median": 1.04,
-    "fcf_yield": 2.77,
-    "fcf_yield_median": null,
-    "growth": 10.75,
-    "growth_median": 4.99,
-    "margin": 24.22,
-    "margin_median": 25.63,
-    "roe": 11.61,
-    "roe_median": 18.01,
-    "net_debt_ebitda": -0.1,
-    "net_debt_ebitda_median": null
-   },
-   "sentiment": {
-    "eps_next_fy": 64.25,
-    "rev_30d": -1.1,
-    "rev_90d": -0.1,
-    "up_30d": 9,
-    "down_30d": 6,
-    "surprises": [
-     {
-      "quarter": "2025-12-31",
-      "actual": 13.16,
-      "estimate": 12.19,
-      "surprise_pct": 7.9
-     },
-     {
-      "quarter": "2026-03-31",
-      "actual": 12.53,
-      "estimate": 11.46,
-      "surprise_pct": 9.3
-     },
-     {
-      "quarter": "2026-06-30",
-      "actual": 13.91,
-      "estimate": 12.69,
-      "surprise_pct": 9.6
-     },
-     {
-      "quarter": "2026-09-30",
-      "actual": 15.93,
-      "estimate": 14.3,
-      "surprise_pct": 11.4
-     }
-    ],
-    "recommendations": [
-     {
-      "period": "0m",
-      "strongBuy": 5,
-      "buy": 13,
-      "hold": 1,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-1m",
-      "strongBuy": 5,
-      "buy": 13,
-      "hold": 1,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-2m",
-      "strongBuy": 5,
-      "buy": 12,
-      "hold": 1,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-3m",
-      "strongBuy": 6,
-      "buy": 10,
-      "hold": 1,
-      "sell": 0,
-      "strongSell": 0
-     }
-    ],
-    "insider": {
-     "purchases": 27535,
-     "sales": 20000,
-     "net_shares": 7535,
-     "net_pct": 0.3
-    },
-    "short": {
-     "pct_float": 1.53,
-     "days_to_cover": 3.4,
-     "change_pct": 8.9
-    }
-   },
-   "quarters": [
-    {
-     "period": "2025-09-30",
-     "revenue_b": 6.51,
-     "eps": 8.43,
-     "op_margin": 31.4
-    },
-    {
-     "period": "2025-12-31",
-     "revenue_b": 7.01,
-     "eps": 7.16,
-     "op_margin": 31.8
-    },
-    {
-     "period": "2026-03-31",
-     "revenue_b": 6.7,
-     "eps": 14.06,
-     "op_margin": 33.8
-    },
-    {
-     "period": "2026-06-30",
-     "revenue_b": 7.08,
-     "eps": 12.19,
-     "op_margin": 34.9
-    },
-    {
-     "period": "2026-09-30",
-     "revenue_b": 7.75,
-     "eps": 10.57,
-     "op_margin": 37.3
-    }
-   ],
-   "dupont": {
-    "net_margin": 24.2,
-    "asset_turnover": 0.16,
-    "equity_multiplier": 3.06,
-    "roe": 11.9,
-    "through": "2026-09-30"
-   },
-   "quality": {
-    "cfo_ni": 0.76,
-    "capex_pct_revenue": 1.6,
-    "fcf_margin": 16.8
-   }
-  },
-  "GE": {
-   "name": "GE Aerospace",
-   "sector": "Industrials",
-   "price": 349.22,
-   "price_change": 9.78,
-   "price_change_pct": 2.88,
-   "market_cap_b": 361.0,
-   "rating": "HOLD",
-   "price_target": 377.36,
-   "composite_score": 55.0,
-   "dcf": {
-    "bear": 84.55,
-    "base": 123.89,
-    "bull": 170.11,
-    "wacc": 10.2,
-    "terminal_growth": 2.5,
-    "fcf_yield": 2.2,
-    "rf": 5.01,
-    "fcf_basis": "ttm",
-    "fcf_through": "2026-09-30",
-    "grid": [
-     {
-      "wacc": 8.2,
-      "tg": 1.5,
-      "value": 149.8
-     },
-     {
-      "wacc": 9.2,
-      "tg": 1.5,
-      "value": 128.44
-     },
-     {
-      "wacc": 10.2,
-      "tg": 1.5,
-      "value": 112.0
-     },
-     {
-      "wacc": 11.2,
-      "tg": 1.5,
-      "value": 98.97
-     },
-     {
-      "wacc": 12.2,
-      "tg": 1.5,
-      "value": 88.39
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.0,
-      "value": 160.11
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.0,
-      "value": 135.88
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.0,
-      "value": 117.58
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.0,
-      "value": 103.27
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.0,
-      "value": 91.78
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.5,
-      "value": 172.23
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.5,
-      "value": 144.44
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.5,
-      "value": 123.89
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.5,
-      "value": 108.07
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.5,
-      "value": 95.53
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.0,
-      "value": 186.68
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.0,
-      "value": 154.38
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.0,
-      "value": 131.07
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.0,
-      "value": 113.45
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.0,
-      "value": 99.68
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.5,
-      "value": 204.21
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.5,
-      "value": 166.06
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.5,
-      "value": 139.32
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.5,
-      "value": 119.53
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.5,
-      "value": 104.31
-     }
-    ]
-   },
-   "reverse_dcf": {
-    "implied_growth": 19.6,
-    "consensus_growth": 11.7,
-    "stretched": true,
-    "sensitivity": [
-     {
-      "wacc": 8.2,
-      "tg": 1.5,
-      "implied": 16.3
-     },
-     {
-      "wacc": 9.2,
-      "tg": 1.5,
-      "implied": 18.6
-     },
-     {
-      "wacc": 10.2,
-      "tg": 1.5,
-      "implied": 20.8
-     },
-     {
-      "wacc": 11.2,
-      "tg": 1.5,
-      "implied": 22.9
-     },
-     {
-      "wacc": 12.2,
-      "tg": 1.5,
-      "implied": 24.8
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.0,
-      "implied": 15.6
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.0,
-      "implied": 18.0
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.0,
-      "implied": 20.2
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.0,
-      "implied": 22.3
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.0,
-      "implied": 24.3
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.5,
-      "implied": 14.7
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.5,
-      "implied": 17.3
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.5,
-      "implied": 19.6
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.5,
-      "implied": 21.8
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.5,
-      "implied": 23.9
-     },
-     {
-      "wacc": 8.2,
-      "tg": 3.0,
-      "implied": 13.9
-     },
-     {
-      "wacc": 9.2,
-      "tg": 3.0,
-      "implied": 16.5
-     },
-     {
-      "wacc": 10.2,
-      "tg": 3.0,
-      "implied": 19.0
-     },
-     {
-      "wacc": 11.2,
-      "tg": 3.0,
-      "implied": 21.2
-     },
-     {
-      "wacc": 12.2,
-      "tg": 3.0,
-      "implied": 23.4
-     }
-    ]
-   },
-   "football": [
-    {
-     "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 84.55,
-     "mid": 123.89,
-     "high": 170.11
-    },
-    {
-     "method": "Analyst Consensus Target",
-     "low": 245.0,
-     "mid": 377.36,
-     "high": 431.0
-    },
-    {
-     "method": "52-Week Range",
-     "low": 268.91,
-     "mid": 328.88,
-     "high": 388.84
-    }
-   ],
-   "residual_income": null,
-   "factors": {
-    "valuation": 17.0,
-    "growth": 57.0,
-    "quality": 64.0,
-    "momentum": 95.0,
-    "consensus": 51.0
-   },
-   "risk": {
-    "var_95": -3.68,
-    "cvar": -4.72,
-    "beta": 1.04,
-    "sharpe": 0.29,
-    "sortino": 0.43,
-    "max_drawdown": -24.96,
-    "vol_21d": 38.0,
-    "vol_63d": 35.4
-   },
-   "price_history": [
-    {
-     "date": "2026-06-24",
-     "price": 364.87
-    },
-    {
-     "date": "2026-06-25",
-     "price": 370.33
-    },
-    {
-     "date": "2026-06-26",
-     "price": 367.98
-    },
-    {
-     "date": "2026-06-29",
-     "price": 372.68
-    },
-    {
-     "date": "2026-06-30",
-     "price": 372.7
-    },
-    {
-     "date": "2026-07-01",
-     "price": 373.9
-    },
-    {
-     "date": "2026-07-02",
-     "price": 376.48
-    },
-    {
-     "date": "2026-07-06",
-     "price": 378.11
-    },
-    {
-     "date": "2026-07-07",
-     "price": 366.42
-    },
-    {
-     "date": "2026-07-08",
-     "price": 355.49
-    },
-    {
-     "date": "2026-07-09",
-     "price": 358.49
-    },
-    {
-     "date": "2026-07-10",
-     "price": 358.72
-    },
-    {
-     "date": "2026-07-13",
-     "price": 352.88
-    },
-    {
-     "date": "2026-07-14",
-     "price": 353.19
-    },
-    {
-     "date": "2026-07-15",
-     "price": 359.8
-    },
-    {
-     "date": "2026-07-16",
-     "price": 345.21
-    },
-    {
-     "date": "2026-07-17",
-     "price": 348.3
-    },
-    {
-     "date": "2026-07-20",
-     "price": 340.78
-    },
-    {
-     "date": "2026-07-21",
-     "price": 340.18
-    },
-    {
-     "date": "2026-07-22",
-     "price": 340.67
-    },
-    {
-     "date": "2026-07-23",
-     "price": 348.47
-    },
-    {
-     "date": "2026-07-24",
-     "price": 353.19
-    },
-    {
-     "date": "2026-07-27",
-     "price": 361.06
-    },
-    {
-     "date": "2026-07-28",
-     "price": 363.04
-    },
-    {
-     "date": "2026-07-29",
-     "price": 350.1
-    },
-    {
-     "date": "2026-07-30",
-     "price": 354.5
-    },
-    {
-     "date": "2026-07-31",
-     "price": 359.52
-    },
-    {
-     "date": "2026-08-03",
-     "price": 368.37
-    },
-    {
-     "date": "2026-08-04",
-     "price": 376.71
-    },
-    {
-     "date": "2026-08-05",
-     "price": 380.64
-    },
-    {
-     "date": "2026-08-06",
-     "price": 373.98
-    },
-    {
-     "date": "2026-08-07",
-     "price": 369.52
-    },
-    {
-     "date": "2026-08-10",
-     "price": 366.14
-    },
-    {
-     "date": "2026-08-11",
-     "price": 367.5
-    },
-    {
-     "date": "2026-08-12",
-     "price": 364.78
-    },
-    {
-     "date": "2026-08-13",
-     "price": 360.09
-    },
-    {
-     "date": "2026-08-14",
-     "price": 367.82
-    },
-    {
-     "date": "2026-08-17",
-     "price": 368.87
-    },
-    {
-     "date": "2026-08-18",
-     "price": 374.52
-    },
-    {
-     "date": "2026-08-19",
-     "price": 355.69
-    },
-    {
-     "date": "2026-08-20",
-     "price": 344.12
-    },
-    {
-     "date": "2026-08-21",
-     "price": 347.84
-    },
-    {
-     "date": "2026-08-24",
-     "price": 341.32
-    },
-    {
-     "date": "2026-08-25",
-     "price": 349.01
-    },
-    {
-     "date": "2026-08-26",
-     "price": 353.85
-    },
-    {
-     "date": "2026-08-27",
-     "price": 342.21
-    },
-    {
-     "date": "2026-08-28",
-     "price": 342.06
-    },
-    {
-     "date": "2026-08-31",
-     "price": 335.2
-    },
-    {
-     "date": "2026-09-01",
-     "price": 330.59
-    },
-    {
-     "date": "2026-09-02",
-     "price": 329.0
-    },
-    {
-     "date": "2026-09-03",
-     "price": 332.97
-    },
-    {
-     "date": "2026-09-04",
-     "price": 336.61
-    },
-    {
-     "date": "2026-09-08",
-     "price": 334.4
-    },
-    {
-     "date": "2026-09-09",
-     "price": 324.93
-    },
-    {
-     "date": "2026-09-10",
-     "price": 323.66
-    },
-    {
-     "date": "2026-09-11",
-     "price": 323.17
-    },
-    {
-     "date": "2026-09-14",
-     "price": 317.08
-    },
-    {
-     "date": "2026-09-15",
-     "price": 306.58
-    },
-    {
-     "date": "2026-09-16",
-     "price": 312.42
-    },
-    {
-     "date": "2026-09-17",
-     "price": 312.99
-    },
-    {
-     "date": "2026-09-18",
-     "price": 313.79
-    },
-    {
-     "date": "2026-09-21",
-     "price": 318.53
-    },
-    {
-     "date": "2026-09-22",
-     "price": 318.74
-    },
-    {
-     "date": "2026-09-23",
-     "price": 319.31
-    },
-    {
-     "date": "2026-09-24",
-     "price": 319.29
-    },
-    {
-     "date": "2026-09-25",
-     "price": 326.59
-    },
-    {
-     "date": "2026-09-28",
-     "price": 317.76
-    },
-    {
-     "date": "2026-09-29",
-     "price": 317.41
-    },
-    {
-     "date": "2026-09-30",
-     "price": 311.82
-    },
-    {
-     "date": "2026-10-01",
-     "price": 311.92
-    },
-    {
-     "date": "2026-10-02",
-     "price": 309.09
-    },
-    {
-     "date": "2026-10-05",
-     "price": 306.34
-    },
-    {
-     "date": "2026-10-06",
-     "price": 309.39
-    },
-    {
-     "date": "2026-10-07",
-     "price": 303.62
-    },
-    {
-     "date": "2026-10-08",
-     "price": 305.62
-    },
-    {
-     "date": "2026-10-09",
-     "price": 308.2
-    },
-    {
-     "date": "2026-10-12",
-     "price": 308.64
-    },
-    {
-     "date": "2026-10-13",
-     "price": 307.63
-    },
-    {
-     "date": "2026-10-14",
-     "price": 307.02
-    },
-    {
-     "date": "2026-10-15",
-     "price": 312.0
-    },
-    {
-     "date": "2026-10-16",
-     "price": 313.83
-    },
-    {
-     "date": "2026-10-19",
-     "price": 311.28
-    },
-    {
-     "date": "2026-10-20",
-     "price": 299.87
-    },
-    {
-     "date": "2026-10-21",
-     "price": 295.88
-    },
-    {
-     "date": "2026-10-22",
-     "price": 293.54
-    },
-    {
-     "date": "2026-10-23",
-     "price": 285.64
-    },
-    {
-     "date": "2026-10-26",
-     "price": 288.43
-    },
-    {
-     "date": "2026-10-27",
-     "price": 297.66
-    },
-    {
-     "date": "2026-10-28",
-     "price": 301.13
-    },
-    {
-     "date": "2026-10-29",
-     "price": 313.05
-    },
-    {
-     "date": "2026-10-30",
-     "price": 301.8
-    },
-    {
-     "date": "2026-11-02",
-     "price": 315.78
-    },
-    {
-     "date": "2026-11-03",
-     "price": 320.67
-    },
-    {
-     "date": "2026-11-04",
-     "price": 329.45
-    },
-    {
-     "date": "2026-11-05",
-     "price": 314.73
-    },
-    {
-     "date": "2026-11-06",
-     "price": 323.24
-    },
-    {
-     "date": "2026-11-09",
-     "price": 335.54
-    },
-    {
-     "date": "2026-11-10",
-     "price": 337.91
-    },
-    {
-     "date": "2026-11-11",
-     "price": 342.75
-    },
-    {
-     "date": "2026-11-12",
-     "price": 330.86
-    },
-    {
-     "date": "2026-11-13",
-     "price": 331.81
-    },
-    {
-     "date": "2026-11-16",
-     "price": 325.18
-    },
-    {
-     "date": "2026-11-17",
-     "price": 326.4
-    },
-    {
-     "date": "2026-11-18",
-     "price": 328.1
-    },
-    {
-     "date": "2026-11-19",
-     "price": 318.88
-    },
-    {
-     "date": "2026-11-20",
-     "price": 309.62
-    },
-    {
-     "date": "2026-11-23",
-     "price": 321.26
-    },
-    {
-     "date": "2026-11-24",
-     "price": 318.03
-    },
-    {
-     "date": "2026-11-25",
-     "price": 316.98
-    },
-    {
-     "date": "2026-11-27",
-     "price": 323.94
-    },
-    {
-     "date": "2026-11-30",
-     "price": 331.7
-    },
-    {
-     "date": "2026-12-01",
-     "price": 337.01
-    },
-    {
-     "date": "2026-12-02",
-     "price": 338.16
-    },
-    {
-     "date": "2026-12-03",
-     "price": 339.54
-    },
-    {
-     "date": "2026-12-04",
-     "price": 336.82
-    },
-    {
-     "date": "2026-12-07",
-     "price": 332.61
-    },
-    {
-     "date": "2026-12-08",
-     "price": 334.71
-    },
-    {
-     "date": "2026-12-09",
-     "price": 346.12
-    },
-    {
-     "date": "2026-12-10",
-     "price": 335.0
-    },
-    {
-     "date": "2026-12-11",
-     "price": 346.19
-    },
-    {
-     "date": "2026-12-14",
-     "price": 338.4
-    },
-    {
-     "date": "2026-12-15",
-     "price": 329.15
-    },
-    {
-     "date": "2026-12-16",
-     "price": 320.2
-    },
-    {
-     "date": "2026-12-17",
-     "price": 331.85
-    },
-    {
-     "date": "2026-12-18",
-     "price": 339.44
-    },
-    {
-     "date": "2026-12-21",
-     "price": 349.22
-    }
-   ],
-   "commentary": null,
-   "financials": {
-    "revenue_growth_yoy": 15.9,
-    "net_margin": 17.3,
-    "pe_ttm": 39.2,
-    "eps_next_yr": 9.98
-   },
-   "vs_sector": {
-    "etf": "XLI",
-    "peers": 1,
-    "fwd_pe": 37.45,
-    "fwd_pe_median": 18.06,
-    "ev_ebitda": 32.01,
-    "ev_ebitda_median": 17.94,
-    "ev_sales": 7.07,
-    "ev_sales_median": 3.91,
-    "peg": 2.62,
-    "peg_median": 0.95,
-    "fcf_yield": 2.22,
-    "fcf_yield_median": 3.61,
-    "growth": 11.67,
-    "growth_median": 11.19,
-    "margin": 17.31,
-    "margin_median": 15.21,
-    "roe": 50.17,
-    "roe_median": 56.14,
-    "net_debt_ebitda": 0.93,
-    "net_debt_ebitda_median": 2.25
-   },
-   "sentiment": {
-    "eps_next_fy": 9.98,
-    "rev_30d": -0.0,
-    "rev_90d": 2.4,
-    "up_30d": 8,
-    "down_30d": 1,
-    "surprises": [
-     {
-      "quarter": "2025-12-31",
-      "actual": 1.57,
-      "estimate": 1.43,
-      "surprise_pct": 9.8
-     },
-     {
-      "quarter": "2026-03-31",
-      "actual": 1.86,
-      "estimate": 1.6,
-      "surprise_pct": 16.3
-     },
-     {
-      "quarter": "2026-06-30",
-      "actual": 2.02,
-      "estimate": 1.86,
-      "surprise_pct": 8.6
-     },
-     {
-      "quarter": "2026-09-30",
-      "actual": 2.25,
-      "estimate": 2.02,
-      "surprise_pct": 11.4
-     }
-    ],
-    "recommendations": [
-     {
-      "period": "0m",
-      "strongBuy": 3,
-      "buy": 17,
-      "hold": 3,
-      "sell": 0,
-      "strongSell": 1
-     },
-     {
-      "period": "-1m",
-      "strongBuy": 3,
-      "buy": 16,
-      "hold": 3,
-      "sell": 0,
-      "strongSell": 1
-     },
-     {
-      "period": "-2m",
-      "strongBuy": 4,
-      "buy": 16,
-      "hold": 2,
-      "sell": 0,
-      "strongSell": 1
-     },
-     {
-      "period": "-3m",
-      "strongBuy": 3,
-      "buy": 15,
-      "hold": 3,
-      "sell": 0,
-      "strongSell": 1
-     }
-    ],
-    "insider": {
-     "purchases": 23446,
-     "sales": 29878,
-     "net_shares": -6432,
-     "net_pct": -0.2
-    },
-    "short": {
-     "pct_float": 1.32,
-     "days_to_cover": 3.1,
-     "change_pct": 5.7
-    }
-   },
-   "quarters": [
-    {
-     "period": "2025-09-30",
-     "revenue_b": 12.18,
-     "eps": 2.02,
-     "op_margin": 19.0
-    },
-    {
-     "period": "2025-12-31",
-     "revenue_b": 12.72,
-     "eps": 2.4,
-     "op_margin": 17.8
-    },
-    {
-     "period": "2026-03-31",
-     "revenue_b": 12.39,
-     "eps": 1.81,
-     "op_margin": 18.7
-    },
-    {
-     "period": "2026-06-30",
-     "revenue_b": 13.35,
-     "eps": 2.26,
-     "op_margin": 19.2
-    },
-    {
-     "period": "2026-09-30",
-     "revenue_b": 14.12,
-     "eps": 2.2,
-     "op_margin": 17.2
-    }
-   ],
-   "dupont": {
-    "net_margin": 17.3,
-    "asset_turnover": 0.413,
-    "equity_multiplier": 7.26,
-    "roe": 52.0,
-    "through": "2026-09-30"
-   },
-   "quality": {
-    "cfo_ni": 1.04,
-    "capex_pct_revenue": 2.7,
-    "fcf_margin": 15.3
-   }
-  },
-  "GS": {
-   "name": "The Goldman Sachs Group, Inc.",
-   "sector": "Financial Services",
-   "price": 820.7,
-   "price_change": -2.22,
-   "price_change_pct": -0.27,
-   "market_cap_b": 237.0,
-   "rating": "BUY",
-   "price_target": 1010.52,
-   "composite_score": 54.0,
-   "dcf": {
-    "bear": null,
-    "base": null,
-    "bull": null,
-    "wacc": null,
-    "terminal_growth": null,
-    "fcf_yield": null,
-    "rf": null,
-    "fcf_basis": null,
-    "fcf_through": null,
-    "grid": []
-   },
-   "reverse_dcf": {
-    "implied_growth": null,
-    "consensus_growth": null,
-    "stretched": false,
-    "sensitivity": []
-   },
-   "football": [
-    {
-     "method": "Residual Income",
-     "low": 554.83,
-     "mid": 616.07,
-     "high": 692.5
-    },
-    {
-     "method": "Analyst Consensus Target",
-     "low": 730.0,
-     "mid": 1010.52,
-     "high": 1250.0
-    },
-    {
-     "method": "52-Week Range",
-     "low": 770.09,
-     "mid": 962.04,
-     "high": 1153.99
-    }
-   ],
-   "residual_income": {
-    "value": 616.07,
-    "justified_pb": 1.68,
-    "actual_pb": 2.24,
-    "roe": 17.7,
-    "book_value": 366.93,
-    "cost_of_equity": 11.6,
-    "growth": 2.5
-   },
-   "factors": {
-    "valuation": 76.0,
-    "growth": 76.0,
-    "quality": 57.0,
-    "momentum": 36.0,
-    "consensus": 47.0
-   },
-   "risk": {
-    "var_95": -3.68,
-    "cvar": -5.03,
-    "beta": 1.38,
-    "sharpe": 0.1,
-    "sortino": 0.14,
-    "max_drawdown": -32.11,
-    "vol_21d": 39.6,
-    "vol_63d": 33.9
-   },
-   "price_history": [
-    {
-     "date": "2026-06-24",
-     "price": 1065.35
-    },
-    {
-     "date": "2026-06-25",
-     "price": 1053.66
-    },
-    {
-     "date": "2026-06-26",
-     "price": 1008.67
-    },
-    {
-     "date": "2026-06-29",
-     "price": 1009.26
-    },
-    {
-     "date": "2026-06-30",
-     "price": 1000.51
-    },
-    {
-     "date": "2026-07-01",
-     "price": 1008.67
-    },
-    {
-     "date": "2026-07-02",
-     "price": 1010.04
-    },
-    {
-     "date": "2026-07-06",
-     "price": 1043.96
-    },
-    {
-     "date": "2026-07-07",
-     "price": 1031.78
-    },
-    {
-     "date": "2026-07-08",
-     "price": 1018.59
-    },
-    {
-     "date": "2026-07-09",
-     "price": 1044.64
-    },
-    {
-     "date": "2026-07-10",
-     "price": 1043.85
-    },
-    {
-     "date": "2026-07-13",
-     "price": 1034.68
-    },
-    {
-     "date": "2026-07-14",
-     "price": 1127.76
-    },
-    {
-     "date": "2026-07-15",
-     "price": 1139.7
-    },
-    {
-     "date": "2026-07-16",
-     "price": 1083.7
-    },
-    {
-     "date": "2026-07-17",
-     "price": 1053.79
-    },
-    {
-     "date": "2026-07-20",
-     "price": 1043.71
-    },
-    {
-     "date": "2026-07-21",
-     "price": 1073.91
-    },
-    {
-     "date": "2026-07-22",
-     "price": 1086.41
-    },
-    {
-     "date": "2026-07-23",
-     "price": 1063.18
-    },
-    {
-     "date": "2026-07-24",
-     "price": 1049.84
-    },
-    {
-     "date": "2026-07-27",
-     "price": 1036.98
-    },
-    {
-     "date": "2026-07-28",
-     "price": 1022.25
-    },
-    {
-     "date": "2026-07-29",
-     "price": 970.22
-    },
-    {
-     "date": "2026-07-30",
-     "price": 1013.86
-    },
-    {
-     "date": "2026-07-31",
-     "price": 1007.45
-    },
-    {
-     "date": "2026-08-03",
-     "price": 1016.04
-    },
-    {
-     "date": "2026-08-04",
-     "price": 1041.68
-    },
-    {
-     "date": "2026-08-05",
-     "price": 1049.0
-    },
-    {
-     "date": "2026-08-06",
-     "price": 1021.5
-    },
-    {
-     "date": "2026-08-07",
-     "price": 1028.45
-    },
-    {
-     "date": "2026-08-10",
-     "price": 1023.41
-    },
-    {
-     "date": "2026-08-11",
-     "price": 1023.31
-    },
-    {
-     "date": "2026-08-12",
-     "price": 1026.08
-    },
-    {
-     "date": "2026-08-13",
-     "price": 1031.44
-    },
-    {
-     "date": "2026-08-14",
-     "price": 1028.26
-    },
-    {
-     "date": "2026-08-17",
-     "price": 1040.03
-    },
-    {
-     "date": "2026-08-18",
-     "price": 1029.3
-    },
-    {
-     "date": "2026-08-19",
-     "price": 1010.68
-    },
-    {
-     "date": "2026-08-20",
-     "price": 991.19
-    },
-    {
-     "date": "2026-08-21",
-     "price": 1028.12
-    },
-    {
-     "date": "2026-08-24",
-     "price": 1025.16
-    },
-    {
-     "date": "2026-08-25",
-     "price": 1047.51
-    },
-    {
-     "date": "2026-08-26",
-     "price": 1029.29
-    },
-    {
-     "date": "2026-08-27",
-     "price": 1029.7
-    },
-    {
-     "date": "2026-08-28",
-     "price": 1022.89
-    },
-    {
-     "date": "2026-08-31",
-     "price": 1014.89
-    },
-    {
-     "date": "2026-09-01",
-     "price": 996.66
-    },
-    {
-     "date": "2026-09-02",
-     "price": 998.5
-    },
-    {
-     "date": "2026-09-03",
-     "price": 1031.82
-    },
-    {
-     "date": "2026-09-04",
-     "price": 1032.49
-    },
-    {
-     "date": "2026-09-08",
-     "price": 1030.43
-    },
-    {
-     "date": "2026-09-09",
-     "price": 1022.72
-    },
-    {
-     "date": "2026-09-10",
-     "price": 1013.76
-    },
-    {
-     "date": "2026-09-11",
-     "price": 1023.12
-    },
-    {
-     "date": "2026-09-14",
-     "price": 982.63
-    },
-    {
-     "date": "2026-09-15",
-     "price": 970.92
-    },
-    {
-     "date": "2026-09-16",
-     "price": 932.46
-    },
-    {
-     "date": "2026-09-17",
-     "price": 945.87
-    },
-    {
-     "date": "2026-09-18",
-     "price": 936.45
-    },
-    {
-     "date": "2026-09-21",
-     "price": 953.74
-    },
-    {
-     "date": "2026-09-22",
-     "price": 943.9
-    },
-    {
-     "date": "2026-09-23",
-     "price": 930.85
-    },
-    {
-     "date": "2026-09-24",
-     "price": 917.85
-    },
-    {
-     "date": "2026-09-25",
-     "price": 929.94
-    },
-    {
-     "date": "2026-09-28",
-     "price": 910.88
-    },
-    {
-     "date": "2026-09-29",
-     "price": 910.84
-    },
-    {
-     "date": "2026-09-30",
-     "price": 895.06
-    },
-    {
-     "date": "2026-10-01",
-     "price": 891.39
-    },
-    {
-     "date": "2026-10-02",
-     "price": 897.24
-    },
-    {
-     "date": "2026-10-05",
-     "price": 888.2
-    },
-    {
-     "date": "2026-10-06",
-     "price": 891.9
-    },
-    {
-     "date": "2026-10-07",
-     "price": 881.99
-    },
-    {
-     "date": "2026-10-08",
-     "price": 877.39
-    },
-    {
-     "date": "2026-10-09",
-     "price": 890.05
-    },
-    {
-     "date": "2026-10-12",
-     "price": 888.69
-    },
-    {
-     "date": "2026-10-13",
-     "price": 886.66
-    },
-    {
-     "date": "2026-10-14",
-     "price": 873.55
-    },
-    {
-     "date": "2026-10-15",
-     "price": 886.03
-    },
-    {
-     "date": "2026-10-16",
-     "price": 876.07
-    },
-    {
-     "date": "2026-10-19",
-     "price": 870.62
-    },
-    {
-     "date": "2026-10-20",
-     "price": 879.6
-    },
-    {
-     "date": "2026-10-21",
-     "price": 899.39
-    },
-    {
-     "date": "2026-10-22",
-     "price": 886.05
-    },
-    {
-     "date": "2026-10-23",
-     "price": 870.52
-    },
-    {
-     "date": "2026-10-26",
-     "price": 888.02
-    },
-    {
-     "date": "2026-10-27",
-     "price": 906.4
-    },
-    {
-     "date": "2026-10-28",
-     "price": 919.72
-    },
-    {
-     "date": "2026-10-29",
-     "price": 922.27
-    },
-    {
-     "date": "2026-10-30",
-     "price": 889.28
-    },
-    {
-     "date": "2026-11-02",
-     "price": 893.43
-    },
-    {
-     "date": "2026-11-03",
-     "price": 890.81
-    },
-    {
-     "date": "2026-11-04",
-     "price": 922.53
-    },
-    {
-     "date": "2026-11-05",
-     "price": 863.83
-    },
-    {
-     "date": "2026-11-06",
-     "price": 860.72
-    },
-    {
-     "date": "2026-11-09",
-     "price": 900.88
-    },
-    {
-     "date": "2026-11-10",
-     "price": 904.83
-    },
-    {
-     "date": "2026-11-11",
-     "price": 921.35
-    },
-    {
-     "date": "2026-11-12",
-     "price": 908.22
-    },
-    {
-     "date": "2026-11-13",
-     "price": 911.16
-    },
-    {
-     "date": "2026-11-16",
-     "price": 886.29
-    },
-    {
-     "date": "2026-11-17",
-     "price": 872.35
-    },
-    {
-     "date": "2026-11-18",
-     "price": 868.04
-    },
-    {
-     "date": "2026-11-19",
-     "price": 842.54
-    },
-    {
-     "date": "2026-11-20",
-     "price": 786.03
-    },
-    {
-     "date": "2026-11-23",
-     "price": 818.77
-    },
-    {
-     "date": "2026-11-24",
-     "price": 801.27
-    },
-    {
-     "date": "2026-11-25",
-     "price": 796.31
-    },
-    {
-     "date": "2026-11-27",
-     "price": 808.08
-    },
-    {
-     "date": "2026-11-30",
-     "price": 825.64
-    },
-    {
-     "date": "2026-12-01",
-     "price": 844.02
-    },
-    {
-     "date": "2026-12-02",
-     "price": 846.95
-    },
-    {
-     "date": "2026-12-03",
-     "price": 842.57
-    },
-    {
-     "date": "2026-12-04",
-     "price": 819.5
-    },
-    {
-     "date": "2026-12-07",
-     "price": 801.5
-    },
-    {
-     "date": "2026-12-08",
-     "price": 806.23
-    },
-    {
-     "date": "2026-12-09",
-     "price": 816.21
-    },
-    {
-     "date": "2026-12-10",
-     "price": 790.64
-    },
-    {
-     "date": "2026-12-11",
-     "price": 792.53
-    },
-    {
-     "date": "2026-12-14",
-     "price": 778.32
-    },
-    {
-     "date": "2026-12-15",
-     "price": 773.76
-    },
-    {
-     "date": "2026-12-16",
-     "price": 792.94
-    },
-    {
-     "date": "2026-12-17",
-     "price": 814.51
-    },
-    {
-     "date": "2026-12-18",
-     "price": 822.92
-    },
-    {
-     "date": "2026-12-21",
-     "price": 820.7
-    }
-   ],
-   "commentary": null,
-   "financials": {
-    "revenue_growth_yoy": 23.3,
-    "net_margin": 31.2,
-    "pe_ttm": 11.1,
-    "eps_next_yr": 74.49
-   },
-   "vs_sector": {
-    "etf": "XLF",
-    "peers": 7,
-    "fwd_pe": 11.06,
-    "fwd_pe_median": 11.95,
-    "ev_ebitda": null,
-    "ev_ebitda_median": null,
-    "ev_sales": null,
-    "ev_sales_median": null,
-    "peg": 2.56,
-    "peg_median": 1.04,
-    "fcf_yield": null,
-    "fcf_yield_median": null,
-    "growth": 0.8,
-    "growth_median": 6.38,
-    "margin": 31.21,
-    "margin_median": 24.22,
-    "roe": 17.71,
-    "roe_median": 18.01,
-    "net_debt_ebitda": null,
-    "net_debt_ebitda_median": null
-   },
-   "sentiment": {
-    "eps_next_fy": 74.49,
-    "rev_30d": -0.3,
-    "rev_90d": 1.0,
-    "up_30d": 2,
-    "down_30d": 3,
-    "surprises": [
-     {
-      "quarter": "2025-12-31",
-      "actual": 14.01,
-      "estimate": 11.65,
-      "surprise_pct": 20.2
-     },
-     {
-      "quarter": "2026-03-31",
-      "actual": 17.55,
-      "estimate": 16.39,
-      "surprise_pct": 7.1
-     },
-     {
-      "quarter": "2026-06-30",
-      "actual": 20.98,
-      "estimate": 14.54,
-      "surprise_pct": 44.3
-     },
-     {
-      "quarter": "2026-09-30",
-      "actual": 17.01,
-      "estimate": 13.09,
-      "surprise_pct": 30.0
-     }
-    ],
-    "recommendations": [
-     {
-      "period": "0m",
-      "strongBuy": 1,
-      "buy": 9,
-      "hold": 16,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-1m",
-      "strongBuy": 1,
-      "buy": 9,
-      "hold": 15,
-      "sell": 1,
-      "strongSell": 0
-     },
-     {
-      "period": "-2m",
-      "strongBuy": 1,
-      "buy": 8,
-      "hold": 15,
-      "sell": 1,
-      "strongSell": 1
-     },
-     {
-      "period": "-3m",
-      "strongBuy": 1,
-      "buy": 6,
-      "hold": 16,
-      "sell": 1,
-      "strongSell": 1
-     }
-    ],
-    "insider": {
-     "purchases": 276744,
-     "sales": 13825,
-     "net_shares": 262919,
-     "net_pct": 16.1
-    },
-    "short": {
-     "pct_float": 1.99,
-     "days_to_cover": 2.3,
-     "change_pct": -9.7
-    }
-   },
-   "quarters": [
-    {
-     "period": "2025-06-30",
-     "revenue_b": null,
-     "eps": null,
-     "op_margin": null
-    },
-    {
-     "period": "2025-09-30",
-     "revenue_b": 15.18,
-     "eps": 12.25,
-     "op_margin": null
-    },
-    {
-     "period": "2025-12-31",
-     "revenue_b": 13.45,
-     "eps": 14.01,
-     "op_margin": null
-    },
-    {
-     "period": "2026-03-31",
-     "revenue_b": 17.23,
-     "eps": 17.55,
-     "op_margin": null
-    },
-    {
-     "period": "2026-06-30",
-     "revenue_b": 20.34,
-     "eps": 20.98,
-     "op_margin": null
-    },
-    {
-     "period": "2026-09-30",
-     "revenue_b": 18.68,
-     "eps": 17.01,
-     "op_margin": null
-    }
-   ],
-   "dupont": {
-    "net_margin": null,
-    "asset_turnover": null,
-    "equity_multiplier": 17.45,
-    "roe": null,
-    "through": null
-   },
-   "quality": {
-    "cfo_ni": null,
-    "capex_pct_revenue": null,
-    "fcf_margin": null
-   }
-  },
-  "UNH": {
-   "name": "UnitedHealth Group Incorporated",
-   "sector": "Healthcare",
-   "price": 348.73,
-   "price_change": 1.45,
-   "price_change_pct": 0.42,
-   "market_cap_b": 312.0,
-   "rating": "BUY",
-   "price_target": 464.69,
-   "composite_score": 54.0,
-   "dcf": {
-    "bear": 276.97,
-    "base": 414.78,
-    "bull": 584.88,
-    "wacc": 7.9,
-    "terminal_growth": 2.5,
-    "fcf_yield": 7.3,
-    "rf": 5.01,
-    "fcf_basis": "ttm",
-    "fcf_through": "2026-09-30",
-    "grid": [
-     {
-      "wacc": 5.9,
-      "tg": 1.5,
-      "value": 540.66
-     },
-     {
-      "wacc": 6.9,
-      "tg": 1.5,
-      "value": 431.12
-     },
-     {
-      "wacc": 7.9,
-      "tg": 1.5,
-      "value": 355.81
-     },
-     {
-      "wacc": 8.9,
-      "tg": 1.5,
-      "value": 300.86
-     },
-     {
-      "wacc": 9.9,
-      "tg": 1.5,
-      "value": 258.98
-     },
-     {
-      "wacc": 5.9,
-      "tg": 2.0,
-      "value": 604.65
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.0,
-      "value": 471.09
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.0,
-      "value": 382.8
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.0,
-      "value": 320.09
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.0,
-      "value": 273.25
-     },
-     {
-      "wacc": 5.9,
-      "tg": 2.5,
-      "value": 687.46
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.5,
-      "value": 520.14
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.5,
-      "value": 414.78
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.5,
-      "value": 342.33
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.5,
-      "value": 289.44
-     },
-     {
-      "wacc": 5.9,
-      "tg": 3.0,
-      "value": 798.83
-     },
-     {
-      "wacc": 6.9,
-      "tg": 3.0,
-      "value": 581.77
-     },
-     {
-      "wacc": 7.9,
-      "tg": 3.0,
-      "value": 453.28
-     },
-     {
-      "wacc": 8.9,
-      "tg": 3.0,
-      "value": 368.33
-     },
-     {
-      "wacc": 9.9,
-      "tg": 3.0,
-      "value": 307.99
-     },
-     {
-      "wacc": 5.9,
-      "tg": 3.5,
-      "value": 956.6
-     },
-     {
-      "wacc": 6.9,
-      "tg": 3.5,
-      "value": 661.53
-     },
-     {
-      "wacc": 7.9,
-      "tg": 3.5,
-      "value": 500.54
-     },
-     {
-      "wacc": 8.9,
-      "tg": 3.5,
-      "value": 399.15
-     },
-     {
-      "wacc": 9.9,
-      "tg": 3.5,
-      "value": 329.42
-     }
-    ]
-   },
-   "reverse_dcf": {
-    "implied_growth": 0.1,
-    "consensus_growth": 2.2,
-    "stretched": false,
-    "sensitivity": [
-     {
-      "wacc": 5.9,
-      "tg": 1.5,
-      "implied": -3.2
-     },
-     {
-      "wacc": 6.9,
-      "tg": 1.5,
-      "implied": -0.8
-     },
-     {
-      "wacc": 7.9,
-      "tg": 1.5,
-      "implied": 1.4
-     },
-     {
-      "wacc": 8.9,
-      "tg": 1.5,
-      "implied": 3.3
-     },
-     {
-      "wacc": 9.9,
-      "tg": 1.5,
-      "implied": 5.2
-     },
-     {
-      "wacc": 5.9,
-      "tg": 2.0,
-      "implied": -4.1
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.0,
-      "implied": -1.5
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.0,
-      "implied": 0.7
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.0,
-      "implied": 2.8
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.0,
-      "implied": 4.7
-     },
-     {
-      "wacc": 5.9,
-      "tg": 2.5,
-      "implied": -5.2
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.5,
-      "implied": -2.4
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.5,
-      "implied": 0.1
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.5,
-      "implied": 2.2
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.5,
-      "implied": 4.2
-     },
-     {
-      "wacc": 5.9,
-      "tg": 3.0,
-      "implied": -6.4
-     },
-     {
-      "wacc": 6.9,
-      "tg": 3.0,
-      "implied": -3.3
-     },
-     {
-      "wacc": 7.9,
-      "tg": 3.0,
-      "implied": -0.7
-     },
-     {
-      "wacc": 8.9,
-      "tg": 3.0,
-      "implied": 1.6
-     },
-     {
-      "wacc": 9.9,
-      "tg": 3.0,
-      "implied": 3.7
-     }
-    ]
-   },
-   "football": [
-    {
-     "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 276.97,
-     "mid": 414.78,
-     "high": 584.88
-    },
-    {
-     "method": "Analyst Consensus Target",
-     "low": 354.03,
-     "mid": 464.69,
-     "high": 531.0
-    },
-    {
-     "method": "52-Week Range",
-     "low": 255.97,
-     "mid": 358.8,
-     "high": 461.62
-    }
-   ],
-   "residual_income": null,
-   "factors": {
-    "valuation": 79.0,
-    "growth": 10.0,
-    "quality": 17.0,
-    "momentum": 67.0,
-    "consensus": 65.0
-   },
-   "risk": {
-    "var_95": -2.52,
-    "cvar": -5.53,
-    "beta": 0.36,
-    "sharpe": 0.17,
-    "sortino": 0.19,
-    "max_drawdown": -26.73,
-    "vol_21d": 25.5,
-    "vol_63d": 36.6
-   },
-   "price_history": [
-    {
-     "date": "2026-06-24",
-     "price": 400.73
-    },
-    {
-     "date": "2026-06-25",
-     "price": 410.34
-    },
-    {
-     "date": "2026-06-26",
-     "price": 422.55
-    },
-    {
-     "date": "2026-06-29",
-     "price": 414.58
-    },
-    {
-     "date": "2026-06-30",
-     "price": 410.44
-    },
-    {
-     "date": "2026-07-01",
-     "price": 421.21
-    },
-    {
-     "date": "2026-07-02",
-     "price": 420.05
-    },
-    {
-     "date": "2026-07-06",
-     "price": 412.77
-    },
-    {
-     "date": "2026-07-07",
-     "price": 422.84
-    },
-    {
-     "date": "2026-07-08",
-     "price": 420.29
-    },
-    {
-     "date": "2026-07-09",
-     "price": 426.29
-    },
-    {
-     "date": "2026-07-10",
-     "price": 419.32
-    },
-    {
-     "date": "2026-07-13",
-     "price": 423.73
-    },
-    {
-     "date": "2026-07-14",
-     "price": 419.88
-    },
-    {
-     "date": "2026-07-15",
-     "price": 413.29
-    },
-    {
-     "date": "2026-07-16",
-     "price": 418.09
-    },
-    {
-     "date": "2026-07-17",
-     "price": 420.77
-    },
-    {
-     "date": "2026-07-20",
-     "price": 416.29
-    },
-    {
-     "date": "2026-07-21",
-     "price": 430.9
-    },
-    {
-     "date": "2026-07-22",
-     "price": 425.92
-    },
-    {
-     "date": "2026-07-23",
-     "price": 418.27
-    },
-    {
-     "date": "2026-07-24",
-     "price": 415.49
-    },
-    {
-     "date": "2026-07-27",
-     "price": 412.43
-    },
-    {
-     "date": "2026-07-28",
-     "price": 423.44
-    },
-    {
-     "date": "2026-07-29",
-     "price": 415.32
-    },
-    {
-     "date": "2026-07-30",
-     "price": 416.21
-    },
-    {
-     "date": "2026-07-31",
-     "price": 409.23
-    },
-    {
-     "date": "2026-08-03",
-     "price": 410.17
-    },
-    {
-     "date": "2026-08-04",
-     "price": 402.46
-    },
-    {
-     "date": "2026-08-05",
-     "price": 407.6
-    },
-    {
-     "date": "2026-08-06",
-     "price": 398.93
-    },
-    {
-     "date": "2026-08-07",
-     "price": 402.0
-    },
-    {
-     "date": "2026-08-10",
-     "price": 403.64
-    },
-    {
-     "date": "2026-08-11",
-     "price": 397.17
-    },
-    {
-     "date": "2026-08-12",
-     "price": 400.53
-    },
-    {
-     "date": "2026-08-13",
-     "price": 394.08
-    },
-    {
-     "date": "2026-08-14",
-     "price": 396.71
-    },
-    {
-     "date": "2026-08-17",
-     "price": 390.68
-    },
-    {
-     "date": "2026-08-18",
-     "price": 389.01
-    },
-    {
-     "date": "2026-08-19",
-     "price": 383.76
-    },
-    {
-     "date": "2026-08-20",
-     "price": 380.04
-    },
-    {
-     "date": "2026-08-21",
-     "price": 385.24
-    },
-    {
-     "date": "2026-08-24",
-     "price": 393.78
-    },
-    {
-     "date": "2026-08-25",
-     "price": 391.64
-    },
-    {
-     "date": "2026-08-26",
-     "price": 396.0
-    },
-    {
-     "date": "2026-08-27",
-     "price": 390.12
-    },
-    {
-     "date": "2026-08-28",
-     "price": 388.04
-    },
-    {
-     "date": "2026-08-31",
-     "price": 384.55
-    },
-    {
-     "date": "2026-09-01",
-     "price": 391.35
-    },
-    {
-     "date": "2026-09-02",
-     "price": 394.67
-    },
-    {
-     "date": "2026-09-03",
-     "price": 395.93
-    },
-    {
-     "date": "2026-09-04",
-     "price": 392.18
-    },
-    {
-     "date": "2026-09-08",
-     "price": 395.83
-    },
-    {
-     "date": "2026-09-09",
-     "price": 388.15
-    },
-    {
-     "date": "2026-09-10",
-     "price": 383.43
-    },
-    {
-     "date": "2026-09-11",
-     "price": 374.36
-    },
-    {
-     "date": "2026-09-14",
-     "price": 381.09
-    },
-    {
-     "date": "2026-09-15",
-     "price": 373.52
-    },
-    {
-     "date": "2026-09-16",
-     "price": 372.86
-    },
-    {
-     "date": "2026-09-17",
-     "price": 372.81
-    },
-    {
-     "date": "2026-09-18",
-     "price": 374.49
-    },
-    {
-     "date": "2026-09-21",
-     "price": 375.14
-    },
-    {
-     "date": "2026-09-22",
-     "price": 370.56
-    },
-    {
-     "date": "2026-09-23",
-     "price": 368.91
-    },
-    {
-     "date": "2026-09-24",
-     "price": 372.61
-    },
-    {
-     "date": "2026-09-25",
-     "price": 374.18
-    },
-    {
-     "date": "2026-09-28",
-     "price": 375.41
-    },
-    {
-     "date": "2026-09-29",
-     "price": 372.54
-    },
-    {
-     "date": "2026-09-30",
-     "price": 364.73
-    },
-    {
-     "date": "2026-10-01",
-     "price": 362.86
-    },
-    {
-     "date": "2026-10-02",
-     "price": 369.52
-    },
-    {
-     "date": "2026-10-05",
-     "price": 376.15
-    },
-    {
-     "date": "2026-10-06",
-     "price": 373.91
-    },
-    {
-     "date": "2026-10-07",
-     "price": 373.57
-    },
-    {
-     "date": "2026-10-08",
-     "price": 368.57
-    },
-    {
-     "date": "2026-10-09",
-     "price": 376.87
-    },
-    {
-     "date": "2026-10-12",
-     "price": 376.1
-    },
-    {
-     "date": "2026-10-13",
-     "price": 375.34
-    },
-    {
-     "date": "2026-10-14",
-     "price": 393.09
-    },
-    {
-     "date": "2026-10-15",
-     "price": 404.06
-    },
-    {
-     "date": "2026-10-16",
-     "price": 398.86
-    },
-    {
-     "date": "2026-10-19",
-     "price": 404.27
-    },
-    {
-     "date": "2026-10-20",
-     "price": 416.57
-    },
-    {
-     "date": "2026-10-21",
-     "price": 414.33
-    },
-    {
-     "date": "2026-10-22",
-     "price": 422.26
-    },
-    {
-     "date": "2026-10-23",
-     "price": 415.41
-    },
-    {
-     "date": "2026-10-26",
-     "price": 408.07
-    },
-    {
-     "date": "2026-10-27",
-     "price": 407.76
-    },
-    {
-     "date": "2026-10-28",
-     "price": 404.49
-    },
-    {
-     "date": "2026-10-29",
-     "price": 408.28
-    },
-    {
-     "date": "2026-10-30",
-     "price": 404.36
-    },
-    {
-     "date": "2026-11-02",
-     "price": 397.87
-    },
-    {
-     "date": "2026-11-03",
-     "price": 401.85
-    },
-    {
-     "date": "2026-11-04",
-     "price": 406.76
-    },
-    {
-     "date": "2026-11-05",
-     "price": 393.19
-    },
-    {
-     "date": "2026-11-06",
-     "price": 391.63
-    },
-    {
-     "date": "2026-11-09",
-     "price": 395.07
-    },
-    {
-     "date": "2026-11-10",
-     "price": 402.52
-    },
-    {
-     "date": "2026-11-11",
-     "price": 400.36
-    },
-    {
-     "date": "2026-11-12",
-     "price": 402.53
-    },
-    {
-     "date": "2026-11-13",
-     "price": 404.85
-    },
-    {
-     "date": "2026-11-16",
-     "price": 409.38
-    },
-    {
-     "date": "2026-11-17",
-     "price": 387.18
-    },
-    {
-     "date": "2026-11-18",
-     "price": 347.67
-    },
-    {
-     "date": "2026-11-19",
-     "price": 328.36
-    },
-    {
-     "date": "2026-11-20",
-     "price": 337.67
-    },
-    {
-     "date": "2026-11-23",
-     "price": 333.93
-    },
-    {
-     "date": "2026-11-24",
-     "price": 339.69
-    },
-    {
-     "date": "2026-11-25",
-     "price": 343.97
-    },
-    {
-     "date": "2026-11-27",
-     "price": 349.16
-    },
-    {
-     "date": "2026-11-30",
-     "price": 352.86
-    },
-    {
-     "date": "2026-12-01",
-     "price": 348.35
-    },
-    {
-     "date": "2026-12-02",
-     "price": 356.95
-    },
-    {
-     "date": "2026-12-03",
-     "price": 360.64
-    },
-    {
-     "date": "2026-12-04",
-     "price": 359.84
-    },
-    {
-     "date": "2026-12-07",
-     "price": 358.6
-    },
-    {
-     "date": "2026-12-08",
-     "price": 361.58
-    },
-    {
-     "date": "2026-12-09",
-     "price": 359.68
-    },
-    {
-     "date": "2026-12-10",
-     "price": 346.02
-    },
-    {
-     "date": "2026-12-11",
-     "price": 341.69
-    },
-    {
-     "date": "2026-12-14",
-     "price": 339.82
-    },
-    {
-     "date": "2026-12-15",
-     "price": 337.76
-    },
-    {
-     "date": "2026-12-16",
-     "price": 338.88
-    },
-    {
-     "date": "2026-12-17",
-     "price": 349.16
-    },
-    {
-     "date": "2026-12-18",
-     "price": 347.28
-    },
-    {
-     "date": "2026-12-21",
-     "price": 348.73
-    }
-   ],
-   "commentary": null,
-   "financials": {
-    "revenue_growth_yoy": -0.4,
-    "net_margin": 3.5,
-    "pe_ttm": 19.7,
-    "eps_next_yr": 23.63
-   },
-   "vs_sector": {
-    "etf": "XLV",
-    "peers": 0,
-    "fwd_pe": 14.76,
-    "fwd_pe_median": null,
-    "ev_ebitda": 12.65,
-    "ev_ebitda_median": null,
-    "ev_sales": 0.81,
-    "ev_sales_median": null,
-    "peg": 1.05,
-    "peg_median": null,
-    "fcf_yield": 7.31,
-    "fcf_yield_median": null,
-    "growth": 2.2,
-    "growth_median": null,
-    "margin": 3.53,
-    "margin_median": null,
-    "roe": 15.77,
-    "roe_median": null,
-    "net_debt_ebitda": 1.58,
-    "net_debt_ebitda_median": null
-   },
-   "sentiment": {
-    "eps_next_fy": 23.63,
-    "rev_30d": 0.7,
-    "rev_90d": 4.5,
-    "up_30d": 5,
-    "down_30d": 1,
-    "surprises": [
-     {
-      "quarter": "2025-12-31",
-      "actual": 2.11,
-      "estimate": 2.11,
-      "surprise_pct": 0.2
-     },
-     {
-      "quarter": "2026-03-31",
-      "actual": 7.23,
-      "estimate": 6.6,
-      "surprise_pct": 9.5
-     },
-     {
-      "quarter": "2026-06-30",
-      "actual": 6.38,
-      "estimate": 4.92,
-      "surprise_pct": 29.8
-     },
-     {
-      "quarter": "2026-09-30",
-      "actual": 4.69,
-      "estimate": 4.14,
-      "surprise_pct": 13.3
-     }
-    ],
-    "recommendations": [
-     {
-      "period": "0m",
-      "strongBuy": 6,
-      "buy": 17,
-      "hold": 4,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-1m",
-      "strongBuy": 7,
-      "buy": 16,
-      "hold": 4,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-2m",
-      "strongBuy": 6,
-      "buy": 15,
-      "hold": 5,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-3m",
-      "strongBuy": 7,
-      "buy": 15,
-      "hold": 4,
-      "sell": 0,
-      "strongSell": 0
-     }
-    ],
-    "insider": {
-     "purchases": 10852,
-     "sales": 1669,
-     "net_shares": 9183,
-     "net_pct": 0.4
-    },
-    "short": {
-     "pct_float": 1.55,
-     "days_to_cover": 1.6,
-     "change_pct": -11.0
-    }
-   },
-   "quarters": [
-    {
-     "period": "2025-09-30",
-     "revenue_b": 113.16,
-     "eps": 2.59,
-     "op_margin": 3.8
-    },
-    {
-     "period": "2025-12-31",
-     "revenue_b": 113.22,
-     "eps": 0.01,
-     "op_margin": 0.3
-    },
-    {
-     "period": "2026-03-31",
-     "revenue_b": 111.72,
-     "eps": 6.9,
-     "op_margin": 8.0
-    },
-    {
-     "period": "2026-06-30",
-     "revenue_b": 112.03,
-     "eps": 6.04,
-     "op_margin": 7.1
-    },
-    {
-     "period": "2026-09-30",
-     "revenue_b": 112.69,
-     "eps": 4.56,
-     "op_margin": 5.8
-    }
-   ],
-   "dupont": {
-    "net_margin": 3.5,
-    "asset_turnover": 1.438,
-    "equity_multiplier": 3.19,
-    "roe": 16.2,
-    "through": "2026-09-30"
-   },
-   "quality": {
-    "cfo_ni": 1.65,
-    "capex_pct_revenue": 0.7,
-    "fcf_margin": 5.1
-   }
-  },
   "JEF": {
    "name": "Jefferies Financial Group Inc.",
    "sector": "Financial Services",
@@ -8400,7 +4808,7 @@
    "market_cap_b": 10.0,
    "rating": "BUY",
    "price_target": 49.86,
-   "composite_score": 53.0,
+   "composite_score": 56.0,
    "dcf": {
     "bear": null,
     "base": null,
@@ -8453,14 +4861,14 @@
     "growth": 29.0,
     "quality": 17.0,
     "momentum": 55.0,
-    "consensus": 58.0
+    "consensus": 64.0
    },
    "risk": {
     "var_95": -4.24,
     "cvar": -7.16,
     "beta": 1.24,
-    "sharpe": -0.52,
-    "sortino": -0.61,
+    "sharpe": -0.55,
+    "sortino": -0.65,
     "max_drawdown": -45.23,
     "vol_21d": 41.1,
     "vol_63d": 41.0
@@ -8981,13 +5389,13 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 9.39,
-    "fwd_pe_median": 11.95,
+    "fwd_pe": 9.01,
+    "fwd_pe_median": 12.01,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 0.49,
+    "peg": 0.47,
     "peg_median": 1.48,
     "fcf_yield": null,
     "fcf_yield_median": null,
@@ -9121,6 +5529,3591 @@
     "cfo_ni": null,
     "capex_pct_revenue": null,
     "fcf_margin": null
+   }
+  },
+  "BLK": {
+   "name": "BlackRock, Inc.",
+   "sector": "Financial Services",
+   "price": 1117.8,
+   "price_change": 11.49,
+   "price_change_pct": 1.04,
+   "market_cap_b": 173.0,
+   "rating": "BUY",
+   "price_target": 1372.78,
+   "composite_score": 55.0,
+   "dcf": {
+    "bear": 371.88,
+    "base": 521.36,
+    "bull": 694.9,
+    "wacc": 10.2,
+    "terminal_growth": 2.5,
+    "fcf_yield": 2.8,
+    "rf": 5.01,
+    "fcf_basis": "ttm",
+    "fcf_through": "2026-09-30",
+    "grid": [
+     {
+      "wacc": 8.2,
+      "tg": 1.5,
+      "value": 621.67
+     },
+     {
+      "wacc": 9.2,
+      "tg": 1.5,
+      "value": 538.99
+     },
+     {
+      "wacc": 10.2,
+      "tg": 1.5,
+      "value": 475.38
+     },
+     {
+      "wacc": 11.2,
+      "tg": 1.5,
+      "value": 424.93
+     },
+     {
+      "wacc": 12.2,
+      "tg": 1.5,
+      "value": 383.96
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.0,
+      "value": 661.57
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.0,
+      "value": 567.81
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.0,
+      "value": 496.97
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.0,
+      "value": 441.58
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.0,
+      "value": 397.09
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.5,
+      "value": 708.47
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.5,
+      "value": 600.92
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.5,
+      "value": 521.36
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.5,
+      "value": 460.14
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.5,
+      "value": 411.58
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.0,
+      "value": 764.39
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.0,
+      "value": 639.38
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.0,
+      "value": 549.15
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.0,
+      "value": 480.96
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.0,
+      "value": 427.64
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.5,
+      "value": 832.2
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.5,
+      "value": 684.58
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.5,
+      "value": 581.08
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.5,
+      "value": 504.49
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.5,
+      "value": 445.55
+     }
+    ]
+   },
+   "reverse_dcf": {
+    "implied_growth": 16.2,
+    "consensus_growth": 10.8,
+    "stretched": true,
+    "sensitivity": [
+     {
+      "wacc": 8.2,
+      "tg": 1.5,
+      "implied": 13.0
+     },
+     {
+      "wacc": 9.2,
+      "tg": 1.5,
+      "implied": 15.2
+     },
+     {
+      "wacc": 10.2,
+      "tg": 1.5,
+      "implied": 17.3
+     },
+     {
+      "wacc": 11.2,
+      "tg": 1.5,
+      "implied": 19.3
+     },
+     {
+      "wacc": 12.2,
+      "tg": 1.5,
+      "implied": 21.2
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.0,
+      "implied": 12.3
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.0,
+      "implied": 14.6
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.0,
+      "implied": 16.8
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.0,
+      "implied": 18.8
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.0,
+      "implied": 20.7
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.5,
+      "implied": 11.5
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.5,
+      "implied": 13.9
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.5,
+      "implied": 16.2
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.5,
+      "implied": 18.3
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.5,
+      "implied": 20.3
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.0,
+      "implied": 10.6
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.0,
+      "implied": 13.2
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.0,
+      "implied": 15.6
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.0,
+      "implied": 17.7
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.0,
+      "implied": 19.8
+     }
+    ]
+   },
+   "football": [
+    {
+     "method": "DCF Scenarios (Bear/Base/Bull)",
+     "low": 371.88,
+     "mid": 521.36,
+     "high": 694.9
+    },
+    {
+     "method": "Analyst Consensus Target",
+     "low": 1250.0,
+     "mid": 1372.78,
+     "high": 1450.0
+    },
+    {
+     "method": "52-Week Range",
+     "low": 917.39,
+     "mid": 1079.75,
+     "high": 1242.12
+    }
+   ],
+   "residual_income": null,
+   "factors": {
+    "valuation": 29.0,
+    "growth": 71.0,
+    "quality": 36.0,
+    "momentum": 69.0,
+    "consensus": 59.0
+   },
+   "risk": {
+    "var_95": -2.84,
+    "cvar": -4.07,
+    "beta": 0.98,
+    "sharpe": 0.23,
+    "sortino": 0.35,
+    "max_drawdown": -20.21,
+    "vol_21d": 27.9,
+    "vol_63d": 28.2
+   },
+   "price_history": [
+    {
+     "date": "2026-06-24",
+     "price": 972.64
+    },
+    {
+     "date": "2026-06-25",
+     "price": 962.07
+    },
+    {
+     "date": "2026-06-26",
+     "price": 954.93
+    },
+    {
+     "date": "2026-06-29",
+     "price": 940.54
+    },
+    {
+     "date": "2026-06-30",
+     "price": 951.82
+    },
+    {
+     "date": "2026-07-01",
+     "price": 970.45
+    },
+    {
+     "date": "2026-07-02",
+     "price": 985.64
+    },
+    {
+     "date": "2026-07-06",
+     "price": 1000.96
+    },
+    {
+     "date": "2026-07-07",
+     "price": 999.2
+    },
+    {
+     "date": "2026-07-08",
+     "price": 980.31
+    },
+    {
+     "date": "2026-07-09",
+     "price": 1009.35
+    },
+    {
+     "date": "2026-07-10",
+     "price": 1025.61
+    },
+    {
+     "date": "2026-07-13",
+     "price": 1021.11
+    },
+    {
+     "date": "2026-07-14",
+     "price": 1015.05
+    },
+    {
+     "date": "2026-07-15",
+     "price": 1082.32
+    },
+    {
+     "date": "2026-07-16",
+     "price": 1076.04
+    },
+    {
+     "date": "2026-07-17",
+     "price": 1061.34
+    },
+    {
+     "date": "2026-07-20",
+     "price": 1043.43
+    },
+    {
+     "date": "2026-07-21",
+     "price": 1027.72
+    },
+    {
+     "date": "2026-07-22",
+     "price": 1045.92
+    },
+    {
+     "date": "2026-07-23",
+     "price": 1026.65
+    },
+    {
+     "date": "2026-07-24",
+     "price": 1044.97
+    },
+    {
+     "date": "2026-07-27",
+     "price": 1051.38
+    },
+    {
+     "date": "2026-07-28",
+     "price": 1086.43
+    },
+    {
+     "date": "2026-07-29",
+     "price": 1068.26
+    },
+    {
+     "date": "2026-07-30",
+     "price": 1087.24
+    },
+    {
+     "date": "2026-07-31",
+     "price": 1079.34
+    },
+    {
+     "date": "2026-08-03",
+     "price": 1115.21
+    },
+    {
+     "date": "2026-08-04",
+     "price": 1119.67
+    },
+    {
+     "date": "2026-08-05",
+     "price": 1122.09
+    },
+    {
+     "date": "2026-08-06",
+     "price": 1117.86
+    },
+    {
+     "date": "2026-08-07",
+     "price": 1124.88
+    },
+    {
+     "date": "2026-08-10",
+     "price": 1119.94
+    },
+    {
+     "date": "2026-08-11",
+     "price": 1137.2
+    },
+    {
+     "date": "2026-08-12",
+     "price": 1149.15
+    },
+    {
+     "date": "2026-08-13",
+     "price": 1170.85
+    },
+    {
+     "date": "2026-08-14",
+     "price": 1161.84
+    },
+    {
+     "date": "2026-08-17",
+     "price": 1135.49
+    },
+    {
+     "date": "2026-08-18",
+     "price": 1142.65
+    },
+    {
+     "date": "2026-08-19",
+     "price": 1147.18
+    },
+    {
+     "date": "2026-08-20",
+     "price": 1128.27
+    },
+    {
+     "date": "2026-08-21",
+     "price": 1144.83
+    },
+    {
+     "date": "2026-08-24",
+     "price": 1160.73
+    },
+    {
+     "date": "2026-08-25",
+     "price": 1164.72
+    },
+    {
+     "date": "2026-08-26",
+     "price": 1161.32
+    },
+    {
+     "date": "2026-08-27",
+     "price": 1155.74
+    },
+    {
+     "date": "2026-08-28",
+     "price": 1152.68
+    },
+    {
+     "date": "2026-08-31",
+     "price": 1143.9
+    },
+    {
+     "date": "2026-09-01",
+     "price": 1116.67
+    },
+    {
+     "date": "2026-09-02",
+     "price": 1095.86
+    },
+    {
+     "date": "2026-09-03",
+     "price": 1114.74
+    },
+    {
+     "date": "2026-09-04",
+     "price": 1110.92
+    },
+    {
+     "date": "2026-09-08",
+     "price": 1089.84
+    },
+    {
+     "date": "2026-09-09",
+     "price": 1066.61
+    },
+    {
+     "date": "2026-09-10",
+     "price": 1057.03
+    },
+    {
+     "date": "2026-09-11",
+     "price": 1074.19
+    },
+    {
+     "date": "2026-09-14",
+     "price": 1060.22
+    },
+    {
+     "date": "2026-09-15",
+     "price": 1053.31
+    },
+    {
+     "date": "2026-09-16",
+     "price": 1032.0
+    },
+    {
+     "date": "2026-09-17",
+     "price": 1048.63
+    },
+    {
+     "date": "2026-09-18",
+     "price": 1064.37
+    },
+    {
+     "date": "2026-09-21",
+     "price": 1084.76
+    },
+    {
+     "date": "2026-09-22",
+     "price": 1061.27
+    },
+    {
+     "date": "2026-09-23",
+     "price": 1055.53
+    },
+    {
+     "date": "2026-09-24",
+     "price": 1068.03
+    },
+    {
+     "date": "2026-09-25",
+     "price": 1080.82
+    },
+    {
+     "date": "2026-09-28",
+     "price": 1065.84
+    },
+    {
+     "date": "2026-09-29",
+     "price": 1062.54
+    },
+    {
+     "date": "2026-09-30",
+     "price": 1052.94
+    },
+    {
+     "date": "2026-10-01",
+     "price": 1058.98
+    },
+    {
+     "date": "2026-10-02",
+     "price": 1054.28
+    },
+    {
+     "date": "2026-10-05",
+     "price": 1061.06
+    },
+    {
+     "date": "2026-10-06",
+     "price": 1073.97
+    },
+    {
+     "date": "2026-10-07",
+     "price": 1064.23
+    },
+    {
+     "date": "2026-10-08",
+     "price": 1059.97
+    },
+    {
+     "date": "2026-10-09",
+     "price": 1076.92
+    },
+    {
+     "date": "2026-10-12",
+     "price": 1078.44
+    },
+    {
+     "date": "2026-10-13",
+     "price": 1060.73
+    },
+    {
+     "date": "2026-10-14",
+     "price": 1068.36
+    },
+    {
+     "date": "2026-10-15",
+     "price": 1115.12
+    },
+    {
+     "date": "2026-10-16",
+     "price": 1128.65
+    },
+    {
+     "date": "2026-10-19",
+     "price": 1118.92
+    },
+    {
+     "date": "2026-10-20",
+     "price": 1122.98
+    },
+    {
+     "date": "2026-10-21",
+     "price": 1143.79
+    },
+    {
+     "date": "2026-10-22",
+     "price": 1131.54
+    },
+    {
+     "date": "2026-10-23",
+     "price": 1112.6
+    },
+    {
+     "date": "2026-10-26",
+     "price": 1121.96
+    },
+    {
+     "date": "2026-10-27",
+     "price": 1130.31
+    },
+    {
+     "date": "2026-10-28",
+     "price": 1152.03
+    },
+    {
+     "date": "2026-10-29",
+     "price": 1170.3
+    },
+    {
+     "date": "2026-10-30",
+     "price": 1141.74
+    },
+    {
+     "date": "2026-11-02",
+     "price": 1161.25
+    },
+    {
+     "date": "2026-11-03",
+     "price": 1155.45
+    },
+    {
+     "date": "2026-11-04",
+     "price": 1218.18
+    },
+    {
+     "date": "2026-11-05",
+     "price": 1164.75
+    },
+    {
+     "date": "2026-11-06",
+     "price": 1172.91
+    },
+    {
+     "date": "2026-11-09",
+     "price": 1208.57
+    },
+    {
+     "date": "2026-11-10",
+     "price": 1215.97
+    },
+    {
+     "date": "2026-11-11",
+     "price": 1220.11
+    },
+    {
+     "date": "2026-11-12",
+     "price": 1210.46
+    },
+    {
+     "date": "2026-11-13",
+     "price": 1216.73
+    },
+    {
+     "date": "2026-11-16",
+     "price": 1191.92
+    },
+    {
+     "date": "2026-11-17",
+     "price": 1174.7
+    },
+    {
+     "date": "2026-11-18",
+     "price": 1163.3
+    },
+    {
+     "date": "2026-11-19",
+     "price": 1130.07
+    },
+    {
+     "date": "2026-11-20",
+     "price": 1096.15
+    },
+    {
+     "date": "2026-11-23",
+     "price": 1138.74
+    },
+    {
+     "date": "2026-11-24",
+     "price": 1140.24
+    },
+    {
+     "date": "2026-11-25",
+     "price": 1136.09
+    },
+    {
+     "date": "2026-11-27",
+     "price": 1161.06
+    },
+    {
+     "date": "2026-11-30",
+     "price": 1157.92
+    },
+    {
+     "date": "2026-12-01",
+     "price": 1160.56
+    },
+    {
+     "date": "2026-12-02",
+     "price": 1161.71
+    },
+    {
+     "date": "2026-12-03",
+     "price": 1152.51
+    },
+    {
+     "date": "2026-12-04",
+     "price": 1138.92
+    },
+    {
+     "date": "2026-12-07",
+     "price": 1128.3
+    },
+    {
+     "date": "2026-12-08",
+     "price": 1135.08
+    },
+    {
+     "date": "2026-12-09",
+     "price": 1139.51
+    },
+    {
+     "date": "2026-12-10",
+     "price": 1091.06
+    },
+    {
+     "date": "2026-12-11",
+     "price": 1087.12
+    },
+    {
+     "date": "2026-12-14",
+     "price": 1072.26
+    },
+    {
+     "date": "2026-12-15",
+     "price": 1061.13
+    },
+    {
+     "date": "2026-12-16",
+     "price": 1082.6
+    },
+    {
+     "date": "2026-12-17",
+     "price": 1093.04
+    },
+    {
+     "date": "2026-12-18",
+     "price": 1106.31
+    },
+    {
+     "date": "2026-12-21",
+     "price": 1117.8
+    }
+   ],
+   "commentary": null,
+   "financials": {
+    "revenue_growth_yoy": 19.1,
+    "net_margin": 24.2,
+    "pe_ttm": 25.0,
+    "eps_next_yr": 64.25
+   },
+   "vs_sector": {
+    "etf": "XLF",
+    "peers": 7,
+    "fwd_pe": 17.41,
+    "fwd_pe_median": 11.03,
+    "ev_ebitda": 15.1,
+    "ev_ebitda_median": null,
+    "ev_sales": 6.35,
+    "ev_sales_median": null,
+    "peg": 1.48,
+    "peg_median": 1.03,
+    "fcf_yield": 2.77,
+    "fcf_yield_median": null,
+    "growth": 10.75,
+    "growth_median": 4.96,
+    "margin": 24.22,
+    "margin_median": 25.63,
+    "roe": 11.61,
+    "roe_median": 18.01,
+    "net_debt_ebitda": -0.1,
+    "net_debt_ebitda_median": null
+   },
+   "sentiment": {
+    "eps_next_fy": 64.25,
+    "rev_30d": -1.1,
+    "rev_90d": -0.1,
+    "up_30d": 9,
+    "down_30d": 6,
+    "surprises": [
+     {
+      "quarter": "2025-12-31",
+      "actual": 13.16,
+      "estimate": 12.19,
+      "surprise_pct": 7.9
+     },
+     {
+      "quarter": "2026-03-31",
+      "actual": 12.53,
+      "estimate": 11.46,
+      "surprise_pct": 9.3
+     },
+     {
+      "quarter": "2026-06-30",
+      "actual": 13.91,
+      "estimate": 12.69,
+      "surprise_pct": 9.6
+     },
+     {
+      "quarter": "2026-09-30",
+      "actual": 15.93,
+      "estimate": 14.3,
+      "surprise_pct": 11.4
+     }
+    ],
+    "recommendations": [
+     {
+      "period": "0m",
+      "strongBuy": 5,
+      "buy": 13,
+      "hold": 1,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-1m",
+      "strongBuy": 5,
+      "buy": 13,
+      "hold": 1,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-2m",
+      "strongBuy": 5,
+      "buy": 12,
+      "hold": 1,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-3m",
+      "strongBuy": 6,
+      "buy": 10,
+      "hold": 1,
+      "sell": 0,
+      "strongSell": 0
+     }
+    ],
+    "insider": {
+     "purchases": 27535,
+     "sales": 20000,
+     "net_shares": 7535,
+     "net_pct": 0.3
+    },
+    "short": {
+     "pct_float": 1.53,
+     "days_to_cover": 3.4,
+     "change_pct": 8.9
+    }
+   },
+   "quarters": [
+    {
+     "period": "2025-09-30",
+     "revenue_b": 6.51,
+     "eps": 8.43,
+     "op_margin": 31.4
+    },
+    {
+     "period": "2025-12-31",
+     "revenue_b": 7.01,
+     "eps": 7.16,
+     "op_margin": 31.8
+    },
+    {
+     "period": "2026-03-31",
+     "revenue_b": 6.7,
+     "eps": 14.06,
+     "op_margin": 33.8
+    },
+    {
+     "period": "2026-06-30",
+     "revenue_b": 7.08,
+     "eps": 12.19,
+     "op_margin": 34.9
+    },
+    {
+     "period": "2026-09-30",
+     "revenue_b": 7.75,
+     "eps": 10.57,
+     "op_margin": 37.3
+    }
+   ],
+   "dupont": {
+    "net_margin": 24.2,
+    "asset_turnover": 0.16,
+    "equity_multiplier": 3.06,
+    "roe": 11.9,
+    "through": "2026-09-30"
+   },
+   "quality": {
+    "cfo_ni": 0.76,
+    "capex_pct_revenue": 1.6,
+    "fcf_margin": 16.8
+   }
+  },
+  "GE": {
+   "name": "GE Aerospace",
+   "sector": "Industrials",
+   "price": 349.22,
+   "price_change": 9.78,
+   "price_change_pct": 2.88,
+   "market_cap_b": 361.0,
+   "rating": "HOLD",
+   "price_target": 377.36,
+   "composite_score": 55.0,
+   "dcf": {
+    "bear": 84.55,
+    "base": 123.89,
+    "bull": 170.11,
+    "wacc": 10.2,
+    "terminal_growth": 2.5,
+    "fcf_yield": 2.2,
+    "rf": 5.01,
+    "fcf_basis": "ttm",
+    "fcf_through": "2026-09-30",
+    "grid": [
+     {
+      "wacc": 8.2,
+      "tg": 1.5,
+      "value": 149.8
+     },
+     {
+      "wacc": 9.2,
+      "tg": 1.5,
+      "value": 128.44
+     },
+     {
+      "wacc": 10.2,
+      "tg": 1.5,
+      "value": 112.0
+     },
+     {
+      "wacc": 11.2,
+      "tg": 1.5,
+      "value": 98.97
+     },
+     {
+      "wacc": 12.2,
+      "tg": 1.5,
+      "value": 88.39
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.0,
+      "value": 160.11
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.0,
+      "value": 135.88
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.0,
+      "value": 117.58
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.0,
+      "value": 103.27
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.0,
+      "value": 91.78
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.5,
+      "value": 172.23
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.5,
+      "value": 144.44
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.5,
+      "value": 123.89
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.5,
+      "value": 108.07
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.5,
+      "value": 95.53
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.0,
+      "value": 186.68
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.0,
+      "value": 154.38
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.0,
+      "value": 131.07
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.0,
+      "value": 113.45
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.0,
+      "value": 99.68
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.5,
+      "value": 204.21
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.5,
+      "value": 166.06
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.5,
+      "value": 139.32
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.5,
+      "value": 119.53
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.5,
+      "value": 104.31
+     }
+    ]
+   },
+   "reverse_dcf": {
+    "implied_growth": 19.6,
+    "consensus_growth": 11.7,
+    "stretched": true,
+    "sensitivity": [
+     {
+      "wacc": 8.2,
+      "tg": 1.5,
+      "implied": 16.3
+     },
+     {
+      "wacc": 9.2,
+      "tg": 1.5,
+      "implied": 18.6
+     },
+     {
+      "wacc": 10.2,
+      "tg": 1.5,
+      "implied": 20.8
+     },
+     {
+      "wacc": 11.2,
+      "tg": 1.5,
+      "implied": 22.9
+     },
+     {
+      "wacc": 12.2,
+      "tg": 1.5,
+      "implied": 24.8
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.0,
+      "implied": 15.6
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.0,
+      "implied": 18.0
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.0,
+      "implied": 20.2
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.0,
+      "implied": 22.3
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.0,
+      "implied": 24.3
+     },
+     {
+      "wacc": 8.2,
+      "tg": 2.5,
+      "implied": 14.7
+     },
+     {
+      "wacc": 9.2,
+      "tg": 2.5,
+      "implied": 17.3
+     },
+     {
+      "wacc": 10.2,
+      "tg": 2.5,
+      "implied": 19.6
+     },
+     {
+      "wacc": 11.2,
+      "tg": 2.5,
+      "implied": 21.8
+     },
+     {
+      "wacc": 12.2,
+      "tg": 2.5,
+      "implied": 23.9
+     },
+     {
+      "wacc": 8.2,
+      "tg": 3.0,
+      "implied": 13.9
+     },
+     {
+      "wacc": 9.2,
+      "tg": 3.0,
+      "implied": 16.5
+     },
+     {
+      "wacc": 10.2,
+      "tg": 3.0,
+      "implied": 19.0
+     },
+     {
+      "wacc": 11.2,
+      "tg": 3.0,
+      "implied": 21.2
+     },
+     {
+      "wacc": 12.2,
+      "tg": 3.0,
+      "implied": 23.4
+     }
+    ]
+   },
+   "football": [
+    {
+     "method": "DCF Scenarios (Bear/Base/Bull)",
+     "low": 84.55,
+     "mid": 123.89,
+     "high": 170.11
+    },
+    {
+     "method": "Analyst Consensus Target",
+     "low": 245.0,
+     "mid": 377.36,
+     "high": 431.0
+    },
+    {
+     "method": "52-Week Range",
+     "low": 268.91,
+     "mid": 328.88,
+     "high": 388.84
+    }
+   ],
+   "residual_income": null,
+   "factors": {
+    "valuation": 17.0,
+    "growth": 57.0,
+    "quality": 64.0,
+    "momentum": 95.0,
+    "consensus": 51.0
+   },
+   "risk": {
+    "var_95": -3.68,
+    "cvar": -4.72,
+    "beta": 1.04,
+    "sharpe": 0.33,
+    "sortino": 0.48,
+    "max_drawdown": -24.96,
+    "vol_21d": 38.0,
+    "vol_63d": 35.4
+   },
+   "price_history": [
+    {
+     "date": "2026-06-24",
+     "price": 364.87
+    },
+    {
+     "date": "2026-06-25",
+     "price": 370.33
+    },
+    {
+     "date": "2026-06-26",
+     "price": 367.98
+    },
+    {
+     "date": "2026-06-29",
+     "price": 372.68
+    },
+    {
+     "date": "2026-06-30",
+     "price": 372.7
+    },
+    {
+     "date": "2026-07-01",
+     "price": 373.9
+    },
+    {
+     "date": "2026-07-02",
+     "price": 376.48
+    },
+    {
+     "date": "2026-07-06",
+     "price": 378.11
+    },
+    {
+     "date": "2026-07-07",
+     "price": 366.42
+    },
+    {
+     "date": "2026-07-08",
+     "price": 355.49
+    },
+    {
+     "date": "2026-07-09",
+     "price": 358.49
+    },
+    {
+     "date": "2026-07-10",
+     "price": 358.72
+    },
+    {
+     "date": "2026-07-13",
+     "price": 352.88
+    },
+    {
+     "date": "2026-07-14",
+     "price": 353.19
+    },
+    {
+     "date": "2026-07-15",
+     "price": 359.8
+    },
+    {
+     "date": "2026-07-16",
+     "price": 345.21
+    },
+    {
+     "date": "2026-07-17",
+     "price": 348.3
+    },
+    {
+     "date": "2026-07-20",
+     "price": 340.78
+    },
+    {
+     "date": "2026-07-21",
+     "price": 340.18
+    },
+    {
+     "date": "2026-07-22",
+     "price": 340.67
+    },
+    {
+     "date": "2026-07-23",
+     "price": 348.47
+    },
+    {
+     "date": "2026-07-24",
+     "price": 353.19
+    },
+    {
+     "date": "2026-07-27",
+     "price": 361.06
+    },
+    {
+     "date": "2026-07-28",
+     "price": 363.04
+    },
+    {
+     "date": "2026-07-29",
+     "price": 350.1
+    },
+    {
+     "date": "2026-07-30",
+     "price": 354.5
+    },
+    {
+     "date": "2026-07-31",
+     "price": 359.52
+    },
+    {
+     "date": "2026-08-03",
+     "price": 368.37
+    },
+    {
+     "date": "2026-08-04",
+     "price": 376.71
+    },
+    {
+     "date": "2026-08-05",
+     "price": 380.64
+    },
+    {
+     "date": "2026-08-06",
+     "price": 373.98
+    },
+    {
+     "date": "2026-08-07",
+     "price": 369.52
+    },
+    {
+     "date": "2026-08-10",
+     "price": 366.14
+    },
+    {
+     "date": "2026-08-11",
+     "price": 367.5
+    },
+    {
+     "date": "2026-08-12",
+     "price": 364.78
+    },
+    {
+     "date": "2026-08-13",
+     "price": 360.09
+    },
+    {
+     "date": "2026-08-14",
+     "price": 367.82
+    },
+    {
+     "date": "2026-08-17",
+     "price": 368.87
+    },
+    {
+     "date": "2026-08-18",
+     "price": 374.52
+    },
+    {
+     "date": "2026-08-19",
+     "price": 355.69
+    },
+    {
+     "date": "2026-08-20",
+     "price": 344.12
+    },
+    {
+     "date": "2026-08-21",
+     "price": 347.84
+    },
+    {
+     "date": "2026-08-24",
+     "price": 341.32
+    },
+    {
+     "date": "2026-08-25",
+     "price": 349.01
+    },
+    {
+     "date": "2026-08-26",
+     "price": 353.85
+    },
+    {
+     "date": "2026-08-27",
+     "price": 342.21
+    },
+    {
+     "date": "2026-08-28",
+     "price": 342.06
+    },
+    {
+     "date": "2026-08-31",
+     "price": 335.2
+    },
+    {
+     "date": "2026-09-01",
+     "price": 330.59
+    },
+    {
+     "date": "2026-09-02",
+     "price": 329.0
+    },
+    {
+     "date": "2026-09-03",
+     "price": 332.97
+    },
+    {
+     "date": "2026-09-04",
+     "price": 336.61
+    },
+    {
+     "date": "2026-09-08",
+     "price": 334.4
+    },
+    {
+     "date": "2026-09-09",
+     "price": 324.93
+    },
+    {
+     "date": "2026-09-10",
+     "price": 323.66
+    },
+    {
+     "date": "2026-09-11",
+     "price": 323.17
+    },
+    {
+     "date": "2026-09-14",
+     "price": 317.08
+    },
+    {
+     "date": "2026-09-15",
+     "price": 306.58
+    },
+    {
+     "date": "2026-09-16",
+     "price": 312.42
+    },
+    {
+     "date": "2026-09-17",
+     "price": 312.99
+    },
+    {
+     "date": "2026-09-18",
+     "price": 313.79
+    },
+    {
+     "date": "2026-09-21",
+     "price": 318.53
+    },
+    {
+     "date": "2026-09-22",
+     "price": 318.74
+    },
+    {
+     "date": "2026-09-23",
+     "price": 319.31
+    },
+    {
+     "date": "2026-09-24",
+     "price": 319.29
+    },
+    {
+     "date": "2026-09-25",
+     "price": 326.59
+    },
+    {
+     "date": "2026-09-28",
+     "price": 317.76
+    },
+    {
+     "date": "2026-09-29",
+     "price": 317.41
+    },
+    {
+     "date": "2026-09-30",
+     "price": 311.82
+    },
+    {
+     "date": "2026-10-01",
+     "price": 311.92
+    },
+    {
+     "date": "2026-10-02",
+     "price": 309.09
+    },
+    {
+     "date": "2026-10-05",
+     "price": 306.34
+    },
+    {
+     "date": "2026-10-06",
+     "price": 309.39
+    },
+    {
+     "date": "2026-10-07",
+     "price": 303.62
+    },
+    {
+     "date": "2026-10-08",
+     "price": 305.62
+    },
+    {
+     "date": "2026-10-09",
+     "price": 308.2
+    },
+    {
+     "date": "2026-10-12",
+     "price": 308.64
+    },
+    {
+     "date": "2026-10-13",
+     "price": 307.63
+    },
+    {
+     "date": "2026-10-14",
+     "price": 307.02
+    },
+    {
+     "date": "2026-10-15",
+     "price": 312.0
+    },
+    {
+     "date": "2026-10-16",
+     "price": 313.83
+    },
+    {
+     "date": "2026-10-19",
+     "price": 311.28
+    },
+    {
+     "date": "2026-10-20",
+     "price": 299.87
+    },
+    {
+     "date": "2026-10-21",
+     "price": 295.88
+    },
+    {
+     "date": "2026-10-22",
+     "price": 293.54
+    },
+    {
+     "date": "2026-10-23",
+     "price": 285.64
+    },
+    {
+     "date": "2026-10-26",
+     "price": 288.43
+    },
+    {
+     "date": "2026-10-27",
+     "price": 297.66
+    },
+    {
+     "date": "2026-10-28",
+     "price": 301.13
+    },
+    {
+     "date": "2026-10-29",
+     "price": 313.05
+    },
+    {
+     "date": "2026-10-30",
+     "price": 301.8
+    },
+    {
+     "date": "2026-11-02",
+     "price": 315.78
+    },
+    {
+     "date": "2026-11-03",
+     "price": 320.67
+    },
+    {
+     "date": "2026-11-04",
+     "price": 329.45
+    },
+    {
+     "date": "2026-11-05",
+     "price": 314.73
+    },
+    {
+     "date": "2026-11-06",
+     "price": 323.24
+    },
+    {
+     "date": "2026-11-09",
+     "price": 335.54
+    },
+    {
+     "date": "2026-11-10",
+     "price": 337.91
+    },
+    {
+     "date": "2026-11-11",
+     "price": 342.75
+    },
+    {
+     "date": "2026-11-12",
+     "price": 330.86
+    },
+    {
+     "date": "2026-11-13",
+     "price": 331.81
+    },
+    {
+     "date": "2026-11-16",
+     "price": 325.18
+    },
+    {
+     "date": "2026-11-17",
+     "price": 326.4
+    },
+    {
+     "date": "2026-11-18",
+     "price": 328.1
+    },
+    {
+     "date": "2026-11-19",
+     "price": 318.88
+    },
+    {
+     "date": "2026-11-20",
+     "price": 309.62
+    },
+    {
+     "date": "2026-11-23",
+     "price": 321.26
+    },
+    {
+     "date": "2026-11-24",
+     "price": 318.03
+    },
+    {
+     "date": "2026-11-25",
+     "price": 316.98
+    },
+    {
+     "date": "2026-11-27",
+     "price": 323.94
+    },
+    {
+     "date": "2026-11-30",
+     "price": 331.7
+    },
+    {
+     "date": "2026-12-01",
+     "price": 337.01
+    },
+    {
+     "date": "2026-12-02",
+     "price": 338.16
+    },
+    {
+     "date": "2026-12-03",
+     "price": 339.54
+    },
+    {
+     "date": "2026-12-04",
+     "price": 336.82
+    },
+    {
+     "date": "2026-12-07",
+     "price": 332.61
+    },
+    {
+     "date": "2026-12-08",
+     "price": 334.71
+    },
+    {
+     "date": "2026-12-09",
+     "price": 346.12
+    },
+    {
+     "date": "2026-12-10",
+     "price": 335.0
+    },
+    {
+     "date": "2026-12-11",
+     "price": 346.19
+    },
+    {
+     "date": "2026-12-14",
+     "price": 338.4
+    },
+    {
+     "date": "2026-12-15",
+     "price": 329.15
+    },
+    {
+     "date": "2026-12-16",
+     "price": 320.2
+    },
+    {
+     "date": "2026-12-17",
+     "price": 331.85
+    },
+    {
+     "date": "2026-12-18",
+     "price": 339.44
+    },
+    {
+     "date": "2026-12-21",
+     "price": 349.22
+    }
+   ],
+   "commentary": null,
+   "financials": {
+    "revenue_growth_yoy": 15.9,
+    "net_margin": 17.3,
+    "pe_ttm": 39.2,
+    "eps_next_yr": 9.98
+   },
+   "vs_sector": {
+    "etf": "XLI",
+    "peers": 1,
+    "fwd_pe": 37.3,
+    "fwd_pe_median": 17.84,
+    "ev_ebitda": 31.9,
+    "ev_ebitda_median": 17.75,
+    "ev_sales": 7.05,
+    "ev_sales_median": 3.87,
+    "peg": 2.61,
+    "peg_median": 0.94,
+    "fcf_yield": 2.22,
+    "fcf_yield_median": 3.61,
+    "growth": 11.67,
+    "growth_median": 11.19,
+    "margin": 17.31,
+    "margin_median": 15.21,
+    "roe": 50.17,
+    "roe_median": 56.14,
+    "net_debt_ebitda": 0.93,
+    "net_debt_ebitda_median": 2.25
+   },
+   "sentiment": {
+    "eps_next_fy": 9.98,
+    "rev_30d": -0.0,
+    "rev_90d": 2.4,
+    "up_30d": 8,
+    "down_30d": 1,
+    "surprises": [
+     {
+      "quarter": "2025-12-31",
+      "actual": 1.57,
+      "estimate": 1.43,
+      "surprise_pct": 9.8
+     },
+     {
+      "quarter": "2026-03-31",
+      "actual": 1.86,
+      "estimate": 1.6,
+      "surprise_pct": 16.3
+     },
+     {
+      "quarter": "2026-06-30",
+      "actual": 2.02,
+      "estimate": 1.86,
+      "surprise_pct": 8.6
+     },
+     {
+      "quarter": "2026-09-30",
+      "actual": 2.25,
+      "estimate": 2.02,
+      "surprise_pct": 11.4
+     }
+    ],
+    "recommendations": [
+     {
+      "period": "0m",
+      "strongBuy": 3,
+      "buy": 17,
+      "hold": 3,
+      "sell": 0,
+      "strongSell": 1
+     },
+     {
+      "period": "-1m",
+      "strongBuy": 3,
+      "buy": 16,
+      "hold": 3,
+      "sell": 0,
+      "strongSell": 1
+     },
+     {
+      "period": "-2m",
+      "strongBuy": 4,
+      "buy": 16,
+      "hold": 2,
+      "sell": 0,
+      "strongSell": 1
+     },
+     {
+      "period": "-3m",
+      "strongBuy": 3,
+      "buy": 15,
+      "hold": 3,
+      "sell": 0,
+      "strongSell": 1
+     }
+    ],
+    "insider": {
+     "purchases": 23446,
+     "sales": 29878,
+     "net_shares": -6432,
+     "net_pct": -0.2
+    },
+    "short": {
+     "pct_float": 1.32,
+     "days_to_cover": 3.1,
+     "change_pct": 5.7
+    }
+   },
+   "quarters": [
+    {
+     "period": "2025-09-30",
+     "revenue_b": 12.18,
+     "eps": 2.02,
+     "op_margin": 19.0
+    },
+    {
+     "period": "2025-12-31",
+     "revenue_b": 12.72,
+     "eps": 2.4,
+     "op_margin": 17.8
+    },
+    {
+     "period": "2026-03-31",
+     "revenue_b": 12.39,
+     "eps": 1.81,
+     "op_margin": 18.7
+    },
+    {
+     "period": "2026-06-30",
+     "revenue_b": 13.35,
+     "eps": 2.26,
+     "op_margin": 19.2
+    },
+    {
+     "period": "2026-09-30",
+     "revenue_b": 14.12,
+     "eps": 2.2,
+     "op_margin": 17.2
+    }
+   ],
+   "dupont": {
+    "net_margin": 17.3,
+    "asset_turnover": 0.413,
+    "equity_multiplier": 7.26,
+    "roe": 52.0,
+    "through": "2026-09-30"
+   },
+   "quality": {
+    "cfo_ni": 1.04,
+    "capex_pct_revenue": 2.7,
+    "fcf_margin": 15.3
+   }
+  },
+  "GS": {
+   "name": "The Goldman Sachs Group, Inc.",
+   "sector": "Financial Services",
+   "price": 820.7,
+   "price_change": -2.22,
+   "price_change_pct": -0.27,
+   "market_cap_b": 237.0,
+   "rating": "BUY",
+   "price_target": 1010.52,
+   "composite_score": 54.0,
+   "dcf": {
+    "bear": null,
+    "base": null,
+    "bull": null,
+    "wacc": null,
+    "terminal_growth": null,
+    "fcf_yield": null,
+    "rf": null,
+    "fcf_basis": null,
+    "fcf_through": null,
+    "grid": []
+   },
+   "reverse_dcf": {
+    "implied_growth": null,
+    "consensus_growth": null,
+    "stretched": false,
+    "sensitivity": []
+   },
+   "football": [
+    {
+     "method": "Residual Income",
+     "low": 554.77,
+     "mid": 616.0,
+     "high": 692.41
+    },
+    {
+     "method": "Analyst Consensus Target",
+     "low": 730.0,
+     "mid": 1010.52,
+     "high": 1250.0
+    },
+    {
+     "method": "52-Week Range",
+     "low": 770.09,
+     "mid": 962.04,
+     "high": 1153.99
+    }
+   ],
+   "residual_income": {
+    "value": 616.0,
+    "justified_pb": 1.68,
+    "actual_pb": 2.24,
+    "roe": 17.7,
+    "book_value": 366.93,
+    "cost_of_equity": 11.6,
+    "growth": 2.5
+   },
+   "factors": {
+    "valuation": 76.0,
+    "growth": 76.0,
+    "quality": 57.0,
+    "momentum": 36.0,
+    "consensus": 47.0
+   },
+   "risk": {
+    "var_95": -3.68,
+    "cvar": -5.03,
+    "beta": 1.38,
+    "sharpe": 0.09,
+    "sortino": 0.14,
+    "max_drawdown": -32.11,
+    "vol_21d": 39.6,
+    "vol_63d": 33.9
+   },
+   "price_history": [
+    {
+     "date": "2026-06-24",
+     "price": 1065.35
+    },
+    {
+     "date": "2026-06-25",
+     "price": 1053.66
+    },
+    {
+     "date": "2026-06-26",
+     "price": 1008.67
+    },
+    {
+     "date": "2026-06-29",
+     "price": 1009.26
+    },
+    {
+     "date": "2026-06-30",
+     "price": 1000.51
+    },
+    {
+     "date": "2026-07-01",
+     "price": 1008.67
+    },
+    {
+     "date": "2026-07-02",
+     "price": 1010.04
+    },
+    {
+     "date": "2026-07-06",
+     "price": 1043.96
+    },
+    {
+     "date": "2026-07-07",
+     "price": 1031.78
+    },
+    {
+     "date": "2026-07-08",
+     "price": 1018.59
+    },
+    {
+     "date": "2026-07-09",
+     "price": 1044.64
+    },
+    {
+     "date": "2026-07-10",
+     "price": 1043.85
+    },
+    {
+     "date": "2026-07-13",
+     "price": 1034.68
+    },
+    {
+     "date": "2026-07-14",
+     "price": 1127.76
+    },
+    {
+     "date": "2026-07-15",
+     "price": 1139.7
+    },
+    {
+     "date": "2026-07-16",
+     "price": 1083.7
+    },
+    {
+     "date": "2026-07-17",
+     "price": 1053.79
+    },
+    {
+     "date": "2026-07-20",
+     "price": 1043.71
+    },
+    {
+     "date": "2026-07-21",
+     "price": 1073.91
+    },
+    {
+     "date": "2026-07-22",
+     "price": 1086.41
+    },
+    {
+     "date": "2026-07-23",
+     "price": 1063.18
+    },
+    {
+     "date": "2026-07-24",
+     "price": 1049.84
+    },
+    {
+     "date": "2026-07-27",
+     "price": 1036.98
+    },
+    {
+     "date": "2026-07-28",
+     "price": 1022.25
+    },
+    {
+     "date": "2026-07-29",
+     "price": 970.22
+    },
+    {
+     "date": "2026-07-30",
+     "price": 1013.86
+    },
+    {
+     "date": "2026-07-31",
+     "price": 1007.45
+    },
+    {
+     "date": "2026-08-03",
+     "price": 1016.04
+    },
+    {
+     "date": "2026-08-04",
+     "price": 1041.68
+    },
+    {
+     "date": "2026-08-05",
+     "price": 1049.0
+    },
+    {
+     "date": "2026-08-06",
+     "price": 1021.5
+    },
+    {
+     "date": "2026-08-07",
+     "price": 1028.45
+    },
+    {
+     "date": "2026-08-10",
+     "price": 1023.41
+    },
+    {
+     "date": "2026-08-11",
+     "price": 1023.31
+    },
+    {
+     "date": "2026-08-12",
+     "price": 1026.08
+    },
+    {
+     "date": "2026-08-13",
+     "price": 1031.44
+    },
+    {
+     "date": "2026-08-14",
+     "price": 1028.26
+    },
+    {
+     "date": "2026-08-17",
+     "price": 1040.03
+    },
+    {
+     "date": "2026-08-18",
+     "price": 1029.3
+    },
+    {
+     "date": "2026-08-19",
+     "price": 1010.68
+    },
+    {
+     "date": "2026-08-20",
+     "price": 991.19
+    },
+    {
+     "date": "2026-08-21",
+     "price": 1028.12
+    },
+    {
+     "date": "2026-08-24",
+     "price": 1025.16
+    },
+    {
+     "date": "2026-08-25",
+     "price": 1047.51
+    },
+    {
+     "date": "2026-08-26",
+     "price": 1029.29
+    },
+    {
+     "date": "2026-08-27",
+     "price": 1029.7
+    },
+    {
+     "date": "2026-08-28",
+     "price": 1022.89
+    },
+    {
+     "date": "2026-08-31",
+     "price": 1014.89
+    },
+    {
+     "date": "2026-09-01",
+     "price": 996.66
+    },
+    {
+     "date": "2026-09-02",
+     "price": 998.5
+    },
+    {
+     "date": "2026-09-03",
+     "price": 1031.82
+    },
+    {
+     "date": "2026-09-04",
+     "price": 1032.49
+    },
+    {
+     "date": "2026-09-08",
+     "price": 1030.43
+    },
+    {
+     "date": "2026-09-09",
+     "price": 1022.72
+    },
+    {
+     "date": "2026-09-10",
+     "price": 1013.76
+    },
+    {
+     "date": "2026-09-11",
+     "price": 1023.12
+    },
+    {
+     "date": "2026-09-14",
+     "price": 982.63
+    },
+    {
+     "date": "2026-09-15",
+     "price": 970.92
+    },
+    {
+     "date": "2026-09-16",
+     "price": 932.46
+    },
+    {
+     "date": "2026-09-17",
+     "price": 945.87
+    },
+    {
+     "date": "2026-09-18",
+     "price": 936.45
+    },
+    {
+     "date": "2026-09-21",
+     "price": 953.74
+    },
+    {
+     "date": "2026-09-22",
+     "price": 943.9
+    },
+    {
+     "date": "2026-09-23",
+     "price": 930.85
+    },
+    {
+     "date": "2026-09-24",
+     "price": 917.85
+    },
+    {
+     "date": "2026-09-25",
+     "price": 929.94
+    },
+    {
+     "date": "2026-09-28",
+     "price": 910.88
+    },
+    {
+     "date": "2026-09-29",
+     "price": 910.84
+    },
+    {
+     "date": "2026-09-30",
+     "price": 895.06
+    },
+    {
+     "date": "2026-10-01",
+     "price": 891.39
+    },
+    {
+     "date": "2026-10-02",
+     "price": 897.24
+    },
+    {
+     "date": "2026-10-05",
+     "price": 888.2
+    },
+    {
+     "date": "2026-10-06",
+     "price": 891.9
+    },
+    {
+     "date": "2026-10-07",
+     "price": 881.99
+    },
+    {
+     "date": "2026-10-08",
+     "price": 877.39
+    },
+    {
+     "date": "2026-10-09",
+     "price": 890.05
+    },
+    {
+     "date": "2026-10-12",
+     "price": 888.69
+    },
+    {
+     "date": "2026-10-13",
+     "price": 886.66
+    },
+    {
+     "date": "2026-10-14",
+     "price": 873.55
+    },
+    {
+     "date": "2026-10-15",
+     "price": 886.03
+    },
+    {
+     "date": "2026-10-16",
+     "price": 876.07
+    },
+    {
+     "date": "2026-10-19",
+     "price": 870.62
+    },
+    {
+     "date": "2026-10-20",
+     "price": 879.6
+    },
+    {
+     "date": "2026-10-21",
+     "price": 899.39
+    },
+    {
+     "date": "2026-10-22",
+     "price": 886.05
+    },
+    {
+     "date": "2026-10-23",
+     "price": 870.52
+    },
+    {
+     "date": "2026-10-26",
+     "price": 888.02
+    },
+    {
+     "date": "2026-10-27",
+     "price": 906.4
+    },
+    {
+     "date": "2026-10-28",
+     "price": 919.72
+    },
+    {
+     "date": "2026-10-29",
+     "price": 922.27
+    },
+    {
+     "date": "2026-10-30",
+     "price": 889.28
+    },
+    {
+     "date": "2026-11-02",
+     "price": 893.43
+    },
+    {
+     "date": "2026-11-03",
+     "price": 890.81
+    },
+    {
+     "date": "2026-11-04",
+     "price": 922.53
+    },
+    {
+     "date": "2026-11-05",
+     "price": 863.83
+    },
+    {
+     "date": "2026-11-06",
+     "price": 860.72
+    },
+    {
+     "date": "2026-11-09",
+     "price": 900.88
+    },
+    {
+     "date": "2026-11-10",
+     "price": 904.83
+    },
+    {
+     "date": "2026-11-11",
+     "price": 921.35
+    },
+    {
+     "date": "2026-11-12",
+     "price": 908.22
+    },
+    {
+     "date": "2026-11-13",
+     "price": 911.16
+    },
+    {
+     "date": "2026-11-16",
+     "price": 886.29
+    },
+    {
+     "date": "2026-11-17",
+     "price": 872.35
+    },
+    {
+     "date": "2026-11-18",
+     "price": 868.04
+    },
+    {
+     "date": "2026-11-19",
+     "price": 842.54
+    },
+    {
+     "date": "2026-11-20",
+     "price": 786.03
+    },
+    {
+     "date": "2026-11-23",
+     "price": 818.77
+    },
+    {
+     "date": "2026-11-24",
+     "price": 801.27
+    },
+    {
+     "date": "2026-11-25",
+     "price": 796.31
+    },
+    {
+     "date": "2026-11-27",
+     "price": 808.08
+    },
+    {
+     "date": "2026-11-30",
+     "price": 825.64
+    },
+    {
+     "date": "2026-12-01",
+     "price": 844.02
+    },
+    {
+     "date": "2026-12-02",
+     "price": 846.95
+    },
+    {
+     "date": "2026-12-03",
+     "price": 842.57
+    },
+    {
+     "date": "2026-12-04",
+     "price": 819.5
+    },
+    {
+     "date": "2026-12-07",
+     "price": 801.5
+    },
+    {
+     "date": "2026-12-08",
+     "price": 806.23
+    },
+    {
+     "date": "2026-12-09",
+     "price": 816.21
+    },
+    {
+     "date": "2026-12-10",
+     "price": 790.64
+    },
+    {
+     "date": "2026-12-11",
+     "price": 792.53
+    },
+    {
+     "date": "2026-12-14",
+     "price": 778.32
+    },
+    {
+     "date": "2026-12-15",
+     "price": 773.76
+    },
+    {
+     "date": "2026-12-16",
+     "price": 792.94
+    },
+    {
+     "date": "2026-12-17",
+     "price": 814.51
+    },
+    {
+     "date": "2026-12-18",
+     "price": 822.92
+    },
+    {
+     "date": "2026-12-21",
+     "price": 820.7
+    }
+   ],
+   "commentary": null,
+   "financials": {
+    "revenue_growth_yoy": 23.3,
+    "net_margin": 31.2,
+    "pe_ttm": 11.1,
+    "eps_next_yr": 74.42
+   },
+   "vs_sector": {
+    "etf": "XLF",
+    "peers": 7,
+    "fwd_pe": 10.91,
+    "fwd_pe_median": 12.01,
+    "ev_ebitda": null,
+    "ev_ebitda_median": null,
+    "ev_sales": null,
+    "ev_sales_median": null,
+    "peg": 2.45,
+    "peg_median": 1.03,
+    "fcf_yield": null,
+    "fcf_yield_median": null,
+    "growth": 0.83,
+    "growth_median": 6.38,
+    "margin": 31.21,
+    "margin_median": 24.22,
+    "roe": 17.71,
+    "roe_median": 18.01,
+    "net_debt_ebitda": null,
+    "net_debt_ebitda_median": null
+   },
+   "sentiment": {
+    "eps_next_fy": 74.42,
+    "rev_30d": -0.4,
+    "rev_90d": 0.9,
+    "up_30d": 2,
+    "down_30d": 3,
+    "surprises": [
+     {
+      "quarter": "2025-12-31",
+      "actual": 14.01,
+      "estimate": 11.65,
+      "surprise_pct": 20.2
+     },
+     {
+      "quarter": "2026-03-31",
+      "actual": 17.55,
+      "estimate": 16.39,
+      "surprise_pct": 7.1
+     },
+     {
+      "quarter": "2026-06-30",
+      "actual": 20.98,
+      "estimate": 14.54,
+      "surprise_pct": 44.3
+     },
+     {
+      "quarter": "2026-09-30",
+      "actual": 17.01,
+      "estimate": 13.09,
+      "surprise_pct": 30.0
+     }
+    ],
+    "recommendations": [
+     {
+      "period": "0m",
+      "strongBuy": 1,
+      "buy": 9,
+      "hold": 16,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-1m",
+      "strongBuy": 1,
+      "buy": 9,
+      "hold": 15,
+      "sell": 1,
+      "strongSell": 0
+     },
+     {
+      "period": "-2m",
+      "strongBuy": 1,
+      "buy": 8,
+      "hold": 15,
+      "sell": 1,
+      "strongSell": 1
+     },
+     {
+      "period": "-3m",
+      "strongBuy": 1,
+      "buy": 6,
+      "hold": 16,
+      "sell": 1,
+      "strongSell": 1
+     }
+    ],
+    "insider": {
+     "purchases": 276744,
+     "sales": 13825,
+     "net_shares": 262919,
+     "net_pct": 16.1
+    },
+    "short": {
+     "pct_float": 1.99,
+     "days_to_cover": 2.3,
+     "change_pct": -9.7
+    }
+   },
+   "quarters": [
+    {
+     "period": "2025-09-30",
+     "revenue_b": 15.18,
+     "eps": 12.25,
+     "op_margin": null
+    },
+    {
+     "period": "2025-12-31",
+     "revenue_b": 13.45,
+     "eps": 14.01,
+     "op_margin": null
+    },
+    {
+     "period": "2026-03-31",
+     "revenue_b": 17.23,
+     "eps": 17.55,
+     "op_margin": null
+    },
+    {
+     "period": "2026-06-30",
+     "revenue_b": 20.34,
+     "eps": 20.98,
+     "op_margin": null
+    },
+    {
+     "period": "2026-09-30",
+     "revenue_b": 18.68,
+     "eps": 17.01,
+     "op_margin": null
+    }
+   ],
+   "dupont": {
+    "net_margin": 31.8,
+    "asset_turnover": 0.032,
+    "equity_multiplier": 17.45,
+    "roe": 17.7,
+    "through": "2026-09-30"
+   },
+   "quality": {
+    "cfo_ni": null,
+    "capex_pct_revenue": null,
+    "fcf_margin": null
+   }
+  },
+  "UNH": {
+   "name": "UnitedHealth Group Incorporated",
+   "sector": "Healthcare",
+   "price": 348.73,
+   "price_change": 1.45,
+   "price_change_pct": 0.42,
+   "market_cap_b": 312.0,
+   "rating": "BUY",
+   "price_target": 464.69,
+   "composite_score": 54.0,
+   "dcf": {
+    "bear": 276.97,
+    "base": 414.78,
+    "bull": 584.88,
+    "wacc": 7.9,
+    "terminal_growth": 2.5,
+    "fcf_yield": 7.3,
+    "rf": 5.01,
+    "fcf_basis": "ttm",
+    "fcf_through": "2026-09-30",
+    "grid": [
+     {
+      "wacc": 5.9,
+      "tg": 1.5,
+      "value": 540.66
+     },
+     {
+      "wacc": 6.9,
+      "tg": 1.5,
+      "value": 431.12
+     },
+     {
+      "wacc": 7.9,
+      "tg": 1.5,
+      "value": 355.81
+     },
+     {
+      "wacc": 8.9,
+      "tg": 1.5,
+      "value": 300.86
+     },
+     {
+      "wacc": 9.9,
+      "tg": 1.5,
+      "value": 258.98
+     },
+     {
+      "wacc": 5.9,
+      "tg": 2.0,
+      "value": 604.65
+     },
+     {
+      "wacc": 6.9,
+      "tg": 2.0,
+      "value": 471.09
+     },
+     {
+      "wacc": 7.9,
+      "tg": 2.0,
+      "value": 382.8
+     },
+     {
+      "wacc": 8.9,
+      "tg": 2.0,
+      "value": 320.09
+     },
+     {
+      "wacc": 9.9,
+      "tg": 2.0,
+      "value": 273.25
+     },
+     {
+      "wacc": 5.9,
+      "tg": 2.5,
+      "value": 687.46
+     },
+     {
+      "wacc": 6.9,
+      "tg": 2.5,
+      "value": 520.14
+     },
+     {
+      "wacc": 7.9,
+      "tg": 2.5,
+      "value": 414.78
+     },
+     {
+      "wacc": 8.9,
+      "tg": 2.5,
+      "value": 342.33
+     },
+     {
+      "wacc": 9.9,
+      "tg": 2.5,
+      "value": 289.44
+     },
+     {
+      "wacc": 5.9,
+      "tg": 3.0,
+      "value": 798.83
+     },
+     {
+      "wacc": 6.9,
+      "tg": 3.0,
+      "value": 581.77
+     },
+     {
+      "wacc": 7.9,
+      "tg": 3.0,
+      "value": 453.28
+     },
+     {
+      "wacc": 8.9,
+      "tg": 3.0,
+      "value": 368.33
+     },
+     {
+      "wacc": 9.9,
+      "tg": 3.0,
+      "value": 307.99
+     },
+     {
+      "wacc": 5.9,
+      "tg": 3.5,
+      "value": 956.6
+     },
+     {
+      "wacc": 6.9,
+      "tg": 3.5,
+      "value": 661.53
+     },
+     {
+      "wacc": 7.9,
+      "tg": 3.5,
+      "value": 500.54
+     },
+     {
+      "wacc": 8.9,
+      "tg": 3.5,
+      "value": 399.15
+     },
+     {
+      "wacc": 9.9,
+      "tg": 3.5,
+      "value": 329.42
+     }
+    ]
+   },
+   "reverse_dcf": {
+    "implied_growth": 0.1,
+    "consensus_growth": 2.2,
+    "stretched": false,
+    "sensitivity": [
+     {
+      "wacc": 5.9,
+      "tg": 1.5,
+      "implied": -3.2
+     },
+     {
+      "wacc": 6.9,
+      "tg": 1.5,
+      "implied": -0.8
+     },
+     {
+      "wacc": 7.9,
+      "tg": 1.5,
+      "implied": 1.4
+     },
+     {
+      "wacc": 8.9,
+      "tg": 1.5,
+      "implied": 3.3
+     },
+     {
+      "wacc": 9.9,
+      "tg": 1.5,
+      "implied": 5.2
+     },
+     {
+      "wacc": 5.9,
+      "tg": 2.0,
+      "implied": -4.1
+     },
+     {
+      "wacc": 6.9,
+      "tg": 2.0,
+      "implied": -1.5
+     },
+     {
+      "wacc": 7.9,
+      "tg": 2.0,
+      "implied": 0.7
+     },
+     {
+      "wacc": 8.9,
+      "tg": 2.0,
+      "implied": 2.8
+     },
+     {
+      "wacc": 9.9,
+      "tg": 2.0,
+      "implied": 4.7
+     },
+     {
+      "wacc": 5.9,
+      "tg": 2.5,
+      "implied": -5.2
+     },
+     {
+      "wacc": 6.9,
+      "tg": 2.5,
+      "implied": -2.4
+     },
+     {
+      "wacc": 7.9,
+      "tg": 2.5,
+      "implied": 0.1
+     },
+     {
+      "wacc": 8.9,
+      "tg": 2.5,
+      "implied": 2.2
+     },
+     {
+      "wacc": 9.9,
+      "tg": 2.5,
+      "implied": 4.2
+     },
+     {
+      "wacc": 5.9,
+      "tg": 3.0,
+      "implied": -6.4
+     },
+     {
+      "wacc": 6.9,
+      "tg": 3.0,
+      "implied": -3.3
+     },
+     {
+      "wacc": 7.9,
+      "tg": 3.0,
+      "implied": -0.7
+     },
+     {
+      "wacc": 8.9,
+      "tg": 3.0,
+      "implied": 1.6
+     },
+     {
+      "wacc": 9.9,
+      "tg": 3.0,
+      "implied": 3.7
+     }
+    ]
+   },
+   "football": [
+    {
+     "method": "DCF Scenarios (Bear/Base/Bull)",
+     "low": 276.97,
+     "mid": 414.78,
+     "high": 584.88
+    },
+    {
+     "method": "Analyst Consensus Target",
+     "low": 354.03,
+     "mid": 464.69,
+     "high": 531.0
+    },
+    {
+     "method": "52-Week Range",
+     "low": 255.97,
+     "mid": 358.8,
+     "high": 461.62
+    }
+   ],
+   "residual_income": null,
+   "factors": {
+    "valuation": 79.0,
+    "growth": 10.0,
+    "quality": 17.0,
+    "momentum": 67.0,
+    "consensus": 65.0
+   },
+   "risk": {
+    "var_95": -2.52,
+    "cvar": -5.53,
+    "beta": 0.36,
+    "sharpe": 0.23,
+    "sortino": 0.25,
+    "max_drawdown": -26.73,
+    "vol_21d": 25.5,
+    "vol_63d": 36.6
+   },
+   "price_history": [
+    {
+     "date": "2026-06-24",
+     "price": 400.73
+    },
+    {
+     "date": "2026-06-25",
+     "price": 410.34
+    },
+    {
+     "date": "2026-06-26",
+     "price": 422.55
+    },
+    {
+     "date": "2026-06-29",
+     "price": 414.58
+    },
+    {
+     "date": "2026-06-30",
+     "price": 410.44
+    },
+    {
+     "date": "2026-07-01",
+     "price": 421.21
+    },
+    {
+     "date": "2026-07-02",
+     "price": 420.05
+    },
+    {
+     "date": "2026-07-06",
+     "price": 412.77
+    },
+    {
+     "date": "2026-07-07",
+     "price": 422.84
+    },
+    {
+     "date": "2026-07-08",
+     "price": 420.29
+    },
+    {
+     "date": "2026-07-09",
+     "price": 426.29
+    },
+    {
+     "date": "2026-07-10",
+     "price": 419.32
+    },
+    {
+     "date": "2026-07-13",
+     "price": 423.73
+    },
+    {
+     "date": "2026-07-14",
+     "price": 419.88
+    },
+    {
+     "date": "2026-07-15",
+     "price": 413.29
+    },
+    {
+     "date": "2026-07-16",
+     "price": 418.09
+    },
+    {
+     "date": "2026-07-17",
+     "price": 420.77
+    },
+    {
+     "date": "2026-07-20",
+     "price": 416.29
+    },
+    {
+     "date": "2026-07-21",
+     "price": 430.9
+    },
+    {
+     "date": "2026-07-22",
+     "price": 425.92
+    },
+    {
+     "date": "2026-07-23",
+     "price": 418.27
+    },
+    {
+     "date": "2026-07-24",
+     "price": 415.49
+    },
+    {
+     "date": "2026-07-27",
+     "price": 412.43
+    },
+    {
+     "date": "2026-07-28",
+     "price": 423.44
+    },
+    {
+     "date": "2026-07-29",
+     "price": 415.32
+    },
+    {
+     "date": "2026-07-30",
+     "price": 416.21
+    },
+    {
+     "date": "2026-07-31",
+     "price": 409.23
+    },
+    {
+     "date": "2026-08-03",
+     "price": 410.17
+    },
+    {
+     "date": "2026-08-04",
+     "price": 402.46
+    },
+    {
+     "date": "2026-08-05",
+     "price": 407.6
+    },
+    {
+     "date": "2026-08-06",
+     "price": 398.93
+    },
+    {
+     "date": "2026-08-07",
+     "price": 402.0
+    },
+    {
+     "date": "2026-08-10",
+     "price": 403.64
+    },
+    {
+     "date": "2026-08-11",
+     "price": 397.17
+    },
+    {
+     "date": "2026-08-12",
+     "price": 400.53
+    },
+    {
+     "date": "2026-08-13",
+     "price": 394.08
+    },
+    {
+     "date": "2026-08-14",
+     "price": 396.71
+    },
+    {
+     "date": "2026-08-17",
+     "price": 390.68
+    },
+    {
+     "date": "2026-08-18",
+     "price": 389.01
+    },
+    {
+     "date": "2026-08-19",
+     "price": 383.76
+    },
+    {
+     "date": "2026-08-20",
+     "price": 380.04
+    },
+    {
+     "date": "2026-08-21",
+     "price": 385.24
+    },
+    {
+     "date": "2026-08-24",
+     "price": 393.78
+    },
+    {
+     "date": "2026-08-25",
+     "price": 391.64
+    },
+    {
+     "date": "2026-08-26",
+     "price": 396.0
+    },
+    {
+     "date": "2026-08-27",
+     "price": 390.12
+    },
+    {
+     "date": "2026-08-28",
+     "price": 388.04
+    },
+    {
+     "date": "2026-08-31",
+     "price": 384.55
+    },
+    {
+     "date": "2026-09-01",
+     "price": 391.35
+    },
+    {
+     "date": "2026-09-02",
+     "price": 394.67
+    },
+    {
+     "date": "2026-09-03",
+     "price": 395.93
+    },
+    {
+     "date": "2026-09-04",
+     "price": 392.18
+    },
+    {
+     "date": "2026-09-08",
+     "price": 395.83
+    },
+    {
+     "date": "2026-09-09",
+     "price": 388.15
+    },
+    {
+     "date": "2026-09-10",
+     "price": 383.43
+    },
+    {
+     "date": "2026-09-11",
+     "price": 374.36
+    },
+    {
+     "date": "2026-09-14",
+     "price": 381.09
+    },
+    {
+     "date": "2026-09-15",
+     "price": 373.52
+    },
+    {
+     "date": "2026-09-16",
+     "price": 372.86
+    },
+    {
+     "date": "2026-09-17",
+     "price": 372.81
+    },
+    {
+     "date": "2026-09-18",
+     "price": 374.49
+    },
+    {
+     "date": "2026-09-21",
+     "price": 375.14
+    },
+    {
+     "date": "2026-09-22",
+     "price": 370.56
+    },
+    {
+     "date": "2026-09-23",
+     "price": 368.91
+    },
+    {
+     "date": "2026-09-24",
+     "price": 372.61
+    },
+    {
+     "date": "2026-09-25",
+     "price": 374.18
+    },
+    {
+     "date": "2026-09-28",
+     "price": 375.41
+    },
+    {
+     "date": "2026-09-29",
+     "price": 372.54
+    },
+    {
+     "date": "2026-09-30",
+     "price": 364.73
+    },
+    {
+     "date": "2026-10-01",
+     "price": 362.86
+    },
+    {
+     "date": "2026-10-02",
+     "price": 369.52
+    },
+    {
+     "date": "2026-10-05",
+     "price": 376.15
+    },
+    {
+     "date": "2026-10-06",
+     "price": 373.91
+    },
+    {
+     "date": "2026-10-07",
+     "price": 373.57
+    },
+    {
+     "date": "2026-10-08",
+     "price": 368.57
+    },
+    {
+     "date": "2026-10-09",
+     "price": 376.87
+    },
+    {
+     "date": "2026-10-12",
+     "price": 376.1
+    },
+    {
+     "date": "2026-10-13",
+     "price": 375.34
+    },
+    {
+     "date": "2026-10-14",
+     "price": 393.09
+    },
+    {
+     "date": "2026-10-15",
+     "price": 404.06
+    },
+    {
+     "date": "2026-10-16",
+     "price": 398.86
+    },
+    {
+     "date": "2026-10-19",
+     "price": 404.27
+    },
+    {
+     "date": "2026-10-20",
+     "price": 416.57
+    },
+    {
+     "date": "2026-10-21",
+     "price": 414.33
+    },
+    {
+     "date": "2026-10-22",
+     "price": 422.26
+    },
+    {
+     "date": "2026-10-23",
+     "price": 415.41
+    },
+    {
+     "date": "2026-10-26",
+     "price": 408.07
+    },
+    {
+     "date": "2026-10-27",
+     "price": 407.76
+    },
+    {
+     "date": "2026-10-28",
+     "price": 404.49
+    },
+    {
+     "date": "2026-10-29",
+     "price": 408.28
+    },
+    {
+     "date": "2026-10-30",
+     "price": 404.36
+    },
+    {
+     "date": "2026-11-02",
+     "price": 397.87
+    },
+    {
+     "date": "2026-11-03",
+     "price": 401.85
+    },
+    {
+     "date": "2026-11-04",
+     "price": 406.76
+    },
+    {
+     "date": "2026-11-05",
+     "price": 393.19
+    },
+    {
+     "date": "2026-11-06",
+     "price": 391.63
+    },
+    {
+     "date": "2026-11-09",
+     "price": 395.07
+    },
+    {
+     "date": "2026-11-10",
+     "price": 402.52
+    },
+    {
+     "date": "2026-11-11",
+     "price": 400.36
+    },
+    {
+     "date": "2026-11-12",
+     "price": 402.53
+    },
+    {
+     "date": "2026-11-13",
+     "price": 404.85
+    },
+    {
+     "date": "2026-11-16",
+     "price": 409.38
+    },
+    {
+     "date": "2026-11-17",
+     "price": 387.18
+    },
+    {
+     "date": "2026-11-18",
+     "price": 347.67
+    },
+    {
+     "date": "2026-11-19",
+     "price": 328.36
+    },
+    {
+     "date": "2026-11-20",
+     "price": 337.67
+    },
+    {
+     "date": "2026-11-23",
+     "price": 333.93
+    },
+    {
+     "date": "2026-11-24",
+     "price": 339.69
+    },
+    {
+     "date": "2026-11-25",
+     "price": 343.97
+    },
+    {
+     "date": "2026-11-27",
+     "price": 349.16
+    },
+    {
+     "date": "2026-11-30",
+     "price": 352.86
+    },
+    {
+     "date": "2026-12-01",
+     "price": 348.35
+    },
+    {
+     "date": "2026-12-02",
+     "price": 356.95
+    },
+    {
+     "date": "2026-12-03",
+     "price": 360.64
+    },
+    {
+     "date": "2026-12-04",
+     "price": 359.84
+    },
+    {
+     "date": "2026-12-07",
+     "price": 358.6
+    },
+    {
+     "date": "2026-12-08",
+     "price": 361.58
+    },
+    {
+     "date": "2026-12-09",
+     "price": 359.68
+    },
+    {
+     "date": "2026-12-10",
+     "price": 346.02
+    },
+    {
+     "date": "2026-12-11",
+     "price": 341.69
+    },
+    {
+     "date": "2026-12-14",
+     "price": 339.82
+    },
+    {
+     "date": "2026-12-15",
+     "price": 337.76
+    },
+    {
+     "date": "2026-12-16",
+     "price": 338.88
+    },
+    {
+     "date": "2026-12-17",
+     "price": 349.16
+    },
+    {
+     "date": "2026-12-18",
+     "price": 347.28
+    },
+    {
+     "date": "2026-12-21",
+     "price": 348.73
+    }
+   ],
+   "commentary": null,
+   "financials": {
+    "revenue_growth_yoy": -0.4,
+    "net_margin": 3.5,
+    "pe_ttm": 19.7,
+    "eps_next_yr": 23.63
+   },
+   "vs_sector": {
+    "etf": "XLV",
+    "peers": 0,
+    "fwd_pe": 14.56,
+    "fwd_pe_median": null,
+    "ev_ebitda": 12.51,
+    "ev_ebitda_median": null,
+    "ev_sales": 0.8,
+    "ev_sales_median": null,
+    "peg": 1.03,
+    "peg_median": null,
+    "fcf_yield": 7.31,
+    "fcf_yield_median": null,
+    "growth": 2.2,
+    "growth_median": null,
+    "margin": 3.53,
+    "margin_median": null,
+    "roe": 15.77,
+    "roe_median": null,
+    "net_debt_ebitda": 1.58,
+    "net_debt_ebitda_median": null
+   },
+   "sentiment": {
+    "eps_next_fy": 23.63,
+    "rev_30d": 0.7,
+    "rev_90d": 4.5,
+    "up_30d": 5,
+    "down_30d": 1,
+    "surprises": [
+     {
+      "quarter": "2025-12-31",
+      "actual": 2.11,
+      "estimate": 2.11,
+      "surprise_pct": 0.2
+     },
+     {
+      "quarter": "2026-03-31",
+      "actual": 7.23,
+      "estimate": 6.6,
+      "surprise_pct": 9.5
+     },
+     {
+      "quarter": "2026-06-30",
+      "actual": 6.38,
+      "estimate": 4.92,
+      "surprise_pct": 29.8
+     },
+     {
+      "quarter": "2026-09-30",
+      "actual": 4.69,
+      "estimate": 4.14,
+      "surprise_pct": 13.3
+     }
+    ],
+    "recommendations": [
+     {
+      "period": "0m",
+      "strongBuy": 6,
+      "buy": 17,
+      "hold": 4,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-1m",
+      "strongBuy": 7,
+      "buy": 16,
+      "hold": 4,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-2m",
+      "strongBuy": 6,
+      "buy": 15,
+      "hold": 5,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-3m",
+      "strongBuy": 7,
+      "buy": 15,
+      "hold": 4,
+      "sell": 0,
+      "strongSell": 0
+     }
+    ],
+    "insider": {
+     "purchases": 10852,
+     "sales": 1669,
+     "net_shares": 9183,
+     "net_pct": 0.4
+    },
+    "short": {
+     "pct_float": 1.55,
+     "days_to_cover": 1.6,
+     "change_pct": -11.0
+    }
+   },
+   "quarters": [
+    {
+     "period": "2025-09-30",
+     "revenue_b": 113.16,
+     "eps": 2.59,
+     "op_margin": 3.8
+    },
+    {
+     "period": "2025-12-31",
+     "revenue_b": 113.22,
+     "eps": 0.01,
+     "op_margin": 0.3
+    },
+    {
+     "period": "2026-03-31",
+     "revenue_b": 111.72,
+     "eps": 6.9,
+     "op_margin": 8.0
+    },
+    {
+     "period": "2026-06-30",
+     "revenue_b": 112.03,
+     "eps": 6.04,
+     "op_margin": 7.1
+    },
+    {
+     "period": "2026-09-30",
+     "revenue_b": 112.69,
+     "eps": 4.56,
+     "op_margin": 5.8
+    }
+   ],
+   "dupont": {
+    "net_margin": 3.5,
+    "asset_turnover": 1.438,
+    "equity_multiplier": 3.19,
+    "roe": 16.2,
+    "through": "2026-09-30"
+   },
+   "quality": {
+    "cfo_ni": 1.65,
+    "capex_pct_revenue": 0.7,
+    "fcf_margin": 5.1
    }
   }
  },
@@ -12165,9 +12158,9 @@
  "comps": {
   "AAPL": {
    "sector": "Technology",
-   "fwd_pe": 32.35,
-   "ev_ebitda": 29.2,
-   "ev_sales": 10.46,
+   "fwd_pe": 32.3,
+   "ev_ebitda": 29.16,
+   "ev_sales": 10.44,
    "peg": 2.62,
    "fcf_yield": 2.74,
    "growth": 8.07,
@@ -12187,9 +12180,9 @@
   },
   "AMZN": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 24.66,
-   "ev_ebitda": 16.91,
-   "ev_sales": 3.89,
+   "fwd_pe": 24.96,
+   "ev_ebitda": 17.1,
+   "ev_sales": 3.94,
    "peg": null,
    "fcf_yield": 3.7,
    "growth": 15.88,
@@ -12198,18 +12191,18 @@
    "net_debt_ebitda": 1.04,
    "vol_63d": 35.7,
    "ret_3m": 5.7,
-   "composite": 53.0,
+   "composite": 51.0,
    "factors": {
     "valuation": 48.0,
     "growth": 52.0,
     "quality": 48.0,
     "momentum": 81.0,
-    "consensus": 48.0
+    "consensus": 45.0
    }
   },
   "BAC": {
    "sector": "Financial Services",
-   "fwd_pe": 9.09,
+   "fwd_pe": 9.02,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 0.55,
@@ -12231,9 +12224,9 @@
   },
   "BLK": {
    "sector": "Financial Services",
-   "fwd_pe": 17.4,
-   "ev_ebitda": 15.09,
-   "ev_sales": 6.34,
+   "fwd_pe": 17.41,
+   "ev_ebitda": 15.1,
+   "ev_sales": 6.35,
    "peg": 1.48,
    "fcf_yield": 2.77,
    "growth": 10.75,
@@ -12242,21 +12235,21 @@
    "net_debt_ebitda": -0.1,
    "vol_63d": 28.2,
    "ret_3m": 5.3,
-   "composite": 56.0,
+   "composite": 55.0,
    "factors": {
     "valuation": 29.0,
     "growth": 71.0,
     "quality": 36.0,
     "momentum": 69.0,
-    "consensus": 61.0
+    "consensus": 59.0
    }
   },
   "CAT": {
    "sector": "Industrials",
-   "fwd_pe": 18.06,
-   "ev_ebitda": 17.94,
-   "ev_sales": 3.91,
-   "peg": 0.95,
+   "fwd_pe": 17.84,
+   "ev_ebitda": 17.75,
+   "ev_sales": 3.87,
+   "peg": 0.94,
    "fcf_yield": 3.61,
    "growth": 11.19,
    "margin": 15.21,
@@ -12275,9 +12268,9 @@
   },
   "CVX": {
    "sector": "Energy",
-   "fwd_pe": 12.57,
-   "ev_ebitda": 7.32,
-   "ev_sales": 1.87,
+   "fwd_pe": 12.63,
+   "ev_ebitda": 7.45,
+   "ev_sales": 1.91,
    "peg": null,
    "fcf_yield": 8.55,
    "growth": -5.23,
@@ -12286,21 +12279,21 @@
    "net_debt_ebitda": 0.36,
    "vol_63d": 26.0,
    "ret_3m": 1.8,
-   "composite": 50.0,
+   "composite": 49.0,
    "factors": {
     "valuation": 79.0,
     "growth": 95.0,
     "quality": 26.0,
     "momentum": 69.0,
-    "consensus": 33.0
+    "consensus": 31.0
    }
   },
   "GE": {
    "sector": "Industrials",
-   "fwd_pe": 37.45,
-   "ev_ebitda": 32.01,
-   "ev_sales": 7.07,
-   "peg": 2.62,
+   "fwd_pe": 37.3,
+   "ev_ebitda": 31.9,
+   "ev_sales": 7.05,
+   "peg": 2.61,
    "fcf_yield": 2.22,
    "growth": 11.67,
    "margin": 17.31,
@@ -12319,9 +12312,9 @@
   },
   "GOOGL": {
    "sector": "Communication Services",
-   "fwd_pe": 18.84,
-   "ev_ebitda": 18.71,
-   "ev_sales": 7.37,
+   "fwd_pe": 18.83,
+   "ev_ebitda": 18.69,
+   "ev_sales": 7.36,
    "peg": null,
    "fcf_yield": 0.55,
    "growth": 27.89,
@@ -12341,12 +12334,12 @@
   },
   "GS": {
    "sector": "Financial Services",
-   "fwd_pe": 11.06,
+   "fwd_pe": 10.91,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 2.56,
+   "peg": 2.45,
    "fcf_yield": null,
-   "growth": 0.8,
+   "growth": 0.83,
    "margin": 31.21,
    "roe": 17.71,
    "net_debt_ebitda": null,
@@ -12363,10 +12356,10 @@
   },
   "HD": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 20.91,
-   "ev_ebitda": 15.62,
-   "ev_sales": 2.26,
-   "peg": 4.54,
+   "fwd_pe": 21.07,
+   "ev_ebitda": 15.73,
+   "ev_sales": 2.28,
+   "peg": 4.63,
    "fcf_yield": 4.62,
    "growth": 2.98,
    "margin": 8.38,
@@ -12385,10 +12378,10 @@
   },
   "JEF": {
    "sector": "Financial Services",
-   "fwd_pe": 9.39,
+   "fwd_pe": 9.01,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 0.49,
+   "peg": 0.47,
    "fcf_yield": null,
    "growth": 4.35,
    "margin": 11.0,
@@ -12396,21 +12389,21 @@
    "net_debt_ebitda": null,
    "vol_63d": 41.0,
    "ret_3m": -10.1,
-   "composite": 53.0,
+   "composite": 56.0,
    "factors": {
     "valuation": 90.0,
     "growth": 29.0,
     "quality": 17.0,
     "momentum": 55.0,
-    "consensus": 58.0
+    "consensus": 64.0
    }
   },
   "JPM": {
    "sector": "Financial Services",
-   "fwd_pe": 11.95,
+   "fwd_pe": 12.01,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 1.64,
+   "peg": 1.65,
    "fcf_yield": null,
    "growth": 4.95,
    "margin": 34.59,
@@ -12424,12 +12417,12 @@
     "growth": 38.0,
     "quality": 62.0,
     "momentum": 31.0,
-    "consensus": 52.0
+    "consensus": 51.0
    }
   },
   "LAZ": {
    "sector": "Financial Services",
-   "fwd_pe": 11.14,
+   "fwd_pe": 11.03,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 0.06,
@@ -12451,12 +12444,12 @@
   },
   "META": {
    "sector": "Communication Services",
-   "fwd_pe": 20.32,
-   "ev_ebitda": 16.17,
-   "ev_sales": 7.78,
-   "peg": 1.25,
+   "fwd_pe": 20.59,
+   "ev_ebitda": 16.38,
+   "ev_sales": 7.88,
+   "peg": 1.27,
    "fcf_yield": 1.55,
-   "growth": 21.96,
+   "growth": 21.99,
    "margin": 31.14,
    "roe": 32.26,
    "net_debt_ebitda": 0.28,
@@ -12473,12 +12466,12 @@
   },
   "MS": {
    "sector": "Financial Services",
-   "fwd_pe": 12.36,
+   "fwd_pe": 12.31,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 2.15,
+   "peg": 2.08,
    "fcf_yield": null,
-   "growth": 4.99,
+   "growth": 4.96,
    "margin": 25.63,
    "roe": 18.04,
    "net_debt_ebitda": null,
@@ -12495,9 +12488,9 @@
   },
   "MSFT": {
    "sector": "Technology",
-   "fwd_pe": 18.95,
-   "ev_ebitda": 16.9,
-   "ev_sales": 10.03,
+   "fwd_pe": 18.94,
+   "ev_ebitda": 16.91,
+   "ev_sales": 10.04,
    "peg": 0.91,
    "fcf_yield": 1.76,
    "growth": 20.77,
@@ -12517,10 +12510,10 @@
   },
   "NVDA": {
    "sector": "Technology",
-   "fwd_pe": 8.51,
-   "ev_ebitda": 13.8,
-   "ev_sales": 9.28,
-   "peg": 0.12,
+   "fwd_pe": 8.12,
+   "ev_ebitda": 13.15,
+   "ev_sales": 8.85,
+   "peg": 0.11,
    "fcf_yield": 3.74,
    "growth": 71.5,
    "margin": 62.53,
@@ -12539,10 +12532,10 @@
   },
   "PG": {
    "sector": "Consumer Defensive",
-   "fwd_pe": 23.26,
-   "ev_ebitda": 16.97,
-   "ev_sales": 4.84,
-   "peg": 3.68,
+   "fwd_pe": 23.38,
+   "ev_ebitda": 17.05,
+   "ev_sales": 4.86,
+   "peg": 3.69,
    "fcf_yield": 3.82,
    "growth": 3.2,
    "margin": 18.23,
@@ -12561,10 +12554,10 @@
   },
   "PJT": {
    "sector": "Financial Services",
-   "fwd_pe": 15.32,
+   "fwd_pe": 15.22,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 1.04,
+   "peg": 1.03,
    "fcf_yield": null,
    "growth": 14.51,
    "margin": 10.5,
@@ -12583,10 +12576,10 @@
   },
   "UNH": {
    "sector": "Healthcare",
-   "fwd_pe": 14.76,
-   "ev_ebitda": 12.65,
-   "ev_sales": 0.81,
-   "peg": 1.05,
+   "fwd_pe": 14.56,
+   "ev_ebitda": 12.51,
+   "ev_sales": 0.8,
+   "peg": 1.03,
    "fcf_yield": 7.31,
    "growth": 2.2,
    "margin": 3.53,
@@ -12605,9 +12598,9 @@
   },
   "XOM": {
    "sector": "Energy",
-   "fwd_pe": 12.8,
-   "ev_ebitda": 8.53,
-   "ev_sales": 1.71,
+   "fwd_pe": 13.02,
+   "ev_ebitda": 8.67,
+   "ev_sales": 1.74,
    "peg": null,
    "fcf_yield": 6.76,
    "growth": -0.82,
@@ -12627,8 +12620,8 @@
   }
  },
  "pe_growth_fit": {
-  "slope": -0.042,
-  "intercept": 17.71,
+  "slope": -0.046,
+  "intercept": 17.73,
   "r2": 0.01,
   "n": 21
  },
@@ -12754,11 +12747,11 @@
    "CAT",
    "META",
    "GOOGL",
+   "JEF",
    "BLK",
    "GE",
    "GS",
-   "UNH",
-   "JEF"
+   "UNH"
   ],
   "values": [
    [
@@ -12767,11 +12760,11 @@
     0.6,
     0.45,
     0.49,
+    0.42,
     0.45,
     0.44,
     0.61,
-    -0.01,
-    0.42
+    -0.01
    ],
    [
     0.32,
@@ -12779,11 +12772,11 @@
     0.26,
     0.45,
     0.38,
+    0.43,
     0.56,
     0.33,
     0.51,
-    0.23,
-    0.43
+    0.23
    ],
    [
     0.6,
@@ -12791,11 +12784,11 @@
     1.0,
     0.38,
     0.63,
+    0.43,
     0.45,
     0.42,
     0.66,
-    0.12,
-    0.43
+    0.12
    ],
    [
     0.45,
@@ -12803,11 +12796,11 @@
     0.38,
     1.0,
     0.32,
+    0.32,
     0.42,
     0.43,
     0.51,
-    0.05,
-    0.32
+    0.05
    ],
    [
     0.49,
@@ -12815,59 +12808,11 @@
     0.63,
     0.32,
     1.0,
+    0.28,
     0.34,
     0.27,
     0.47,
-    0.07,
-    0.28
-   ],
-   [
-    0.45,
-    0.56,
-    0.45,
-    0.42,
-    0.34,
-    1.0,
-    0.67,
-    0.81,
-    0.34,
-    0.73
-   ],
-   [
-    0.44,
-    0.33,
-    0.42,
-    0.43,
-    0.27,
-    0.67,
-    1.0,
-    0.68,
-    0.09,
-    0.63
-   ],
-   [
-    0.61,
-    0.51,
-    0.66,
-    0.51,
-    0.47,
-    0.81,
-    0.68,
-    1.0,
-    0.18,
-    0.74
-   ],
-   [
-    -0.01,
-    0.23,
-    0.12,
-    0.05,
-    0.07,
-    0.34,
-    0.09,
-    0.18,
-    1.0,
-    0.19
+    0.07
    ],
    [
     0.42,
@@ -12875,10 +12820,58 @@
     0.43,
     0.32,
     0.28,
+    1.0,
     0.73,
     0.63,
     0.74,
+    0.19
+   ],
+   [
+    0.45,
+    0.56,
+    0.45,
+    0.42,
+    0.34,
+    0.73,
+    1.0,
+    0.67,
+    0.81,
+    0.34
+   ],
+   [
+    0.44,
+    0.33,
+    0.42,
+    0.43,
+    0.27,
+    0.63,
+    0.67,
+    1.0,
+    0.68,
+    0.09
+   ],
+   [
+    0.61,
+    0.51,
+    0.66,
+    0.51,
+    0.47,
+    0.74,
+    0.81,
+    0.68,
+    1.0,
+    0.18
+   ],
+   [
+    -0.01,
+    0.23,
+    0.12,
+    0.05,
+    0.07,
     0.19,
+    0.34,
+    0.09,
+    0.18,
     1.0
    ]
   ]
@@ -12908,7 +12901,7 @@
   {
    "date": "2027-01-19",
    "ticker": "GS",
-   "event": "Earnings (EPS est $15.57)",
+   "event": "Earnings (EPS est $15.32)",
    "type": "EARNINGS",
    "conviction": null
   },
