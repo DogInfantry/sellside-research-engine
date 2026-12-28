@@ -4,6 +4,8 @@ from datetime import date
 
 import pandas as pd
 
+from trg_workbench.utils import pct
+
 
 RETURN_WINDOWS = {
     "ret_1d": 1,
@@ -202,8 +204,7 @@ def build_stock_callouts(research_dataset: pd.DataFrame, limit: int = 3) -> list
             else row["ticker"]
         )
         sector = row["sector"] if pd.notna(row.get("sector")) else "Unclassified"
-        revenue_growth = row["revenue_growth"] if pd.notna(row.get("revenue_growth")) else 0.0
-        roe = row["roe"] if pd.notna(row.get("roe")) else 0.0
+        roe = pct(row.get("roe"))  # n/a when missing, never 0%
         forward_eps = row["forward_eps_growth"] if pd.notna(row.get("forward_eps_growth")) else None
         target_upside = row["target_upside"] if pd.notna(row.get("target_upside")) else None
         if forward_eps is not None and target_upside is not None:
@@ -212,17 +213,16 @@ def build_stock_callouts(research_dataset: pd.DataFrame, limit: int = 3) -> list
                     f"{row['ticker']} ({company_name}) screens well inside {sector} with "
                     f"{forward_eps * 100:.1f}% forward EPS growth, "
                     f"{target_upside * 100:.1f}% implied target upside, and "
-                    f"{roe * 100:.1f}% ROE."
+                    f"{roe} ROE."
                 )
             )
         else:
-            ret_1m = row["ret_1m"] if pd.notna(row.get("ret_1m")) else 0.0
             callouts.append(
                 (
                     f"{row['ticker']} ({company_name}) screens well inside {sector} with "
-                    f"{revenue_growth * 100:.1f}% revenue growth, "
-                    f"{roe * 100:.1f}% ROE, and "
-                    f"{ret_1m * 100:.1f}% one-month momentum."
+                    f"{pct(row.get('revenue_growth'))} revenue growth, "
+                    f"{roe} ROE, and "
+                    f"{pct(row.get('ret_1m'))} one-month momentum."
                 )
             )
     return callouts

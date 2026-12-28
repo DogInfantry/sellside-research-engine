@@ -16,7 +16,7 @@ import logging
 import os
 from datetime import datetime, date as _date_type
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 import sys
 from tqdm import tqdm
 
@@ -24,11 +24,15 @@ from tqdm import tqdm
 
 import pandas as pd
 
+from trg_workbench.calls import NOT_RATED, expected_return, house_ratings, last_house_ratings, street_rating
 from trg_workbench.config import (
+    CACHE_DIR,
+    CALLS_PATH,
     CHARTS_DIR,
     DATA_DIR,
     NORMALIZED_DIR,
     OUTPUTS_DIR,
+    PRICE_DAYS,
     US_SECTOR_PROXIES,
 )
 from trg_workbench.io_utils import (
@@ -55,14 +59,24 @@ def _log(event_type: str, payload: Dict, as_of: str) -> None:
     )
 
 
-def _load_prices(as_of: str) -> pd.DataFrame:
-    """Load normalized market prices in LONG format (date, ticker, Close, Volume).
-    This is the format expected by v1 analytics (screening.py)."""
+def drop_unfinished_session(prices: pd.DataFrame) -> pd.DataFrame:
+    """Prices without the day New York was still trading when they were fetched: a late CI run gets a live price
+    for it, not a close. 16:20 leaves Yahoo time to post the closing print."""
+    fetched = pd.Timestamp(prices["retrieved_at"].iloc[0]).tz_convert("America/New_York")
+    done = fetched.normalize() + pd.Timedelta(days=int(fetched.strftime("%H:%M") >= "16:20"))
+    return prices[prices["date"] < done.tz_localize(None)]
+
+
+def _load_prices(as_of: str, full: bool = False) -> pd.DataFrame:
+    """Load normalized market prices in LONG format (date, ticker, Close, Volume), finished sessions only.
+    This is the format expected by v1 analytics (screening.py). The file grows with the call log; everything but the
+    scorecard (`full`) keeps the last PRICE_DAYS, so Sharpe and drawdown stay on one window."""
     path = NORMALIZED_DIR / f"market_prices_{as_of}.csv"
     if not path.exists():
         logger.warning("Prices file not found: %s", path)
         return pd.DataFrame()
-    return load_dataframe(path, parse_dates=["date"])
+    prices = drop_unfinished_session(load_dataframe(path, parse_dates=["date"]))
+    return prices if full else prices[prices["date"] >= pd.Timestamp(as_of) - pd.Timedelta(days=PRICE_DAYS)]
 
 
 def _prices_wide(prices_long: pd.DataFrame) -> pd.DataFrame:
@@ -307,6 +321,80 @@ def value_ticker(
     }
 
 
+def house_value(val: Optional[Dict], bank: Optional[Dict]) -> Optional[Tuple[float, float]]:
+    """Our value per share (DCF base case or residual income) and the cost of equity; None when neither applies."""
+    if val:
+        return val["scenarios"]["Base Case"]["intrinsic_value_per_share"], val["inputs"]["cost_of_equity"]
+    return (bank["value_per_share"], bank["cost_of_equity"]) if bank else None
+
+
+def value_universe(tickers: List[str], security_master: pd.DataFrame, fundamentals: pd.DataFrame, wide: pd.DataFrame,
+                   quarterly: pd.DataFrame, rf: float, last_ratings: Dict[str, str]) -> Tuple[Dict, Dict, Dict]:
+    """({ticker: value_ticker}, {ticker: value_bank}, {ticker: (rank, house rating)}) for the whole universe. The rating
+    is a rank among all names, so the note and the dashboard both need every value."""
+    def safe_value(t):
+        try:
+            return value_ticker(t, security_master, fundamentals, wide, risk_free_rate=rf, quarterly_df=quarterly)
+        except Exception as exc:  # noqa: BLE001  one name's bad data must not stop the others
+            logger.warning("Valuation failed for %s: %s", t, exc)
+            return None
+
+    vals = {t: safe_value(t) for t in tickers}
+    banks = {t: value_bank(t, security_master, wide, risk_free_rate=rf) for t in tickers}
+    returns = {t: expected_return(*house_value(vals[t], banks[t]), float(wide[t].dropna().iloc[-1]))
+               for t in tickers if vals[t] or banks[t]}
+    return vals, banks, house_ratings(returns, last_ratings)
+
+
+def risk_with_market(wide: pd.DataFrame, tickers: List[str], as_of: str, rfr: float) -> pd.DataFrame:
+    """Risk table with beta against the S&P 500 that fetch-all cached. Adds that level to `wide` as "SPX"."""
+    from trg_workbench.analytics.risk import build_risk_table
+
+    path = CACHE_DIR / f"us_macro_spx_{as_of}.csv"
+    if path.exists():
+        wide["SPX"] = load_dataframe(path, parse_dates=["date"]).set_index("date")["value"].reindex(wide.index)
+    return build_risk_table(wide[tickers + [c for c in ["SPX"] if c in wide]], market_col="SPX", rfr=rfr)
+
+
+def note_rows(us_macro: pd.DataFrame, ecb: pd.DataFrame, candidates: pd.DataFrame, callouts: List[str],
+              catalysts: List[Dict], calls: Dict[str, Tuple[int, str]]) -> Dict[str, List[Dict]]:
+    """The tables the two note templates print, under the names they expect. Missing values print n/a."""
+    known = lambda x: None if x is None or pd.isna(x) else x
+    show = lambda x, spec, pre="", post="": "n/a" if known(x) is None else f"{pre}{x:{spec}}{post}"
+
+    def macro_row(r):
+        # yields change in points, dollar prices as a fraction, index levels in their own units (macro_us.build_snapshot)
+        change = {"pct": lambda c: show(c * 100, "+.1f", post=" bps"), "usd": lambda c: show(c, "+.1%")}.get(
+            r["unit"], lambda c: show(c, "+.2f"))
+        value = {"pct": show(r["value"], ".2f", post="%"), "usd": show(r["value"], ",.2f", "$")}.get(r["unit"], show(r["value"], ",.2f"))
+        return {**r, "value_fmt": value, **{f"{k}_fmt": change(r[k]) for k in ("chg_1d", "chg_1w", "chg_1m")}}
+
+    def ecb_row(r):
+        nd, unit, points = (2, "%", " pp") if r["category"] == "rates" else (4, "", "")
+        return {"label": r["display_name"], "value_fmt": show(r["latest_value"], f".{nd}f", post=unit),
+                "chg_1w": known(r["one_week_change"]) or 0, "chg_1w_fmt": show(r["one_week_change"], f"+.{nd}f", post=points)}
+
+    def stock(r):
+        name = next((r[k] for k in ("company_name", "long_name") if isinstance(r.get(k), str)), r["ticker"])
+        price, target = known(r.get("close")), known(r.get("target_mean"))
+        return {**r, "company_name": name, "sector": known(r.get("sector")), "price": price, "target": target,
+                "upside": target / price - 1 if target and price else None, "forward_pe": known(r.get("forward_pe")),
+                "eps_growth": known(r.get("forward_eps_growth")), "house": calls.get(r["ticker"], (None, NOT_RATED))[1],
+                "street": street_rating(target, price).replace("N/A", "n/a") if price else "n/a"}
+
+    screen = [stock(r) for r in candidates.to_dict(orient="records")]
+    return {
+        "us_macro_rows": [macro_row(r) for r in us_macro.to_dict(orient="records")],
+        "ecb_rows": [ecb_row(r) for r in ecb.to_dict(orient="records")],
+        "screen_rows": screen,
+        "callout_cards": [{**card, "thesis": text} for card, text in zip(screen, callouts)],
+        "catalyst_rows": [{"ticker": c["ticker"], "company_name": known(c["company_name"]) or c["ticker"], "event": "Earnings",
+                           "date": c["next_earnings_date"].strftime("%Y-%m-%d"),
+                           "eps_est": show(c["calendar_earnings_average"], ".2f", "$"),
+                           "rev_est": show(c["calendar_revenue_average"] / 1e9, ".1f", "$", "B")} for c in catalysts],
+    }
+
+
 # ─── v2 report builder ────────────────────────────────────────────────────────
 
 def build_research_report_v2(
@@ -339,11 +427,12 @@ def build_research_report_v2(
     ecb_df = _load_ecb(as_of)
 
     # US macro loading
+    from trg_workbench.sources.macro_us import USMacroClient
+
     us_macro_path = NORMALIZED_DIR / f"us_macro_{as_of}.csv"
     if us_macro_path.exists():
         us_macro_df = load_dataframe(us_macro_path)
     else:
-        from trg_workbench.sources.macro_us import USMacroClient
         macro_client = USMacroClient(cache_dir=DATA_DIR / "cache")
         us_macro_df = macro_client.build_snapshot(as_of_date=as_of)
 
@@ -363,6 +452,8 @@ def build_research_report_v2(
     )
 
     research_df = build_research_dataset(fundamentals_df, prices_df, security_master_df, as_of_date)
+    # against the close the note shows, like the dashboard; Yahoo's own figure uses a live price. Scores are set already
+    research_df["target_upside"] = research_df["target_mean"] / research_df["close"] - 1
     top_candidates = top_screen_candidates(research_df, limit=10)
     callouts = build_stock_callouts(research_df)
     catalyst_rows = build_catalyst_calendar(research_df, as_of_date)
@@ -377,34 +468,21 @@ def build_research_report_v2(
     sector_snap = sector_snap[sector_snap["ticker"].isin(sector_tickers)].set_index("ticker")
     sector_snap["sector_name"] = sector_snap.index.map(US_SECTOR_PROXIES)
 
-    # Risk analytics loading
-    logger.info("Loading risk metrics...")
-    risk_table = pd.DataFrame()
-    risk_csv = NORMALIZED_DIR / f"risk_metrics_{as_of}.csv"
-    if risk_csv.exists():
-        risk_table = pd.read_csv(risk_csv).set_index("ticker")
+    macro_values = us_macro_df.set_index("key")["value"] if not us_macro_df.empty else pd.Series(dtype=float)
+    # the same live 10Y and 3M bill as the dashboard, with the same fallback
+    rate = lambda key: float(v) / 100 if pd.notna(v := macro_values.get(key)) else 0.053
+    universe = [t for t in research_df["ticker"] if t in prices_wide.columns]
+    risk_table = risk_with_market(prices_wide.copy(), universe, as_of, rate("tbill_3m"))
 
-    # 2c. Valuation analytics for top 3 names
+    # 2c. Values for the whole universe (the house rating is a rank), details for the top 3 names
     logger.info("Running valuation analytics...")
-    dcf_results = []
+    vals, _, calls = value_universe(universe, security_master_df, fundamentals_df, prices_wide, _load_quarterly(as_of),
+                                    rate("ust_10y"), last_house_ratings(CALLS_PATH))
 
     _tc = "ticker" if "ticker" in top_candidates.columns else None
     top3 = list(top_candidates.head(3)[_tc].values) if (not top_candidates.empty and _tc) else []
 
-    ust10 = us_macro_df.set_index("key")["value"].get("ust_10y") if not us_macro_df.empty else None
-    report_rf = float(ust10) / 100 if ust10 is not None and not pd.isna(ust10) else 0.053  # same live 10Y as the dashboard
-    quarterly = _load_quarterly(as_of)
-    for ticker in tqdm(top3, desc="Computing valuations", disable=disable_prog):
-        try:
-            result = value_ticker(ticker, security_master_df, fundamentals_df, prices_wide, risk_free_rate=report_rf,
-                                  quarterly_df=quarterly)
-            if result is None:
-                continue
-            dcf_results.append(result)
-            if disable_prog:
-                logger.info("Valuation complete for %s (Base: $%.2f)", ticker, result["scenarios"]["Base Case"]["intrinsic_value_per_share"])
-        except Exception as exc:
-            logger.warning("Valuation failed for %s: %s", ticker, exc)
+    dcf_results = [vals[t] for t in top3 if vals.get(t)]
 
     # 2d. Management commentary from cached transcripts by default.
     management_commentary: list[dict[str, object]] = []
@@ -478,7 +556,12 @@ def build_research_report_v2(
         "dcf_results": dcf_results,
         "management_commentary": management_commentary,
         "charts": charts,
-        # ... (rest of context items)
+        **note_rows(us_macro_df, macro_summary, top_candidates, callouts, catalyst_rows, calls),
+        "macro_regime": USMacroClient(cache_dir=CACHE_DIR).macro_regime(us_macro_df),
+        "vix_level": macro_values.get("vix"),
+        "top_screen_count": len(top_candidates),
+        "executive_summary_bullets": callouts,
+        "tactical_takeaways": tactical,
     }
 
     # ── 5. Render outputs ─────────────────────────────────────────────────────

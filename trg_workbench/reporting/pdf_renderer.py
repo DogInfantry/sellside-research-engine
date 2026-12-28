@@ -41,18 +41,18 @@ def build_jinja_env(templates_dir: Path = TEMPLATES_DIR) -> Environment:
         lstrip_blocks=True,
     )
     # Custom filters
-    env.filters["pct"] = lambda v, d=1: f"{float(v):.{d}%}" if v is not None and v == v else "N/A"
-    env.filters["dollar"] = lambda v, d=2: f"${float(v):,.{d}f}" if v is not None and v == v else "N/A"
+    env.filters["pct"] = lambda v, d=1: f"{float(v):.{d}%}" if v is not None and v == v else "n/a"
+    env.filters["dollar"] = lambda v, d=2: f"${float(v):,.{d}f}" if v is not None and v == v else "n/a"
     env.filters["number"] = lambda v: (
         f"{float(v)/1e9:.1f}B" if abs(float(v)) >= 1e9
         else f"{float(v)/1e6:.1f}M" if abs(float(v)) >= 1e6
         else f"{float(v)/1e3:.1f}K" if abs(float(v)) >= 1e3
         else f"{float(v):.2f}"
-    ) if v is not None and v == v else "N/A"
-    env.filters["x"] = lambda v, d=1: f"{float(v):.{d}f}x" if v is not None and v == v else "N/A"
+    ) if v is not None and v == v else "n/a"
+    env.filters["x"] = lambda v, d=1: f"{float(v):.{d}f}x" if v is not None and v == v else "n/a"
     env.filters["signed_pct"] = lambda v, d=1: (
         f"+{float(v):.{d}%}" if float(v) > 0 else f"{float(v):.{d}%}"
-    ) if v is not None and v == v else "N/A"
+    ) if v is not None and v == v else "n/a"
     env.filters["img_b64"] = lambda p: _load_image_b64(Path(p)) if p else ""
     return env
 

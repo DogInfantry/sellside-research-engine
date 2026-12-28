@@ -358,9 +358,9 @@
   <tr>
     <td>{{ row.label }}</td>
     <td>{{ row.value_fmt }}</td>
-    <td class="{{ 'pos' if row.chg_1d > 0 else 'neg' if row.chg_1d < 0 else '' }}">{{ row.chg_1d | signed_pct }}</td>
-    <td class="{{ 'pos' if row.chg_1w > 0 else 'neg' if row.chg_1w < 0 else '' }}">{{ row.chg_1w | signed_pct }}</td>
-    <td class="{{ 'pos' if row.chg_1m > 0 else 'neg' if row.chg_1m < 0 else '' }}">{{ row.chg_1m | signed_pct }}</td>
+    <td class="{{ 'pos' if row.chg_1d > 0 else 'neg' if row.chg_1d < 0 else '' }}">{{ row.chg_1d_fmt }}</td>
+    <td class="{{ 'pos' if row.chg_1w > 0 else 'neg' if row.chg_1w < 0 else '' }}">{{ row.chg_1w_fmt }}</td>
+    <td class="{{ 'pos' if row.chg_1m > 0 else 'neg' if row.chg_1m < 0 else '' }}">{{ row.chg_1m_fmt }}</td>
     <td class="neutral-val">{{ row.category }}</td>
   </tr>
   {% endfor %}
@@ -369,7 +369,7 @@
 {% endif %}
 {% if yield_curve %}
 <div class="narrative">
-  <p><strong>Yield Curve:</strong> 10Y at {{ "%.2f"|format(yield_curve.ust_10y) }}% | 2Y at {{ "%.2f"|format(yield_curve.ust_2y) }}% | 10Y–2Y Spread: <strong>{{ "%+.0f"|format(yield_curve.spread_10y2y * 100) }}bps</strong> ({{ yield_curve.curve_shape }}). {{ yield_curve_narrative | default("") }}</p>
+  <p><strong>Yield Curve:</strong> 10Y at {{ "%.2f"|format(yield_curve.ust_10y) }}% | 2Y at {{ "%.2f"|format(yield_curve.ust_2y) }}% | 10Y less 2Y Spread: <strong>{{ "%+.0f"|format(yield_curve.spread_10y2y * 100) }}bps</strong> ({{ yield_curve.curve_shape }}). {{ yield_curve_narrative | default("") }}</p>
 </div>
 {% endif %}
 {% endif %}
@@ -384,7 +384,7 @@
   <tbody>
   {% for row in ecb_rows %}
   <tr>
-    <td>{{ row.display_name }}</td>
+    <td>{{ row.label }}</td>
     <td>{{ row.value_fmt }}</td>
     <td class="{{ 'pos' if row.chg_1w > 0 else 'neg' if row.chg_1w < 0 else '' }}">{{ row.chg_1w_fmt }}</td>
   </tr>
@@ -459,9 +459,9 @@
     <td>{{ row.ticker }}</td>
     <td>{{ row.vol_21d | pct }}</td>
     <td>{{ row.vol_63d | pct }}</td>
-    <td>{{ "%.2f"|format(row.beta) if row.beta == row.beta else "N/A" }}</td>
-    <td class="{{ 'pos' if row.sharpe > 0 else 'neg' }}">{{ "%.2f"|format(row.sharpe) if row.sharpe == row.sharpe else "N/A" }}</td>
-    <td class="{{ 'pos' if row.sortino > 0 else 'neg' }}">{{ "%.2f"|format(row.sortino) if row.sortino == row.sortino else "N/A" }}</td>
+    <td>{{ "%.2f"|format(row.beta) if row.beta == row.beta else "n/a" }}</td>
+    <td class="{{ 'pos' if row.sharpe > 0 else 'neg' }}">{{ "%.2f"|format(row.sharpe) if row.sharpe == row.sharpe else "n/a" }}</td>
+    <td class="{{ 'pos' if row.sortino > 0 else 'neg' }}">{{ "%.2f"|format(row.sortino) if row.sortino == row.sortino else "n/a" }}</td>
     <td class="neg">{{ row.max_drawdown | pct }}</td>
     <td class="neg">{{ row.var_95_1d | pct }}</td>
     <td class="neg">{{ row.cvar_95_1d | pct }}</td>
@@ -489,15 +489,17 @@
 {% endif %}
 <table class="research-table">
   <thead><tr>
-    <th>Ticker</th><th>Sector</th><th>Mkt Cap</th><th>Val Score</th>
+    <th>Ticker</th><th>House</th><th>Street</th><th>Sector</th><th>Mkt Cap</th><th>Value</th>
     <th>Growth</th><th>Quality</th><th>Momentum</th><th>Forward</th>
-    <th>Research Score</th><th>Screen Rank</th>
+    <th>Score</th>
   </tr></thead>
   <tbody>
   {% for row in screen_rows %}
   <tr>
     <td>{{ row.ticker }}</td>
-    <td class="neutral-val">{{ row.sector | default("n/a") }}</td>
+    <td>{{ row.house }}</td>
+    <td>{{ row.street }}</td>
+    <td class="neutral-val">{{ row.sector or "n/a" }}</td>
     <td>{{ row.market_cap | number if row.market_cap else "n/a" }}</td>
     <td>{{ "%.2f"|format(row.valuation_score) if row.valuation_score == row.valuation_score else "n/a" }}</td>
     <td>{{ "%.2f"|format(row.growth_score) if row.growth_score == row.growth_score else "n/a" }}</td>
@@ -505,11 +507,11 @@
     <td>{{ "%.2f"|format(row.momentum_score) if row.momentum_score == row.momentum_score else "n/a" }}</td>
     <td>{{ "%.2f"|format(row.forward_score) if row.forward_score == row.forward_score else "n/a" }}</td>
     <td class="pos"><strong>{{ "%.3f"|format(row.research_score) if row.research_score == row.research_score else "n/a" }}</strong></td>
-    <td>{{ row.screen_rank | default("n/a") }}</td>
   </tr>
   {% endfor %}
   </tbody>
 </table>
+<div class="chart-caption">House rating: our own rank of these names against each other, not a forecast that a stock will rise. Street rating: a label for the mean analyst target, BUY above +10%, SELL below -10%. The screen score is a third, separate measure.</div>
 {% endif %}
 
 <!-- ═══════════════════════════════════════════════════════
@@ -522,17 +524,16 @@
 <div class="callout-card">
   <div class="cc-header">
     <span>{{ card.ticker }}</span>
-    {% if card.rating %}
-    <span class="cc-rating cc-{{ card.rating | lower }}">{{ card.rating }}</span>
-    {% endif %}
+    <span class="cc-rating cc-{{ {"Overweight": "buy", "Underweight": "sell"}.get(card.house, "neutral") }}">{{ card.house }}</span>
   </div>
   <div class="cc-body">
     <div class="cc-row"><span class="cc-key">Price</span><span>{{ "$%.2f"|format(card.price) if card.price else "n/a" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Target</span><span class="pos">{{ "$%.2f"|format(card.target) if card.target else "n/a" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Upside</span><span class="pos">{{ card.upside | pct if card.upside else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Street Rating</span><span>{{ card.street }}</span></div>
+    <div class="cc-row"><span class="cc-key">Street Target</span><span>{{ "$%.2f"|format(card.target) if card.target else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Upside</span><span class="{{ 'pos' if card.upside and card.upside > 0 else 'neg' if card.upside else '' }}">{{ card.upside | pct }}</span></div>
     <div class="cc-row"><span class="cc-key">Fwd P/E</span><span>{{ "%.1fx"|format(card.forward_pe) if card.forward_pe and card.forward_pe == card.forward_pe else "n/a" }}</span></div>
-    <div class="cc-row"><span class="cc-key">EPS Growth</span><span class="pos">{{ card.eps_growth | pct if card.eps_growth else "n/a" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Research Score</span><span><strong>{{ "%.3f"|format(card.research_score) if card.research_score else "n/a" }}</strong></span></div>
+    <div class="cc-row"><span class="cc-key">EPS Growth</span><span class="{{ 'pos' if card.eps_growth and card.eps_growth > 0 else 'neg' if card.eps_growth else '' }}">{{ card.eps_growth | pct }}</span></div>
+    <div class="cc-row"><span class="cc-key">Research Score</span><span><strong>{{ "%.3f"|format(card.research_score) if card.research_score and card.research_score == card.research_score else "n/a" }}</strong></span></div>
     {% if card.thesis %}
     <div class="cc-thesis">{{ card.thesis }}</div>
     {% endif %}

@@ -37,6 +37,7 @@
 | **Universe** | 21 US stocks in 8 sectors (`DEFAULT_US_TICKERS` in `trg_workbench/config.py`) |
 | **Dashboard** | All 21 names in house rank order; the 2 advisory firms (LAZ, PJT) are not rated |
 | **House rating** | Overweight, Equal weight or Underweight by rank of our expected 12 month return, next to the Street rating. Every daily call is kept in [`calls.csv`](calls.csv) |
+| **Scorecard** | What the logged calls earned since their first close, ours and the Street's, with a rule against judging early |
 | **Valuation** | Bear/base/bull DCF of 10 years of operating profit, reverse DCF (the profit growth the price needs) with a base rate check, residual income and justified P/B for banks and brokers, football field, peer multiples, and sliders that show what you must believe for the price to be right |
 | **Risk** | VaR and CVaR (95%, 1 day), volatility, beta vs the S&P 500, Sharpe, Sortino, max drawdown, correlation matrix |
 | **Sentiment** | EPS revisions, earnings surprises, recommendation trend, short interest, insider activity |
@@ -64,7 +65,8 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 - **What you must believe**: sliders for growth, WACC and fade (return on equity and cost of equity for banks) show the value they lead to and the growth today's price needs
 - A football field of real ranges on one axis: DCF bear to bull or residual income, analyst targets, 52 week range
 - Relative performance vs the sector ETF and the S&P 500, reported quarters, estimate revisions and surprises, risk with drawdown
-- Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning, commentary
+- Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning
+- **What changed** since our last call: rating, rank, value, price and inputs. A new data source or model version is named first. New ratings and value moves of 5% or more are marked on the price chart, at the close they count from
 
 ### Peers
 
@@ -80,6 +82,14 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 - Sector ETF returns from 1D to YTD next to the S&P 500, a rotation view and upcoming earnings dates
 - Folded: correlation matrix and a macro snapshot with live rates
+
+### Scorecard
+
+<img src="docs/img/scorecard.png" alt="Scorecard: our ratings with no counted return yet and too early to judge, the Street's BUY and HOLD baskets so far, today's ratings distribution, how the counting works and the disclosure"/>
+
+- What the logged calls earned: our Overweight, Equal weight and Underweight baskets against all rated names and the S&P 500, and the Street's BUY and HOLD beside them
+- "Too early to judge" until there are 12 windows of 21 sessions, about a year. No hit rate is computed or exported before that (rules under Methodology)
+- Ratings distribution, a plain disclosure, and links to the call log and its history
 
 ### On mobile
 
@@ -138,7 +148,7 @@ flowchart LR
   N --> E[export_dashboard_data.py]
   E --> J[dashboard_data.json]
   E --> C[(calls.csv)]
-  C -. last house rating .-> E
+  C -. last ratings, scorecard .-> E
   J --> V[Vercel] --> D[index.html dashboard]
   N --> R[main_v2.py build-report] --> O[HTML, PDF and Markdown note]
 ```
@@ -165,6 +175,7 @@ flowchart LR
 | `trg_workbench/llm/` | Transcript fetch and keyword heuristic commentary (no LLM calls) |
 | `trg_workbench/reporting/` | Charts, HTML/PDF/Markdown renderers, Jinja templates |
 | `trg_workbench/calls.py` | House rating rule and the append only call log |
+| `trg_workbench/scorecard.py` | What the logged calls earned, marks on the price chart, what changed since the last call |
 | `export_dashboard_data.py` | Builds `dashboard_data.json`; `--log-calls` (CI only) appends to `calls.csv` |
 | `calls.csv` | Call log: one house and one Street row per name and price date |
 | `index.html` | Dashboard (single file, JSON loaded at runtime) |
@@ -300,6 +311,28 @@ Street rows leave the model columns blank. Percentages are in percent: 12.5 mean
 </details>
 
 <details>
+<summary><b>Scorecard: how calls are counted</b></summary>
+
+<br/>
+
+Computed in `trg_workbench/scorecard.py` from `calls.csv` and one current price series. The page only prints it.
+
+- **No hindsight.** A call counts from the first New York close after `recorded_at` (16:00, or 13:00 on July 3, Christmas Eve and the day after Thanksgiving), never from its price date. It stands until the next call for that name reaches its own first later close
+- **Baskets.** Each rating is one basket, equal weighted and reset daily. A day's return belongs to the rating held at the close before it. No trading costs
+- **Benchmarks.** All rated names equal weighted, the fair test for a relative rating, and the S&P 500 total return index (`^SP500TR`), because the stock prices include dividends too. If Yahoo does not send it, the price index stands in and is labelled
+- **Headline.** Overweight less Underweight. For the Street BUY less HOLD, since it almost never says SELL
+- **Missing closes.** A name needs a close on both ends of a day, or it is left out for that day and counted as left out. A day that most names miss is not a session. A name that leaves the universe keeps its history and its last call
+- **Too early to judge.** Windows are 21 sessions back to back, and one counts only when both baskets have a return on every day of it. Under 12 of them the page shows raw figures "so far" and the export holds no hit rate. From 12 on it shows in how many windows Overweight beat Underweight, misses included. With about 20 names, telling skill from luck still takes years
+- **Two limits.** The Street's label is ours, from the mean target, and until 2026-12-28 only about 10 screened names a day were logged. The price fetch reaches back to the first logged call; if Yahoo sends less, the page says older calls were cut
+- **For scale**: 38% of analysts' 12 month price targets were met at the end of the year, 2000 to 2009 ([Bradshaw, Brown and Huang, 2013](https://ideas.repec.org/a/spr/reaccs/v18y2013i4d10.1007_s11142-012-9216-5.html))
+
+**What changed** compares today with our last call for another price date. When `ebit_basis` or `model_version` differs, the page says so first, because the change is then about data or method.
+
+**Disclosure.** The block on the page borrows its topics from [FINRA Rule 2241](https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241). It does not claim to meet that rule.
+
+</details>
+
+<details>
 <summary><b>Risk metrics</b></summary>
 
 <br/>
@@ -317,7 +350,7 @@ Street rows leave the model columns blank. Percentages are in percent: 12.5 mean
 
 <br/>
 
-Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TICKER_latest.txt`; set `TRG_FETCH_TRANSCRIPTS=1` to fetch from EDGAR when building the note). It outputs a keyword tone score, a Q&A tone label (constructive at 0.60 and up, cautious at 0.40 and below), one guidance sentence and up to 3 risk and 3 catalyst sentences. CI has no cached transcripts, so the live dashboard shows n/a for commentary.
+Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TICKER_latest.txt`; set `TRG_FETCH_TRANSCRIPTS=1` to fetch from EDGAR when building the note). It outputs a keyword tone score, a Q&A tone label (constructive at 0.60 and up, cautious at 0.40 and below), one guidance sentence and up to 3 risk and 3 catalyst sentences. CI has no cached transcripts, so the dashboard has no commentary card; the research note prints the section when transcripts are cached.
 
 </details>
 
@@ -327,9 +360,9 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 <br/>
 
 - **Dashboard JSON**: `dashboard_data.json`, read by the live dashboard
-- **HTML research note**: navy and gold template with 12 section slots; the v2 pipeline fills sector performance, risk (correlation heatmap), valuation (DCF scenarios and reverse DCF) and commentary when transcripts are cached
+- **HTML research note**: navy and gold template. The v2 pipeline fills the summary, macro, ECB, sectors, risk, the screen with house and Street ratings, stock highlights, valuation, earnings dates and takeaways, and commentary when transcripts are cached
 - **PDF**: WeasyPrint, with an HTML fallback
-- **Markdown note**: sector 1 week moves, reverse DCF results and commentary
+- **Markdown note**: macro, sectors, ECB, screen leaders with both ratings, earnings dates, reverse DCF, takeaways, and commentary when cached
 - **PNG charts** (150 DPI) in `outputs/charts/`
 
 </details>
@@ -366,7 +399,7 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 pytest -q
 ```
 
-Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the house rating rule, the call log, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
+Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the house rating rule, the call log, the scorecard and its no hindsight rule, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
 
 </details>
 
@@ -393,8 +426,11 @@ They are our own relative rating: the top, middle and bottom third of the rated 
 ### What do BUY, HOLD and SELL mean here?
 They are the Street's view, turned into a label mechanically: BUY when the consensus price target is more than 10% above the price, SELL when it is more than 10% below, HOLD otherwise. They are not recommendations.
 
+### How good are the calls?
+Too early to say. The [Scorecard](https://sellside-research-engine.vercel.app/#scorecard) shows what they earned so far, misses included, and judges nothing before 12 windows of 21 sessions. Our first calls were logged on 2026-12-28. Every call is in [`calls.csv`](calls.csv), and its [history](https://github.com/DogInfantry/sellside-research-engine/commits/main/calls.csv) shows that rows are only added.
+
 ### Does it use an LLM?
-No. Management commentary is a keyword heuristic over SEC 8-K earnings exhibits, and it shows n/a on the live site because CI has no cached transcripts.
+No. The only text analysis is a keyword heuristic over SEC 8-K earnings exhibits, used in the research note when transcripts are cached.
 
 ### Can I run or deploy my own copy?
 Yes. See [Quick start](#quick-start): four commands run it locally, and a fork plus a Vercel import deploys it. The license is Apache 2.0; keep the NOTICE file and credit the original repository.
@@ -408,7 +444,7 @@ See the [Issues tab](https://github.com/DogInfantry/sellside-research-engine/iss
 
 - **Filings and estimates**: 10-K/10-Q intelligence ([#19](https://github.com/DogInfantry/sellside-research-engine/issues/19)); revision tracking and target drift ([#20](https://github.com/DogInfantry/sellside-research-engine/issues/20), revisions and surprises shipped in #62); Form 4 parser ([#25](https://github.com/DogInfantry/sellside-research-engine/issues/25), Yahoo insider summary shipped); FRED CPI, PCE and spreads ([#8](https://github.com/DogInfantry/sellside-research-engine/issues/8), the 2Y shipped)
 - **Valuation**: P/E based value for the advisory firms (LAZ, PJT); EV bridge and Monte Carlo ranges on the operating profit DCF ([#23](https://github.com/DogInfantry/sellside-research-engine/issues/23)); historical multiple bands for the comps ([#24](https://github.com/DogInfantry/sellside-research-engine/issues/24)); Piotroski and Altman scores ([#7](https://github.com/DogInfantry/sellside-research-engine/issues/7))
-- **Note quality**: executive summary ([#21](https://github.com/DogInfantry/sellside-research-engine/issues/21)); audit trail ([#22](https://github.com/DogInfantry/sellside-research-engine/issues/22)); what changed since the last note ([#26](https://github.com/DogInfantry/sellside-research-engine/issues/26))
+- **Note quality**: executive summary ([#21](https://github.com/DogInfantry/sellside-research-engine/issues/21)); audit trail ([#22](https://github.com/DogInfantry/sellside-research-engine/issues/22)); what changed since the last note, the dashboard has it since the last call ([#26](https://github.com/DogInfantry/sellside-research-engine/issues/26))
 - **New outputs**: tearsheet ([#30](https://github.com/DogInfantry/sellside-research-engine/issues/30), #33 to #36); sector watchlists ([#31](https://github.com/DogInfantry/sellside-research-engine/issues/31), #37 to #40); PowerPoint export ([#32](https://github.com/DogInfantry/sellside-research-engine/issues/32), #41 to #46)
 - **Engineering**: Docker ([#11](https://github.com/DogInfantry/sellside-research-engine/issues/11)); `config.yaml` ([#27](https://github.com/DogInfantry/sellside-research-engine/issues/27)); mocked API tests ([#28](https://github.com/DogInfantry/sellside-research-engine/issues/28)); notebooks and demo artifacts ([#29](https://github.com/DogInfantry/sellside-research-engine/issues/29)); catalyst calendar tests ([#2](https://github.com/DogInfantry/sellside-research-engine/issues/2))
 
@@ -439,6 +475,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: Scorecard: what our logged calls and the Street's earned, with no hindsight and no judgement before 12 windows; what changed since the last call; ratings distribution and a plain disclosure. The commentary card is gone. The research note's blank sections are filled and show the house rating next to the Street's ([#72](https://github.com/DogInfantry/sellside-research-engine/pull/72))
 - **feat**: New first screen: one verdict per company, reasons for and against from fixed rules, a bear, base and bull chart next to the Street range, and sliders for what you must believe. The KPI tiles and the radar are gone, secondary tables fold away ([#71](https://github.com/DogInfantry/sellside-research-engine/pull/71))
 - **feat**: our own relative house rating for all 21 names, and `calls.csv`, an append only log of daily house and Street calls ([#70](https://github.com/DogInfantry/sellside-research-engine/pull/70))
 - **feat**: DCF of 10 years of operating profit instead of 5 years of free cash flow, so a capex boom no longer sets the terminal value; reverse DCF on the same model with a base rate check; LAZ and PJT not rated ([#68](https://github.com/DogInfantry/sellside-research-engine/pull/68))

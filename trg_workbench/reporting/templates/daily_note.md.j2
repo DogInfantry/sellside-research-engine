@@ -1,5 +1,5 @@
-{% macro pct2(x) %}{{ "%.2f%%"|format(x * 100) if x is number else "n/a" }}{% endmacro %}
-{% macro num2(x) %}{{ "%.2f"|format(x) if x is number else "n/a" }}{% endmacro %}
+{% macro pct2(x) %}{{ "%.2f%%"|format(x * 100) if x is number and x == x else "n/a" }}{% endmacro %}
+{% macro num2(x) %}{{ "%.2f"|format(x) if x is number and x == x else "n/a" }}{% endmacro %}
 # Daily Tactical Note
 
 Report date: {{ as_of_date }}
@@ -9,7 +9,7 @@ Data as of: {{ as_of_date }}
 | Metric | Value | 1D | 1W |
 | --- | ---: | ---: | ---: |
 {% for row in us_macro_rows %}
-| {{ row.get("label", row.get("ticker", "")) }} | {{ row.get("value_fmt", row.get("value", "")) }} | {{ num2(row.get("chg_1d")) }} | {{ num2(row.get("chg_1w")) }} |
+| {{ row.get("label", row.get("ticker", "")) }} | {{ row.get("value_fmt", row.get("value", "")) }} | {{ row.get("chg_1d_fmt", "n/a") }} | {{ row.get("chg_1w_fmt", "n/a") }} |
 {% endfor %}
 
 ## US Sector Tape
@@ -20,24 +20,24 @@ Data as of: {{ as_of_date }}
 {% endfor %}
 
 ## Europe Overlay
-| Index | Value | 1W Change |
+| Series | Value | 1W Change |
 | --- | ---: | ---: |
 {% for row in ecb_rows %}
 | {{ row.get("label", "") }} | {{ row.get("value_fmt", "") }} | {{ row.get("chg_1w_fmt", "") }} |
 {% endfor %}
 
 ## Screen Leaders
-| Rank | Ticker | Company | Sector | Score |
-| ---: | --- | --- | --- | ---: |
+| Rank | Ticker | Company | Sector | House rating | Street rating | Score |
+| ---: | --- | --- | --- | --- | --- | ---: |
 {% for row in screen_rows %}
-| {{ row.get("screen_rank", loop.index) }} | {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("sector", "n/a") or "n/a" }} | {{ num2(row.get("research_score")) }} |
+| {{ loop.index }} | {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("sector", "n/a") or "n/a" }} | {{ row.get("house", "n/a") }} | {{ row.get("street", "n/a") }} | {{ num2(row.get("research_score")) }} |
 {% endfor %}
 
 ## Catalyst Calendar
 | Ticker | Company | Next Earnings |
 | --- | --- | --- |
 {% for row in catalyst_rows %}
-| {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("next_earnings_date", "") }} |
+| {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("date", "") }} |
 {% endfor %}
 
 {% if dcf_results %}

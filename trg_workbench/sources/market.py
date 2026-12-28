@@ -11,7 +11,9 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-from trg_workbench.config import CACHE_DIR, DEFAULT_US_TICKERS, EUROPE_INDICES, US_SECTOR_PROXIES
+from trg_workbench.calls import logged_names
+from trg_workbench.config import (CACHE_DIR, CALLS_PATH, DEFAULT_US_TICKERS, EUROPE_INDICES, PRICE_DAYS, SP500_TOTAL_RETURN,
+                                  US_SECTOR_PROXIES)
 from trg_workbench.io_utils import read_json, utc_now_iso, write_json
 from trg_workbench.sources.sec import STALE_DAYS
 
@@ -43,9 +45,11 @@ class MarketDataClient:
             frame = pd.read_csv(cache_path, parse_dates=["date"])
             return frame
 
-        start_date = as_of_date - timedelta(days=400)
+        # the scorecard measures logged calls from their first close, however old: never start after the first one
+        first, logged = logged_names(CALLS_PATH)
+        start_date = min(as_of_date - timedelta(days=PRICE_DAYS), date.fromisoformat(first or "9999-12-31"))
         end_date = as_of_date + timedelta(days=1)
-        tickers = self._all_tickers()
+        tickers = sorted({*self._all_tickers(), *logged, SP500_TOTAL_RETURN})
         raw = yf.download(
             tickers=tickers,
             start=start_date.isoformat(),

@@ -67,26 +67,26 @@ def build_tactical_takeaways(
     if not sector_summary.empty:
         leader = sector_summary.iloc[0]
         takeaways.append(
-            f"US sector leadership sits with {leader['display_name']}, up {pct(leader['ret_1w'])} over the last week."
+            f"{leader['display_name']} had the best US sector return over the last week: {pct(leader['ret_1w'])}."
         )
 
     if not research_dataset.empty:
         top_name = research_dataset.iloc[0]
         takeaways.append(
-            f"The highest-ranked screen name is {top_name['ticker']}, pairing {pct(top_name.get('forward_eps_growth'))} forward EPS growth with {pct(top_name.get('target_upside'))} implied upside."
+            f"The highest ranked screen name is {top_name['ticker']}: {pct(top_name.get('forward_eps_growth'))} forward EPS growth and {pct(top_name.get('target_upside'))} from its price to the mean analyst target."
         )
 
     if not europe_summary.empty:
         leader = europe_summary.iloc[0]
         takeaways.append(
-            f"Europe remains constructive on the tape, led by {leader['display_name']} at {pct(leader['ret_1w'])} week-over-week."
+            f"{leader['display_name']} had the best return of the European indices over the last week: {pct(leader['ret_1w'])}."
         )
 
     rate_frame = macro_summary.loc[macro_summary["category"] == "rates"] if not macro_summary.empty else pd.DataFrame()
     if not rate_frame.empty and len(takeaways) < 3:
         rate_row = rate_frame.iloc[0]
         takeaways.append(
-            f"ECB policy tone is stable: {rate_row['display_name']} moved {rate_row['one_week_change']:.2f} percentage points over the last week."
+            f"{rate_row['display_name']} moved {rate_row['one_week_change']:+.2f} percentage points over the last week."
         )
 
     return takeaways[:3]
