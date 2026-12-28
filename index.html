@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://sellside-research-engine.vercel.app/docs/img/og.png"/>
 <meta property="og:image:width" content="1280"/>
 <meta property="og:image:height" content="640"/>
-<meta property="og:image:alt" content="Sellside Research Engine dashboard: KPI tiles, price chart, valuation football field and reverse DCF grid"/>
+<meta property="og:image:alt" content="Sellside Research Engine dashboard: house rating and value for one stock, a price chart that fans out to bear, base and bull cases, and sliders for growth, WACC and fade"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -27,7 +27,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly-basic.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -42,7 +41,7 @@
 }
 body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
 /* numbers and tickers read in mono, labels and prose in sans */
-td,.kpi-val,.tick-price,.tick-chg,.risk-val,.corr-cell,.num{font-family:var(--mono)}
+td,.tick-price,.tick-chg,.risk-val,.corr-cell,.num{font-family:var(--mono)}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
@@ -63,17 +62,12 @@ td,.kpi-val,.tick-price,.tick-chg,.risk-val,.corr-cell,.num{font-family:var(--mo
 .tick-sym{font-size:12px;letter-spacing:.06em;color:var(--t2);font-weight:600}
 .tick-btn.active .tick-sym{color:var(--gold)}
 .tick-price{font-size:15px;font-weight:500;color:var(--t1)}
-.tick-chg{font-size:12px}
+.tick-chg{font-size:12px;white-space:nowrap}
 
 /* LAYOUT */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 24px}
-.row2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:0 24px;margin-bottom:10px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;padding:0 24px;margin-bottom:10px}
-.row5{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:10px;padding:0 24px;margin-bottom:32px}
 .rowrel{display:grid;grid-template-columns:1.8fr 1fr;gap:10px;padding:0 24px;margin-bottom:10px}
 .rowpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 24px;margin-bottom:10px}
-.rowtri{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:0 24px;margin-bottom:10px}
-.row2>*,.row3>*,.row5>*,.rowrel>*,.rowpair>*,.rowtri>*,.kpi-grid>*{min-width:0}
+.rowrel>*,.rowpair>*{min-width:0}
 .vs-table td,.vs-table th{padding:6px 8px;border-bottom:1px solid var(--border2)}
 .vs-table th{text-align:right}.vs-table th:first-child{text-align:left}
 .vs-table td{text-align:right}.vs-table td:first-child{text-align:left;font-family:var(--sans);color:var(--t2);white-space:normal}  /* labels wrap, numbers never do */
@@ -82,15 +76,66 @@ td,.kpi-val,.tick-price,.tick-chg,.risk-val,.corr-cell,.num{font-family:var(--mo
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
 .card-title{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--t2);text-transform:uppercase;margin-bottom:12px}
 
-/* KPI */
-.kpi-val{font-size:24px;font-weight:500;line-height:1.2;margin-bottom:6px}
-.kpi-sub{font-size:12px;color:var(--t2);line-height:1.45}
+/* VERDICT: one answer, what speaks for and against it, the facts */
+.verdict{display:grid;grid-template-columns:1.05fr 1fr;gap:14px 40px;padding:18px 24px 16px}
+.verdict>*,.hero>*{min-width:0}
+.v-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--t2)}
+.v-name h2{font-size:18px;font-weight:600;color:var(--t1)}
+.v-name .num{font-size:18px;font-weight:500;color:var(--t1)}
+.v-call{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:10px 0 12px;font-size:26px;font-weight:500;line-height:1.25;text-wrap:balance}
+.v-call .pill{font-size:16px;padding:5px 14px;letter-spacing:.02em}
+.v-keys{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 36px;margin-bottom:12px}
+.v-keys dt,.facts dt{font-size:12px;color:var(--t2)}
+.v-keys dd{font-family:var(--mono);font-size:17px;font-weight:500}
+.v-keys small{display:block;font:400 13px/1.4 var(--sans);color:var(--t2)}
+.v-note{font-size:13px;color:var(--t2);margin-top:4px}
+.warn{color:var(--amber)}
+.case{display:grid;grid-template-columns:52px 1fr;gap:10px 12px;align-content:start;font-size:14px;line-height:1.45}
+.case h3{font-size:14px;font-weight:600}
+.case ul{list-style:none}
+.case li{padding-bottom:5px;text-wrap:pretty}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:12px;border-top:1px solid var(--border)}
+.facts dd{font-family:var(--mono);font-size:14px}
+.hero{display:grid;grid-template-columns:1.9fr 1fr;gap:10px;padding:0 24px;margin-bottom:10px}
+
+/* SLIDERS: native range inputs over a grid of values from the export */
+.b-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:14px}
+.b-value .num{font-size:30px;font-weight:500;line-height:1.2}
+.slide{margin-top:12px}
+.slide label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--t2)}
+.slide output{color:var(--t1);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:24px;margin:0;accent-color:#e8e6e0;cursor:pointer}
+button.plain{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:4px;color:var(--t1);font:inherit;padding:4px 12px;cursor:pointer}
+button.plain:hover:not(:disabled){background:var(--hover)}
+button.plain:disabled{color:var(--t3);border-color:var(--border);cursor:default}
+:is(input[type=range],button.plain,summary,[tabindex="0"]):focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+
+/* FOLDS: secondary tables, native details */
+summary{cursor:pointer}
+.fold{padding:0;margin-bottom:10px}
+.fold>summary{padding:12px 16px}
+.fold>summary:hover{background:var(--hover)}
+.fold>summary .card-title{margin:0 14px 0 4px}
+.fold>:not(summary){margin:4px 16px 16px}
+.teaser{font-size:13px;color:var(--t3)}
+.sub{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.sub>summary{font-size:13px;color:var(--t2)}
+.sub>summary:hover{color:var(--t1)}
+.sub>:not(summary){margin-top:12px}
+.fold-pair,.risk-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.risk-row{grid-template-columns:1fr 1.6fr}
+.fold-pair>*,.risk-row>*{min-width:0}
+#dupontContent,#macroContent,#commentaryContent{max-width:640px}
+#catalystContent{columns:360px;column-gap:32px}
+.cat-row{break-inside:avoid}
+
 .pos{color:var(--green)}.neg{color:var(--red)}.gold{color:var(--gold)}
 
 /* PILLS */
 .pill{padding:2px 10px;border-radius:3px;font-size:12px;letter-spacing:.06em;font-weight:600;display:inline-block}
 .pill-buy{background:rgba(76,175,80,.12);color:var(--green);border:1px solid rgba(76,175,80,.3)}
 .pill-hold{background:rgba(255,179,0,.12);color:var(--amber);border:1px solid rgba(255,179,0,.3)}
+.pill-none{background:rgba(255,255,255,.06);color:var(--t1);border:1px solid rgba(255,255,255,.2)}
 .pill-sell{background:rgba(229,115,115,.12);color:var(--red);border:1px solid rgba(229,115,115,.3)}
 
 /* SCREENER TABLE */
@@ -121,6 +166,8 @@ tr.agg td:first-child{font-family:var(--sans)}
 .sec-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--t2);text-transform:uppercase;margin-bottom:8px}
 .table-scroll{overflow-x:auto}
 #screenerTable{min-width:1400px}
+#screenerTable td.heat{text-align:center}
+#screenerTable tr:hover td.heat{filter:brightness(1.15)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{padding:9px 12px;color:var(--t2);text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:9px 12px;border-bottom:1px solid var(--border2);white-space:nowrap}
@@ -129,7 +176,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 /* SIGNAL BOX */
 .signal-box{border:1px solid var(--border);padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:4px;margin-bottom:8px;font-size:13px;color:var(--t2);line-height:1.55}
-.signal-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--gold);margin-bottom:3px;text-transform:uppercase}
+.signal-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--t1);margin-bottom:3px;text-transform:uppercase}
 .signal-box.risk .signal-label{color:var(--red)}
 .tag{font-size:12px;padding:2px 8px;border-radius:3px;display:inline-block;margin:2px}
 
@@ -163,7 +210,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 /* CATALYST */
 .cat-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border2)}
-.cat-date{font-size:12px;color:var(--gold);min-width:52px;font-family:var(--mono)}
+.cat-date{font-size:12px;color:var(--t2);min-width:52px;font-family:var(--mono)}
 .cat-ticker{font-size:12px;color:var(--t1);font-weight:600;min-width:44px;font-family:var(--mono)}
 .cat-event{font-size:13px;color:var(--t2);flex:1;line-height:1.4}
 
@@ -177,16 +224,17 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 .bar-bg{width:48px;height:4px;background:rgba(255,255,255,0.06);border-radius:2px;flex-shrink:0}
 .bar-fill{height:100%;border-radius:2px}
 
-/* NARROW SCREENS: one column, KPIs in pairs, tables scroll inside their card */
+/* NARROW SCREENS: one column, tables scroll inside their card */
 @media (max-width:900px){
-  .kpi-grid{grid-template-columns:repeat(2,1fr);padding:12px 16px}
-  .row2,.row3,.row5,.rowrel,.rowpair,.rowtri{grid-template-columns:1fr;padding:0 16px}
+  .verdict,.hero,.rowrel,.rowpair{grid-template-columns:1fr;padding-left:16px;padding-right:16px}
+  .fold-pair,.risk-row{grid-template-columns:1fr}
+  .v-call{font-size:22px}
+  .v-keys,.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
   .brand-row,.ticker-strip,.fullrow,.footer,.secnav,.sec-head{padding-left:16px;padding-right:16px}
-  .kpi-val{font-size:20px}
   .sep{display:none}
 }
 /* wide grids scroll inside their card at any width instead of spilling into the next card */
-#corrContent,#rdcfContent,#factorContent,#sectorHeat,#valueGrid{overflow-x:auto}
+#corrContent,#rdcfContent,#sectorHeat,#valueGrid{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -219,28 +267,36 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
   <span id="navSym"></span><a href="#company">Company</a><a href="#peers">Peers</a><a href="#sector">Sector</a>
 </nav>
 
-<section id="company">
-<div class="sec-head"><h2>Company</h2><span id="companyHead"></span></div>
+<section id="company" aria-label="Company">
+<!-- FIRST SCREEN: the verdict, the risk reward chart, what you must believe, every method on one axis -->
+<div class="verdict" id="verdict"></div>
 
-<!-- KPI ROW -->
-<div class="kpi-grid" id="kpiGrid"></div>
-<div class="fullrow"><div class="card kpi-sub" id="houseNote"></div></div>
-
-<!-- ROW 2: Price + Football + Reverse DCF -->
-<div class="row2">
+<div class="hero">
   <div class="card">
-    <div class="card-title">PRICE, 6 MONTHS</div>
-    <div style="position:relative;height:200px" id="priceChartWrap"></div>
+    <div class="card-title" id="outlookTitle"></div>
+    <div style="position:relative;height:340px" id="outlookWrap"></div>
+    <div class="caption" id="outlookNote"></div>
   </div>
   <div class="card">
-    <div class="card-title">VALUATION RANGES: FOOTBALL FIELD</div>
-    <div style="position:relative;height:200px" id="footballWrap"></div>
-    <div class="caption">Bars run low to high. Tick: DCF base, residual income base or analyst mean. Dashed: price.</div>
+    <div class="card-title">WHAT YOU MUST BELIEVE</div>
+    <div id="beliefContent"></div>
   </div>
-  <div class="card" id="rdcfCard">
-    <div class="card-title">REVERSE DCF: GROWTH THE PRICE NEEDS</div>
-    <div id="rdcfContent"></div>
+</div>
+
+<div class="fullrow">
+  <div class="card">
+    <div class="card-title">EVERY VALUATION METHOD ON ONE AXIS</div>
+    <div style="position:relative;height:170px" id="footballWrap"></div>
+    <div class="caption">Bars run low to high. Tick: DCF base, residual income base or analyst mean. Dashed: today's price.</div>
   </div>
+</div>
+
+<div class="fullrow">
+  <details class="card fold" id="foldTables" style="margin-bottom:0"><summary><span class="card-title">THE TABLES AND INPUTS BEHIND OUR VALUE</span><span class="teaser" id="tablesTeaser"></span></summary>
+    <div class="fold-pair">
+      <div><div class="sec-label" id="valueGridTitle"></div><div id="valueGrid"></div></div>
+      <div id="rdcfBlock"><div class="sec-label">REVERSE DCF: GROWTH THE PRICE NEEDS</div><div id="rdcfContent"></div></div>
+    </div></details>
 </div>
 
 <!-- RELATIVE: stock vs its sector ETF vs the S&P 500 -->
@@ -252,64 +308,48 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
   <div class="card">
     <div class="card-title">VS SECTOR AND MARKET</div>
     <div id="vsSector"></div>
+    <details class="sub" id="foldExcess"><summary>3M return vs own sector ETF, every name</summary>
+      <div style="position:relative;height:460px" id="excessWrap"></div>
+      <div class="caption" id="excessNote"></div>
+    </details>
   </div>
 </div>
 
-<!-- ROW 3: Radar + Risk + Commentary -->
-<div class="row3">
-  <div class="card">
-    <div class="card-title">MULTIFACTOR COMPOSITE</div>
-    <div style="position:relative;height:220px" id="radarWrap"></div>
-    <div id="factorList" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:8px"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">RISK METRICS</div>
-    <div class="risk-grid" id="riskGrid"></div>
-    <div id="volRegime" style="margin-top:10px;padding:8px 10px;background:var(--bg);border-radius:4px;border:1px solid var(--border2)"></div>
-  </div>
-  <div class="card" id="commentaryCard">
-    <div class="card-title">MGMT COMMENTARY: KEYWORD SIGNALS</div>
-    <div id="commentaryContent"></div>
-  </div>
-</div>
-
-<!-- COMPANY DEPTH: reported quarters, DuPont and earnings quality, value grid, drawdown -->
+<!-- REPORTED QUARTERS, ESTIMATES -->
 <div class="rowpair">
   <div class="card">
     <div class="card-title">QUARTERLY REVENUE AND OPERATING MARGIN</div>
-    <div style="position:relative;height:240px" id="quarterWrap"></div>
+    <div style="position:relative;height:300px" id="quarterWrap"></div>
     <div class="caption" id="quarterNote"></div>
   </div>
-  <div class="card">
-    <div class="card-title">DUPONT ROE AND EARNINGS QUALITY, TTM</div>
-    <div id="dupontContent"></div>
-  </div>
-</div>
-<div class="rowpair">
-  <div class="card">
-    <div class="card-title" id="valueGridTitle">DCF VALUE PER SHARE</div>
-    <div id="valueGrid"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">DRAWDOWN AND 21D VOLATILITY, 6 MONTHS</div>
-    <div style="position:relative;height:260px" id="drawdownWrap"></div>
-    <div class="caption">Top: % below the running 6 month high. Bottom: 21 session realized volatility, annualized.</div>
-  </div>
-</div>
-
-<!-- SENTIMENT AND POSITIONING: estimate revisions, surprises, ratings, short interest, insiders -->
-<div class="rowpair">
   <div class="card">
     <div class="card-title">ESTIMATE REVISIONS AND EARNINGS SURPRISES</div>
     <div id="revisionContent"></div>
     <div style="position:relative;height:170px;margin-top:10px" id="surpriseWrap"></div>
     <div class="caption" id="surpriseNote"></div>
   </div>
+</div>
+
+<div class="fullrow">
   <div class="card">
-    <div class="card-title">ANALYST RATINGS AND POSITIONING</div>
-    <div style="position:relative;height:190px" id="ratingWrap"></div>
-    <div id="positionContent" style="margin-top:10px"></div>
+    <div class="card-title">RISK</div>
+    <div class="risk-row">
+      <div class="risk-grid" id="riskGrid"></div>
+      <div>
+        <div style="position:relative;height:260px" id="drawdownWrap"></div>
+        <div class="caption">6 months. Top: % below the running high. Bottom: 21 session realized volatility, annualized.</div>
+      </div>
+    </div>
   </div>
+</div>
+
+<div class="fullrow">
+  <details class="card fold" id="foldDupont"><summary><span class="card-title">DUPONT ROE AND EARNINGS QUALITY, TTM</span><span class="teaser" id="dupontTeaser"></span></summary>
+    <div id="dupontContent"></div></details>
+  <details class="card fold" id="foldPositioning"><summary><span class="card-title">ANALYST RATINGS AND POSITIONING</span><span class="teaser" id="positionTeaser"></span></summary>
+    <div class="fold-pair"><div style="position:relative;height:220px" id="ratingWrap"></div><div id="positionContent"></div></div></details>
+  <details class="card fold" id="foldCommentary"><summary><span class="card-title">MGMT COMMENTARY: KEYWORD SIGNALS</span><span class="teaser" id="commentaryTeaser"></span></summary>
+    <div id="commentaryContent"></div></details>
 </div>
 
 </section>
@@ -320,7 +360,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 <!-- COMPS: the stock, its sector peers in the universe, peer median and the gap -->
 <div class="fullrow">
   <div class="sec-label" id="compsLabel">COMPS</div>
-  <div class="card table-scroll" style="padding:0" id="compsContent"></div>
+  <div class="card table-scroll" style="padding:0" id="compsContent" tabindex="0" role="region" aria-label="Comps table"></div>
 </div>
 
 <div class="rowpair">
@@ -336,15 +376,10 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
   </div>
 </div>
 
-<div class="fullrow">
-  <div class="sec-label" id="factorLabel">FACTOR SCORES</div>
-  <div class="card"><div id="factorContent"></div></div>
-</div>
-
 <!-- SCREENER TABLE -->
 <div class="fullrow">
   <div class="sec-label">SCREENER, BY HOUSE RANK</div>
-  <div class="card table-scroll" style="padding:0">
+  <div class="card table-scroll" style="padding:0" tabindex="0" role="region" aria-label="Screener table">
     <table id="screenerTable">
       <thead><tr>
         <th>TICKER</th><th>HOUSE RATING</th><th>RANK</th><th>OUR VALUE</th><th>VS PRICE</th><th>COMPOSITE</th><th>VAL</th><th>GROWTH</th><th>QUALITY</th>
@@ -354,6 +389,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
       <tbody id="screenerBody"></tbody>
     </table>
   </div>
+  <div class="caption">Composite and the five factors: 0 to 100 from percentile ranks within the universe, averaged where a factor has several inputs. Green 60 and up, red below 40.</div>
 </div>
 
 </section>
@@ -361,37 +397,30 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 <section id="sector">
 <div class="sec-head"><h2>Sector</h2><span id="sectorHead"></span></div>
 
-<div class="rowtri">
+<div class="rowpair">
   <div class="card">
     <div class="card-title">SECTOR ETF RETURNS</div>
     <div id="sectorHeat"></div>
   </div>
   <div class="card">
     <div class="card-title">SECTOR ROTATION VS THE S&amp;P 500</div>
-    <div style="position:relative;height:280px" id="rotationWrap"></div>
+    <div style="position:relative;height:360px" id="rotationWrap"></div>
     <div class="caption">Right of zero: the ETF beat the S&amp;P from 3 months to 1 month ago. Above zero: it beat the S&amp;P over the last month. ETFs include dividends, the S&amp;P 500 is the price index.</div>
-  </div>
-  <div class="card">
-    <div class="card-title">3M RETURN VS OWN SECTOR ETF</div>
-    <div style="position:relative;height:460px" id="excessWrap"></div>
-    <div class="caption" id="excessNote"></div>
   </div>
 </div>
 
-<!-- ROW 5: Correlation + Macro + Catalysts -->
-<div class="row5">
-  <div class="card">
-    <div class="card-title">CORRELATION MATRIX</div>
-    <div id="corrContent"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">MACRO SNAPSHOT</div>
-    <div id="macroContent"></div>
-  </div>
+<div class="fullrow">
   <div class="card">
     <div class="card-title">CATALYST CALENDAR</div>
     <div id="catalystContent"></div>
   </div>
+</div>
+
+<div class="fullrow" style="margin-bottom:32px">
+  <details class="card fold" id="foldCorr"><summary><span class="card-title">CORRELATION MATRIX</span><span class="teaser">63 day daily returns</span></summary>
+    <div id="corrContent" tabindex="0" role="region" aria-label="Correlation matrix"></div></details>
+  <details class="card fold" id="foldMacro"><summary><span class="card-title">MACRO SNAPSHOT</span><span class="teaser" id="macroTeaser"></span></summary>
+    <div id="macroContent"></div></details>
 </div>
 </section>
 
@@ -409,7 +438,6 @@ let DATA = null;
 
 // ─── STATE ───────────────────────────────────────────────────────────────────
 let active = null;  // first ticker in the data
-let priceChart = null, footballChart = null, radarChart = null;
 
 // ─── UTILS ───────────────────────────────────────────────────────────────────
 const ok = n => n!=null && isFinite(n);
@@ -417,7 +445,6 @@ const f = (n,d=2) => ok(n) ? Number(n).toFixed(d) : 'n/a';
 const pc = (n,d=2) => ok(n) ? f(n,d)+'%' : 'n/a';
 const pct = n => ok(n) ? (n>=0?'+':'')+f(n,1)+'%' : 'n/a';
 const dollar = n => ok(n) ? '$'+Number(n).toFixed(2) : 'n/a';
-const scoreColor = v => v>=80?'#4CAF50':v>=65?'#C9A84C':'#E57373';
 const toneColor = t => t==='POSITIVE'?'#4CAF50':t==='CAUTIOUS'?'#E57373':'#FFB300';
 const sign = n => ok(n) ? (n>=0?'pos':'neg') : '';
 const times = n => ok(n) ? f(n,1)+'×' : 'n/a';
@@ -432,147 +459,190 @@ const COMPS = [['Fwd P/E','fwd_pe',times,vsRatio],['EV/EBITDA','ev_ebitda',times
   ['PEG','peg',n=>f(n,2),vsRatio],['FCF yield','fcf_yield',n=>pc(n,1),vsGap],['Rev growth +1y','growth',n=>pc(n,1),vsGap],
   ['Net margin','margin',n=>pc(n,1),vsGap],['ROE','roe',n=>pc(n,1),vsGap],['Net debt/EBITDA','net_debt_ebitda',times,vsTurns]];
 
-// one font setup for every chart, so canvases match the page
+// one font setup for every chart
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
-Chart.defaults.font.family = MONO; Chart.defaults.font.size = 12; Chart.defaults.color = '#a3a3a3';
-Chart.defaults.animation = false;  // data terminal: charts draw final state at once, also on ticker switch
 const PLOT_FONT = {family:MONO, size:12, color:'#a3a3a3'};
 const PLOT_BASE = {paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:PLOT_FONT,showlegend:false,
   hoverlabel:{bgcolor:'#1a1d24',bordercolor:'rgba(255,255,255,0.1)',font:{...PLOT_FONT,color:'#e8e6e0',size:13}}};
 const AXIS = t => ({title:{text:t,font:PLOT_FONT},tickfont:PLOT_FONT,gridcolor:'rgba(255,255,255,0.05)',zerolinecolor:'rgba(255,255,255,0.2)',automargin:true});
-const clearPlots = el => el.querySelectorAll('.js-plotly-plot').forEach(g=>Plotly.purge(g));  // also drops its resize listener
-const naBox = (id,msg) => { const el=document.getElementById(id); clearPlots(el); el.innerHTML = `<div class="signal-box">n/a: ${msg}</div>`; };
+const naBox = (id,msg) => { const el = document.getElementById(id), g = el.querySelector('.js-plotly-plot');
+  el.innerHTML = `<div class="signal-box">n/a: ${msg}</div>`;
+  if(g) el.drawn.then(()=>Plotly.purge(g)); };  // Plotly may still be fitting the margins: purging under it throws
+// one graph per box for the life of the page: replacing it on every ticker switch threw the same error
 function plot(id, traces, layout) {
-  const el = document.getElementById(id); clearPlots(el);
-  el.innerHTML = '<div style="width:100%;height:100%"></div>';
-  Plotly.newPlot(el.firstChild, traces, layout, {displayModeBar:false,responsive:true});
+  const el = document.getElementById(id);
+  if(!el.querySelector('.js-plotly-plot')) el.innerHTML = '<div style="width:100%;height:100%"></div>';
+  el.drawn = Plotly.react(el.firstChild, traces, layout, {displayModeBar:false,responsive:true});
 }
 
 // ─── TICKER STRIP ────────────────────────────────────────────────────────────
 function buildStrip() {
   document.getElementById('tickerStrip').innerHTML =
     Object.entries(DATA.tickers).map(([t,d]) => `
-      <button class="tick-btn${t===active?' active':''}" onclick="setActive('${t}')">
+      <button class="tick-btn" data-t="${t}" onclick="setActive('${t}')">
         <span class="tick-sym">${t}</span>
         <span class="tick-price">${dollar(d.price)}</span>
         <span class="tick-chg ${d.price_change>=0?'pos':'neg'}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)})</span>
       </button>`).join('');
-  // keep the active name in view in the strip only: scrollIntoView would also move the page
-  const strip = document.getElementById('tickerStrip'), btn = strip.querySelector('.active');
-  const left = btn.offsetLeft - strip.offsetLeft;
-  if(left<strip.scrollLeft || left+btn.offsetWidth>strip.scrollLeft+strip.clientWidth) strip.scrollLeft = left-(strip.clientWidth-btn.offsetWidth)/2;
   document.getElementById('asof').textContent = 'AS OF '+new Date(DATA.as_of+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
   // the fallback is Yahoo for everything: never credit SEC when it refused the request
   document.getElementById('fundSrc').textContent = DATA.fundamentals_source==null || DATA.fundamentals_source==='SEC' ? 'SEC EDGAR' : 'SEC UNAVAILABLE TODAY';
   document.getElementById('genAt').textContent = 'GENERATED: '+new Date(DATA.generated_at).toUTCString();
 }
-
-// ─── HOUSE RATING: our own view, relative to the other names ─────────────────
-const housePill = h => h ? `<span class="pill pill-${{'Overweight':'buy','Equal weight':'hold','Underweight':'sell'}[h.rating]??''}">${h.rating}</span>` : 'n/a';
-function buildHouseNote() {
-  const d = DATA.tickers[active], h = d.house, box = document.getElementById('houseNote'), n = v => `<span class="num">${v}</span>`;
-  if(!h) { box.textContent = 'n/a: house rating, not in this data export.'; return; }
-  if(!ok(h.rank)) { box.textContent = `${active} is not rated: ${d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit or book value to value it on'}.`; return; }
-  const odd = h.rating==='Overweight'&&h.gap<0 ? `Overweight, but still below its price: our value is ${n(f(-h.gap,1)+'%')} under it. The others rank lower, that does not make ${active} cheap.`
-    : h.rating==='Underweight'&&h.gap>0 ? `Underweight, although our value is ${n(f(h.gap,1)+'%')} above the price: the others rank higher.` : '';
-  box.innerHTML = `${odd ? `<div style="color:var(--amber);margin-bottom:4px">${odd}</div>` : ''}
-    <div>The rating is relative. ${active} ranks ${n(h.rank)} of ${n(h.of)} by expected 12 month return, ${n(pct(h.expected_return))} if the price reached our value of ${n(dollar(h.value))} grown at a ${n(pc(h.cost_of_equity,1))} cost of equity, dividends included. The top third is Overweight, the bottom third Underweight, and a rating changes only when the rank is more than one place past the cutoff.</div>
-    <div style="margin-top:4px"><span style="color:${h.growth_capped?'var(--amber)':'var(--t1)'}">${h.growth_capped?'Main assumption, capped input:':'Main assumption:'}</span> ${h.assumption}</div>`;
+function markStrip() {
+  const strip = document.getElementById('tickerStrip');
+  strip.querySelectorAll('.tick-btn').forEach(b=>{ b.classList.toggle('active',b.dataset.t===active); b.setAttribute('aria-pressed',b.dataset.t===active); });
+  // keep the active name in view in the strip only: scrollIntoView would also move the page
+  const btn = strip.querySelector('.active'), left = btn.offsetLeft - strip.offsetLeft;
+  if(left<strip.scrollLeft || left+btn.offsetWidth>strip.scrollLeft+strip.clientWidth) strip.scrollLeft = left-(strip.clientWidth-btn.offsetWidth)/2;
 }
 
-// ─── KPI CARDS ───────────────────────────────────────────────────────────────
-function buildKPIs() {
-  const d = DATA.tickers[active];
-  const upside = ok(d.price_target) ? (d.price_target - d.price)/d.price*100 : null;
-  const dcfGap = ok(d.dcf.base) ? (d.dcf.base - d.price)/d.price*100 : null;
-  const rdcf = d.reverse_dcf;
-  const ri = d.residual_income, riGap = ri&&ok(ri.value) ? (ri.value-d.price)/d.price*100 : null, R = DATA.rates || {};
-  document.getElementById('kpiGrid').innerHTML = [
-    {label:'CURRENT PRICE', val:dollar(d.price),
-      sub:`<span class="${sign(d.price_change)}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)})</span> at the ${new Date(d.price_history[d.price_history.length-1].date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})} close`},
-    ri ? {label:'RESIDUAL INCOME VALUE', val:dollar(ri.value),
-      sub:`<span class="${sign(riGap)}">${pct(riGap)} vs price</span> · justified P/B ${ok(ri.justified_pb)?f(ri.justified_pb,2)+'×':'n/a'}`}
-    : d.not_rated ? {label:'MODEL VALUE', val:'Not rated', sub:'Advisory firm: earns fees, not a return on assets'}
-    : {label:'DCF VALUE (BASE)', val:dollar(d.dcf.base),
-      sub:ok(dcfGap)?`<span class="${sign(dcfGap)}">${pct(dcfGap)} vs price</span>`:'n/a'},
-    {label:'REVERSE DCF: GROWTH NEEDED', val:pc(rdcf.implied_cagr,1),
-      sub:`profit growth a year for 10 years · our model ${pc(rdcf.own_cagr,1)}`},
-    {label:'HOUSE RATING, RELATIVE', val:`${housePill(d.house)}${ok(d.house?.rank) ? ` <span style="font-size:14px;white-space:nowrap">${d.house.rank} of ${d.house.of}</span>` : ''}`,
-      sub:`Our value ${dollar(d.house?.value)} <span class="${sign(d.house?.gap)}">(${pct(d.house?.gap)})</span><br>Street ${d.rating}, target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span>`},
-    {label:'MARKET CAP', val:ok(d.market_cap_b)?`$${d.market_cap_b.toLocaleString()}B`:'n/a', sub:d.sector??'n/a'},
-    {label:'P/E (TTM)', val:times(d.financials.pe_ttm), sub:`EPS next year: ${dollar(d.financials.eps_next_yr)}`},
-    {label:'NET MARGIN', val:`${pc(d.financials.net_margin,1)}`, sub:`Rev growth: <span class="${sign(d.financials.revenue_growth_yoy)}">${pct(d.financials.revenue_growth_yoy)}</span>`},
-    {label:'FCF YIELD', val:`${pc(d.dcf.fcf_yield,1)}`, sub: ri ? `Cost of equity ${pc(ri.cost_of_equity,1)}`
-      : `WACC ${pc(d.dcf.wacc,1)} · Rf ${pc(R.dcf_rf,2)} ${R.dcf_rf_source==='UST 10Y'?'(10Y)':'(default)'}`}
-  ].map(c=>`<div class="card"><div class="card-title">${c.label}</div><div class="kpi-val">${c.val}</div><div class="kpi-sub">${c.sub}</div></div>`).join('');
+// ─── VERDICT: our rating and value, what speaks for and against, the facts ───
+const housePill = h => h ? `<span class="pill pill-${{'Overweight':'buy','Equal weight':'hold','Underweight':'sell'}[h.rating]??'none'}">${h.rating}</span>` : 'n/a';
+const day = (s,o={month:'short',day:'numeric'}) => new Date(s+'T12:00').toLocaleDateString('en-US',o);
+const vsPrice = g => `${f(Math.abs(g),0)}% ${g<0?'below':'above'} the price`;
+const whyUnrated = d => d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit or book value to value it on';
+function buildVerdict() {
+  const d = DATA.tickers[active], h = d.house, F = d.financials, ri = d.residual_income, R = DATA.rates || {}, n = v => `<span class="num">${v}</span>`;
+  const street = ok(d.price_target) ? (d.price_target/d.price-1)*100 : null, next = (DATA.catalysts||[]).find(c=>c.ticker===active);
+  const rated = ok(h?.rank), skew = !rated ? 'n/a' : ok(h.skew) ? f(h.skew, h.skew<0.1?2:1)+'×' : 'n/a';
+  const call = !h ? 'House rating n/a, not in this data export' : !rated ? `${housePill(h)} No value of our own`
+    : `${housePill(h)} <span>We value it at ${n('$'+f(h.value,0))}, ${vsPrice(h.gap)}</span>`;
+  const odd = !rated ? '' : h.rating==='Overweight'&&h.gap<0 ? `Overweight, but still below its price: the others rank lower, which does not make ${active} cheap.`
+    : h.rating==='Underweight'&&h.gap>0 ? `Underweight, although our value is above the price: the others rank higher.` : '';
+  const keys = [
+    ['House rank', rated ? `${h.rank} <small>of ${h.of}</small>` : 'n/a'],
+    ['Street target', `${ok(d.price_target)?'$'+f(d.price_target,0):'n/a'} <small>${pct(street)}, ${d.rating}</small>`],
+    ['Up/down skew', `${skew} <small>${h?.skew_note ?? (rated ? 'bull case vs bear case' : 'no value of our own')}</small>`],
+    ['Next for '+active, next ? `${day(next.date)} <small>${next.event}</small>` : 'n/a']];
+  const facts = [['Market cap', ok(d.market_cap_b)?`$${d.market_cap_b.toLocaleString('en-US')}B`:'n/a'], ['P/E, TTM', times(F.pe_ttm)],
+    ['EPS next year', dollar(F.eps_next_yr)], ['Net margin', pc(F.net_margin,1)], ['Revenue growth', pct(F.revenue_growth_yoy)], ['FCF yield', pc(d.dcf.fcf_yield,1)],
+    ri ? ['Cost of equity', pc(ri.cost_of_equity,1)] : ['WACC', pc(d.dcf.wacc,1)],
+    ['Risk free rate', `${pc(R.dcf_rf,2)}${ok(R.dcf_rf) ? R.dcf_rf_source==='UST 10Y'?' (10Y)':' (default)' : ''}`],
+    ['Operating profit, TTM', ok(d.dcf.ebit_b) ? `$${f(d.dcf.ebit_b,1)}B <span style="font-family:var(--sans);color:var(--t2)">${d.dcf.ebit_basis}${ok(Date.parse(d.dcf.ebit_through))?', to '+day(d.dcf.ebit_through,{month:'short',year:'numeric'}):''}</span>` : 'n/a']];
+  const dl = (cls,rows) => `<dl class="${cls}">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const side = (title,rows) => `<h3>${title}</h3><ul>${!d.case ? '<li class="v-note">n/a: not in this data export</li>'
+    : rows.length ? rows.map(l=>`<li>${l}</li>`).join('') : '<li class="v-note">No rule triggers on this side today</li>'}</ul>`;
+  document.getElementById('verdict').innerHTML = `<div>
+      <div class="v-name"><h2>${d.name??active}</h2><span class="num">${dollar(d.price)}</span>
+        <span><span class="${sign(d.price_change)}">${pct(d.price_change_pct)}</span> at the ${day(d.price_history[d.price_history.length-1].date)} close</span><span>${d.sector??''}</span></div>
+      <div class="v-call">${call}</div>
+      ${dl('v-keys',keys)}
+      ${odd ? `<p class="v-note warn">${odd}</p>` : ''}
+      ${rated ? `<p class="v-note"><span class="${h.growth_capped?'warn':''}">${h.growth_capped?'Capped input.':''}</span> ${h.assumption}</p>
+        <p class="v-note">The rating is relative: it ranks these names against each other by expected 12 month return, ${n(pct(h.expected_return))} for ${active}.</p>
+        <details class="v-note"><summary>How the rating works</summary>That return is what you would earn if the price reached our value of ${n(dollar(h.value))} grown at a ${n(pc(h.cost_of_equity,1))} cost of equity, dividends included. The top third is Overweight, the bottom third Underweight, and a rating changes only when the rank is more than one place past the cutoff.</details>`
+        : h ? `<p class="v-note">${active} is not rated: ${whyUnrated(d)}.</p>` : ''}
+    </div>
+    <div class="case">${side('For',d.case?.for)}${side('Watch',d.case?.watch)}</div>
+    ${dl('facts',facts)}`;
 }
 
-// ─── PRICE CHART (Plotly) ────────────────────────────────────────────────────
-function buildPriceChart() {
-  const d = DATA.tickers[active];
-  const dates = d.price_history.map(h=>h.date);
-  const prices = d.price_history.map(h=>h.price);
-  plot('priceChartWrap',[
-    // no fill: 'tozeroy' forced the axis to $0 and flattened the trend
-    {x:dates,y:prices,type:'scatter',mode:'lines',name:'Price',line:{color:'#C9A84C',width:2}},
-    {x:[dates[0],dates[dates.length-1]],y:[d.price_target,d.price_target],type:'scatter',mode:'lines',
-     name:'Street target',line:{color:'#4CAF50',width:1,dash:'dot'},showlegend:ok(d.price_target)},
-    {x:[dates[0],dates[dates.length-1]],y:[d.dcf.base,d.dcf.base],type:'scatter',mode:'lines',
-     name:'DCF Base',line:{color:'rgba(255,255,255,0.45)',width:1,dash:'dash'},showlegend:ok(d.dcf.base)}
-  ],{
-    paper_bgcolor:'transparent',plot_bgcolor:'transparent',
-    margin:{t:4,r:8,b:34,l:52},
-    font:PLOT_FONT,
-    xaxis:{showgrid:false,tickfont:PLOT_FONT,tickformat:'%b %d',nticks:5},
-    yaxis:{showgrid:true,gridcolor:'rgba(255,255,255,0.05)',tickfont:PLOT_FONT,tickprefix:'$'},
-    legend:{font:PLOT_FONT,bgcolor:'transparent',orientation:'h',y:-0.28},
-    hovermode:'x unified',
-    hoverlabel:{bgcolor:'#1a1d24',bordercolor:'rgba(255,255,255,0.1)',font:{...PLOT_FONT,color:'#e8e6e0',size:13}}
-  });
+// ─── RISK REWARD: 6 months of price, then our cases and the Street a year out ─
+// label heights at least `gap` px apart, in value order; the marks themselves never move
+function spread(ys, h, gap=17) {
+  const o = ys.map((y,i)=>({y,i})).sort((a,b)=>a.y-b.y);
+  o.forEach((q,k)=>{ if(k) q.y = Math.max(q.y,o[k-1].y+gap); });
+  for(let k=o.length-1;k>=0;k--) o[k].y = Math.min(o[k].y, k<o.length-1 ? o[k+1].y-gap : h);
+  return o.sort((a,b)=>a.i-b.i).map(q=>q.y);
+}
+let yours = null;  // the value the sliders lead to, null at our own case
+function buildOutlook() {
+  const d = DATA.tickers[active], h = d.house || {}, P = d.price_history.filter(p=>ok(p.price)), note = document.getElementById('outlookNote');
+  const S = (d.football||[]).find(m=>m.method==='Analyst Consensus Target'), wrap = document.getElementById('outlookWrap');
+  if(P.length<2) { note.textContent=''; return naBox('outlookWrap','no price history'); }
+  const cases = [['Bull',h.bull],['Base',h.value],['Bear',h.bear]].filter(c=>ok(c[1])), t0 = P[P.length-1].date, now = d.price;
+  const end = new Date(t0+'T12:00'); end.setFullYear(end.getFullYear()+1); const t1 = end.toISOString().slice(0,10);
+  document.getElementById('outlookTitle').textContent = cases.length ? 'PRICE, THEN OUR BEAR, BASE AND BULL CASE' : 'PRICE AND THE STREET RANGE';
+  const small = wrap.clientWidth<560, m = {t:26,r:small?138:236,b:34,l:46}, H = wrap.clientHeight-m.t-m.b, col2 = small?82:136;
+  const all = [...P.map(p=>p.price),now,...cases.map(c=>c[1]),...(S?[S.low,S.high]:[]),...(ok(yours)?[yours]:[])];
+  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi-lo)*0.05, range = [lo-pad,hi+pad], px = v => (range[1]-v)/(range[1]-range[0])*H;
+  const line = (v,extra) => ({x:[t0,t1],y:[now,v],type:'scatter',mode:'lines',line:{color:'#e8e6e0',width:1.5},hoverinfo:'skip',...extra});
+  const area = (v,fillcolor) => ({x:[t0,t1,t1,t0],y:[now,now,v,now],type:'scatter',mode:'lines',line:{width:0},fill:'toself',fillcolor,hoverinfo:'skip'});
+  const [bull,,bear] = cases.map(c=>c[1]);
+  const text = (y,t,x,color) => ({xref:'paper',x:1,xanchor:'left',xshift:x,yref:'paper',y:1-y/H,yanchor:'middle',text:t,showarrow:false,font:{...PLOT_FONT,color}});
+  // our labels beside the fan, the Street's beside its own bar
+  const ours = [...cases.map(([k,v])=>[v,`${k} $${f(v,0)}${small?'':` <span style="color:${v>=now?'#4CAF50':'#E57373'}">${f((v/now-1)*100,0).replace(/^(?=\d)/,'+')}%</span>`}`,'#e8e6e0']),
+    [now,`${small?'Now':'Price'} $${f(now,0)}`,'#C9A84C']];
+  const st = S ? [[S.high,`$${f(S.high,0)}`],[S.mid,`$${f(S.mid,0)}${small?'':' mean'}`],[S.low,`$${f(S.low,0)}`]] : [];
+  const oy = spread(ours.map(o=>px(o[0])),H), sy = spread(st.map(s=>px(s[0])),H);
+  const bar = (y0,y1,w) => ({type:'rect',xref:'paper',xsizemode:'pixel',xanchor:1,x0:col2,x1:col2+w,yref:'y',y0,y1,line:{width:0}});
+  plot('outlookWrap',[
+    ...(cases.length ? [...(bull>now?[area(bull,'rgba(76,175,80,0.16)')]:[]), ...(bear<now?[area(bear,'rgba(229,115,115,0.16)')]:[]),
+      line(now,{line:{color:'rgba(201,168,76,0.5)',width:1,dash:'dot'}}), ...cases.map(([k,v])=>line(v,k==='Base'?{line:{color:'#e8e6e0',width:2.5}}:{line:{color:'rgba(255,255,255,0.55)',width:1}}))] : []),
+    ...(ok(yours) ? [line(yours,{mode:'lines+markers+text',cliponaxis:false,line:{color:'#e8e6e0',width:1.5,dash:'dash'},marker:{symbol:'diamond',size:[0,9]},
+      text:['',`Yours $${f(yours,0)}`],textposition:yours>(lo+hi)/2?'bottom left':'top left',textfont:{...PLOT_FONT,color:'#e8e6e0'}})] : []),
+    {x:P.map(p=>p.date),y:P.map(p=>p.price),type:'scatter',mode:'lines',line:{color:'#C9A84C',width:2},hovertemplate:'%{x|%b %d}: $%{y:.2f}<extra></extra>'},
+    {x:cases.map(()=>t1),y:cases.map(c=>c[1]),text:cases.map(c=>c[0]),type:'scatter',mode:'markers',cliponaxis:false,marker:{color:'#e8e6e0',size:8},hovertemplate:'Our %{text} case: $%{y:.2f}<extra></extra>'}],
+    {...PLOT_BASE,margin:m,hovermode:'closest',
+     xaxis:{showgrid:false,tickfont:PLOT_FONT,range:[P[0].date,cases.length?t1:t0],tickformat:small?"%b":"%b '%y",tickangle:0,nticks:small?4:wrap.clientWidth<700?5:7,zeroline:false,ticks:'outside',ticklen:7,tickcolor:'transparent'},
+     yaxis:{gridcolor:'rgba(255,255,255,0.05)',tickfont:PLOT_FONT,tickprefix:'$',range,zeroline:false,nticks:7},
+     shapes:S ? [{...bar(S.low,S.high,6),fillcolor:'rgba(255,255,255,0.28)'}] : [],
+     annotations:[...ours.map((o,i)=>text(oy[i],o[1],12,o[2])), ...st.map((s,i)=>text(sy[i],s[1],col2+12,'#a3a3a3')),
+       ...(S ? [text(-16,'Street',col2,'#a3a3a3')] : []), ...(cases.length ? [text(-16,'Ours',12,'#a3a3a3')] : [])]});
+  note.textContent = (cases.length ? `White lines run to our values per share, drawn a year out to sit beside the Street's 12 month targets. ${bull>now ? "Green: what our bull case adds to today's price." : 'The price is above even our bull case, so there is no green.'} ${bear<now ? 'Red: what our bear case takes away.' : 'The price is below even our bear case, so there is no red.'} `
+    : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `) + (S ? "Grey bar: the Street's lowest to highest target." : 'n/a: Street targets.');
+}
+
+// ─── WHAT YOU MUST BELIEVE: sliders that look values up in the exported grid ──
+// no valuation maths here: every number comes from what_if() in export_dashboard_data.py
+const AXES = {growth:['Profit growth, year 1','%'], wacc:['Discount rate, WACC','%'], fade:['Fade: growth gap left after each year','%'],
+  roe:['Return on equity, for good','%'], coe:['Cost of equity','%']};
+let picks = [];
+const cell = (list, axes, idx) => list[axes.reduce((at,a,i)=>at*a.length+idx[i],0)];
+function buildBelief() {
+  const d = DATA.tickers[active], W = d.what_if, box = document.getElementById('beliefContent');
+  document.getElementById('foldTables').hidden = !(d.dcf.grid||[]).length && !d.residual_income;
+  if(!W) { box.innerHTML = `<div class="signal-box">${!('what_if' in d) ? 'n/a: not in this data export' : `Not rated: ${whyUnrated(d)}. There is no value to test.`}</div>`; return; }
+  const keys = Object.keys(W.axes), dec = k => k==='fade' ? 0 : 1;
+  picks = keys.map(k=>(W.axes[k].length-1)/2);  // the middle stop is the published case
+  box.innerHTML = `<div class="b-value" aria-live="polite"><span class="num" id="bValue"></span><span id="bGap"></span></div>
+    <div class="v-note" id="bPath" style="min-height:40px"></div>
+    ${keys.map((k,i)=>`<div class="slide"><label for="s_${k}"><span>${AXES[k][0]}</span><output class="num" id="o_${k}" for="s_${k}"></output></label>
+      <input type="range" id="s_${k}" min="0" max="${W.axes[k].length-1}" step="1" value="${picks[i]}"/></div>`).join('')}
+    <div style="margin-top:12px"><button class="plain" id="bReset">Reset to our case</button></div>`;
+  const show = moved => {
+    const v = cell(W.values,Object.values(W.axes),picks), g = ok(v) ? (v/d.price-1)*100 : null, home = picks.every((p,i)=>p===(W.axes[keys[i]].length-1)/2);
+    const need = cell(W.needs,Object.values(W.axes).slice(1),picks.slice(1)), b = x => `<span class="num" style="color:var(--t1)">${pc(x,1)}</span>`;
+    document.getElementById('bValue').textContent = dollar(v);
+    document.getElementById('bGap').innerHTML = ok(g) ? `<span class="${sign(g)}">${f(Math.abs(g),1)}% ${g<0?'below':'above'}</span> the $${f(d.price,0)} price` : 'n/a: the model has no value at these inputs';
+    document.getElementById('bPath').innerHTML = W.path
+      ? `Profit grows ${b(cell(W.path,[W.axes.growth,W.axes.fade],[picks[0],picks[2]]))} a year for 10 years ${home?'in our case':'on this path'}. Today's price needs ${b(need)} at this WACC and fade.`
+      : `At this cost of equity, today's price needs a ${b(need)} return on equity for good. The last 12 months had ${b(d.residual_income?.roe)}.`;
+    keys.forEach((k,i)=>{ const t = pc(W.axes[k][picks[i]],dec(k)), ours = pc(W.axes[k][(W.axes[k].length-1)/2],dec(k));
+      document.getElementById('o_'+k).textContent = t===ours ? `${t}, our case` : `${t} (ours ${ours})`;
+      document.getElementById('s_'+k).setAttribute('aria-valuetext', t===ours ? `${t}, our case` : t); });
+    document.getElementById('bReset').disabled = home;
+    yours = home ? null : v;
+    if(moved) buildOutlook();
+  };
+  keys.forEach((k,i)=>{ document.getElementById('s_'+k).oninput = e => { picks[i] = +e.target.value; show(true); }; });
+  document.getElementById('bReset').onclick = () => { picks = keys.map((k,i)=>{ const mid = (W.axes[k].length-1)/2; document.getElementById('s_'+k).value = mid; return mid; }); show(true);
+    document.getElementById('s_'+keys[0]).focus(); };  // the button is disabled now and would drop the focus
+  show(false);
 }
 
 // ─── FOOTBALL FIELD: each method low to high, a mid tick, the price line ─────
 const FF_LABEL = {'DCF Scenarios (Bear/Base/Bull)':'DCF bear to bull','Residual Income':'Residual income',
   'Analyst Consensus Target':'Analyst targets','52-Week Range':'52 week range'};
+const FF_SHORT = {'DCF bear to bull':'DCF','Residual income':'Resid. inc.','Analyst targets':'Analysts','52 week range':'52 weeks'};  // phones
 function buildFootball() {
-  const d = DATA.tickers[active], F = (d.football||[]).filter(m=>ok(m.low)&&ok(m.high));
-  const wrap = document.getElementById('footballWrap');
-  if(footballChart){footballChart.destroy();footballChart=null;}
-  if(!F.length){wrap.innerHTML=`<div class="signal-box">n/a: ${d.football ? 'no valuation ranges for this ticker' : 'not in this data export'}</div>`;return;}
-  wrap.innerHTML = '<canvas id="footballChart"></canvas>';
+  const d = DATA.tickers[active], F = (d.football||[]).filter(m=>ok(m.low)&&ok(m.high)).reverse();  // Plotly draws from the bottom up
+  if(!F.length) return naBox('footballWrap', d.football ? 'no valuation ranges for this ticker' : 'not in this data export');
   const lo = Math.min(...F.map(m=>m.low), d.price), hi = Math.max(...F.map(m=>m.high), d.price);
-  const hasMid = m => ok(m.mid) && m.method!=='52-Week Range';  // a trading range has no mid
-  footballChart = new Chart(document.getElementById('footballChart').getContext('2d'),{
-    type:'bar',
-    data:{labels:F.map(m=>FF_LABEL[m.method]??m.method),
-      datasets:[{data:F.map(m=>[m.low,m.high]),backgroundColor:'rgba(255,255,255,0.14)',borderColor:'rgba(255,255,255,0.35)',
-        borderWidth:1,borderRadius:3,borderSkipped:false}]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{
-        legend:{display:false},
-        tooltip:{callbacks:{label:c=>{const m=F[c.dataIndex];
-          return ` $${m.low.toFixed(0)} to $${m.high.toFixed(0)}`+(hasMid(m)?`, mid $${m.mid.toFixed(0)}`:'');}},
-          bodyFont:{size:13},backgroundColor:'#1a1d24',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}
-      },
-      scales:{
-        // axis always spans the price, so the price line is never off chart
-        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{callback:v=>'$'+Math.round(v),maxRotation:0,autoSkipPadding:12,includeBounds:false},
-           min:Math.floor(lo*0.92/10)*10,max:Math.ceil(hi*1.05/10)*10},
-        y:{grid:{display:false},ticks:{color:'#e8e6e0'}}
-      }
-    },
-    plugins:[{id:'priceLine',afterDatasetsDraw(c){
-      const g=c.ctx,{top,bottom,right}=c.chartArea,x=c.scales.x.getPixelForValue(d.price),flip=x>right-110;
-      g.save();g.strokeStyle='#e8e6e0';g.lineWidth=2;
-      F.forEach((m,i)=>{ if(!hasMid(m)) return;
-        const bar=c.getDatasetMeta(0).data[i], xm=c.scales.x.getPixelForValue(m.mid), h=bar.height/2;
-        g.beginPath();g.moveTo(xm,bar.y-h);g.lineTo(xm,bar.y+h);g.stroke();});
-      g.lineWidth=1;g.setLineDash([4,3]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();
-      g.fillStyle='#e8e6e0';g.font=`12px ${MONO}`;g.textAlign=flip?'right':'left';
-      g.fillText(`Price $${d.price.toFixed(0)}`,flip?x-6:x+6,top+12);g.restore();
-    }}]
-  });
+  const small = document.getElementById('footballWrap').clientWidth<560, pad = (hi-lo)*(small?0.32:0.08), name = m => FF_LABEL[m.method]??m.method;
+  const y = F.map(m=>small ? FF_SHORT[name(m)]??name(m) : name(m)), mids = F.map((m,i)=>[m,i]).filter(([m])=>ok(m.mid)&&m.method!=='52-Week Range');  // a trading range has no mid
+  const end = (m,i,v,side) => ({x:v,y:i,text:'$'+f(v,0),showarrow:false,xanchor:side,xshift:side==='left'?5:-5,font:{...PLOT_FONT,color:'#e8e6e0'}});
+  plot('footballWrap',[
+    {type:'bar',orientation:'h',y,base:F.map(m=>m.low),x:F.map(m=>m.high-m.low),width:0.52,marker:{color:F.map(m=>/DCF|Residual/.test(m.method)?'rgba(255,255,255,0.32)':'rgba(255,255,255,0.14)')},
+     customdata:F.map(m=>`$${f(m.low,0)} to $${f(m.high,0)}`),hovertemplate:'%{y}: %{customdata}<extra></extra>'},
+    {type:'scatter',mode:'markers',x:mids.map(([m])=>m.mid),y:mids.map(([,i])=>y[i]),marker:{symbol:'line-ns',size:20,line:{color:'#e8e6e0',width:2}},
+     hovertemplate:'%{y}, middle: $%{x:.0f}<extra></extra>'}],
+    {...PLOT_BASE,margin:{t:22,r:12,b:28,l:8},hovermode:'closest',
+     xaxis:{...AXIS(''),tickprefix:'$',range:[lo-pad,hi+pad],zeroline:false,nticks:small?4:8},yaxis:{automargin:true,tickfont:{...PLOT_FONT,color:'#e8e6e0'},ticksuffix:' '},
+     shapes:[{type:'line',x0:d.price,x1:d.price,yref:'paper',y0:0,y1:1,line:{color:'#C9A84C',width:1.5,dash:'dash'}}],
+     annotations:[...F.flatMap((m,i)=>[end(m,i,m.low,'right'),end(m,i,m.high,'left')]),
+       {x:d.price,yref:'paper',y:1,yanchor:'bottom',text:`Price $${f(d.price,0)}`,showarrow:false,font:{...PLOT_FONT,color:'#C9A84C'}}]});
 }
 
 // ─── QUARTERLY TREND: reported quarters, revenue bars and operating margin ───
@@ -614,6 +684,7 @@ function buildDupont() {
 function buildValueGrid() {
   const d = DATA.tickers[active], ri = d.residual_income, box = document.getElementById('valueGrid');
   const title = document.getElementById('valueGridTitle');
+  document.getElementById('rdcfBlock').hidden = !!ri;
   if(ri){
     title.textContent = 'RESIDUAL INCOME AND JUSTIFIED P/B';
     const gapPct = ok(ri.value) ? (ri.value-d.price)/d.price*100 : null, x2 = n => ok(n) ? f(n,2)+'×' : 'n/a';
@@ -689,7 +760,7 @@ function buildRDCF() {
   <tr><th style="padding:3px 6px;text-align:left">TG / WACC</th>
   ${waccs.map(w=>`<th class="num" style="padding:3px 6px;text-align:center">${w}%</th>`).join('')}</tr>`;
   tgs.forEach(tg=>{
-    html+=`<tr><td style="padding:3px 6px;color:#C9A84C;border:0">${f(tg,1)}%</td>`;
+    html+=`<tr><td style="padding:3px 6px;border:0">${f(tg,1)}%</td>`;
     waccs.forEach(w=>{
       const v=getV(w,tg);const s=cellStyle(v);
       html+=`<td style="padding:5px 6px;background:${s.bg};color:${s.col};text-align:center;border-radius:3px;border:0;font-weight:500">${f(v,1)}</td>`;
@@ -749,37 +820,6 @@ function buildRelative() {
       ? `Peers: ${v.peers} other ${d.sector??''} names in the fetched universe.` : 'n/a: no sector peers in the fetched universe.'}</div>`;
 }
 
-// ─── FACTOR RADAR (Chart.js) ─────────────────────────────────────────────────
-function buildRadar() {
-  const f_ = DATA.tickers[active].factors;
-  const wrap = document.getElementById('radarWrap');
-  wrap.innerHTML = '<canvas id="radarChart"></canvas>';
-  if(radarChart){radarChart.destroy();radarChart=null;}
-  const ctx = document.getElementById('radarChart').getContext('2d');
-  radarChart = new Chart(ctx,{
-    type:'radar',
-    data:{
-      labels:['Valuation','Growth','Quality','Momentum','Consensus'],
-      datasets:[{label:active,data:[f_.valuation,f_.growth,f_.quality,f_.momentum,f_.consensus],
-        borderColor:'#C9A84C',backgroundColor:'rgba(201,168,76,0.1)',
-        pointBackgroundColor:'#C9A84C',borderWidth:1.5,pointRadius:3}]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{bodyFont:{size:13},backgroundColor:'#1a1d24',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},
-      scales:{r:{min:0,max:100,grid:{color:'rgba(255,255,255,0.08)'},angleLines:{color:'rgba(255,255,255,0.08)'},
-        pointLabels:{color:'#a3a3a3',font:{family:"'IBM Plex Sans', sans-serif",size:12}},ticks:{display:false}}}
-    }
-  });
-  const factors_ = DATA.tickers[active].factors;
-  document.getElementById('factorList').innerHTML =
-    Object.entries(factors_).map(([k,v])=>`
-      <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border2)">
-        <span style="font-size:12px;color:var(--t2)">${k[0].toUpperCase()+k.slice(1)}</span>
-        <span class="num" style="font-size:13px;font-weight:600;color:${ok(v)?scoreColor(v):'var(--t2)'}">${v??'n/a'}</span>
-      </div>`).join('');
-}
-
 // ─── RISK PANEL ───────────────────────────────────────────────────────────────
 function buildRisk() {
   const r = DATA.tickers[active].risk;
@@ -790,29 +830,16 @@ function buildRisk() {
     if(['sharpe','sortino'].includes(k))return v>1.5?'#4CAF50':v>1.0?'#FFB300':'#E57373';
     return'#e8e6e0';
   };
+  const ratio = r.vol_21d/r.vol_63d, trend = !ok(ratio) ? '' : ratio>1.05 ? ', rising' : ratio<0.95 ? ', falling' : ', stable';  // 21D against 63D
   const metrics=[
     ['var_95','VaR 95% (1D)',`${pc(r.var_95)}`],['cvar','CVaR (ES)',`${pc(r.cvar)}`],
     ['beta','Beta 63D vs S&P',f(r.beta)],['sharpe','Sharpe Ratio',f(r.sharpe)],
     ['sortino','Sortino Ratio',f(r.sortino)],['max_drawdown','Max Drawdown',`${pc(r.max_drawdown)}`],
-    ['vol_21d','Volatility 21D',`${pc(r.vol_21d)}`],['vol_63d','Volatility 63D',`${pc(r.vol_63d)}`]
+    ['vol_21d',`Volatility 21D${trend}`,`${pc(r.vol_21d)}`],['vol_63d','Volatility 63D',`${pc(r.vol_63d)}`]
   ];
   document.getElementById('riskGrid').innerHTML = metrics.map(([k,label,val])=>`
     <div class="risk-cell"><div class="risk-label">${label}</div>
     <div class="risk-val" style="color:${riskColor(k,parseFloat(val))}">${val}</div></div>`).join('');
-  const ratio=r.vol_21d/r.vol_63d;
-  const trend=!ok(ratio)?'n/a':ratio>1.05?'RISING':ratio<0.95?'FALLING':'STABLE';
-  const tc=!ok(ratio)?'var(--t2)':ratio>1.05?'#E57373':ratio<0.95?'#4CAF50':'#FFB300';
-  document.getElementById('volRegime').innerHTML=`
-    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-      <span style="font-size:12px;color:var(--t2);letter-spacing:.06em">VOL REGIME</span>
-      <span style="font-size:12px;font-weight:600;color:${tc}">${trend}</span>
-    </div>
-    <div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px">
-      <div style="width:${Math.min((r.vol_21d/40)*100,100)}%;height:100%;background:${tc};opacity:.7;border-radius:2px"></div>
-    </div>
-    <div class="num" style="display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--t2)">
-      <span>21D: ${pc(r.vol_21d,1)}</span><span>63D: ${pc(r.vol_63d,1)}</span>
-    </div>`;
 }
 
 // ─── COMMENTARY ───────────────────────────────────────────────────────────────
@@ -848,6 +875,10 @@ function buildCommentary() {
 
 // ─── SCREENER TABLE ───────────────────────────────────────────────────────────
 function buildScreener() {
+  const tint = v => !ok(v) ? ['transparent','#a3a3a3'] : v>=80 ? ['rgba(76,175,80,0.30)','#81c784']
+    : v>=60 ? ['rgba(76,175,80,0.15)','#81c784'] : v>=40 ? ['transparent','#e8e6e0']
+    : v>=20 ? ['rgba(229,115,115,0.18)','#ef9a9a'] : ['rgba(229,115,115,0.35)','#ffcdd2'];
+  const heat = v => { const [bg,col] = tint(v); return `<td class="heat" style="background:${bg};color:${col}">${v??'n/a'}</td>`; };
   const rows = Object.entries(DATA.tickers)
     .map(([t,d])=>({t,...d,upside:ok(d.price_target)?(d.price_target-d.price)/d.price*100:null}))
     .sort((a,b)=>(a.house?.rank??1e9)-(b.house?.rank??1e9) || b.composite_score-a.composite_score);  // unrated last
@@ -856,15 +887,11 @@ function buildScreener() {
       <td style="font-weight:600;color:${r.t===active?'#C9A84C':'var(--t1)'}">${r.t}</td>
       <td>${housePill(r.house)}</td><td>${r.house?.rank??'n/a'}</td><td>${dollar(r.house?.value)}</td>
       <td class="${sign(r.house?.gap)}">${pct(r.house?.gap)}</td>
-      <td><div class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:${r.composite_score??0}%;background:var(--gold);opacity:.75"></div></div>
+      <td><div class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:${r.composite_score??0}%;background:#a3a3a3"></div></div>
         <span style="font-weight:600">${r.composite_score??'n/a'}</span></div></td>
-      <td style="color:var(--t2)">${r.factors.valuation??'n/a'}</td>
-      <td style="color:var(--t2)">${r.factors.growth??'n/a'}</td>
-      <td style="color:var(--t2)">${r.factors.quality??'n/a'}</td>
-      <td style="color:var(--t2)">${r.factors.momentum??'n/a'}</td>
-      <td style="color:var(--t2)">${r.factors.consensus??'n/a'}</td>
+      ${['valuation','growth','quality','momentum','consensus'].map(k=>heat(r.factors[k])).join('')}
       <td>${dollar(r.price)}</td>
-      <td class="gold">${dollar(r.price_target)}</td>
+      <td>${dollar(r.price_target)}</td>
       <td class="${sign(r.upside)}" style="font-weight:600">${pct(r.upside)}</td>
       <td style="color:var(--t2)">${times(r.financials.pe_ttm)}</td>
       <td class="${r.financials.revenue_growth_yoy>=10?'pos':''}">${pct(r.financials.revenue_growth_yoy,1)}</td>
@@ -876,7 +903,7 @@ function buildScreener() {
 function buildCorr() {
   const {tickers,values} = DATA.correlation_matrix;
   const cellStyle=v=>{
-    if(v===1.0)return{bg:'rgba(201,168,76,0.25)',col:'#C9A84C'};
+    if(v===1.0)return{bg:'rgba(255,255,255,0.10)',col:'#a3a3a3'};
     if(v>=0.8)return{bg:'rgba(229,115,115,0.35)',col:'#ffcdd2'};
     if(v>=0.65)return{bg:'rgba(229,115,115,0.18)',col:'#ef9a9a'};
     if(v>=0.5)return{bg:'rgba(255,179,0,0.12)',col:'#FFB300'};
@@ -885,7 +912,7 @@ function buildCorr() {
   let html=`<table style="width:100%;border-collapse:separate;border-spacing:2px;font-size:12px">
     <tr><th style="padding:3px 4px"></th>${tickers.map(t=>`<th class="num" style="padding:3px 4px;text-align:center">${t}</th>`).join('')}</tr>`;
   tickers.forEach((rt,i)=>{
-    html+=`<tr><td style="padding:3px 4px;color:#C9A84C;border:0">${rt}</td>`;
+    html+=`<tr><td style="padding:3px 4px;color:${rt===active?'#C9A84C':'var(--t2)'};border:0">${rt}</td>`;
     values[i].forEach((v,j)=>{const s=cellStyle(v);html+=`<td class="corr-cell" style="background:${s.bg};color:${s.col};border:0;font-weight:${v===1.0?600:400}">${f(v)}</td>`;});
     html+=`</tr>`;
   });
@@ -943,7 +970,6 @@ function buildHeads() {
   const d = DATA.tickers[active], C = DATA.comps || {}, sector = C[active]?.sector ?? d.sector;
   const n = Object.entries(C).filter(([t,c])=>t!==active&&sector&&c.sector===sector).length, u = Object.keys(C).length;
   document.getElementById('navSym').textContent = active;
-  document.getElementById('companyHead').textContent = [d.name, d.sector].filter(Boolean).join(', ');
   document.getElementById('peersHead').textContent = !DATA.comps ? 'n/a: no comps in this data file'
     : n>0 ? `${active} against ${n} other ${sector} name${n>1?'s':''} in the ${u} stock universe`
     : `${active} is the only ${sector??'n/a sector'} name in the ${u} stock universe`;
@@ -1000,25 +1026,6 @@ function buildPeerCharts() {
   const rr = peerScatter('riskReturnWrap','vol_63d','ret_3m','Volatility 63D, annualized %','Return 3M, %');
   document.getElementById('riskReturnNote').textContent = missing(rr)
     + 'Volatility over 63 sessions, annualized; return over the same 63 sessions. Colors as in the P/E chart.';
-}
-
-// ─── FACTOR HEATMAP: universe x 5 factor percentiles, sorted by composite ─────
-function buildFactorHeat() {
-  const C = DATA.comps;
-  if(!C) return naBox('factorContent','no factor scores in this data file');
-  const F = [['VAL','valuation'],['GROWTH','growth'],['QUALITY','quality'],['MOM','momentum'],['CONSENSUS','consensus']];
-  const sector = C[active]?.sector, names = Object.keys(C).sort((a,b)=>(C[b].composite??-1)-(C[a].composite??-1));
-  const head = t => t===active ? 'var(--gold)' : sector&&C[t].sector===sector ? 'var(--t1)' : 'var(--t3)';
-  const tint = v => !ok(v) ? ['rgba(255,255,255,0.03)','#a3a3a3'] : v>=80 ? ['rgba(76,175,80,0.30)','#81c784']
-    : v>=60 ? ['rgba(76,175,80,0.15)','#81c784'] : v>=40 ? ['rgba(255,255,255,0.04)','#e8e6e0']
-    : v>=20 ? ['rgba(229,115,115,0.18)','#ef9a9a'] : ['rgba(229,115,115,0.35)','#ffcdd2'];
-  const cell = v => {const [bg,col]=tint(v); return `<td class="num" style="background:${bg};color:${col}">${v??'n/a'}</td>`;};
-  document.getElementById('factorLabel').textContent = `FACTOR SCORES, ${names.length} STOCK UNIVERSE`;
-  document.getElementById('factorContent').innerHTML = `<table class="heat">
-    <tr><th></th>${names.map(t=>`<th class="num" style="color:${head(t)}">${t}</th>`).join('')}</tr>
-    <tr><td>COMPOSITE</td>${names.map(t=>`<td class="num" style="color:var(--t1)">${C[t].composite??'n/a'}</td>`).join('')}</tr>
-    ${F.map(([label,k])=>`<tr><td>${label}</td>${names.map(t=>cell(C[t].factors[k])).join('')}</tr>`).join('')}</table>
-    <div class="caption">Scores 0 to 100 from percentile ranks within the universe (averaged where a factor has several inputs), sorted by composite. Green 60 and up, red below 40. Gold: selected stock, white: its sector peers.</div>`;
 }
 
 // ─── SECTOR HEATMAP: ETF and S&P returns on shared trading days ───────────────
@@ -1117,41 +1124,64 @@ function buildPositioning() {
     <div class="caption">Short interest as last reported to the exchanges (twice a month). Insider figures are Yahoo's 6 month Form 4 summary: acquisitions include awards, vesting and option exercises, not only open market buys.</div>`;
 }
 
+// ─── FOLDS: drawn when opened, a chart in a closed <details> would get the wrong size ─
+const FOLDS = {foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldDupont:buildDupont, foldPositioning:buildPositioning,
+  foldCommentary:buildCommentary, foldCorr:buildCorr, foldMacro:buildMacro};
+document.addEventListener('toggle', e=>{ if(e.target.open) FOLDS[e.target.id]?.(); }, true);  // toggle does not bubble
+function buildTeasers() {
+  const d = DATA.tickers[active], m = DATA.macro, set = (id,t) => { document.getElementById(id).textContent = t; };
+  set('tablesTeaser', d.residual_income ? 'Residual income, justified P/B' : 'WACC × terminal growth, reverse DCF, profit basis');
+  set('dupontTeaser', `ROE ${pc(d.dupont?.roe,1)}, operating cash flow ${ok(d.quality?.cfo_ni) ? f(d.quality.cfo_ni,2)+'×' : 'n/a'} net income`);
+  set('positionTeaser', `Short interest ${pc(d.sentiment?.short?.pct_float,1)} of float`);
+  set('commentaryTeaser', d.commentary ? `Tone ${d.commentary.tone??'n/a'}` : 'n/a, no cached transcript');
+  set('macroTeaser', `10Y ${pc(m.ust_10y)}, VIX ${f(m.vix,1)}, WTI ${dollar(m.wti)}`);
+}
+
 // ─── RENDER ALL ───────────────────────────────────────────────────────────────
 function renderAll() {
-  buildStrip();
+  markStrip();
   buildHeads();
-  buildKPIs();
-  buildHouseNote();
-  buildPriceChart();
+  buildVerdict();
+  yours = null;
+  buildOutlook();
+  buildBelief();
   buildFootball();
-  buildRDCF();
   buildRelative();
-  buildRadar();
-  buildRisk();
-  buildCommentary();
   buildQuarters();
-  buildDupont();
-  buildValueGrid();
-  buildDrawdown();
   buildRevisions();
-  buildPositioning();
+  buildRisk();
+  buildDrawdown();
   buildComps();
   buildPeerCharts();
-  buildFactorHeat();
   buildScreener();
   buildSectorHeat();
   buildRotation();
-  buildExcess();
-  buildCorr();
-  buildMacro();
-  buildCatalysts();
+  buildTeasers();
+  for(const [id,draw] of Object.entries(FOLDS)) if(document.getElementById(id).open) draw();
 }
 
+// ─── SWITCHING NAMES: strip, #MSFT links, left and right arrow keys ──────────
+let frame = 0;
 function setActive(t) {
-  active=t;
-  renderAll();
+  active = t;
+  history.replaceState(null,'','#'+t);
+  cancelAnimationFrame(frame); frame = requestAnimationFrame(renderAll);  // held arrow key: one render per frame
 }
+// these two place labels and margins by their width. Their own frame id: a resize must never cancel a waiting
+// renderAll, and it leaves the sliders where the reader put them
+let width = innerWidth, resized = 0;
+window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); }); });
+const hashTicker = () => { const t = location.hash.slice(1).toUpperCase(); return DATA.tickers[t] ? t : null; };
+window.addEventListener('hashchange',()=>{ const t = DATA && hashTicker(); if(t && t!==active) setActive(t); });
+document.addEventListener('keydown',e=>{
+  const step = {ArrowLeft:-1,ArrowRight:1}[e.key], on = document.activeElement;
+  // sliders and scrolling tables keep their own arrow keys; Alt+Left is the browser's Back
+  if(!DATA || !step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !(on===document.body || on.matches('button,a,summary'))) return;
+  e.preventDefault();
+  const names = Object.keys(DATA.tickers), t = names[(names.indexOf(active)+step+names.length)%names.length];
+  setActive(t);
+  if(on.matches('.tick-btn')) document.querySelector(`.tick-btn[data-t="${t}"]`).focus({preventScroll:true});
+});
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
 window.addEventListener('load',async()=>{
@@ -1163,12 +1193,15 @@ window.addEventListener('load',async()=>{
     document.getElementById('loader').innerHTML=`<div style="font-size:13px;color:#E57373;letter-spacing:.04em">FAILED TO LOAD DASHBOARD DATA: ${e.message}</div>`;
     return;
   }
-  // canvases paint once, so wait for the webfonts (falls through if Google Fonts is blocked)
+  // label widths are measured once, so wait for the webfonts (falls through if Google Fonts is blocked)
   await Promise.all(["400 12px 'IBM Plex Mono'","12px 'IBM Plex Sans'"].map(s=>document.fonts.load(s))).catch(()=>{});
-  if(!DATA.tickers[active])active=Object.keys(DATA.tickers)[0];
+  active = hashTicker() ?? Object.keys(DATA.tickers)[0];
   document.getElementById('loader').style.display='none';
   document.getElementById('app').style.display='block';
+  buildStrip();
+  buildCatalysts();
   renderAll();
+  document.querySelector('section'+(/^#(peers|sector)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
 });
 </script>
 </body>

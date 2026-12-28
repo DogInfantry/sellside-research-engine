@@ -25,7 +25,7 @@ from trg_workbench.analytics.risk import build_risk_table
 from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset
 from trg_workbench.analytics.summaries import build_catalyst_calendar
 from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
-                                                build_comps_table, football_field, reverse_dcf)
+                                                build_comps_table, football_field, nopat_dcf, residual_income_value, reverse_dcf)
 from trg_workbench.calls import NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_ratings, last_house_ratings
 from trg_workbench.config import CACHE_DIR, NORMALIZED_DIR, US_SECTOR_PROXIES
 from trg_workbench.io_utils import load_dataframe
@@ -226,15 +226,107 @@ def main_assumption(val: dict | None, bank: dict | None) -> tuple[str | None, bo
 def house_block(price: float, val: dict | None, bank: dict | None, call: tuple[int, str] | None, of: int) -> dict:
     """Our relative rating with what it rests on: rank, value, gap to price, 12 month return, main assumption."""
     if not call:
-        return {**dict.fromkeys(["rank", "value", "bear", "bull", "gap", "expected_return", "cost_of_equity", "assumption"]),
+        return {**dict.fromkeys(["rank", "value", "bear", "bull", "gap", "skew", "skew_note", "expected_return",
+                                 "cost_of_equity", "assumption"]),
                 "rating": NOT_RATED, "of": of, "growth_capped": False}
     value, ke = house_value(val, bank)
     bear, bull = ((val["scenarios"][f"{k} Case"]["intrinsic_value_per_share"] for k in ("Bear", "Bull")) if val
                   else bank["football_field"]["methods"]["Residual Income"][::2])
     text, capped = main_assumption(val, bank)
+    ratio, why = skew(price, bear, bull)
     return {"rating": call[1], "rank": call[0], "of": of, "value": num(value), "bear": num(bear), "bull": num(bull),
-            "gap": num(value / price - 1, 100, 1), "expected_return": num(expected_return(value, ke, price), 100, 1),
-            "cost_of_equity": num(ke, 100), "assumption": text, "growth_capped": capped}
+            "gap": num(value / price - 1, 100, 1), "skew": ratio, "skew_note": why,
+            "expected_return": num(expected_return(value, ke, price), 100, 1), "cost_of_equity": num(ke, 100),
+            "assumption": text, "growth_capped": capped}
+
+
+def what_if(price: float, val: dict | None, bank: dict | None) -> dict | None:
+    """The values behind the page's sliders, so the page only looks numbers up. Flat lists, row by row over `axes`:
+    `values` per share, `needs` (what today's price takes) over every axis but the first, and for a DCF `path`, our
+    10 year growth over growth and fade. The middle stop of each axis is the published case."""
+    # 7 stops that reach what the price needs, in whole points; past 10 points a stop the slider would skip too much
+    def stops(own, need):
+        step = min(max(math.ceil(abs(need - own) * 100 / 3), 1), 10) / 100 if need is not None else 0.05
+        return [own + k * step for k in range(-3, 4)]
+
+    if val:
+        i, firm = val["inputs"], val["firm"]
+        tg = val["scenarios"]["Base Case"]["tgr_used"]
+        growth = stops(i["base_growth"], (val["reverse_dcf"] or {}).get("implied_growth_rate"))
+        waccs, fades = val["sensitivity_axes"]["wacc"], list(val["fade_values"])
+        # no value at a WACC that is not above terminal growth (low rates and a low beta): n/a, not a failed export
+        run = lambda g, w, f: nopat_dcf(growth=g, terminal_growth=tg, wacc=w, fade=f, **firm) if w > tg else {}
+        return {"axes": {"growth": [num(g, 100, 1) for g in growth], "wacc": [num(w, 100, 1) for w in waccs],
+                         "fade": [num(f, 100, 0) for f in fades]},
+                "values": [num(run(g, w, f).get("intrinsic_value_per_share")) for g in growth for w in waccs for f in fades],
+                "needs": [num(implied_cagr(price, {**firm, "fade": f}, w, tg), 100, 1) for w in waccs for f in fades],
+                "path": [num(run(g, waccs[-1], f)["growth_cagr"], 100, 1) for g in growth for f in fades]}
+    if bank:
+        g, book, r = bank["growth"], bank["book_value"], bank["cost_of_equity"]
+        need = lambda coe: g + price / book * (coe - g)  # residual income solved for the return on equity
+        roes, coes = stops(bank["roe"], need(r)), [r + d for d in (-0.02, -0.01, 0.0, 0.01, 0.02)]
+        cells = [residual_income_value(book, roe, coe, g) for roe in roes for coe in coes]
+        return {"axes": {"roe": [num(x, 100, 1) for x in roes], "coe": [num(x, 100, 1) for x in coes]},
+                "values": [num(c["value_per_share"]) if c else None for c in cells],
+                "needs": [num(need(c), 100, 1) if c > g else None for c in coes]}
+    return None
+
+
+def skew(price: float, bear: float | None, bull: float | None) -> tuple[float | None, str | None]:
+    """Upside to our bull case over downside to our bear case, or None and the reason."""
+    if bear is None or bull is None:
+        return None, None
+    if price <= bear:
+        return None, "price at or below our bear case"
+    if price > bull:
+        return None, "price above our bull case"
+    return num((bull - price) / (price - bear)), None
+
+
+def case_lines(b: dict) -> dict:
+    """The For and Watch lines of the first screen: fixed rules on exported fields, each with its number. A rule
+    whose data is missing, or whose number is unremarkable, says nothing."""
+    out = {"for": [], "watch": []}
+    say = lambda good, text: out["for" if good else "watch"].append(text)
+
+    rd, ri, wi = b["reverse_dcf"], b["residual_income"], b["what_if"]
+    need, own = rd["implied_cagr"], rd["own_cagr"]
+    if need is not None and own is not None and abs(need - own) >= 1:
+        say(need < own, f"The price needs profit growth of {need:.1f}% a year for 10 years. Our model has {own:.1f}%.")
+    elif ri and wi and ri["roe"] is not None:
+        need, own = wi["needs"][len(wi["needs"]) // 2], ri["roe"]
+        if need is not None and abs(need - own) >= 1:
+            say(need < own, f"The price needs a return on equity of {need:.1f}% for good. The last 12 months had {own:.1f}%.")
+    rate = rd["base_rate"]
+    if rate and rate["share"] < 5:
+        share = f"{rate['share']:.1f}%" if rate["share"] else "none"
+        say(False, f"Growing {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation, which is rare: of 10 year periods that began with sales above $50B, "
+                   f"{share} had sales growing more than {rate['threshold']:.0f}% a year after inflation.")
+
+    pe, peers, n = (b["vs_sector"][k] for k in ("fwd_pe", "fwd_pe_median", "peers"))
+    if pe and peers and abs(pe / peers - 1) >= 0.15:
+        who = "the sector peer median" if n > 1 else "its only sector peer here"
+        say(pe < peers, f"Forward P/E of {pe:.1f}× is {abs(pe / peers - 1):.0%} {'below' if pe < peers else 'above'} {who}, {peers:.1f}×.")
+
+    s = b["sentiment"]
+    rev, up, down = s["rev_90d"], s["up_30d"], s["down_30d"]
+    turned = up is not None and down is not None and (down > up if (rev or 0) > 0 else up > down)
+    if rev is not None and abs(rev) >= 2 and not turned:  # the last 30 days contradict the 90 day change: say nothing
+        counts = f" In the last 30 days: {up} up, {down} down." if up is not None and down is not None else ""
+        say(rev > 0, f"Analysts {'raised' if rev > 0 else 'cut'} next fiscal year's EPS estimate by {abs(rev):.1f}% in 90 days.{counts}")
+
+    cash = b["quality"]["cfo_ni"]
+    if cash is not None and (cash >= 1.2 or cash < 0.8):
+        say(cash >= 1.2, f"Operating cash flow is {cash:.2f}× net income over the last 12 months.")
+
+    short, change = s["short"]["pct_float"], s["short"]["change_pct"]
+    if short is not None and short >= 5:
+        say(False, f"{short:.1f}% of the float is sold short" + (f", {change:+.1f}% on the month before." if change is not None else "."))
+
+    high = next((m["high"] for m in b["football"] if m["method"] == "52-Week Range"), None)
+    if high and b["price"] / high <= 0.75:
+        say(False, f"The price is {1 - b['price'] / high:.0%} below its 52 week high of ${high:,.0f}.")
+    return out
 
 
 def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Series | None,
@@ -404,7 +496,7 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
     # house rank first, then the names without a value in research score order (sorted is stable)
     order = sorted(universe, key=lambda t: calls[t][0] if t in calls else len(universe) + 1)
     comps = build_comps_table(security_master).merge(
-        research[["ticker", "market_cap", "ret_3m", "research_score", *FACTORS.values()]], on="ticker", how="left")
+        research[["ticker", "market_cap", "ret_3m"]], on="ticker", how="left")
     comps["vol_63d"] = comps["ticker"].map(risk["vol_63d"])
     # n/a for banks, brokers and insurers: their operating cash flow is funding
     banks = set(security_master.loc[security_master["industry"].astype(str).str.startswith(BALANCE_SHEET_INDUSTRIES), "ticker"])
@@ -429,6 +521,8 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
         blocks[t]["dcf"]["fcf_yield"] = blocks[t]["vs_sector"]["fcf_yield"]
         blocks[t]["sentiment"] = sentiment_block(sentiment.get(t), sm_rows.loc[t].to_dict() if t in sm_rows.index else {})
         blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, t in banks))
+        blocks[t]["what_if"] = what_if(close[t], vals[t], bank)
+        blocks[t]["case"] = case_lines(blocks[t])
 
     # same shape and window as price_history, so the page can rebase stock, sector and market together
     bench = {"SPX"} | {b["vs_sector"]["etf"] for b in blocks.values()}
@@ -454,8 +548,6 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
             "sector": c["sector"] if isinstance(c["sector"], str) else None,
             **{k: num(c[k], scale) for k, scale in VS_SECTOR.items()},
             "vol_63d": num(c["vol_63d"], 100, 1), "ret_3m": num(c["ret_3m"], 100, 1),
-            "composite": num(c["research_score"], 100, 0),
-            "factors": {k: num(c[col], 100, 0) for k, col in FACTORS.items()},
         } for _, c in comps.iterrows()},
         "pe_growth_fit": pe_growth_fit(comps),
         "sectors": sector_block(wide),
