@@ -310,7 +310,8 @@ def case_lines(b: dict) -> dict:
 
     s = b["sentiment"]
     rev, up, down = s["rev_90d"], s["up_30d"], s["down_30d"]
-    if rev is not None and abs(rev) >= 2:
+    turned = up is not None and down is not None and (down > up if (rev or 0) > 0 else up > down)
+    if rev is not None and abs(rev) >= 2 and not turned:  # the last 30 days contradict the 90 day change: say nothing
         counts = f" In the last 30 days: {up} up, {down} down." if up is not None and down is not None else ""
         say(rev > 0, f"Analysts {'raised' if rev > 0 else 'cut'} next fiscal year's EPS estimate by {abs(rev):.1f}% in 90 days.{counts}")
 

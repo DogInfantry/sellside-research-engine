@@ -251,7 +251,7 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 | 10 year profit growth the price needs vs our model (banks: return on equity needed vs the last 12 months) | 1 point or more below ours | 1 point or more above ours |
 | Base rate for that growth, companies with sales above about $70bn | | Under 5% of the periods grew that fast |
 | Forward P/E vs the sector peer median | 15% or more below | 15% or more above |
-| Next fiscal year EPS estimate over 90 days | Up 2% or more | Down 2% or more |
+| Next fiscal year EPS estimate over 90 days. No line when more analysts moved the other way in the last 30 days | Up 2% or more | Down 2% or more |
 | Operating cash flow / net income, TTM (not banks) | 1.2× or more | Under 0.8× |
 | Short interest | | 5% of the float or more |
 | Price vs the 52 week high | | 25% or more below |

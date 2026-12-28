@@ -1167,9 +1167,10 @@ function setActive(t) {
   history.replaceState(null,'','#'+t);
   cancelAnimationFrame(frame); frame = requestAnimationFrame(renderAll);  // held arrow key: one render per frame
 }
-// these two place labels and margins by their width
-let width = innerWidth;
-window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(frame); frame = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); }); });
+// these two place labels and margins by their width. Their own frame id: a resize must never cancel a waiting
+// renderAll, and it leaves the sliders where the reader put them
+let width = innerWidth, resized = 0;
+window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); }); });
 const hashTicker = () => { const t = location.hash.slice(1).toUpperCase(); return DATA.tickers[t] ? t : null; };
 window.addEventListener('hashchange',()=>{ const t = DATA && hashTicker(); if(t && t!==active) setActive(t); });
 document.addEventListener('keydown',e=>{

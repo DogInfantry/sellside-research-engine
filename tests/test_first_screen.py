@@ -167,3 +167,13 @@ def test_small_moves_say_nothing():
 def test_no_advice_and_no_dashes():
     text = " ".join(sum((r for c in (lines(), lines(quality={"cfo_ni": 0.5})) for r in c.values()), [])).lower()
     assert not any(w in text for w in ("buy", "sell ", "should", "recommend", "\u2013", "\u2014"))
+
+
+@pytest.mark.parametrize("change, up, down, side", [
+    (2.8, 0, 2, None), (-4.0, 5, 1, None),         # the last 30 days point the other way: neither For nor Watch
+    (2.8, 2, 0, "for"), (-4.0, 1, 5, "watch"),
+    (2.8, 2, 2, "for"), (2.8, None, 2, "for"),     # no conflict to see
+])
+def test_estimate_changes_that_have_turned_around_are_not_listed(change, up, down, side):
+    got = lines(sentiment={"rev_90d": change, "up_30d": up, "down_30d": down, "short": {"pct_float": None, "change_pct": None}})
+    assert [k for k in ("for", "watch") if has(got[k], "EPS estimate")] == ([side] if side else [])
