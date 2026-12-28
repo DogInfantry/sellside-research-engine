@@ -41,4 +41,5 @@ jobs:
           git add dashboard_data.json calls.csv
           git diff --cached --quiet && echo "No data change" && exit 0
           git commit -m "data: refresh dashboard $(date -u +%F)"
+          git pull --rebase  # main may have moved during the run: a refused push would lose the day's calls
           git push

@@ -244,6 +244,7 @@ def value_ticker(
     Returns None when that profit is missing or not positive: n/a rather than a made up base. Shared by the report
     and the dashboard export."""
     from trg_workbench.analytics.valuation import (
+        ADVISORY_FIRMS,
         BALANCE_SHEET_INDUSTRIES,
         base_rate,
         derive_dcf_inputs,
@@ -256,7 +257,7 @@ def value_ticker(
 
     sm_row = security_master_df[security_master_df["ticker"] == ticker].iloc[0].to_dict() if ticker in security_master_df["ticker"].values else {}
     # a DCF of operating profit is meaningless for balance sheet lenders: value_bank covers them
-    if str(sm_row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES):
+    if ticker in ADVISORY_FIRMS or str(sm_row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES):
         return None
     sec_row = fundamentals_df[fundamentals_df["ticker"] == ticker].iloc[0].to_dict() if ticker in fundamentals_df["ticker"].values else {}
 

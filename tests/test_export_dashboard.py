@@ -46,6 +46,12 @@ def test_value_ticker_skips_banks():
     assert value_ticker("BNK", sm, fundamentals, pd.DataFrame({"BNK": [10.0, 11.0]})) is None
 
 
+def test_advisory_firms_stay_unrated_when_yahoo_sends_no_industry():
+    sm = pd.DataFrame([{"ticker": "LAZ", "industry": None, "shares_outstanding": 1e8}])
+    sec = pd.DataFrame([{"ticker": "LAZ", "ebit_ttm": 1e9, "da_ttm": 1e8, "capex_ttm": 2e8, "ebit_basis": "SEC operating income"}])
+    assert value_ticker("LAZ", sm, sec, pd.DataFrame({"LAZ": [10.0, 11.0]})) is None
+
+
 def test_sector_context_compares_with_peer_medians():
     eq = {"instrument_group": "us_equity", "sector": "Technology"}
     sm = pd.DataFrame([

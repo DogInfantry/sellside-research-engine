@@ -248,9 +248,10 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 
 **Call log, [`calls.csv`](calls.csv)**: the weekday refresh adds one `house` and one `street` row per name and price date.
 - **Append only.** A row that exists for a price date, ticker and source is never changed, so a holiday or repeat run adds nothing
-- **Past house calls are never added.** House rows are written only by the refresh on `main`, on the day. Working them out later would be hindsight. Street rows from 2026-09-21 to 2026-12-24 were filled in once from the dashboard files already committed to this repository. They cover the 10 or so names shown on each day, leave out files made during trading hours, and keep the rating as it was published
+- **Past house calls are never added.** House rows are written only by the refresh on `main`, when it runs. Working them out for earlier dates would be hindsight. Street rows from 2026-09-21 to 2026-12-24 were filled in once from the dashboard files already committed to this repository. They cover the 10 or so names shown on each day, leave out files made during trading hours, and keep the rating as it was published
 - The price date is the last finished New York session, not the run date. A name whose last close is older than the others' gets no row that day
 - **Compute returns from one current price series, never from the stored prices.** Prices are adjusted for dividends and splits, so older closes shift over time; `price` is what we saw that day
+- **Start the clock at `recorded_at`, not at the price date.** The refresh can run hours late, and Yahoo can be a session behind, so a call may use estimates newer than its price. Measure it from the first close after `recorded_at`
 
 | Column | Meaning |
 |---|---|
