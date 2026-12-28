@@ -44,7 +44,7 @@ Data as of: {{ as_of_date }}
 ## Reverse DCF
 {% for row in dcf_results %}
 {% if row.reverse_dcf %}
-- {{ row.ticker }}: market implies {{ row.reverse_dcf.implied_growth_rate | pct }} FCF CAGR at {{ row.reverse_dcf.wacc | pct }} WACC and {{ row.reverse_dcf.terminal_growth | pct }} terminal growth.
+- {{ row.ticker }}: the price needs profit to grow {{ row.reverse_dcf.implied_cagr | pct }} a year for {{ row.reverse_dcf.projection_years }} years (our model: {{ row.reverse_dcf.own_cagr | pct }}) at {{ row.reverse_dcf.wacc | pct }} WACC and {{ row.reverse_dcf.terminal_growth | pct }} terminal growth.
 {% endif %}
 {% endfor %}
 

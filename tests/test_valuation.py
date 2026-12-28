@@ -1,62 +1,95 @@
 import pandas as pd
 import pytest
 
-from trg_workbench.analytics.valuation import (build_comps_table, capm_cost_of_equity, dcf_valuation, derive_dcf_inputs,
-                                               estimate_wacc, football_field, residual_income_value, reverse_dcf)
+from trg_workbench.analytics.valuation import (base_rate, build_comps_table, capm_cost_of_equity, derive_dcf_inputs,
+                                               estimate_wacc, football_field, nopat_dcf, residual_income_value, reverse_dcf,
+                                               scenario_analysis)
 
 
-def test_reverse_dcf_recovers_known_growth_rate():
-    base_fcf = 100.0
-    growth_rate = 0.08
-    wacc = 0.10
-    terminal_growth = 0.03
-    shares = 10.0
-    net_debt = 50.0
+# a firm whose reinvestment already sits at growth / RONIC = 2.5% / 10%, so the forecast is one perpetuity
+STEADY = {"nopat": 100.0, "reinvestment": 0.25, "net_debt": 0.0, "shares_outstanding": 1.0}
 
-    forward_dcf = dcf_valuation(
-        base_fcf=base_fcf,
-        growth_rates=[growth_rate] * 10,
-        terminal_growth_rate=terminal_growth,
-        wacc=wacc,
-        net_debt=net_debt,
-        shares_outstanding=shares,
-    )
 
-    result = reverse_dcf(
-        current_price=forward_dcf["intrinsic_value_per_share"],
-        shares_outstanding=shares,
-        net_debt=net_debt,
-        base_fcf=base_fcf,
-        wacc=wacc,
-        terminal_growth=terminal_growth,
-    )
+def test_nopat_dcf_matches_hand_computed_values():
+    # growth 2.5% for ever: 102.5 x 75% / (10% - 2.5%) = 1025, times 1.1^0.5 for mid-year cash = 1075.03
+    flat = nopat_dcf(**STEADY, growth=0.025, terminal_growth=0.025, wacc=0.10, fade=0.8)
+    assert flat["intrinsic_value_per_share"] == pytest.approx(1075.03, abs=0.01)
+    # fade 0 keeps only the first year at 10%: 110 x 75% / 7.5% = 1100, times 1.1^0.5 = 1153.69
+    one_year = nopat_dcf(**STEADY, growth=0.10, terminal_growth=0.025, wacc=0.10, fade=0.0)
+    assert one_year["intrinsic_value_per_share"] == pytest.approx(1153.69, abs=0.01)
+    # today's reinvestment of 70% falls 5pp a year to 25% in year 10: each year loses that gap, nothing else moves
+    heavy = nopat_dcf(**{**STEADY, "reinvestment": 0.70}, growth=0.025, terminal_growth=0.025, wacc=0.10, fade=0.8)
+    lost = sum(100 * 1.025 ** t * (0.45 - 0.05 * (t - 1)) / 1.1 ** (t - 0.5) for t in range(1, 11))
+    assert heavy["intrinsic_value_per_share"] == pytest.approx(1075.03 - lost, abs=0.02)
+    bridged = nopat_dcf(**{**STEADY, "net_debt": 75.03, "shares_outstanding": 10.0}, growth=0.025, terminal_growth=0.025,
+                        wacc=0.10, fade=0.8)
+    assert bridged["intrinsic_value_per_share"] == pytest.approx(100.0, abs=0.01)
 
-    assert result["implied_growth_rate"] == pytest.approx(growth_rate, abs=0.001)
-    assert result["implied_ev"] > result["target_equity_value"]
-    assert set(result["sensitivity"]) == {"wacc_down_100bps", "base", "wacc_up_100bps"}
+
+def test_nopat_dcf_growth_path_and_guards():
+    r = nopat_dcf(**STEADY, growth=0.105, terminal_growth=0.025, wacc=0.09, fade=0.5)
+    path = [0.105, 0.065, 0.045]
+    assert [round(g, 4) for g in r["growth_rates"][:3]] == path and len(r["growth_rates"]) == 10
+    total = 1.0
+    for g in r["growth_rates"]:
+        total *= 1 + g
+    assert r["growth_cagr"] == pytest.approx(total ** 0.1 - 1)
+    assert {"wacc_used", "tgr_used", "fade_used", "terminal_pct_of_ev"} <= set(r)
+    with pytest.raises(ValueError):
+        nopat_dcf(**STEADY, growth=0.05, terminal_growth=0.03, wacc=0.03, fade=0.8)
+
+
+@pytest.mark.parametrize("growth", [-0.15, 0.01, 0.08, 0.45])
+def test_reverse_dcf_inverts_the_forward_model(growth):
+    firm = {"nopat": 100.0, "reinvestment": 0.6, "net_debt": 50.0, "shares_outstanding": 10.0}
+    fwd = nopat_dcf(**firm, growth=growth, terminal_growth=0.025, wacc=0.10, fade=0.8)
+    rev = reverse_dcf(current_price=fwd["equity_value"] / 10, **firm, wacc=0.10, terminal_growth=0.025)
+    assert rev["implied_growth_rate"] == pytest.approx(growth, abs=1e-4)
+    assert rev["implied_cagr"] == pytest.approx(fwd["growth_cagr"], abs=1e-4)
+    assert rev["sensitivity"]["wacc_down_100bps"]["implied_cagr"] < rev["implied_cagr"] < rev["sensitivity"]["wacc_up_100bps"]["implied_cagr"]
 
 
 def test_reverse_dcf_rejects_invalid_inputs():
-    with pytest.raises(ValueError):
-        reverse_dcf(
-            current_price=100.0,
-            shares_outstanding=10.0,
-            net_debt=0.0,
-            base_fcf=100.0,
-            wacc=0.03,
-            terminal_growth=0.03,
-        )
+    for bad in ({"wacc": 0.03, "terminal_growth": 0.03}, {"current_price": 0.0}, {"nopat": -1.0}, {"net_debt": -1000.0}):
+        with pytest.raises(ValueError):
+            reverse_dcf(**{"current_price": 100.0, **STEADY, "wacc": 0.10, "terminal_growth": 0.025, **bad})
+
+
+@pytest.mark.parametrize("growth", [-0.20, -0.05, 0.01, 0.02, 0.03, 0.10, 0.50])
+@pytest.mark.parametrize("reinvestment", [0.0, 0.4, 0.9])
+@pytest.mark.parametrize("wacc", [0.075, 0.09, 0.11, 0.14])
+def test_scenarios_are_ordered_bear_base_bull(growth, reinvestment, wacc):
+    s = scenario_analysis(base_growth=growth, wacc=wacc, **{**STEADY, "reinvestment": reinvestment})
+    bear, base, bull = (s[k]["intrinsic_value_per_share"] for k in ("Bear Case", "Base Case", "Bull Case"))
+    assert bear < base < bull
+
+
+def test_base_rate_uses_real_growth_and_only_the_largest_companies():
+    # 13% nominal is about 10.8% real: above the 10% line that 3.9% of 10 year periods passed
+    hit = base_rate(0.13, sales=200e9)
+    assert (hit["threshold"], hit["share"]) == (0.10, 0.039) and hit["real_cagr"] == pytest.approx(1.13 / 1.02 - 1)
+    assert base_rate(0.115, sales=200e9)["threshold"] == 0.05  # 9.3% real, not above 10%
+    assert base_rate(0.18, sales=200e9)["share"] == 0.009
+    assert base_rate(0.13, sales=52e9) is None  # $50bn in 2015 dollars is about $70bn today
+    assert base_rate(0.13, sales=None) is None and base_rate(0.0, sales=200e9) is None
 
 
 def test_derive_dcf_inputs_reads_snake_case_security_master():
     sm_row = {"market_cap": 500.0, "total_debt": 80.0, "total_cash": 30.0, "beta": 1.4,
               "net_income_to_common": 50.0, "revenue_growth": 0.1, "shares_outstanding": 10.0}
-    inputs = derive_dcf_inputs(sm_row, {"net_income": float("nan")})  # NaN as read from CSV
+    operating = {"ebit": 100.0, "da": 20.0, "capex": 60.0, "through": "2026-09-30", "basis": "SEC operating income"}
+    inputs = derive_dcf_inputs(sm_row, {"revenue_growth": float("nan")}, operating=operating)  # NaN as read from CSV
 
     assert inputs["net_debt"] == 50.0
     assert inputs["market_cap"] == 500.0
     assert inputs["wacc"] == estimate_wacc(beta=0.67 * 1.4 + 0.33)  # Blume adjusted
-    assert inputs["base_fcf"] == pytest.approx(40.0)
+    assert inputs["nopat"] == pytest.approx(79.0)  # 21% tax
+    assert inputs["reinvestment"] == pytest.approx(40 / 79)
+    assert (inputs["ebit_basis"], inputs["ebit_through"]) == ("SEC operating income", "2026-09-30")
+    # D&A above capex is no negative reinvestment, and capex far above profit stops at 90%
+    assert derive_dcf_inputs(sm_row, {}, operating={**operating, "capex": 5.0})["reinvestment"] == 0
+    assert derive_dcf_inputs(sm_row, {}, operating={**operating, "capex": 500.0})["reinvestment"] == 0.9
+    assert derive_dcf_inputs(sm_row, {})["nopat"] is None  # no EBIT: n/a, never a proxy
     assert inputs["shares_outstanding"] == 10.0
     assert derive_dcf_inputs({**sm_row, "sector": "Financial Services"}, {})["net_debt"] == 0
 

@@ -583,17 +583,17 @@
   <div class="scenario-box bear">
     <div class="s-label">Bear Case</div>
     <div class="s-price neg">${{ "%.2f"|format(ticker_dcf.scenarios["Bear Case"].intrinsic_value_per_share) }}</div>
-    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Bear Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Bear Case"].tgr_used | pct }}</div>
+    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Bear Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Bear Case"].tgr_used | pct }} | Fade: {{ "%.0f%%"|format(ticker_dcf.scenarios["Bear Case"].fade_used * 100) }}</div>
   </div>
   <div class="scenario-box base">
     <div class="s-label">Base Case</div>
     <div class="s-price">${{ "%.2f"|format(ticker_dcf.scenarios["Base Case"].intrinsic_value_per_share) }}</div>
-    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Base Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Base Case"].tgr_used | pct }}</div>
+    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Base Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Base Case"].tgr_used | pct }} | Fade: {{ "%.0f%%"|format(ticker_dcf.scenarios["Base Case"].fade_used * 100) }}</div>
   </div>
   <div class="scenario-box bull">
     <div class="s-label">Bull Case</div>
     <div class="s-price pos">${{ "%.2f"|format(ticker_dcf.scenarios["Bull Case"].intrinsic_value_per_share) }}</div>
-    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Bull Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Bull Case"].tgr_used | pct }}</div>
+    <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Bull Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Bull Case"].tgr_used | pct }} | Fade: {{ "%.0f%%"|format(ticker_dcf.scenarios["Bull Case"].fade_used * 100) }}</div>
   </div>
 </div>
 {% endif %}
@@ -601,9 +601,9 @@
 {% if ticker_dcf.reverse_dcf %}
 <div class="metric-row">
   <div class="metric-card">
-    <div class="mc-label">Market-Implied FCF CAGR</div>
-    <div class="mc-value">{{ ticker_dcf.reverse_dcf.implied_growth_rate | pct }}</div>
-    <div class="mc-sub">{{ ticker_dcf.reverse_dcf.projection_years }}Y projection | TGR {{ ticker_dcf.reverse_dcf.terminal_growth | pct }}</div>
+    <div class="mc-label">Profit Growth the Price Needs</div>
+    <div class="mc-value">{{ ticker_dcf.reverse_dcf.implied_cagr | pct }}</div>
+    <div class="mc-sub">A year for {{ ticker_dcf.reverse_dcf.projection_years }} years | Our model: {{ ticker_dcf.reverse_dcf.own_cagr | pct }} | TGR {{ ticker_dcf.reverse_dcf.terminal_growth | pct }}</div>
   </div>
   <div class="metric-card">
     <div class="mc-label">Implied Enterprise Value</div>
@@ -612,8 +612,8 @@
   </div>
   <div class="metric-card">
     <div class="mc-label">WACC Sensitivity</div>
-    <div class="mc-value">{{ ticker_dcf.reverse_dcf.sensitivity.wacc_down_100bps.implied_growth_rate | pct }} / {{ ticker_dcf.reverse_dcf.sensitivity.wacc_up_100bps.implied_growth_rate | pct }}</div>
-    <div class="mc-sub">Implied growth at WACC -100bps / +100bps</div>
+    <div class="mc-value">{{ ticker_dcf.reverse_dcf.sensitivity.wacc_down_100bps.implied_cagr | pct }} / {{ ticker_dcf.reverse_dcf.sensitivity.wacc_up_100bps.implied_cagr | pct }}</div>
+    <div class="mc-sub">Growth needed at WACC -100bps / +100bps</div>
   </div>
 </div>
 {% endif %}

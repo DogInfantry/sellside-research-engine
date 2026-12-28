@@ -105,6 +105,20 @@ def ttm_quarters(q: pd.DataFrame) -> Optional[pd.DataFrame]:
     return full if len(full) == 4 and (full["period_end"].iloc[-1] - full["period_end"].iloc[0]).days <= 300 else None
 
 
+def operating_ttm(sec_row: Dict, q: pd.DataFrame) -> Optional[Dict[str, Any]]:
+    """TTM EBIT, D&A and capex from SEC filings, else from Yahoo's trailing statement. All three from one source and
+    to one date, or None. The live site runs on the Yahoo branch whenever SEC refuses the request."""
+    y = q.iloc[0].to_dict() if len(q) else {}
+    sources = (([sec_row.get(k) for k in ("ebit_ttm", "da_ttm", "capex_ttm")], sec_row.get("operating_through"),
+                sec_row.get("ebit_basis")),
+               ([y.get("ttm_ebit"), y.get("ttm_da"), -y["ttm_capex"] if "ttm_capex" in y else None], y.get("ttm_through"),
+                "Yahoo operating income"))
+    for values, through, basis in sources:
+        if all(pd.notna(v) for v in values):
+            return dict(zip(("ebit", "da", "capex"), map(float, values)), through=through, basis=basis)
+    return None
+
+
 def _load_sentiment(as_of: str) -> Dict[str, Any]:
     path = NORMALIZED_DIR / f"sentiment_{as_of}.json"
     return read_json(path) if path.exists() else {}
@@ -189,9 +203,10 @@ def value_bank(
     prices_wide: pd.DataFrame,
     risk_free_rate: float = 0.053,
 ) -> Optional[Dict[str, Any]]:
-    """Residual income value and justified P/B for banks, brokers and insurers, where value_ticker's FCF DCF
-    does not apply. The range moves the cost of equity by 1pp each way. None without book value or ROE."""
+    """Residual income value and justified P/B for banks, brokers and insurers, where value_ticker's DCF does not
+    apply. The range moves the cost of equity by 1pp each way. None without book value or ROE, and for advisory firms."""
     from trg_workbench.analytics.valuation import (
+        ADVISORY_FIRMS,
         BALANCE_SHEET_INDUSTRIES,
         derive_dcf_inputs,
         football_field,
@@ -200,7 +215,7 @@ def value_bank(
 
     rows = security_master_df[security_master_df["ticker"] == ticker]
     sm_row = rows.iloc[0].to_dict() if len(rows) else {}
-    if not str(sm_row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES):
+    if ticker in ADVISORY_FIRMS or not str(sm_row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES):
         return None
     price = float(prices_wide[ticker].dropna().iloc[-1]) if ticker in prices_wide.columns else 0.0
     r = derive_dcf_inputs(sm_row, {}, risk_free_rate)["cost_of_equity"]
@@ -225,38 +240,41 @@ def value_ticker(
     risk_free_rate: float = 0.053,
     quarterly_df: Optional[pd.DataFrame] = None,
 ) -> Optional[Dict[str, Any]]:
-    """DCF scenarios, sensitivity, football field and reverse DCF for one ticker.
-    Base FCF is TTM CFO less capex from the reported quarters (net income x 0.8 when there is no TTM).
-    Returns None when that FCF is not positive: no FCF DCF rather than a made up base. Shared by the report and the dashboard export."""
+    """DCF scenarios, sensitivity, football field and reverse DCF for one ticker, from TTM operating profit.
+    Returns None when that profit is missing or not positive: n/a rather than a made up base. Shared by the report
+    and the dashboard export."""
     from trg_workbench.analytics.valuation import (
         BALANCE_SHEET_INDUSTRIES,
+        base_rate,
         derive_dcf_inputs,
         dcf_sensitivity,
         football_field,
+        nopat_dcf,
         reverse_dcf,
         scenario_analysis,
     )
 
     sm_row = security_master_df[security_master_df["ticker"] == ticker].iloc[0].to_dict() if ticker in security_master_df["ticker"].values else {}
-    # ponytail: FCF DCF is meaningless for balance sheet lenders; residual income model is the upgrade path
+    # a DCF of operating profit is meaningless for balance sheet lenders: value_bank covers them
     if str(sm_row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES):
         return None
     sec_row = fundamentals_df[fundamentals_df["ticker"] == ticker].iloc[0].to_dict() if ticker in fundamentals_df["ticker"].values else {}
 
-    q = quarterly_df[quarterly_df["ticker"] == ticker] if quarterly_df is not None and len(quarterly_df) else None
-    ttm = ttm_quarters(q) if q is not None and len(q) else None
-    ttm_fcf = pd.to_numeric(ttm["ocf"]).sum(min_count=4) + pd.to_numeric(ttm["capex"]).sum(min_count=4) if ttm is not None else None
-    through = ttm["period_end"].iloc[-1].strftime("%Y-%m-%d") if ttm is not None else None
-    inputs = derive_dcf_inputs(sm_row, sec_row, risk_free_rate, ttm_fcf=ttm_fcf, fcf_through=through)
-    if not inputs["base_fcf"] > 0:
+    q = quarterly_df[quarterly_df["ticker"] == ticker] if quarterly_df is not None and len(quarterly_df) else pd.DataFrame()
+    inputs = derive_dcf_inputs(sm_row, sec_row, risk_free_rate, operating=operating_ttm(sec_row, q))
+    if not (inputs["nopat"] or 0) > 0:
         return None
 
-    scenarios = scenario_analysis(inputs["base_fcf"], inputs["base_growth"], inputs["wacc"], inputs["net_debt"], inputs["shares_outstanding"])
+    firm = {k: inputs[k] for k in ("nopat", "reinvestment", "net_debt", "shares_outstanding")}
+    scenarios = scenario_analysis(inputs["base_growth"], inputs["wacc"], **firm)
+    base = scenarios["Base Case"]
     # value grid centred on the ticker's own WACC, so the middle cell is the base case
     axes = {"wacc": [round(inputs["wacc"] + d, 3) for d in (-0.02, -0.01, 0.0, 0.01, 0.02)],
             "tg": [0.015, 0.02, 0.025, 0.03, 0.035]}
-    sensitivity_df = dcf_sensitivity(inputs["base_fcf"], [inputs["base_growth"] * (0.85 ** i) for i in range(5)],
-                                     inputs["net_debt"], inputs["shares_outstanding"], axes["wacc"], axes["tg"])
+    sensitivity_df = dcf_sensitivity(inputs["base_growth"], axes["wacc"], axes["tg"], **firm)
+    # the base case with only the fade changed: the most sensitive input for fast growers, so the page shows it
+    fade_values = {f: nopat_dcf(growth=inputs["base_growth"], terminal_growth=base["tgr_used"], wacc=inputs["wacc"],
+                                fade=f, **firm)["intrinsic_value_per_share"] for f in (0.70, 0.80, 0.85)}
     current_price = float(prices_wide[ticker].dropna().iloc[-1]) if ticker in prices_wide.columns else 0
 
     ff = football_field(ticker=ticker, current_price=current_price,
@@ -268,21 +286,18 @@ def value_ticker(
     reverse_dcf_result = None
     if current_price > 0:
         try:
-            reverse_dcf_result = reverse_dcf(
-                current_price=current_price,
-                shares_outstanding=inputs["shares_outstanding"],
-                net_debt=inputs["net_debt"],
-                base_fcf=inputs["base_fcf"],
-                wacc=inputs["wacc"],
-                terminal_growth=scenarios["Base Case"]["tgr_used"],
-            )
+            reverse_dcf_result = reverse_dcf(current_price, inputs["wacc"], base["tgr_used"], **firm)
+            reverse_dcf_result["own_cagr"] = base["growth_cagr"]
+            reverse_dcf_result["base_rate"] = base_rate(reverse_dcf_result["implied_cagr"], sm_row.get("total_revenue"))
         except ValueError as exc:
             logger.warning("Reverse DCF failed for %s: %s", ticker, exc)
 
     return {
         "ticker": ticker,
         "inputs": inputs,
+        "firm": firm,
         "scenarios": scenarios,
+        "fade_values": fade_values,
         "sensitivity_df": sensitivity_df,
         "sensitivity_axes": axes,
         "football_field": ff,

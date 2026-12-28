@@ -235,7 +235,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
     <div class="caption">Bars run low to high. Tick: DCF base, residual income base or analyst mean. Dashed: price.</div>
   </div>
   <div class="card" id="rdcfCard">
-    <div class="card-title">REVERSE DCF: IMPLIED GROWTH SENSITIVITY</div>
+    <div class="card-title">REVERSE DCF: GROWTH THE PRICE NEEDS</div>
     <div id="rdcfContent"></div>
   </div>
 </div>
@@ -472,10 +472,11 @@ function buildKPIs() {
       sub:`<span class="${sign(d.price_change)}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)}) today</span>`},
     ri ? {label:'RESIDUAL INCOME VALUE', val:dollar(ri.value),
       sub:`<span class="${sign(riGap)}">${pct(riGap)} vs price</span> · justified P/B ${ok(ri.justified_pb)?f(ri.justified_pb,2)+'×':'n/a'}`}
+    : d.not_rated ? {label:'MODEL VALUE', val:'Not rated', sub:'Advisory firm: earns fees, not a return on assets'}
     : {label:'DCF VALUE (BASE)', val:dollar(d.dcf.base),
       sub:ok(dcfGap)?`<span class="${sign(dcfGap)}">${pct(dcfGap)} vs price</span>`:'n/a'},
-    {label:'REVERSE DCF: IMPLIED GROWTH', val:pc(rdcf.implied_growth,1),
-      sub:`FCF growth a year for 10 years · next year revenue consensus ${pc(rdcf.consensus_growth,1)}`},
+    {label:'REVERSE DCF: GROWTH NEEDED', val:pc(rdcf.implied_cagr,1),
+      sub:`profit growth a year for 10 years · our model ${pc(rdcf.own_cagr,1)}`},
     {label:'STREET RATING (MEAN TARGET ±10%)', val:`<span class="pill pill-${d.rating.toLowerCase()}">${d.rating}</span>`,
       sub:`Street target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span> · Composite <span class="gold">${d.composite_score??'n/a'}</span>`},
     {label:'MARKET CAP', val:ok(d.market_cap_b)?`$${d.market_cap_b.toLocaleString()}B`:'n/a', sub:d.sector??'n/a'},
@@ -606,7 +607,7 @@ function buildValueGrid() {
   }
   title.textContent = 'DCF VALUE PER SHARE: WACC × TERMINAL GROWTH';
   const G = d.dcf.grid || [];
-  if(!G.length) return naBox('valueGrid', d.dcf.grid ? 'no FCF DCF, free cash flow is not positive or not available' : 'not in this data export');
+  if(!G.length) return naBox('valueGrid', d.not_rated ? 'not rated, a DCF or book value model does not fit an advisory firm' : d.dcf.grid ? 'no DCF, operating profit is not positive or not available' : 'not in this data export');
   const waccs = [...new Set(G.map(c=>c.wacc))], tgs = [...new Set(G.map(c=>c.tg))];
   const tint = v => { if(!ok(v)) return ['rgba(255,255,255,0.03)','#a3a3a3']; const u = (v/d.price-1)*100;
     return u>=20 ? ['rgba(76,175,80,0.30)','#81c784'] : u>=0 ? ['rgba(76,175,80,0.15)','#81c784']
@@ -616,9 +617,15 @@ function buildValueGrid() {
       // the grid is centred on the ticker's own WACC: the base case is the middle column at 2.5%
       const v = G.find(c=>c.wacc===w&&c.tg===t)?.value, [bg,col] = tint(v), base = i===Math.floor(waccs.length/2)&&t===2.5;
       return `<td class="num" style="background:${bg};color:${col};${base?'outline:1px solid #e8e6e0;outline-offset:-1px;':''}">${ok(v)?'$'+Math.round(v):'n/a'}</td>`;}).join('')}</tr>`).join('')}</table>
-    <div class="caption">Value per share against today's $${f(d.price,0)}: green above, red below, strong at 20% or more. Outlined: the base case at its own WACC and 2.5% terminal growth. WACC uses Rf ${pc(d.dcf.rf,2)}.${
-      d.dcf.fcf_basis==='ttm' ? ` Base FCF: CFO less capex, TTM to ${new Date(d.dcf.fcf_through+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'})}.`
-      : d.dcf.fcf_basis==='proxy' ? ' Base FCF: net income × 0.8, as there are no 4 back to back quarters with CFO and capex.' : ''}</div>`;
+    <div class="caption">Value per share against today's $${f(d.price,0)}: green above, red below, strong at 20% or more. Outlined: the base case at its own WACC and 2.5% terminal growth. WACC uses Rf ${pc(d.dcf.rf,2)}.</div>${dcfNote(d.dcf)}`;
+}
+// the inputs behind the base case; a file from before the operating profit model has none of them
+function dcfNote(D) {
+  if(!D.fades) return '<div class="caption">n/a: model inputs, not in this data export.</div>';
+  const through = ok(Date.parse(D.ebit_through)) ? ` to ${new Date(D.ebit_through+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'})}` : '';
+  return `<div class="caption">Starts from operating profit (EBIT) of $${f(D.ebit_b,1)}B, TTM${through}, ${D.ebit_basis}, taxed at 21%. Growth starts at ${pc(D.growth,1)} and fades toward 2.5%; ${pc(D.reinvestment,0)}${D.reinvestment>=90?' (our cap)':''} of after tax profit is reinvested today, easing to a normal rate by year 10. ${pc(D.terminal_share,0)} of the value lies beyond year 10.</div>
+    <div class="caption">Fade: ${pc(D.fades.base,0)} of the growth gap is left after each year (bear ${pc(D.fades.bear,0)}, bull ${pc(D.fades.bull,0)}). Base value if only that changes: ${
+      D.fade_values.map(v=>`<span class="num">$${f(v.value,0)}</span> at ${pc(v.fade,0)}`).join(', ')}.</div>`;
 }
 
 // ─── DRAWDOWN AND ROLLING VOL (from the 6 month price history) ───────────────
@@ -643,16 +650,20 @@ function buildDrawdown() {
 // ─── REVERSE DCF HEATMAP ─────────────────────────────────────────────────────
 function buildRDCF() {
   const d = DATA.tickers[active];
-  const {sensitivity,implied_growth,consensus_growth} = d.reverse_dcf;
+  const {sensitivity,implied_cagr,own_cagr,consensus_growth,base_rate:br} = d.reverse_dcf;
+  if(!sensitivity.length) return naBox('rdcfContent', d.not_rated ? 'not rated, advisory firm' : 'no reverse DCF without a DCF');
+  if(implied_cagr===undefined) return naBox('rdcfContent','not in this data export');
   const waccs=[...new Set(sensitivity.map(s=>s.wacc))],tgs=[...new Set(sensitivity.map(s=>s.tg))];
   const getV=(w,t)=>(sensitivity.find(s=>s.wacc===w&&s.tg===t)||{implied:null}).implied;
-  // no red or green: 10 years of FCF growth and one year of revenue growth are not the same thing
+  // no red or green: the gap to our own path is shown as numbers, not as a verdict
   const cellStyle = v => ({bg:'rgba(255,255,255,0.03)',col:ok(v)?'#e8e6e0':'#a3a3a3'});
+  const b = v => `<span class="num" style="color:var(--t1);font-weight:600">${pc(v,1)}</span>`;
+  const start = !ok(consensus_growth) ? 'without a consensus estimate' : consensus_growth===d.dcf.growth ? "next year's revenue consensus"
+    : `our limit (next year's revenue consensus is ${pc(consensus_growth,1)})`;
   let html=`<div style="font-size:13px;color:var(--t2);margin-bottom:10px">
-    Price implies <span class="num" style="color:var(--t1);font-weight:600">${pc(implied_growth,1)}</span> a year FCF growth for 10 years.
-    Next year's revenue consensus, for context: <span class="num">${pc(consensus_growth,1)}</span>.
+    Today's price needs profit to grow ${b(implied_cagr)} a year for 10 years. Our model has ${b(own_cagr)}: growth starts at <span class="num">${pc(d.dcf.growth,1)}</span>, ${start}, and fades.
+    ${br ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${br.share ? pc(br.share,1) : 'none'} had sales growing more than ${f(br.threshold,0)}% a year.</div>` : ''}
   </div>`;
-  if(!sensitivity.length){document.getElementById('rdcfContent').innerHTML='<div class="signal-box">n/a: no reverse DCF without a DCF</div>';return;}
   html+=`
   <table style="width:100%;border-collapse:separate;border-spacing:2px;font-size:12px">
   <tr><th style="padding:3px 6px;text-align:left">TG / WACC</th>
@@ -665,7 +676,7 @@ function buildRDCF() {
     });
     html+=`</tr>`;
   });
-  html+=`</table><div style="margin-top:8px;font-size:12px;color:var(--t3)">Cells: implied growth per WACC and terminal growth.</div>`;
+  html+=`</table><div style="margin-top:8px;font-size:12px;color:var(--t3)">Cells: 10 year growth needed, % a year, per WACC and terminal growth.${br ? ' Reality check: The Base Rate Book (Mauboussin, 2016), 1950 to 2015, sales in 2015 dollars, 2% inflation assumed.' : ''}</div>`;
   document.getElementById('rdcfContent').innerHTML=html;
 }
 
@@ -936,7 +947,7 @@ function buildComps() {
       + tr('agg',`${active} vs median`,COMPS.map(([,k,,vs])=>vs(v[k],v[k+'_median']))) : ''}
     </tbody></table>
     ${peers.length ? '' : `<div class="signal-box" style="margin:12px">n/a: no other ${sector??''} names in the universe, so no peer median</div>`}
-    <div class="caption" style="padding:0 12px 12px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. FCF yield is the DCF base FCF (TTM CFO less capex; net income × 0.8 without 4 back to back quarters) over market cap, n/a when it is not positive. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
+    <div class="caption" style="padding:0 12px 12px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. FCF yield is TTM operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
 }
 
 // ─── UNIVERSE SCATTERS: gold = selected, white = sector peers (labeled), grey = the rest ─

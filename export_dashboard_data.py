@@ -23,7 +23,7 @@ import pandas as pd
 from trg_workbench.analytics.risk import build_risk_table
 from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset, top_screen_candidates
 from trg_workbench.analytics.summaries import build_catalyst_calendar
-from trg_workbench.analytics.valuation import BALANCE_SHEET_INDUSTRIES, build_comps_table, football_field, reverse_dcf
+from trg_workbench.analytics.valuation import ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, build_comps_table, football_field, reverse_dcf
 from trg_workbench.config import CACHE_DIR, NORMALIZED_DIR, US_SECTOR_PROXIES
 from trg_workbench.io_utils import load_dataframe
 from trg_workbench.pipeline_v2 import (
@@ -63,13 +63,16 @@ def num(x, scale: float = 1.0, nd: int = 2):
     return round(v, nd) if math.isfinite(v) else None
 
 
-def implied_growth(price: float, inputs: dict, wacc: float, tg: float):
+def implied_cagr(price: float, firm: dict, wacc: float, tg: float):
     try:
-        return reverse_dcf(current_price=price, shares_outstanding=inputs["shares_outstanding"],
-                           net_debt=inputs["net_debt"], base_fcf=inputs["base_fcf"],
-                           wacc=wacc, terminal_growth=tg)["implied_growth_rate"]
+        return reverse_dcf(price, wacc, tg, **firm)["implied_cagr"]
     except ValueError:
         return None
+
+
+def fcf_ttm(q: pd.DataFrame) -> float | None:
+    """Real TTM free cash flow (operating cash flow less capex), negative or not; None when Yahoo has no TTM."""
+    return num(q["ttm_ocf"].iloc[0] + q["ttm_capex"].iloc[0]) if len(q) and "ttm_ocf" in q else None
 
 
 def sector_context(comps: pd.DataFrame, ticker: str) -> dict:
@@ -123,7 +126,7 @@ def quarterly_block(q: pd.DataFrame, bank: bool) -> dict:
     bs = q.dropna(subset=["total_assets", "equity"])
     # Yahoo's balance sheet reaches further back than its income statement: those dates are not quarters
     q = q.dropna(subset=["revenue", "eps", "net_income"], how="all").tail(8)
-    full = ttm_quarters(q)  # same TTM window as the DCF base FCF
+    full = ttm_quarters(q)
     ttm_ok = full is not None
     t = full[["revenue", "net_income", "ocf", "capex"]].sum(min_count=4) if ttm_ok else {}
     rev, ni, ocf, capex = (t.get(k, float("nan")) for k in ["revenue", "net_income", "ocf", "capex"])
@@ -190,31 +193,36 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
     # ponytail: rating derived from analyst consensus target upside, +/-10% bands
     rating = "N/A" if upside is None else "BUY" if upside > 0.10 else "SELL" if upside < -0.10 else "HOLD"
 
-    dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "fcf_yield", "rf", "fcf_basis", "fcf_through"]),
-           "grid": []}
-    rdcf = {"implied_growth": None, "consensus_growth": None, "sensitivity": []}
+    dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "rf", "ebit_b", "ebit_basis", "ebit_through",
+                            "reinvestment", "growth", "terminal_share", "fades"]), "fade_values": [], "grid": []}
+    rdcf = {"implied_cagr": None, "own_cagr": None, "consensus_growth": None, "base_rate": None, "sensitivity": []}
     if val:
-        sc, inputs = val["scenarios"], val["inputs"]
+        inputs = val["inputs"]
+        cases = {k: val["scenarios"][f"{k.title()} Case"] for k in ("bear", "base", "bull")}
         dcf = {
-            "bear": num(sc["Bear Case"]["intrinsic_value_per_share"]),
-            "base": num(sc["Base Case"]["intrinsic_value_per_share"]),
-            "bull": num(sc["Bull Case"]["intrinsic_value_per_share"]),
+            **{k: num(c["intrinsic_value_per_share"]) for k, c in cases.items()},
             "wacc": num(inputs["wacc"], 100, 1),
-            "terminal_growth": num(sc["Base Case"]["tgr_used"], 100, 1),
-            "fcf_yield": num(inputs["base_fcf"] / row["market_cap"], 100, 1) if num(row.get("market_cap")) else None,
+            "terminal_growth": num(cases["base"]["tgr_used"], 100, 1),
             "rf": num(inputs["risk_free_rate"], 100),
-            "fcf_basis": inputs["fcf_basis"], "fcf_through": inputs["fcf_through"],  # ttm, or the net income proxy
+            "ebit_b": num(inputs["ebit"], 1e-9, 1), "ebit_basis": inputs["ebit_basis"], "ebit_through": inputs["ebit_through"],
+            "reinvestment": num(inputs["reinvestment"], 100, 0), "growth": num(inputs["base_growth"], 100, 1),
+            "terminal_share": num(cases["base"]["terminal_pct_of_ev"], 100, 0),
+            # how much of the growth gap is left after each year, and the base value if only that changes
+            "fades": {k: num(c["fade_used"], 100, 0) for k, c in cases.items()},
+            "fade_values": [{"fade": num(k, 100, 0), "value": num(v)} for k, v in val["fade_values"].items()],
             # value per share across WACC and terminal growth, centred on this ticker's WACC and 2.5%
             "grid": [{"wacc": num(w, 100, 1), "tg": num(g, 100, 1), "value": num(val["sensitivity_df"].iat[i, j])}
                      for j, g in enumerate(val["sensitivity_axes"]["tg"]) for i, w in enumerate(val["sensitivity_axes"]["wacc"])],
         }
-        if val["reverse_dcf"]:
-            rdcf["implied_growth"] = num(val["reverse_dcf"]["implied_growth_rate"], 100, 1)
-        # same consensus revenue growth the DCF uses; n/a when there is no estimate
+        # same consensus revenue growth the DCF starts from; n/a when there is no estimate
         rdcf["consensus_growth"] = num(inputs.get("consensus_growth"), 100, 1)
+        if val["reverse_dcf"]:
+            rev, rate = val["reverse_dcf"], val["reverse_dcf"]["base_rate"]
+            rdcf.update(implied_cagr=num(rev["implied_cagr"], 100, 1), own_cagr=num(rev["own_cagr"], 100, 1),
+                        base_rate=rate and {k: num(v, 100, 1) for k, v in rate.items()})
         waccs = [round(dcf["wacc"] + s, 1) for s in WACC_STEPS]
         rdcf["sensitivity"] = [
-            {"wacc": w, "tg": tg, "implied": num(implied_growth(price, inputs, w / 100, tg / 100), 100, 1)}
+            {"wacc": w, "tg": tg, "implied": num(implied_cagr(price, val["firm"], w / 100, tg / 100), 100, 1)}
             for tg in TGS for w in waccs
         ]
 
@@ -339,9 +347,11 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
     comps = build_comps_table(security_master).merge(
         research[["ticker", "market_cap", "ret_3m", "research_score", *FACTORS.values()]], on="ticker", how="left")
     comps["vol_63d"] = comps["ticker"].map(risk["vol_63d"])
-    # same FCF yield as the KPI tile (DCF base FCF over market cap); n/a where there is no DCF
-    base_fcf = pd.to_numeric(comps["ticker"].map(lambda t: vals[t]["inputs"]["base_fcf"] if vals.get(t) else None))
-    comps["fcf_yield"] = base_fcf / comps["market_cap"].where(comps["market_cap"] > 0)
+    # n/a for banks, brokers and insurers: their operating cash flow is funding
+    banks = set(security_master.loc[security_master["industry"].astype(str).str.startswith(BALANCE_SHEET_INDUSTRIES), "ticker"])
+    fcf = pd.to_numeric(comps["ticker"].map(
+        lambda t: None if t in banks or quarterly.empty else fcf_ttm(quarterly[quarterly["ticker"] == t])))
+    comps["fcf_yield"] = fcf / comps["market_cap"].where(comps["market_cap"] > 0)
 
     sm_rows = security_master.drop_duplicates("ticker").set_index("ticker")
     sentiment = _load_sentiment(as_of)
@@ -356,10 +366,11 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
             t, float(wide[t].dropna().iloc[-1]), **_market_ranges(sm_rows.loc[t].to_dict() if t in sm_rows.index else {}))
         blocks[t] = ticker_block(row, wide[t].dropna(), vals.get(t), risk.loc[t] if t in risk.index else None,
                                  commentary.get(t), bank, market)
+        blocks[t]["not_rated"] = t in ADVISORY_FIRMS
         blocks[t]["vs_sector"] = sector_context(comps, t)
-        is_bank = str(row.get("industry", "")).startswith(BALANCE_SHEET_INDUSTRIES)
+        blocks[t]["dcf"]["fcf_yield"] = blocks[t]["vs_sector"]["fcf_yield"]
         blocks[t]["sentiment"] = sentiment_block(sentiment.get(t), sm_rows.loc[t].to_dict() if t in sm_rows.index else {})
-        blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, is_bank))
+        blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, t in banks))
 
     # same shape and window as price_history, so the page can rebase stock, sector and market together
     bench = {"SPX"} | {b["vs_sector"]["etf"] for b in blocks.values()}
