@@ -287,15 +287,15 @@ def _yahoo_quarters(monkeypatch, tmp_path, **rows):
 
 
 @pytest.mark.parametrize("rows, expected", [
-    # gross profit + cost of revenue is total revenue: it confirms the operating revenue row
+    # gross profit + cost of revenue is total revenue
     (dict(Operating_Revenue=[90.0, 92.0], Gross_Profit=[60.0, 62.0], Cost_Of_Revenue=[30.0, 30.0]), [90.0, 92.0]),
     (dict(Operating_Revenue=[90.0, 92.0]), [90.0, 92.0]),  # a bank has no gross profit row
-    # META: one quarter that disagrees shows a different measure, so no quarter uses it
-    (dict(Operating_Revenue=[59.8, 63.5], Gross_Profit=[50.0, None], Cost_Of_Revenue=[10.8, None]), [None, None]),
+    # META: operating revenue is lower in one quarter, so it is another measure and fills no quarter
+    (dict(Operating_Revenue=[59.5, 63.5], Gross_Profit=[50.0, None], Cost_Of_Revenue=[10.5, None]), [60.5, None]),
     (dict(Total_Revenue=[90.0, None], Operating_Revenue=[90.0, 92.0]), [90.0, 92.0]),  # only the gap is filled
     (dict(Total_Revenue=[60.8, None], Operating_Revenue=[59.8, 63.5]), [60.8, None]),
 ])
-def test_fetch_quarterly_uses_operating_revenue_only_as_the_same_measure(tmp_path, monkeypatch, rows, expected):
+def test_fetch_quarterly_fills_a_missing_total_revenue_with_the_same_measure(tmp_path, monkeypatch, rows, expected):
     got = _yahoo_quarters(monkeypatch, tmp_path, **rows)["revenue"]
     assert [None if pd.isna(v) else v for v in got] == expected
 

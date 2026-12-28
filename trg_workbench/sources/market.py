@@ -197,12 +197,13 @@ class MarketDataClient:
             total, operating, gross, cost = q.reindex(
                 ["Total Revenue", "Operating Revenue", "Gross Profit", "Cost Of Revenue"]).astype(float).to_numpy()
             q = q.reindex(list(QUARTERLY_ROWS)).T.rename(columns=QUARTERLY_ROWS)
-            # Yahoo can drop "Total Revenue". "Operating Revenue" fills the gap unless any quarter shows it is another
-            # measure (META, JEF, LAZ, PJT): gross profit + cost of revenue is total revenue.
-            # ponytail: with neither to compare it is trusted, right for the banks (BAC, GS, JPM, MS match past totals)
-            known = np.where(np.isnan(total), gross + cost, total)
-            if not (abs(operating - known) > 0.001 * abs(known)).any():
-                q["revenue"] = np.where(np.isnan(total), operating, total)
+            # Yahoo can drop "Total Revenue": gross profit + cost of revenue is the same figure. Banks have neither, so
+            # "Operating Revenue" fills what is left, unless any quarter shows it is another measure (META, JEF, LAZ, PJT).
+            # ponytail: with nothing to compare it is trusted, right for the banks (BAC, GS, JPM, MS match past totals)
+            revenue = np.where(np.isnan(total), gross + cost, total)
+            if not (abs(operating - revenue) > 0.001 * abs(revenue)).any():
+                revenue = np.where(np.isnan(revenue), operating, revenue)
+            q["revenue"] = revenue
             q = q.rename_axis("period_end").reset_index().assign(ticker=ticker)
             if len(ttm.columns) and (pd.Timestamp(as_of_date) - max(ttm.columns)).days <= STALE_DAYS:
                 through = max(ttm.columns)  # rows of a statement that ends earlier are NaN here: periods never mix
