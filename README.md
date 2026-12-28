@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sellside-research-engine.vercel.app"><img src="docs/img/hero.png" width="880" alt="Sellside Research Engine equity research dashboard for NVDA: KPI tiles for price, DCF value, reverse DCF implied growth and consensus rating, a 6 month price chart, a valuation football field and a reverse DCF sensitivity grid"/></a>
+  <a href="https://sellside-research-engine.vercel.app"><img src="docs/img/hero.png" width="880" alt="Sellside Research Engine first screen for MSFT: house rating and value, reasons for and against with their numbers, a price chart that fans out to bear, base and bull cases next to the Street range, and sliders for growth, WACC and fade"/></a>
 </p>
 
 > [!NOTE]
@@ -37,30 +37,34 @@
 | **Universe** | 21 US stocks in 8 sectors (`DEFAULT_US_TICKERS` in `trg_workbench/config.py`) |
 | **Dashboard** | All 21 names in house rank order; the 2 advisory firms (LAZ, PJT) are not rated |
 | **House rating** | Overweight, Equal weight or Underweight by rank of our expected 12 month return, next to the Street rating. Every daily call is kept in [`calls.csv`](calls.csv) |
-| **Valuation** | Bear/base/bull DCF of 10 years of operating profit, reverse DCF (the profit growth the price needs) with a base rate check, residual income and justified P/B for banks and brokers, football field, peer multiples |
+| **Valuation** | Bear/base/bull DCF of 10 years of operating profit, reverse DCF (the profit growth the price needs) with a base rate check, residual income and justified P/B for banks and brokers, football field, peer multiples, and sliders that show what you must believe for the price to be right |
 | **Risk** | VaR and CVaR (95%, 1 day), volatility, beta vs the S&P 500, Sharpe, Sortino, max drawdown, correlation matrix |
 | **Sentiment** | EPS revisions, earnings surprises, recommendation trend, short interest, insider activity |
 | **Sector and macro** | 10 SPDR sector ETFs vs the S&P 500, rotation view, live 10Y, 2Y, 3M bill, VIX, DXY, WTI, EUR/USD |
 | **Data** | SEC EDGAR XBRL, Yahoo Finance, FRED, ECB. No API keys needed |
 | **Refresh** | Weekdays at 22:00 UTC via GitHub Actions; each data commit redeploys on Vercel |
-| **Stack** | Python 3.12, pandas, scipy, yfinance; vanilla JS, Chart.js, Plotly; Vercel static hosting |
+| **Stack** | Python 3.12, pandas, scipy, yfinance; vanilla JS, Plotly; Vercel static hosting |
 | **License** | Apache 2.0 |
 
 ## Dashboard tour
 
 <p align="center">
-  <img src="docs/img/demo.gif" width="720" alt="Switching tickers on the dashboard: NVDA, JPM, CVX and MSFT, each with its own KPIs, price chart, football field and valuation grid"/>
+  <img src="docs/img/demo.gif" width="720" alt="The first screen for MSFT, then with the WACC slider moved, then for the bank JPM and for NVDA"/>
 </p>
 
-Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app), data as of 2026-09-24.
+Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app), data as of 2026-12-28. Link straight to a name with its ticker, for example [#MSFT](https://sellside-research-engine.vercel.app/#MSFT), and use the left and right arrow keys to switch.
 
 ### Company
 
-<img src="docs/img/company-depth.png" alt="Company fundamentals: quarterly revenue and operating margin, TTM DuPont ROE and earnings quality, a WACC by terminal growth DCF value grid, and drawdown with 21 day volatility"/>
+<img src="docs/img/company-depth.png" alt="Every valuation method on one dollar axis with the price line, the DCF value and reverse DCF tables, and relative performance against the sector ETF and the S&P 500"/>
 
-- 8 KPI tiles with the house rating, its rank and main assumption, a 6 month price chart, a football field of real ranges (DCF bear to bull or residual income, analyst targets, 52 week range) and a reverse DCF grid
-- Relative performance vs the stock's sector ETF and the S&P 500, factor radar and risk metrics
-- Reported quarters, TTM DuPont, earnings quality, the DCF value grid, drawdown, estimate revisions, surprises, ratings and positioning
+- **One verdict**: the house rating and rank, our value against the price, the Street target, the up/down skew and the next earnings date
+- **For and Watch**: short lines from fixed rules, each tied to a number. A line disappears when its data is missing (rules under Methodology)
+- **Risk reward chart**: 6 months of price, then our bear, base and bull values next to the Street's range of targets
+- **What you must believe**: sliders for growth, WACC and fade (return on equity and cost of equity for banks) show the value they lead to and the growth today's price needs
+- A football field of real ranges on one axis: DCF bear to bull or residual income, analyst targets, 52 week range
+- Relative performance vs the sector ETF and the S&P 500, reported quarters, estimate revisions and surprises, risk with drawdown
+- Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning, commentary
 
 ### Peers
 
@@ -68,26 +72,27 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 - Comps table: forward P/E, EV/EBITDA, EV/Sales, PEG, FCF yield, growth, margin, ROE and net debt/EBITDA vs the sector peer median
 - Forward P/E vs consensus revenue growth with a least squares line, and risk vs return for the whole universe
+- Screener by house rank, with the five factor scores as a heatmap
 
 ### Sector
 
-<img src="docs/img/sector.png" alt="Sector view: SPDR sector ETF returns vs the S&P 500, a rotation scatter, 3 month excess return vs own ETF, a correlation matrix, a macro rates card and the earnings calendar"/>
+<img src="docs/img/sector.png" alt="Sector view: SPDR sector ETF returns vs the S&P 500, a rotation scatter and the earnings calendar"/>
 
-- Sector ETF returns from 1D to YTD next to the S&P 500, a rotation view and each stock's 3M return vs its own ETF
-- Correlation matrix, macro snapshot with live rates, and upcoming earnings dates
+- Sector ETF returns from 1D to YTD next to the S&P 500, a rotation view and upcoming earnings dates
+- Folded: correlation matrix and a macro snapshot with live rates
 
 ### On mobile
 
 <p align="center">
-  <img src="docs/img/mobile.png" width="320" alt="Mobile layout at 375 px: ticker strip, section nav and KPI tiles two per row, with no horizontal scroll"/>
+  <img src="docs/img/mobile.png" width="320" alt="Mobile layout at 375 px: ticker strip, section nav, the verdict and its reasons, with no horizontal scroll"/>
 </p>
 
 <details>
-<summary><b>More: bank valuation (JPM), factor heatmap and screener</b></summary>
+<summary><b>More: a bank (JPM) and the screener</b></summary>
 
 <br/>
-<img src="docs/img/residual-income.png" alt="Bank valuation for JPM: residual income value with cost of equity and justified P/B vs actual P/B, next to drawdown and volatility"/>
-<img src="docs/img/factors-screener.png" alt="Factor score heatmap for the 21 stock universe and the research screener ranking"/>
+<img src="docs/img/residual-income.png" alt="First screen for JPM: a residual income value, with sliders for return on equity and cost of equity"/>
+<img src="docs/img/factors-screener.png" alt="Screener of 21 stocks by house rank, with a heatmap of the five factor scores"/>
 
 </details>
 
@@ -220,7 +225,8 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 - WACC = E/V × (Rf + Blume adjusted β × 5.5%) + D/V × 6% × (1 less 21% tax), with D/E fixed at 0.30, rounded to 0.1pp. Rf is the live 10Y Treasury; 5.3% only if the macro fetch fails. Blume beta = 0.67 × Yahoo beta + 0.33 (Yahoo beta 1.0 when missing)
 - Scenarios: Bear (g0 30% worse, fade 0.70, terminal growth 1%, WACC +1pp, capped at 15%), Base, Bull (g0 30% better, fade 0.85, terminal growth 3.5%, WACC -0.5pp, floored at 6%). When growth is below the terminal rate the two fades swap, because a slow recovery is then the bad case
 - Shares from the security master (`impliedSharesOutstanding`, all share classes)
-- Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, and the football field
+- Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, the football field and the sliders
+- Sliders: 7 growth × 5 WACC (own ±2pp) × 3 fade stops per name, all computed by the same Python function and only looked up by the page. The middle stop is the published value. The growth step is 1 to 10 points, wide enough to reach the growth today's price needs where 3 steps of 10 points can. Terminal growth stays at 2.5%
 - Known limits: one year of profit is the base, so a cyclical peak (oil) or a one off charge carries through; acquisitions and working capital are not in reinvestment; heavy capex lowers value without raising growth, so names above the 90% cap (AMZN, GOOGL, META) depend on how fast their spending normalizes; a flat 21% tax rate
 
 **Reverse DCF**: the same model run backwards. It solves for g0 at which value equals the price and reports the 10 year profit growth that path adds up to, next to our own 10 year growth. The note shows it at WACC ±100bps, the dashboard over a WACC × terminal growth grid. For companies with sales above about $70bn it adds a reality check from [The Base Rate Book](https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf) (Mauboussin, Callahan and Majd, Credit Suisse, 2016, exhibit 4): of 1,099 ten year periods from 1950 to 2015 that began with sales above $50bn in 2015 dollars, 3.9% had sales growing more than 10% a year after inflation and 0.9% more than 15%. Our nominal growth is turned into real growth with 2% inflation.
@@ -228,6 +234,27 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 **FCF yield**: real TTM operating cash flow less capex over market cap, from Yahoo's trailing statement. It can be negative and is n/a for banks, brokers and insurers.
 
 **Residual income**: banks, capital markets firms and insurers get no DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity. In the current universe that covers BAC, JPM, GS, JEF and MS. The note skips these names. LAZ and PJT are **not rated**: advisory firms earn fees from people, not a return on book equity, so neither model fits.
+
+</details>
+
+<details>
+<summary><b>First screen: skew, For and Watch rules</b></summary>
+
+<br/>
+
+**Up/down skew** = (our bull case less price) / (price less our bear case). n/a, with the reason, when the price is outside bear to bull. Today that is most names, because most prices are above our bull case.
+
+**For and Watch** are fixed rules in `case_lines()`, not opinions. Small differences say nothing.
+
+| Rule | For | Watch |
+|---|---|---|
+| 10 year profit growth the price needs vs our model (banks: return on equity needed vs the last 12 months) | 1 point or more below ours | 1 point or more above ours |
+| Base rate for that growth, companies with sales above about $70bn | | Under 5% of the periods grew that fast |
+| Forward P/E vs the sector peer median | 15% or more below | 15% or more above |
+| Next fiscal year EPS estimate over 90 days | Up 2% or more | Down 2% or more |
+| Operating cash flow / net income, TTM (not banks) | 1.2× or more | Under 0.8× |
+| Short interest | | 5% of the float or more |
+| Price vs the 52 week high | | 25% or more below |
 
 </details>
 
@@ -412,6 +439,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: New first screen: one verdict per company, reasons for and against from fixed rules, a bear, base and bull chart next to the Street range, and sliders for what you must believe. The KPI tiles and the radar are gone, secondary tables fold away ([#71](https://github.com/DogInfantry/sellside-research-engine/pull/71))
 - **feat**: our own relative house rating for all 21 names, and `calls.csv`, an append only log of daily house and Street calls ([#70](https://github.com/DogInfantry/sellside-research-engine/pull/70))
 - **feat**: DCF of 10 years of operating profit instead of 5 years of free cash flow, so a capex boom no longer sets the terminal value; reverse DCF on the same model with a base rate check; LAZ and PJT not rated ([#68](https://github.com/DogInfantry/sellside-research-engine/pull/68))
 - **feat**: DCF base is real TTM free cash flow (CFO less capex) instead of net income × 0.8; n/a when it is not positive ([#66](https://github.com/DogInfantry/sellside-research-engine/pull/66))
@@ -441,4 +469,4 @@ Apache 2.0, see [LICENSE](LICENSE). Forks and redistributions must keep the [NOT
 
 **Data**: SEC EDGAR · Yahoo Finance (yfinance) · FRED · ECB Data API<br/>
 **Stack**: Python · pandas · numpy · scipy · matplotlib · seaborn · plotly · Jinja2 · WeasyPrint · yfinance · requests · tqdm<br/>
-**Dashboard**: vanilla JS · Chart.js · Plotly · Vercel · GitHub Actions
+**Dashboard**: vanilla JS · Plotly · Vercel · GitHub Actions

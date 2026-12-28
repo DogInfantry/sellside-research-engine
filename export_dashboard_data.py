@@ -300,12 +300,12 @@ def case_lines(b: dict) -> dict:
     rate = rd["base_rate"]
     if rate and rate["share"] < 5:
         share = f"{rate['share']:.1f}%" if rate["share"] else "none"
-        say(False, f"Growing {need:.1f}% a year for that long is rare: of 10 year periods that began with sales above $50B, "
+        say(False, f"Growing {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation, which is rare: of 10 year periods that began with sales above $50B, "
                    f"{share} had sales growing more than {rate['threshold']:.0f}% a year after inflation.")
 
     pe, peers, n = (b["vs_sector"][k] for k in ("fwd_pe", "fwd_pe_median", "peers"))
     if pe and peers and abs(pe / peers - 1) >= 0.15:
-        who = f"the median of its {n} sector peers" if n > 1 else "its only sector peer here"
+        who = "the sector peer median" if n > 1 else "its only sector peer here"
         say(pe < peers, f"Forward P/E of {pe:.1f}× is {abs(pe / peers - 1):.0%} {'below' if pe < peers else 'above'} {who}, {peers:.1f}×.")
 
     s = b["sentiment"]

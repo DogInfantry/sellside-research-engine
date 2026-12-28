@@ -108,7 +108,7 @@ input[type=range]{display:block;width:100%;height:24px;margin:0;accent-color:#e8
 button.plain{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:4px;color:var(--t1);font:inherit;padding:4px 12px;cursor:pointer}
 button.plain:hover:not(:disabled){background:var(--hover)}
 button.plain:disabled{color:var(--t3);border-color:var(--border);cursor:default}
-:is(input[type=range],button.plain,summary):focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+:is(input[type=range],button.plain,summary,[tabindex="0"]):focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 
 /* FOLDS: secondary tables, native details */
 summary{cursor:pointer}
@@ -126,7 +126,7 @@ summary{cursor:pointer}
 .risk-row{grid-template-columns:1fr 1.6fr}
 .fold-pair>*,.risk-row>*{min-width:0}
 #dupontContent,#macroContent,#commentaryContent{max-width:640px}
-#catalystContent{columns:300px;column-gap:32px}
+#catalystContent{columns:360px;column-gap:32px}
 .cat-row{break-inside:avoid}
 
 .pos{color:var(--green)}.neg{color:var(--red)}.gold{color:var(--gold)}
@@ -360,7 +360,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 <!-- COMPS: the stock, its sector peers in the universe, peer median and the gap -->
 <div class="fullrow">
   <div class="sec-label" id="compsLabel">COMPS</div>
-  <div class="card table-scroll" style="padding:0" id="compsContent"></div>
+  <div class="card table-scroll" style="padding:0" id="compsContent" tabindex="0" role="region" aria-label="Comps table"></div>
 </div>
 
 <div class="rowpair">
@@ -379,7 +379,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 <!-- SCREENER TABLE -->
 <div class="fullrow">
   <div class="sec-label">SCREENER, BY HOUSE RANK</div>
-  <div class="card table-scroll" style="padding:0">
+  <div class="card table-scroll" style="padding:0" tabindex="0" role="region" aria-label="Screener table">
     <table id="screenerTable">
       <thead><tr>
         <th>TICKER</th><th>HOUSE RATING</th><th>RANK</th><th>OUR VALUE</th><th>VS PRICE</th><th>COMPOSITE</th><th>VAL</th><th>GROWTH</th><th>QUALITY</th>
@@ -418,7 +418,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 <div class="fullrow" style="margin-bottom:32px">
   <details class="card fold" id="foldCorr"><summary><span class="card-title">CORRELATION MATRIX</span><span class="teaser">63 day daily returns</span></summary>
-    <div id="corrContent"></div></details>
+    <div id="corrContent" tabindex="0" role="region" aria-label="Correlation matrix"></div></details>
   <details class="card fold" id="foldMacro"><summary><span class="card-title">MACRO SNAPSHOT</span><span class="teaser" id="macroTeaser"></span></summary>
     <div id="macroContent"></div></details>
 </div>
@@ -546,7 +546,8 @@ function spread(ys, h, gap=17) {
   for(let k=o.length-1;k>=0;k--) o[k].y = Math.min(o[k].y, k<o.length-1 ? o[k+1].y-gap : h);
   return o.sort((a,b)=>a.i-b.i).map(q=>q.y);
 }
-function buildOutlook(yours) {
+let yours = null;  // the value the sliders lead to, null at our own case
+function buildOutlook() {
   const d = DATA.tickers[active], h = d.house || {}, P = d.price_history.filter(p=>ok(p.price)), note = document.getElementById('outlookNote');
   const S = (d.football||[]).find(m=>m.method==='Analyst Consensus Target'), wrap = document.getElementById('outlookWrap');
   if(P.length<2) { note.textContent=''; return naBox('outlookWrap','no price history'); }
@@ -574,12 +575,12 @@ function buildOutlook(yours) {
     {x:P.map(p=>p.date),y:P.map(p=>p.price),type:'scatter',mode:'lines',line:{color:'#C9A84C',width:2},hovertemplate:'%{x|%b %d}: $%{y:.2f}<extra></extra>'},
     {x:cases.map(()=>t1),y:cases.map(c=>c[1]),text:cases.map(c=>c[0]),type:'scatter',mode:'markers',cliponaxis:false,marker:{color:'#e8e6e0',size:8},hovertemplate:'Our %{text} case: $%{y:.2f}<extra></extra>'}],
     {...PLOT_BASE,margin:m,hovermode:'closest',
-     xaxis:{showgrid:false,tickfont:PLOT_FONT,range:[P[0].date,cases.length?t1:t0],tickformat:small?"%b":"%b '%y",nticks:small?4:7,zeroline:false,ticks:'outside',ticklen:7,tickcolor:'transparent'},
+     xaxis:{showgrid:false,tickfont:PLOT_FONT,range:[P[0].date,cases.length?t1:t0],tickformat:small?"%b":"%b '%y",tickangle:0,nticks:small?4:wrap.clientWidth<700?5:7,zeroline:false,ticks:'outside',ticklen:7,tickcolor:'transparent'},
      yaxis:{gridcolor:'rgba(255,255,255,0.05)',tickfont:PLOT_FONT,tickprefix:'$',range,zeroline:false,nticks:7},
      shapes:S ? [{...bar(S.low,S.high,6),fillcolor:'rgba(255,255,255,0.28)'}] : [],
      annotations:[...ours.map((o,i)=>text(oy[i],o[1],12,o[2])), ...st.map((s,i)=>text(sy[i],s[1],col2+12,'#a3a3a3')),
        ...(S ? [text(-16,'Street',col2,'#a3a3a3')] : []), ...(cases.length ? [text(-16,'Ours',12,'#a3a3a3')] : [])]});
-  note.textContent = (cases.length ? `White lines run to our values per share, drawn a year out to sit beside the Street's 12 month targets. Green is what our bull case adds to today's price, red is what our bear case takes away. `
+  note.textContent = (cases.length ? `White lines run to our values per share, drawn a year out to sit beside the Street's 12 month targets. ${bull>now ? "Green: what our bull case adds to today's price." : 'The price is above even our bull case, so there is no green.'} ${bear<now ? 'Red: what our bear case takes away.' : 'The price is below even our bear case, so there is no red.'} `
     : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `) + (S ? "Grey bar: the Street's lowest to highest target." : 'n/a: Street targets.');
 }
 
@@ -612,10 +613,12 @@ function buildBelief() {
       document.getElementById('o_'+k).textContent = t===ours ? `${t}, our case` : `${t} (ours ${ours})`;
       document.getElementById('s_'+k).setAttribute('aria-valuetext', t===ours ? `${t}, our case` : t); });
     document.getElementById('bReset').disabled = home;
-    if(moved) buildOutlook(home ? null : v);
+    yours = home ? null : v;
+    if(moved) buildOutlook();
   };
   keys.forEach((k,i)=>{ document.getElementById('s_'+k).oninput = e => { picks[i] = +e.target.value; show(true); }; });
-  document.getElementById('bReset').onclick = () => { picks = keys.map((k,i)=>{ const mid = (W.axes[k].length-1)/2; document.getElementById('s_'+k).value = mid; return mid; }); show(true); };
+  document.getElementById('bReset').onclick = () => { picks = keys.map((k,i)=>{ const mid = (W.axes[k].length-1)/2; document.getElementById('s_'+k).value = mid; return mid; }); show(true);
+    document.getElementById('s_'+keys[0]).focus(); };  // the button is disabled now and would drop the focus
   show(false);
 }
 
@@ -1139,6 +1142,7 @@ function renderAll() {
   markStrip();
   buildHeads();
   buildVerdict();
+  yours = null;
   buildOutlook();
   buildBelief();
   buildFootball();
@@ -1163,7 +1167,10 @@ function setActive(t) {
   history.replaceState(null,'','#'+t);
   cancelAnimationFrame(frame); frame = requestAnimationFrame(renderAll);  // held arrow key: one render per frame
 }
-const hashTicker = () => { const t = decodeURIComponent(location.hash.slice(1)).toUpperCase(); return DATA.tickers[t] ? t : null; };
+// these two place labels and margins by their width
+let width = innerWidth;
+window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(frame); frame = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); }); });
+const hashTicker = () => { const t = location.hash.slice(1).toUpperCase(); return DATA.tickers[t] ? t : null; };
 window.addEventListener('hashchange',()=>{ const t = DATA && hashTicker(); if(t && t!==active) setActive(t); });
 document.addEventListener('keydown',e=>{
   const step = {ArrowLeft:-1,ArrowRight:1}[e.key], on = document.activeElement;

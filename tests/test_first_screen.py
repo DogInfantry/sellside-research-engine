@@ -124,7 +124,7 @@ def has(rows, *words):
 def test_each_line_carries_its_number():
     got = lines()
     assert has(got["for"], "2.9%", "25 up, 3 down") and has(got["for"], "1.37×") and has(got["for"], "24%", "19.0×", "25.0×")
-    assert has(got["watch"], "14.8%", "10.5%") and has(got["watch"], "3.9%") and has(got["watch"], "29%", "$140")
+    assert has(got["watch"], "14.8%", "10.5%") and has(got["watch"], "3.9%", "12.5% after inflation") and has(got["watch"], "29%", "$140")
     assert len(got["for"]) == 3 and len(got["watch"]) == 3
     assert all(any(c.isdigit() for c in r) for r in got["for"] + got["watch"])
 
