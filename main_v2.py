@@ -68,7 +68,7 @@ def run_dry_run_checks(args) -> int:
         import plotly  # noqa
         print("✓ Plotly available")
     except Exception:
-        print("✗ Plotly missing — run: pip install plotly>=5.22.0")
+        print("✗ Plotly missing, run: pip install plotly>=5.22.0")
         checks_passed = False
 
     print("\nDry run complete.")
@@ -128,7 +128,7 @@ def cmd_build_all_v2(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="trg-v2",
-        description="TRG Research Workbench v2 — Sell-Side Research Engine",
+        description="TRG Research Workbench v2: Sell-Side Research Engine",
     )
 
     # Shared flags for every command

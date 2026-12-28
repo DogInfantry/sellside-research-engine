@@ -17,6 +17,7 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 - One valuation path: `trg_workbench/pipeline_v2.py::value_ticker()` is used by both the report and the dashboard export, and `value_bank()` covers banks, brokers and insurers (residual income). Do not reimplement DCF logic elsewhere.
 - Deploys: the Vercel Git integration deploys every push to `main` and a preview for every PR. There is no deploy workflow (the old token-based one was removed).
 - Data refresh: `.github/workflows/refresh-data.yml` runs weekdays at 22:00 UTC (plus manual dispatch). It fetches, exports, validates the JSON strictly, and commits `dashboard_data.json` as github-actions[bot] only if it changed. That push triggers the deploy.
+- Tests: `.github/workflows/tests.yml` runs `pytest -q` on every PR.
 
 ## File Map
 | Path | Role |
@@ -45,6 +46,8 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 - `data/`, `outputs/`, `.venv/`, `.env*` are gitignored. A few old sample outputs are tracked; do not add new generated files.
 - `.gitignore` has `/test_*.py` (root scratch scripts only); real tests live in `tests/`.
 - Use Python 3.12 (CI does); newer versions may not satisfy `requirements.txt`. Local venv goes in `.venv/`.
+- SEC CIKs change when a company reorganizes: XOM moved to a new filer in 2026 whose facts have no annual history. `PREDECESSOR_CIK` in `config.py` merges the old filer's financials in `fetch_companyfacts` (share counts stay the new filer's). If a name suddenly loses its SEC fundamentals, check for a new CIK first.
+- SEC answers 403 unless `SEC_USER_AGENT` carries a contact address. The pipeline then falls back to Yahoo fundamentals for every name; `fundamentals_source` in the JSON, the page header and an Actions warning say so. CI reads the `SEC_USER_AGENT` repository secret.
 - `derive_dcf_inputs` reads snake_case security-master columns (camelCase kept as fallback). Financial Services names get `net_debt = 0` on purpose: bank debt and cash are operating balances.
 - DCF inputs: shares come from the security master (`impliedSharesOutstanding`, all share classes; SEC and `sharesOutstanding` count one class for GOOGL/META). Base FCF is TTM CFO less capex from `ttm_quarters` (`quarterly_{D}.csv`, the same window as `quarterly_block`); net income × 0.8 only without 4 back to back quarters (`fcf_basis` says which), and no FCF DCF when it is not positive. Growth is consensus +1y revenue growth (`revenue_growth_next_year`), trailing growth only as fallback. Beta is Blume adjusted. Banks, Capital Markets and Insurance (`BALANCE_SHEET_INDUSTRIES`) get no FCF DCF (`value_ticker` returns None, dashboard shows n/a) and no EV multiples in the comps (their EV is not an enterprise value).
 - Benchmarks: the export reads the S&P 500 from `data/cache/us_macro_spx_{as_of}.csv` (written by the macro client during `fetch-all`) as the market column for risk beta and the `benchmarks` series; sector ETFs come from the XL* prices via `SECTOR_ETF` in `export_dashboard_data.py`. `vs_sector` medians come from `build_comps_table` over the whole US universe and exclude the stock itself.

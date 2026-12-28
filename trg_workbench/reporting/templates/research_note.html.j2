@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>{{ report_title | default("TRG Research Note") }} — {{ as_of_date }}</title>
+<title>{{ report_title | default("TRG Research Note") }}: {{ as_of_date }}</title>
 <style>
   /* ── Reset & Base ── */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -345,7 +345,7 @@
 <div class="chart-grid full-width">
   <div class="chart-box">
     <img src="{{ charts.macro_dashboard | img_b64 }}" alt="Macro Dashboard"/>
-    <div class="chart-caption">Figure 1 — US & Global Macro Indicators: Latest Values with 1D / 1W / 1M Δ</div>
+    <div class="chart-caption">Figure 1: US & Global Macro Indicators: Latest Values with 1D / 1W / 1M Δ</div>
   </div>
 </div>
 {% else %}
@@ -402,7 +402,7 @@
 <div class="chart-grid full-width">
   <div class="chart-box">
     <img src="{{ charts.sector_heatmap | img_b64 }}" alt="Sector Heatmap"/>
-    <div class="chart-caption">Figure 2 — SPDR Sector ETF Returns: 1-Day, 1-Week, 1-Month, 3-Month</div>
+    <div class="chart-caption">Figure 2: SPDR Sector ETF Returns: 1-Day, 1-Week, 1-Month, 3-Month</div>
   </div>
 </div>
 {% else %}
@@ -413,10 +413,10 @@
   <tr>
     <td>{{ row.sector_name }}</td>
     <td>{{ row.ticker }}</td>
-    <td class="{{ 'pos' if row.ret_1d > 0 else 'neg' }}">{{ row.ret_1d | pct }}</td>
-    <td class="{{ 'pos' if row.ret_1w > 0 else 'neg' }}">{{ row.ret_1w | pct }}</td>
-    <td class="{{ 'pos' if row.ret_1m > 0 else 'neg' }}">{{ row.ret_1m | pct }}</td>
-    <td class="{{ 'pos' if row.ret_3m > 0 else 'neg' }}">{{ row.ret_3m | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_1d is none else 'pos' if row.ret_1d > 0 else 'neg' }}">{{ row.ret_1d | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_1w is none else 'pos' if row.ret_1w > 0 else 'neg' }}">{{ row.ret_1w | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_1m is none else 'pos' if row.ret_1m > 0 else 'neg' }}">{{ row.ret_1m | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_3m is none else 'pos' if row.ret_3m > 0 else 'neg' }}">{{ row.ret_3m | pct }}</td>
   </tr>
   {% endfor %}
   </tbody>
@@ -433,13 +433,13 @@
   {% if charts.risk_return %}
   <div class="chart-box">
     <img src="{{ charts.risk_return | img_b64 }}" alt="Risk-Return Map"/>
-    <div class="chart-caption">Figure 3 — Risk-Return Map: Annualized Vol vs 1Y Return (color = Sharpe)</div>
+    <div class="chart-caption">Figure 3: Risk-Return Map: Annualized Vol vs 1Y Return (color = Sharpe)</div>
   </div>
   {% endif %}
   {% if charts.correlation_heatmap %}
   <div class="chart-box">
     <img src="{{ charts.correlation_heatmap | img_b64 }}" alt="Correlation Heatmap"/>
-    <div class="chart-caption">Figure 4 — Spearman Return Correlation Matrix (US Equities)</div>
+    <div class="chart-caption">Figure 4: Spearman Return Correlation Matrix (US Equities)</div>
   </div>
   {% endif %}
 </div>
@@ -465,8 +465,8 @@
     <td class="neg">{{ row.max_drawdown | pct }}</td>
     <td class="neg">{{ row.var_95_1d | pct }}</td>
     <td class="neg">{{ row.cvar_95_1d | pct }}</td>
-    <td class="{{ 'pos' if row.ret_ytd > 0 else 'neg' }}">{{ row.ret_ytd | pct }}</td>
-    <td class="{{ 'pos' if row.ret_1y > 0 else 'neg' }}">{{ row.ret_1y | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_ytd is none else 'pos' if row.ret_ytd > 0 else 'neg' }}">{{ row.ret_ytd | pct }}</td>
+    <td class="{{ 'neutral-val' if row.ret_1y is none else 'pos' if row.ret_1y > 0 else 'neg' }}">{{ row.ret_1y | pct }}</td>
   </tr>
   {% endfor %}
   </tbody>
@@ -478,12 +478,12 @@
      SCREEN LEADERS
 ══════════════════════════════════════════════════════════ -->
 {% if screen_rows %}
-<h2 class="section-title">Multi-Factor Screen — Top Candidates</h2>
+<h2 class="section-title">Multi-Factor Screen: Top Candidates</h2>
 {% if charts.screen_dashboard %}
 <div class="chart-grid full-width">
   <div class="chart-box">
     <img src="{{ charts.screen_dashboard | img_b64 }}" alt="Screen Dashboard"/>
-    <div class="chart-caption">Figure 5 — Factor Score Breakdown: Top Screen Candidates</div>
+    <div class="chart-caption">Figure 5: Factor Score Breakdown: Top Screen Candidates</div>
   </div>
 </div>
 {% endif %}
@@ -497,15 +497,15 @@
   {% for row in screen_rows %}
   <tr>
     <td>{{ row.ticker }}</td>
-    <td class="neutral-val">{{ row.sector | default("—") }}</td>
-    <td>{{ row.market_cap | number if row.market_cap else "—" }}</td>
-    <td>{{ "%.2f"|format(row.valuation_score) if row.valuation_score == row.valuation_score else "—" }}</td>
-    <td>{{ "%.2f"|format(row.growth_score) if row.growth_score == row.growth_score else "—" }}</td>
-    <td>{{ "%.2f"|format(row.quality_score) if row.quality_score == row.quality_score else "—" }}</td>
-    <td>{{ "%.2f"|format(row.momentum_score) if row.momentum_score == row.momentum_score else "—" }}</td>
-    <td>{{ "%.2f"|format(row.forward_score) if row.forward_score == row.forward_score else "—" }}</td>
-    <td class="pos"><strong>{{ "%.3f"|format(row.research_score) if row.research_score == row.research_score else "—" }}</strong></td>
-    <td>{{ row.screen_rank | default("—") }}</td>
+    <td class="neutral-val">{{ row.sector | default("n/a") }}</td>
+    <td>{{ row.market_cap | number if row.market_cap else "n/a" }}</td>
+    <td>{{ "%.2f"|format(row.valuation_score) if row.valuation_score == row.valuation_score else "n/a" }}</td>
+    <td>{{ "%.2f"|format(row.growth_score) if row.growth_score == row.growth_score else "n/a" }}</td>
+    <td>{{ "%.2f"|format(row.quality_score) if row.quality_score == row.quality_score else "n/a" }}</td>
+    <td>{{ "%.2f"|format(row.momentum_score) if row.momentum_score == row.momentum_score else "n/a" }}</td>
+    <td>{{ "%.2f"|format(row.forward_score) if row.forward_score == row.forward_score else "n/a" }}</td>
+    <td class="pos"><strong>{{ "%.3f"|format(row.research_score) if row.research_score == row.research_score else "n/a" }}</strong></td>
+    <td>{{ row.screen_rank | default("n/a") }}</td>
   </tr>
   {% endfor %}
   </tbody>
@@ -527,12 +527,12 @@
     {% endif %}
   </div>
   <div class="cc-body">
-    <div class="cc-row"><span class="cc-key">Price</span><span>${{ "%.2f"|format(card.price) if card.price else "—" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Target</span><span class="pos">${{ "%.2f"|format(card.target) if card.target else "—" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Upside</span><span class="pos">{{ card.upside | pct if card.upside else "—" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Fwd P/E</span><span>{{ "%.1f"|format(card.forward_pe) if card.forward_pe and card.forward_pe == card.forward_pe else "—" }}x</span></div>
-    <div class="cc-row"><span class="cc-key">EPS Growth</span><span class="pos">{{ card.eps_growth | pct if card.eps_growth else "—" }}</span></div>
-    <div class="cc-row"><span class="cc-key">Research Score</span><span><strong>{{ "%.3f"|format(card.research_score) if card.research_score else "—" }}</strong></span></div>
+    <div class="cc-row"><span class="cc-key">Price</span><span>{{ "$%.2f"|format(card.price) if card.price else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Target</span><span class="pos">{{ "$%.2f"|format(card.target) if card.target else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Upside</span><span class="pos">{{ card.upside | pct if card.upside else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Fwd P/E</span><span>{{ "%.1fx"|format(card.forward_pe) if card.forward_pe and card.forward_pe == card.forward_pe else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">EPS Growth</span><span class="pos">{{ card.eps_growth | pct if card.eps_growth else "n/a" }}</span></div>
+    <div class="cc-row"><span class="cc-key">Research Score</span><span><strong>{{ "%.3f"|format(card.research_score) if card.research_score else "n/a" }}</strong></span></div>
     {% if card.thesis %}
     <div class="cc-thesis">{{ card.thesis }}</div>
     {% endif %}
@@ -544,7 +544,7 @@
 <!-- Per-ticker charts -->
 {% for card in callout_cards %}
 {% if charts["price_" + card.ticker] or charts["radar_" + card.ticker] or charts["var_" + card.ticker] %}
-<h3 class="sub-title">{{ card.ticker }} — Chart Pack</h3>
+<h3 class="sub-title">{{ card.ticker }}: Chart Pack</h3>
 <div class="chart-grid three-col">
   {% if charts["price_" + card.ticker] %}
   <div class="chart-box">
@@ -576,7 +576,7 @@
 <div class="page-break"></div>
 <h2 class="section-title">Valuation Analysis</h2>
 {% for ticker_dcf in dcf_results %}
-<h3 class="sub-title">{{ ticker_dcf.ticker }} — DCF & Scenario Analysis</h3>
+<h3 class="sub-title">{{ ticker_dcf.ticker }}: DCF & Scenario Analysis</h3>
 
 {% if ticker_dcf.scenarios %}
 <div class="scenario-grid">
@@ -623,13 +623,13 @@
   {% if charts["dcf_sensitivity_" + ticker_dcf.ticker] %}
   <div class="chart-box">
     <img src="{{ charts["dcf_sensitivity_" + ticker_dcf.ticker] | img_b64 }}" alt="DCF Sensitivity"/>
-    <div class="chart-caption">{{ ticker_dcf.ticker }}: DCF Sensitivity — WACC vs Terminal Growth Rate</div>
+    <div class="chart-caption">{{ ticker_dcf.ticker }}: DCF Sensitivity: WACC vs Terminal Growth Rate</div>
   </div>
   {% endif %}
   {% if charts["football_" + ticker_dcf.ticker] %}
   <div class="chart-box">
     <img src="{{ charts["football_" + ticker_dcf.ticker] | img_b64 }}" alt="Football Field"/>
-    <div class="chart-caption">{{ ticker_dcf.ticker }}: Football Field — Valuation Range Across Methodologies</div>
+    <div class="chart-caption">{{ ticker_dcf.ticker }}: Football Field: Valuation Range Across Methodologies</div>
   </div>
   {% endif %}
 </div>
@@ -650,8 +650,8 @@
     <td>{{ row.ticker }}</td>
     <td>{{ row.date }}</td>
     <td>{{ row.event }}</td>
-    <td>{{ row.eps_est | default("—") }}</td>
-    <td>{{ row.rev_est | default("—") }}</td>
+    <td>{{ row.eps_est | default("n/a") }}</td>
+    <td>{{ row.rev_est | default("n/a") }}</td>
   </tr>
   {% endfor %}
   </tbody>
@@ -664,7 +664,7 @@
 {% if management_commentary %}
 <h2 class="section-title">Management Commentary</h2>
 {% for row in management_commentary %}
-<h3 class="sub-title">{{ row.ticker }} — Transcript Read-Through</h3>
+<h3 class="sub-title">{{ row.ticker }}: Transcript Read-Through</h3>
 <div class="metric-row">
   <div class="metric-card">
     <div class="mc-label">Management Tone</div>
@@ -716,8 +716,8 @@
     <td>{{ row.ticker }}</td>
     <td class="{{ 'pos' if row.stance in ['Overweight','Buy'] else 'neg' if row.stance in ['Underweight','Sell'] else '' }}">{{ row.stance }}</td>
     <td>{{ row.conviction }}/5</td>
-    <td>{{ row.thesis | default("—") }}</td>
-    <td>{{ row.catalyst | default("—") }}</td>
+    <td>{{ row.thesis | default("n/a") }}</td>
+    <td>{{ row.catalyst | default("n/a") }}</td>
   </tr>
   {% endfor %}
   </tbody>

@@ -1,3 +1,5 @@
+{% macro pct2(x) %}{{ "%.2f%%"|format(x * 100) if x is number else "n/a" }}{% endmacro %}
+{% macro num2(x) %}{{ "%.2f"|format(x) if x is number else "n/a" }}{% endmacro %}
 # Daily Tactical Note
 
 Report date: {{ as_of_date }}
@@ -7,14 +9,14 @@ Data as of: {{ as_of_date }}
 | Metric | Value | 1D | 1W |
 | --- | ---: | ---: | ---: |
 {% for row in us_macro_rows %}
-| {{ row.get("label", row.get("ticker", "")) }} | {{ row.get("value_fmt", row.get("value", "")) }} | {{ "%.2f"|format(row.get("chg_1d", 0)) }} | {{ "%.2f"|format(row.get("chg_1w", 0)) }} |
+| {{ row.get("label", row.get("ticker", "")) }} | {{ row.get("value_fmt", row.get("value", "")) }} | {{ num2(row.get("chg_1d")) }} | {{ num2(row.get("chg_1w")) }} |
 {% endfor %}
 
 ## US Sector Tape
 | Sector | 1D | 1W | 1M |
 | --- | ---: | ---: | ---: |
 {% for row in sector_rows %}
-| {{ row.get("sector_name", row.get("ticker", "")) }} | {{ "%.2f%%"|format(row.get("ret_1d", 0) * 100) }} | {{ "%.2f%%"|format(row.get("ret_1w", 0) * 100) }} | {{ "%.2f%%"|format(row.get("ret_1m", 0) * 100) }} |
+| {{ row.get("sector_name", row.get("ticker", "")) }} | {{ pct2(row.get("ret_1d")) }} | {{ pct2(row.get("ret_1w")) }} | {{ pct2(row.get("ret_1m")) }} |
 {% endfor %}
 
 ## Europe Overlay
@@ -28,7 +30,7 @@ Data as of: {{ as_of_date }}
 | Rank | Ticker | Company | Sector | Score |
 | ---: | --- | --- | --- | ---: |
 {% for row in screen_rows %}
-| {{ row.get("screen_rank", loop.index) }} | {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("sector", "n/a") or "n/a" }} | {{ "%.2f"|format(row.get("research_score", 0)) }} |
+| {{ row.get("screen_rank", loop.index) }} | {{ row.get("ticker", "") }} | {{ row.get("company_name", "") }} | {{ row.get("sector", "n/a") or "n/a" }} | {{ num2(row.get("research_score")) }} |
 {% endfor %}
 
 ## Catalyst Calendar

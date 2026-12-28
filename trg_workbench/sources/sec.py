@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import time
 from datetime import date
 from pathlib import Path
@@ -8,15 +9,17 @@ from typing import Any
 import pandas as pd
 import requests
 
-from trg_workbench.config import CACHE_DIR, SEC_COMPANYFACTS_URL, SEC_TICKERS_URL, SEC_USER_AGENT
+from trg_workbench.config import CACHE_DIR, PREDECESSOR_CIK, SEC_COMPANYFACTS_URL, SEC_TICKERS_URL, SEC_USER_AGENT
 from trg_workbench.io_utils import read_json, utc_now_iso, write_json
 
+logger = logging.getLogger(__name__)
 
 ANNUAL_FORMS = {"10-K", "10-K/A", "20-F", "20-F/A"}
 REVENUE_CONCEPTS = [
     "RevenueFromContractWithCustomerExcludingAssessedTax",
     "SalesRevenueNet",
     "Revenues",
+    "RevenuesNetOfInterestExpense",  # banks and brokers (GS and MS report nothing else)
 ]
 NET_INCOME_CONCEPTS = ["NetIncomeLoss", "ProfitLoss"]
 EQUITY_CONCEPTS = [
@@ -83,7 +86,27 @@ class SECClient:
     ) -> dict[str, Any]:
         cache_path = self.companyfacts_dir / f"{ticker}_{as_of_date.isoformat()}.json"
         url = SEC_COMPANYFACTS_URL.format(cik=str(cik).zfill(10))
-        return self._get_json(url, cache_path, refresh=refresh)
+        payload = self._get_json(url, cache_path, refresh=refresh)
+        if ticker not in PREDECESSOR_CIK:
+            return payload
+        old_path = self.companyfacts_dir / f"{ticker}_predecessor_{as_of_date.isoformat()}.json"
+        try:
+            old = self._get_json(SEC_COMPANYFACTS_URL.format(cik=PREDECESSOR_CIK[ticker]), old_path, refresh=refresh)
+        except Exception as exc:  # noqa: BLE001  the new filer's data still stands on its own
+            logger.warning("%s: predecessor filings unavailable: %s", ticker, exc)
+            return payload
+        return self._merge_facts(payload, old)
+
+    @staticmethod
+    def _merge_facts(new: dict[str, Any], old: dict[str, Any]) -> dict[str, Any]:
+        """The new filer's payload plus the predecessor's financials. Share counts (dei) stay the new filer's."""
+        gaap: dict[str, Any] = {}
+        for source in (new, old):
+            for concept, body in source.get("facts", {}).get("us-gaap", {}).items():
+                units = gaap.setdefault(concept, {"units": {}})["units"]
+                for unit, observations in body.get("units", {}).items():
+                    units[unit] = units.get(unit, []) + observations
+        return {**new, "facts": {**new.get("facts", {}), "us-gaap": gaap}}
 
     def _collect_facts(
         self,
@@ -139,10 +162,9 @@ class SECClient:
     def _annual_observations(frame: pd.DataFrame) -> pd.DataFrame:
         if frame.empty:
             return frame
-        annual_mask = (
-            frame["form"].isin(ANNUAL_FORMS)
-            | frame["fp"].eq("FY")
-            | ((frame["end"] - frame["start"]).dt.days >= 330)
+        # a flow needs a full year: 10-Ks also carry quarters. Balance sheet items have no start date
+        annual_mask = ((frame["end"] - frame["start"]).dt.days >= 330) | (
+            frame["start"].isna() & (frame["form"].isin(ANNUAL_FORMS) | frame["fp"].eq("FY"))
         )
         annual = frame.loc[annual_mask].copy()
         if annual.empty:

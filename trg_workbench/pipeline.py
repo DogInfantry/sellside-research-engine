@@ -256,7 +256,7 @@ def fetch_data(as_of_date: date) -> dict[str, Any]:
     )
 
     print(f"Fetched data for {as_of_date.isoformat()}")
-    print(f"- SEC fundamentals rows: {len(fundamentals)}")
+    print(f"- Fundamentals rows: {len(fundamentals)} ({', '.join(sorted(fundamentals['source'].dropna().unique())) if len(fundamentals) else 'none'})")
     print(f"- Market price rows: {len(prices)}")
     print(f"- ECB macro rows: {len(macro)}")
     return manifest

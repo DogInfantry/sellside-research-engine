@@ -192,7 +192,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
 
     dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "fcf_yield", "rf", "fcf_basis", "fcf_through"]),
            "grid": []}
-    rdcf = {"implied_growth": None, "consensus_growth": None, "stretched": False, "sensitivity": []}
+    rdcf = {"implied_growth": None, "consensus_growth": None, "sensitivity": []}
     if val:
         sc, inputs = val["scenarios"], val["inputs"]
         dcf = {
@@ -217,8 +217,6 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
             {"wacc": w, "tg": tg, "implied": num(implied_growth(price, inputs, w / 100, tg / 100), 100, 1)}
             for tg in TGS for w in waccs
         ]
-        if rdcf["implied_growth"] is not None and rdcf["consensus_growth"] is not None:
-            rdcf["stretched"] = rdcf["implied_growth"] > rdcf["consensus_growth"]
 
     r = risk if risk is not None else {}
     ff = (val or bank or {}).get("football_field") or market_ff
@@ -379,6 +377,8 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
         "macro_as_of": macro_as_of,
         "rates": {"dcf_rf": num(dcf_rf, 100), "dcf_rf_source": "UST 10Y" if macro["ust_10y"] is not None else "default",
                   "cash_rf": num(cash_rf, 100), "cash_rf_source": "UST 3M bill" if macro["tbill_3m"] is not None else "default"},
+        # "SEC", or the Yahoo fallback when SEC refuses the request: the page header shows which one was used
+        "fundamentals_source": ", ".join(sorted(fundamentals["source"].dropna().unique())) if "source" in fundamentals else None,
         "tickers": blocks,
         "benchmarks": benchmarks,
         "comps": {c["ticker"]: {
@@ -419,6 +419,8 @@ def main() -> int:
         return 1
     # allow_nan=False: a NaN that slipped past num() fails here, not in the browser
     Path(args.output).write_text(json.dumps(data, indent=1, allow_nan=False, ensure_ascii=False), encoding="utf-8")
+    if data["fundamentals_source"] != "SEC":  # ::warning:: shows on the GitHub Actions run page
+        print(f"::warning::Fundamentals came from {data['fundamentals_source']}, not SEC. Check SEC_USER_AGENT (SEC needs a contact).")
     print(f"[OK] {args.output}: {len(data['tickers'])} tickers as of {args.as_of}")
     return 0
 

@@ -332,7 +332,7 @@ def build_research_report_v2(
         us_macro_df = macro_client.build_snapshot(as_of_date=as_of)
 
     if prices_df.empty:
-        logger.error("No price data available for %s — run fetch-data first.", as_of)
+        logger.error("No price data available for %s: run fetch-data first.", as_of)
         return {}
 
     prices_wide = _prices_wide(prices_df)
@@ -442,7 +442,8 @@ def build_research_report_v2(
         sector_rows.append({
             "ticker": ticker,
             "sector_name": r.get("sector_name", ticker),
-            "ret_1w": float(r.get("ret_1w", 0) or 0),
+            # None prints as n/a: a missing close is not a 0% return
+            **{k: None if pd.isna(r.get(k)) else float(r[k]) for k in ("ret_1d", "ret_1w", "ret_1m", "ret_3m")},
         })
 
     # Risk rows with total=len(df)
@@ -454,7 +455,7 @@ def build_research_report_v2(
             risk_rows.append(d)
 
     context = {
-        "report_title": f"TRG Research Note — {as_of}",
+        "report_title": f"TRG Research Note: {as_of}",
         "as_of_date": as_of,
         "sector_rows": sector_rows,
         "risk_rows": risk_rows,

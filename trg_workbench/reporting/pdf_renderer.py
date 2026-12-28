@@ -112,7 +112,7 @@ def render_research_note_pdf(
             html_path = output_path.with_suffix(".html")
             html_path.write_text(html_str, encoding="utf-8")
             logger.warning(
-                "WeasyPrint not installed — saved as HTML: %s\n"
+                "WeasyPrint not installed: saved as HTML: %s\n"
                 "Install with: pip install weasyprint\n"
                 "Or open the HTML in Chrome and print to PDF.",
                 html_path,

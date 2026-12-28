@@ -20,6 +20,8 @@ SEC_USER_AGENT = os.getenv(
 )
 SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+# holding company reorganization in 2026: the ticker moved to a new CIK, the annual history stayed on the old one
+PREDECESSOR_CIK = {"XOM": "0000034088"}
 ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
 
 DEFAULT_US_TICKERS = [

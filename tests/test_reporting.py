@@ -153,3 +153,10 @@ def test_screen_dashboard_labels_bars_by_ticker(tmp_path, monkeypatch):
 
     fig = saved["screen_dashboard_2026_04_08"]
     assert {t.get_text() for t in fig.axes[0].get_yticklabels()} == {"AAA", "BBB", "CCC"}
+
+
+def test_daily_note_prints_missing_returns_as_na():
+    row = {"sector_name": "Energy", "ret_1d": None, "ret_1w": 0.0123, "ret_1m": None}
+    content = render_template("daily_note.md.j2", {"as_of_date": "2026-12-28", "sector_rows": [row]})
+    assert "| Energy | n/a | 1.23% | n/a |" in content
+    assert "0.00%" not in content
