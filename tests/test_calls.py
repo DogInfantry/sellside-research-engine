@@ -103,7 +103,7 @@ def test_a_session_still_trading_at_fetch_time_is_not_a_close():
 
 # ─── the call log ────────────────────────────────────────────────────────────
 
-def dashboard(day="2026-12-24", stale=(), value=90.0, generated="2026-12-26T02:09:13+00:00"):
+def dashboard(day="2026-12-24", stale=(), value=90.0, generated="2026-12-26T02:09:13+00:00", of=19, rf="UST 10Y"):
     """Two rated names (a DCF and a bank) and one unrated, as build_dashboard returns them."""
     def block(t, house, dcf=None, ri=None):
         last = "2026-12-23" if t in stale else day
@@ -113,11 +113,11 @@ def dashboard(day="2026-12-24", stale=(), value=90.0, generated="2026-12-26T02:0
                 "financials": {"eps_next_yr": 5.5}}
     val = dcf_case()
     val["scenarios"]["Base Case"]["intrinsic_value_per_share"] = value
-    return {"generated_at": generated, "tickers": {
-        "AAA": block("AAA", house_block(100.0, val, None, (1, OW), 2),
+    return {"generated_at": generated, "rates": {"dcf_rf_source": rf}, "tickers": {
+        "AAA": block("AAA", house_block(100.0, val, None, (1, OW), of),
                      {"wacc": 9.1, "growth": 8.0, "ebit_b": 12.345, "ebit_basis": "Yahoo operating income"}),
-        "BNK": block("BNK", house_block(100.0, None, BANK, (2, UW), 2), ri={"growth": 2.5}),
-        "LAZ": block("LAZ", house_block(100.0, None, None, None, 2)),
+        "BNK": block("BNK", house_block(100.0, None, BANK, (2, UW), of), ri={"growth": 2.5}),
+        "LAZ": block("LAZ", house_block(100.0, None, None, None, of)),
     }}
 
 
@@ -159,6 +159,12 @@ def test_a_rerun_adds_nothing_and_changes_nothing(tmp_path):
 def test_a_name_with_a_stale_close_gets_no_row(tmp_path):
     rows = call_rows(dashboard(stale=["BNK"]))
     assert {r["ticker"] for r in rows} == {"AAA", "LAZ"} and {r["price_date"] for r in rows} == {"2026-12-24"}
+
+
+@pytest.mark.parametrize("broken, sources", [
+    ({"of": 17}, {"house", "street"}), ({"of": 16}, {"street"}), ({"rf": "default"}, {"street"})])
+def test_a_run_with_missing_data_logs_no_house_calls(broken, sources):
+    assert {r["source"] for r in call_rows(dashboard(**broken))} == sources
 
 
 def test_house_rows_join_a_date_that_only_has_street_rows(tmp_path):

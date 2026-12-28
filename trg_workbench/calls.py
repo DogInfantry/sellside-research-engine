@@ -14,6 +14,8 @@ OVERWEIGHT, EQUAL_WEIGHT, UNDERWEIGHT, NOT_RATED = "Overweight", "Equal weight",
 COLUMNS = ["price_date", "ticker", "source", "recorded_at", "model_version", "price", "value", "bear", "bull",
            "expected_return_pct", "rank", "rating", "cost_of_equity_pct", "wacc_pct", "growth_pct", "ebit_usd_b",
            "ebit_basis", "eps_next_year"]
+# with fewer names valued the thirds rank a remnant (5 banks when operating profit is missing), not the universe
+MIN_RATED = 17
 KEY = ("price_date", "ticker", "source")
 
 
@@ -53,24 +55,31 @@ def last_house_ratings(path: Path) -> Dict[str, str]:
     return {r["ticker"]: r["rating"] for r in sorted(rows, key=lambda r: r["price_date"])}
 
 
+def house_calls_complete(data: Dict) -> bool:
+    """False when too little data loaded to log our calls for good: too few names valued, or no live 10Y rate."""
+    return data["rates"]["dcf_rf_source"] != "default" and all(d["house"]["of"] >= MIN_RATED for d in data["tickers"].values())
+
+
 def call_rows(data: Dict) -> List[Dict]:
-    """One house and one street row per name, from the dashboard data. Only names whose last close is on the date
+    """One house and one street row per name, from the dashboard data; street rows only when house_calls_complete
+    is False. Only names whose last close is on the date
     most names share: Yahoo drops single days per series, and those names would log an old price as new."""
     closes = {t: d["price_history"][-1]["date"] for t, d in data["tickers"].items()}
     count = Counter(closes.values())
     session = max(count, key=lambda day: (count[day], day), default=None)
-    rows = []
+    rows, log_house = [], house_calls_complete(data)
     for t, d in data["tickers"].items():
         if closes[t] != session:
             continue
         h, dcf, ri = d["house"], d["dcf"], d["residual_income"] or {}
         shared = {"price_date": session, "ticker": t, "recorded_at": data["generated_at"], "price": d["price"],
                   "eps_next_year": d["financials"]["eps_next_yr"]}
-        rows.append({**shared, "source": "house", "model_version": MODEL_VERSION, "value": h["value"],
-                     "bear": h["bear"], "bull": h["bull"], "expected_return_pct": h["expected_return"],
-                     "rank": h["rank"], "rating": h["rating"], "cost_of_equity_pct": h["cost_of_equity"],
-                     "wacc_pct": dcf["wacc"], "growth_pct": ri.get("growth", dcf["growth"]),
-                     "ebit_usd_b": dcf["ebit_b"], "ebit_basis": dcf["ebit_basis"]})
+        if log_house:
+            rows.append({**shared, "source": "house", "model_version": MODEL_VERSION, "value": h["value"],
+                         "bear": h["bear"], "bull": h["bull"], "expected_return_pct": h["expected_return"],
+                         "rank": h["rank"], "rating": h["rating"], "cost_of_equity_pct": h["cost_of_equity"],
+                         "wacc_pct": dcf["wacc"], "growth_pct": ri.get("growth", dcf["growth"]),
+                         "ebit_usd_b": dcf["ebit_b"], "ebit_basis": dcf["ebit_basis"]})
         rows.append({**shared, "source": "street", "value": d["price_target"],
                      "rating": NOT_RATED if d["rating"] == "N/A" else d["rating"]})
     return rows

@@ -26,7 +26,7 @@ from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dat
 from trg_workbench.analytics.summaries import build_catalyst_calendar
 from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
                                                 build_comps_table, football_field, reverse_dcf)
-from trg_workbench.calls import NOT_RATED, append_calls, call_rows, expected_return, house_ratings, last_house_ratings
+from trg_workbench.calls import NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_ratings, last_house_ratings
 from trg_workbench.config import CACHE_DIR, NORMALIZED_DIR, US_SECTOR_PROXIES
 from trg_workbench.io_utils import load_dataframe
 from trg_workbench.pipeline_v2 import (
@@ -490,6 +490,8 @@ def main() -> int:
     Path(args.output).write_text(json.dumps(data, indent=1, allow_nan=False, ensure_ascii=False), encoding="utf-8")
     if args.log_calls:
         print(f"[OK] {args.calls}: {append_calls(args.calls, call_rows(data))} new rows")
+        if not house_calls_complete(data):
+            print("::warning::No house calls logged: too few names have a value, or the live 10Y rate is missing.")
     if data["fundamentals_source"] != "SEC":  # ::warning:: shows on the GitHub Actions run page
         print(f"::warning::Fundamentals came from {data['fundamentals_source']}, not SEC. Check SEC_USER_AGENT (SEC needs a contact).")
     print(f"[OK] {args.output}: {len(data['tickers'])} tickers as of {args.as_of}")
