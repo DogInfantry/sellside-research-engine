@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'  # house calls are logged from main only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -30,14 +31,15 @@ jobs:
         run: |
           AS_OF=$(date -u +%F)
           python main_v2.py fetch-all --as-of "$AS_OF"
-          python export_dashboard_data.py --as-of "$AS_OF" --skip-fetch
+          python export_dashboard_data.py --as-of "$AS_OF" --skip-fetch --log-calls
           node -e "JSON.parse(require('fs').readFileSync('dashboard_data.json','utf8'))"
 
       - name: Commit if changed (push triggers Vercel deploy)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard_data.json
+          git add dashboard_data.json calls.csv
           git diff --cached --quiet && echo "No data change" && exit 0
           git commit -m "data: refresh dashboard $(date -u +%F)"
+          git pull --rebase  # main may have moved during the run: a refused push would lose the day's calls
           git push

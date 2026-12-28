@@ -7,6 +7,7 @@ written as null and shown as n/a on the page; nothing is invented.
 Usage:
     python main_v2.py fetch-all --as-of 2026-09-22
     python export_dashboard_data.py --as-of 2026-09-22 --skip-fetch
+CI adds --log-calls, which appends the day's calls to calls.csv. Local runs only read that file.
 """
 from __future__ import annotations
 
@@ -21,9 +22,11 @@ import numpy as np
 import pandas as pd
 
 from trg_workbench.analytics.risk import build_risk_table
-from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset, top_screen_candidates
+from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset
 from trg_workbench.analytics.summaries import build_catalyst_calendar
-from trg_workbench.analytics.valuation import ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, build_comps_table, football_field, reverse_dcf
+from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
+                                                build_comps_table, football_field, reverse_dcf)
+from trg_workbench.calls import NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_ratings, last_house_ratings
 from trg_workbench.config import CACHE_DIR, NORMALIZED_DIR, US_SECTOR_PROXIES
 from trg_workbench.io_utils import load_dataframe
 from trg_workbench.pipeline_v2 import (
@@ -185,11 +188,62 @@ def sentiment_block(s: dict | None, sm_row: dict) -> dict:
     }
 
 
+def drop_unfinished_session(prices: pd.DataFrame) -> pd.DataFrame:
+    """Prices without the day New York was still trading when they were fetched: a late CI run gets a live price
+    for it, not a close. 16:20 leaves Yahoo time to post the closing print."""
+    fetched = pd.Timestamp(prices["retrieved_at"].iloc[0]).tz_convert("America/New_York")
+    done = fetched.normalize() + pd.Timedelta(days=int(fetched.strftime("%H:%M") >= "16:20"))
+    return prices[prices["date"] < done.tz_localize(None)]
+
+
+def house_value(val: dict | None, bank: dict | None) -> tuple[float, float] | None:
+    """Our value per share (DCF base case or residual income) and the cost of equity; None when neither applies."""
+    if val:
+        return val["scenarios"]["Base Case"]["intrinsic_value_per_share"], val["inputs"]["cost_of_equity"]
+    return (bank["value_per_share"], bank["cost_of_equity"]) if bank else None
+
+
+def main_assumption(val: dict | None, bank: dict | None) -> tuple[str | None, bool]:
+    """The input the value leans on most, in words, and whether the growth input hit our cap."""
+    if bank:
+        return (f"Return on equity stays at {bank['roe']:.1%} for good, against a cost of equity of "
+                f"{bank['cost_of_equity']:.1%} and {bank['growth']:.1%} growth."), False
+    if not val:
+        return None, False
+    i = val["inputs"]
+    g, consensus = i["base_growth"], num(i["consensus_growth"])
+    if g >= GROWTH_CAP:
+        source = f"consensus is {i['consensus_growth']:.1%}" if consensus else "no consensus"
+        return (f"Growth starts at our {GROWTH_CAP:.0%} cap ({source}) and only {i['reinvestment']:.0%} of after tax profit "
+                f"is reinvested today. If that growth fades fastest (0.70), the value is ${val['fade_values'][0.70]:,.0f}."), True
+    text = (f"Growth starts at {g:.1%} ({"next year's revenue consensus" if consensus else 'no consensus estimate'}) "
+            f"and moves toward 2.5%.")
+    if i["reinvestment"] >= REINVESTMENT_CAP:
+        text += f" Reinvestment eases from {REINVESTMENT_CAP:.0%} of after tax profit (our cap) to a normal rate by year 10."
+    return text, False
+
+
+def house_block(price: float, val: dict | None, bank: dict | None, call: tuple[int, str] | None, of: int) -> dict:
+    """Our relative rating with what it rests on: rank, value, gap to price, 12 month return, main assumption."""
+    if not call:
+        return {**dict.fromkeys(["rank", "value", "bear", "bull", "gap", "expected_return", "cost_of_equity", "assumption"]),
+                "rating": NOT_RATED, "of": of, "growth_capped": False}
+    value, ke = house_value(val, bank)
+    bear, bull = ((val["scenarios"][f"{k} Case"]["intrinsic_value_per_share"] for k in ("Bear", "Bull")) if val
+                  else bank["football_field"]["methods"]["Residual Income"][::2])
+    text, capped = main_assumption(val, bank)
+    return {"rating": call[1], "rank": call[0], "of": of, "value": num(value), "bear": num(bear), "bull": num(bull),
+            "gap": num(value / price - 1, 100, 1), "expected_return": num(expected_return(value, ke, price), 100, 1),
+            "cost_of_equity": num(ke, 100), "assumption": text, "growth_capped": capped}
+
+
 def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Series | None,
                  commentary: dict | None, bank: dict | None = None, market_ff: dict | None = None) -> dict:
     price = float(px.iloc[-1])
     prev = float(px.iloc[-2]) if len(px) > 1 else price
-    upside = num(row.get("target_upside"))
+    target = num(row.get("target_mean"))
+    upside = target / price - 1 if target else None  # against the close shown, not Yahoo's live price
+    # the Street's rating, not ours (see house_block)
     # ponytail: rating derived from analyst consensus target upside, +/-10% bands
     rating = "N/A" if upside is None else "BUY" if upside > 0.10 else "SELL" if upside < -0.10 else "HOLD"
 
@@ -204,7 +258,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
             "wacc": num(inputs["wacc"], 100, 1),
             "terminal_growth": num(cases["base"]["tgr_used"], 100, 1),
             "rf": num(inputs["risk_free_rate"], 100),
-            "ebit_b": num(inputs["ebit"], 1e-9, 1), "ebit_basis": inputs["ebit_basis"], "ebit_through": inputs["ebit_through"],
+            "ebit_b": num(inputs["ebit"], 1e-9, 3), "ebit_basis": inputs["ebit_basis"], "ebit_through": inputs["ebit_through"],
             "reinvestment": num(inputs["reinvestment"], 100, 0), "growth": num(inputs["base_growth"], 100, 1),
             "terminal_share": num(cases["base"]["terminal_pct_of_ev"], 100, 0),
             # how much of the growth gap is left after each year, and the base value if only that changes
@@ -305,7 +359,7 @@ def macro_block(as_of: str) -> tuple[dict, dict, dict]:
     return macro, changes, dates
 
 
-def build_dashboard(as_of: str, limit: int = 10) -> dict:
+def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> dict:
     as_of_date = date.fromisoformat(as_of)
     prices = _load_prices(as_of)
     fundamentals = _load_fundamentals(as_of)
@@ -313,15 +367,14 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
     if prices.empty or fundamentals.empty:
         raise SystemExit(f"No normalized data for {as_of}. Run: python main_v2.py fetch-all --as-of {as_of}")
 
+    prices = drop_unfinished_session(prices)
     wide = _prices_wide(prices)
     macro, macro_chg, macro_as_of = macro_block(as_of)
     # live rates: 10Y for the DCF discount rate, 3M bill for Sharpe/Sortino; without them the old 5.3% default stays
     dcf_rf = macro["ust_10y"] / 100 if macro["ust_10y"] is not None else 0.053
     cash_rf = macro["tbill_3m"] / 100 if macro["tbill_3m"] is not None else 0.053
     research = build_research_dataset(fundamentals, prices, security_master, as_of_date)
-    top = top_screen_candidates(research, limit=limit)
-    tickers = [t for t in top["ticker"] if t in wide.columns]
-    universe = [t for t in research["ticker"] if t in wide.columns]  # the 21 stock universe, for comps
+    universe = [t for t in research["ticker"] if t in wide.columns]
     # S&P 500 level cached by macro_us during fetch-all; it is the market column for beta and the benchmark line
     spx_path = CACHE_DIR / f"us_macro_spx_{as_of}.csv"
     if spx_path.exists():
@@ -331,7 +384,7 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
     commentary = {}
     try:
         from trg_workbench.llm.pipeline import build_management_commentary
-        commentary = {c["ticker"]: c for c in build_management_commentary(tickers, as_of_date)}
+        commentary = {c["ticker"]: c for c in build_management_commentary(universe, as_of_date)}
     except Exception:  # noqa: BLE001  cached transcripts are optional
         pass
 
@@ -344,6 +397,12 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
             return None
 
     vals = {t: safe_value(t) for t in universe}
+    bank_vals = {t: value_bank(t, security_master, wide, risk_free_rate=dcf_rf) for t in universe}
+    close = {t: float(wide[t].dropna().iloc[-1]) for t in universe}
+    calls = house_ratings({t: expected_return(*house_value(vals[t], bank_vals[t]), close[t])
+                           for t in universe if vals[t] or bank_vals[t]}, last_ratings or {})
+    # house rank first, then the names without a value in research score order (sorted is stable)
+    order = sorted(universe, key=lambda t: calls[t][0] if t in calls else len(universe) + 1)
     comps = build_comps_table(security_master).merge(
         research[["ticker", "market_cap", "ret_3m", "research_score", *FACTORS.values()]], on="ticker", how="left")
     comps["vol_63d"] = comps["ticker"].map(risk["vol_63d"])
@@ -356,17 +415,16 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
     sm_rows = security_master.drop_duplicates("ticker").set_index("ticker")
     sentiment = _load_sentiment(as_of)
     blocks = {}
-    for _, row in top.iterrows():
-        t = row["ticker"]
-        if t not in tickers:
-            continue
-        bank = value_bank(t, security_master, wide, risk_free_rate=dcf_rf)
+    rows = research.set_index("ticker", drop=False)
+    for t in order:
+        bank = bank_vals[t]
         # analyst and 52 week ranges need no model: keep them when neither valuation applies
-        market = None if vals.get(t) or bank else football_field(
-            t, float(wide[t].dropna().iloc[-1]), **_market_ranges(sm_rows.loc[t].to_dict() if t in sm_rows.index else {}))
-        blocks[t] = ticker_block(row, wide[t].dropna(), vals.get(t), risk.loc[t] if t in risk.index else None,
+        market = None if vals[t] or bank else football_field(
+            t, close[t], **_market_ranges(sm_rows.loc[t].to_dict() if t in sm_rows.index else {}))
+        blocks[t] = ticker_block(rows.loc[t], wide[t].dropna(), vals[t], risk.loc[t] if t in risk.index else None,
                                  commentary.get(t), bank, market)
         blocks[t]["not_rated"] = t in ADVISORY_FIRMS
+        blocks[t]["house"] = house_block(close[t], vals[t], bank, calls.get(t), of=len(calls))
         blocks[t]["vs_sector"] = sector_context(comps, t)
         blocks[t]["dcf"]["fcf_yield"] = blocks[t]["vs_sector"]["fcf_yield"]
         blocks[t]["sentiment"] = sentiment_block(sentiment.get(t), sm_rows.loc[t].to_dict() if t in sm_rows.index else {})
@@ -408,9 +466,7 @@ def build_dashboard(as_of: str, limit: int = 10) -> dict:
              "event": "Earnings" + (f" (EPS est ${num(c['calendar_earnings_average']):.2f})"
                                     if num(c.get("calendar_earnings_average")) is not None else ""),
              "type": "EARNINGS", "conviction": None}
-            # only names shown on the page; the calendar itself spans the whole universe
-            for c in [c for c in build_catalyst_calendar(research, as_of_date, limit=len(research))
-                      if c["ticker"] in blocks][:6]
+            for c in build_catalyst_calendar(research, as_of_date, limit=len(research)) if c["ticker"] in blocks
         ],
     }
 
@@ -420,16 +476,22 @@ def main() -> int:
     p.add_argument("--as-of", default=date.today().isoformat(), type=lambda s: date.fromisoformat(s).isoformat())
     p.add_argument("--output", default="dashboard_data.json")
     p.add_argument("--skip-fetch", action="store_true", help="use existing data/normalized files")
+    p.add_argument("--calls", default="calls.csv", help="call log, read for each name's last house rating")
+    p.add_argument("--log-calls", action="store_true", help="append today's calls to the log (CI on main only)")
     args = p.parse_args()
 
     if not args.skip_fetch:
         fetch_data_v2(args.as_of)
-    data = build_dashboard(args.as_of)
+    data = build_dashboard(args.as_of, last_house_ratings(args.calls))
     if not data["tickers"]:
         print("ERROR: no tickers exported", file=sys.stderr)
         return 1
     # allow_nan=False: a NaN that slipped past num() fails here, not in the browser
     Path(args.output).write_text(json.dumps(data, indent=1, allow_nan=False, ensure_ascii=False), encoding="utf-8")
+    if args.log_calls:
+        print(f"[OK] {args.calls}: {append_calls(args.calls, call_rows(data))} new rows")
+        if not house_calls_complete(data):
+            print("::warning::No house calls logged: too few names have a value, or the live 10Y rate is missing.")
     if data["fundamentals_source"] != "SEC":  # ::warning:: shows on the GitHub Actions run page
         print(f"::warning::Fundamentals came from {data['fundamentals_source']}, not SEC. Check SEC_USER_AGENT (SEC needs a contact).")
     print(f"[OK] {args.output}: {len(data['tickers'])} tickers as of {args.as_of}")
