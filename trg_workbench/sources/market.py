@@ -17,6 +17,10 @@ from trg_workbench.io_utils import read_json, utc_now_iso, write_json
 QUARTERLY_ROWS = {"Total Revenue": "revenue", "Diluted EPS": "eps", "Net Income": "net_income",
                   "Operating Income": "operating_income", "Operating Cash Flow": "ocf", "Capital Expenditure": "capex",
                   "Total Assets": "total_assets", "Stockholders Equity": "equity"}
+# Yahoo's own trailing 12 month statement, repeated on each of a ticker's rows with its end date in ttm_through. It is
+# there when a single quarter is missing (AMZN) and can be a quarter ahead of the quarterly table (NVDA)
+TTM_ROWS = {"Operating Income": "ttm_ebit", "Depreciation Amortization Depletion": "ttm_da",
+            "Capital Expenditure": "ttm_capex", "Operating Cash Flow": "ttm_ocf"}
 
 
 class MarketDataClient:
@@ -169,23 +173,32 @@ class MarketDataClient:
         return pd.DataFrame(rows)
 
     def fetch_quarterly(self, as_of_date: date, refresh: bool = False) -> pd.DataFrame:
-        """Reported quarters per US stock: one row per ticker and quarter end, columns from QUARTERLY_ROWS."""
+        """Reported quarters per US stock: one row per ticker and quarter end, columns from QUARTERLY_ROWS, plus the
+        ticker's trailing 12 months from TTM_ROWS."""
+        cols = ["ticker", "period_end", *QUARTERLY_ROWS.values(), *TTM_ROWS.values(), "ttm_through"]
         cache_path = self.cache_dir / f"quarterly_{as_of_date.isoformat()}.csv"
         if cache_path.exists() and not refresh:
-            return pd.read_csv(cache_path, parse_dates=["period_end"])
+            cached = pd.read_csv(cache_path, parse_dates=["period_end"])
+            if set(cols).issubset(cached.columns):  # a file from before a column was added is refetched
+                return cached
         frames, failed = [], False
         for ticker in DEFAULT_US_TICKERS:
             try:
                 t = yf.Ticker(ticker)
                 q = pd.concat([t.quarterly_income_stmt, t.quarterly_cashflow, t.quarterly_balance_sheet])
+                ttm = pd.concat([t.ttm_income_stmt, t.ttm_cashflow], sort=False)
             except Exception:  # noqa: BLE001  a missing statement leaves that ticker's quarters n/a
                 failed = True
                 continue
             q = q[~q.index.duplicated()].reindex(list(QUARTERLY_ROWS)).T.rename(columns=QUARTERLY_ROWS)
-            frames.append(q.rename_axis("period_end").reset_index().assign(ticker=ticker))
+            q = q.rename_axis("period_end").reset_index().assign(ticker=ticker)
+            if len(ttm.columns):
+                through = max(ttm.columns)  # rows of a statement that ends earlier are NaN here: periods never mix
+                last = ttm.loc[~ttm.index.duplicated(), through].reindex(list(TTM_ROWS)).rename(TTM_ROWS)
+                q = q.assign(**last, ttm_through=through.strftime("%Y-%m-%d"))
+            frames.append(q)
             time.sleep(0.1)
-        cols = ["ticker", "period_end", *QUARTERLY_ROWS.values()]
-        out = pd.concat(frames, ignore_index=True)[cols] if frames else pd.DataFrame(columns=cols)
+        out = pd.concat(frames, ignore_index=True).reindex(columns=cols) if frames else pd.DataFrame(columns=cols)
         if frames and not failed:  # a partial or empty pull is not cached, so the next run retries
             out.to_csv(cache_path, index=False)
         return out

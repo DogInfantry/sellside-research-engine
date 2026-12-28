@@ -31,6 +31,15 @@ SHARE_CONCEPTS = [
     "CommonStockSharesOutstanding",
 ]
 ASSET_CONCEPTS = ["Assets"]
+PRETAX_CONCEPTS = [
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+]
+INTEREST_CONCEPTS = ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"]
+# cash flow statement totals first; "DepreciationAndAmortization" can be one expense line only (BLK, HD)
+DA_CONCEPTS = ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet", "DepreciationAndAmortization"]
+CAPEX_CONCEPTS = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"]
+STALE_DAYS = 200  # a tag with nothing newer than this was dropped by the company
 
 
 class SECClient:
@@ -224,6 +233,48 @@ class SECClient:
             return []
         return annual.head(2).to_dict(orient="records")
 
+    def _ttm(self, payload: dict[str, Any], concept_names: list[str], as_of_date: date) -> tuple[float, pd.Timestamp] | None:
+        """Trailing 12 months of a flow and its end date: full year + year to date - prior year to date, or the full
+        year alone when nothing later is reported. One concept at a time, the most current one wins. None when a piece
+        is missing or the tag is stale: periods are never mixed and an old year never passes as current."""
+        best = None
+        near = lambda dates, day: (dates - day).abs().dt.days <= 10  # 52/53 week years shift by a few days
+        for concept in concept_names:
+            f = self._collect_facts(payload, "us-gaap", [concept], as_of_date)
+            if f.empty:
+                continue
+            f = f[f["start"].notna() & f["unit"].eq("USD")].sort_values("filed").drop_duplicates(["start", "end"], keep="last")
+            if f.empty or (pd.Timestamp(as_of_date) - f["end"].max()).days > STALE_DAYS:
+                continue
+            end = f["end"].max()
+            years = f[(f["end"] - f["start"]).dt.days.between(350, 380)].sort_values("end", ascending=False)
+            value = next(iter(years.loc[years["end"] == end, "val"]), None)
+            for y in years.itertuples() if value is None else ():
+                ytd = f[(f["end"] == end) & near(f["start"], y.end + pd.Timedelta(days=1))]
+                prior = f[near(f["start"], y.start) & near(f["end"], end - pd.Timedelta(days=365))]
+                if len(ytd) and len(prior):
+                    value = y.val + ytd["val"].iloc[-1] - prior["val"].iloc[-1]
+                    break
+            if value is not None and (best is None or end > best[1]):
+                best = (float(value), end)
+        return best
+
+    def _operating_ttm(self, payload: dict[str, Any], as_of_date: date) -> dict[str, Any]:
+        """TTM EBIT, D&A and capex, all to the same date, else all None (the pipeline then uses Yahoo's quarters)."""
+        ttm = lambda concepts: self._ttm(payload, concepts, as_of_date)
+        add = lambda a, b: (a[0] + b[0], a[1]) if a and b and a[1] == b[1] else None
+        depreciation = ttm(["Depreciation"])
+        # MSFT and GOOGL tag no total: add the two parts, depreciation alone when amortization has no TTM
+        da = ttm(DA_CONCEPTS) or add(depreciation, ttm(["AmortizationOfIntangibleAssets"])) or depreciation
+        capex = ttm(CAPEX_CONCEPTS)
+        capex = add(capex, ttm(["PaymentsToAcquireEquipmentOnLease"])) or capex  # CAT: its D&A includes leased equipment
+        for basis, ebit in (("SEC operating income", ttm(["OperatingIncomeLoss"])),
+                            ("SEC pretax income plus interest", add(ttm(PRETAX_CONCEPTS), ttm(INTEREST_CONCEPTS)))):
+            if ebit and da and capex and ebit[1] == da[1] == capex[1]:
+                return {"ebit_ttm": ebit[0], "da_ttm": da[0], "capex_ttm": capex[0],
+                        "operating_through": ebit[1].strftime("%Y-%m-%d"), "ebit_basis": basis}
+        return dict.fromkeys(["ebit_ttm", "da_ttm", "capex_ttm", "operating_through", "ebit_basis"])
+
     def extract_company_metrics(
         self,
         ticker: str,
@@ -283,6 +334,7 @@ class SECClient:
             "shares_outstanding": shares_value,
             "net_margin": net_margin,
             "roe": roe,
+            **self._operating_ttm(payload, as_of_date),
             "source": "SEC",
             "retrieved_at": utc_now_iso(),
             "as_of_date": as_of_date.isoformat(),

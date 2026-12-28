@@ -61,7 +61,9 @@ def test_daily_template_renders_key_sections():
                 {
                     "ticker": "GS",
                     "reverse_dcf": {
-                        "implied_growth_rate": 0.12,
+                        "implied_cagr": 0.12,
+                        "own_cagr": 0.08,
+                        "projection_years": 10,
                         "wacc": 0.09,
                         "terminal_growth": 0.025,
                     },
@@ -83,7 +85,7 @@ def test_daily_template_renders_key_sections():
     assert "# Daily Tactical Note" in content
     assert "US Sector Tape" in content
     assert "Goldman Sachs Group, Inc." in content
-    assert "GS: market implies 12.0% FCF CAGR" in content
+    assert "GS: the price needs profit to grow 12.0% a year for 10 years (our model: 8.0%)" in content
     assert "Management Commentary" in content
     assert "Management raised guidance." in content
 
@@ -99,14 +101,15 @@ def test_html_template_renders_reverse_dcf_section():
                     "ticker": "GS",
                     "current_price": 100.0,
                     "reverse_dcf": {
-                        "implied_growth_rate": 0.12,
+                        "implied_cagr": 0.12,
+                        "own_cagr": 0.08,
                         "implied_ev": 1_250_000_000,
                         "projection_years": 10,
                         "terminal_growth": 0.025,
                         "wacc": 0.09,
                         "sensitivity": {
-                            "wacc_down_100bps": {"implied_growth_rate": 0.10},
-                            "wacc_up_100bps": {"implied_growth_rate": 0.14},
+                            "wacc_down_100bps": {"implied_cagr": 0.10},
+                            "wacc_up_100bps": {"implied_cagr": 0.14},
                         },
                     },
                 }
@@ -125,7 +128,7 @@ def test_html_template_renders_reverse_dcf_section():
         }
     )
 
-    assert "Market-Implied FCF CAGR" in content
+    assert "Profit Growth the Price Needs" in content
     assert "12.0%" in content
     assert "Management Commentary" in content
 

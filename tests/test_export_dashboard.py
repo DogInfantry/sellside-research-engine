@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from export_dashboard_data import (pe_growth_fit, quarterly_block, sector_block, sector_context, sentiment_block,
+from export_dashboard_data import (fcf_ttm, pe_growth_fit, quarterly_block, sector_block, sector_context, sentiment_block,
                                    spread_on_shared_dates, ticker_block)
 from trg_workbench.analytics.valuation import build_comps_table
 from trg_workbench.pipeline_v2 import value_bank, value_ticker
@@ -13,7 +13,8 @@ from trg_workbench.pipeline_v2 import value_bank, value_ticker
 def test_ticker_block_has_real_dcf_and_strict_json():
     security_master = pd.DataFrame([{"ticker": "AAA"}])
     fundamentals = pd.DataFrame(
-        [{"ticker": "AAA", "net_income": 1e9, "revenue_growth": 0.05, "shares_outstanding": 1e8}]
+        [{"ticker": "AAA", "revenue_growth": 0.05, "shares_outstanding": 1e8, "ebit_ttm": 1e9, "da_ttm": 1e8,
+          "capex_ttm": 2e8, "operating_through": "2026-06-30", "ebit_basis": "SEC operating income"}]
     )
     px = pd.Series([100.0, 101.0], index=pd.date_range("2026-09-21", periods=2))
     row = pd.Series({
@@ -26,7 +27,11 @@ def test_ticker_block_has_real_dcf_and_strict_json():
     block = ticker_block(row, px, val, risk=None, commentary=None)
 
     assert block["dcf"]["base"] > 0
-    assert -90 < block["reverse_dcf"]["implied_growth"] < 100
+    assert -90 < block["reverse_dcf"]["implied_cagr"] < 100
+    assert block["reverse_dcf"]["own_cagr"] == pytest.approx(3.6, abs=0.1)  # 5% fading to 2.5%
+    assert (block["dcf"]["ebit_basis"], block["dcf"]["ebit_through"]) == ("SEC operating income", "2026-06-30")
+    fades = [v["value"] for v in block["dcf"]["fade_values"]]
+    assert fades == sorted(fades) and fades[1] == block["dcf"]["base"]  # 70%, 80% (the base case), 85%
     assert len(block["reverse_dcf"]["sensitivity"]) == 20
     assert block["dcf"]["wacc"] in {s["wacc"] for s in block["reverse_dcf"]["sensitivity"]}  # grid centered on own WACC
     assert block["factors"]["valuation"] is None  # NaN becomes null, not a fake number
@@ -102,7 +107,8 @@ def test_value_ticker_grid_centers_on_own_wacc():
                         "target_low": 90.0, "target_mean": 110.0, "target_high": 130.0,
                         "fifty_two_week_low": 78.5, "fifty_two_week_high": 101.2}])
     px = pd.DataFrame({"AAA": np.linspace(80, 100, 300)}, index=pd.bdate_range("2025-06-02", periods=300))
-    val = value_ticker("AAA", sm, pd.DataFrame(columns=["ticker"]), px, risk_free_rate=0.045)
+    sec = pd.DataFrame([{"ticker": "AAA", "ebit_ttm": 1e9, "da_ttm": 1e8, "capex_ttm": 2e8, "ebit_basis": "SEC operating income"}])
+    val = value_ticker("AAA", sm, sec, px, risk_free_rate=0.045)
 
     axes, grid = val["sensitivity_axes"], val["sensitivity_df"]
     i, j = axes["wacc"].index(val["inputs"]["wacc"]), axes["tg"].index(0.025)
@@ -127,6 +133,8 @@ def test_value_bank_residual_income():
     assert lo < mid < hi and mid == pytest.approx(bank["value_per_share"])  # cost of equity +1pp / base / -1pp
     assert value_bank("BNK", sm.assign(industry="Semiconductors"), px) is None  # not a bank: the DCF applies
     assert value_bank("BNK", sm.assign(book_value=float("nan")), px) is None
+    advisory = sm.assign(ticker="LAZ", industry="Capital Markets")  # not rated: book value says little about advisers
+    assert value_bank("LAZ", advisory, px.rename(columns={"BNK": "LAZ"})) is None
 
 
 def test_quarterly_block_ttm_dupont_and_quality():
@@ -204,31 +212,57 @@ def test_sentiment_block_revisions_surprises_positioning():
     json.dumps(b, allow_nan=False)
 
 
-def _fcf_case(ocf, capex=-1e9, ends=("2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30")):
-    sm = pd.DataFrame([{"ticker": "AAA", "net_income_to_common": 1e9, "shares_outstanding": 1e8, "market_cap": 1e10}])
-    q = pd.DataFrame({"ticker": "AAA", "period_end": pd.to_datetime(list(ends)), "revenue": 10e9,
-                      "net_income": 2e9, "ocf": ocf, "capex": capex})
+def _yahoo_case(sec=None, **over):
+    """value_ticker on Yahoo's trailing statement: 2bn operating income, 0.4bn D&A, 0.8bn capex unless overridden."""
+    sm = pd.DataFrame([{"ticker": "AAA", "shares_outstanding": 1e8, "market_cap": 1e10, "revenue_growth_next_year": 0.08}])
+    q = pd.DataFrame([{"ticker": "AAA", "period_end": pd.Timestamp("2026-06-30"), "ttm_ebit": 2e9, "ttm_da": 0.4e9,
+                       "ttm_capex": -0.8e9, "ttm_ocf": 0.4e9, "ttm_through": "2026-06-30"} | over])
     px = pd.DataFrame({"AAA": np.linspace(80, 100, 300)}, index=pd.bdate_range("2025-06-02", periods=300))
-    return value_ticker("AAA", sm, pd.DataFrame(columns=["ticker"]), px, quarterly_df=q), sm, px
+    fundamentals = pd.DataFrame([{"ticker": "AAA", **(sec or {})}])
+    return value_ticker("AAA", sm, fundamentals, px, quarterly_df=q), q
 
 
-def test_value_ticker_uses_ttm_cfo_less_capex():
-    val, sm, px = _fcf_case(ocf=2.5e9)
-    assert val["inputs"]["base_fcf"] == pytest.approx(4 * 2.5e9 - 4 * 1e9)  # not net income x 0.8
-    assert (val["inputs"]["fcf_basis"], val["inputs"]["fcf_through"]) == ("ttm", "2026-06-30")
-    row = pd.Series({"ticker": "AAA", "market_cap": 1e10, "target_upside": None})
-    dcf = ticker_block(row, px["AAA"], val, risk=None, commentary=None)["dcf"]
-    assert (dcf["fcf_basis"], dcf["fcf_through"], dcf["fcf_yield"]) == ("ttm", "2026-06-30", 60.0)
+def test_value_ticker_works_from_yahoo_alone():
+    val, q = _yahoo_case()
+    assert val["inputs"]["nopat"] == pytest.approx(2e9 * 0.79)
+    assert val["inputs"]["reinvestment"] == pytest.approx(0.4 / (2 * 0.79))
+    assert (val["inputs"]["ebit_basis"], val["inputs"]["ebit_through"]) == ("Yahoo operating income", "2026-06-30")
+    assert fcf_ttm(q) == pytest.approx(-0.4e9)  # the FCF yield stays the real one, negative or not
 
 
-def test_value_ticker_falls_back_to_labeled_proxy_without_ttm():
-    gap, _, _ = _fcf_case(ocf=2.5e9, ends=("2025-06-30", "2025-09-30", "2026-03-31", "2026-06-30"))
-    assert gap["inputs"]["base_fcf"] == pytest.approx(0.8e9) and gap["inputs"]["fcf_basis"] == "proxy"
-    assert gap["inputs"]["fcf_through"] is None
-    no_capex, _, _ = _fcf_case(ocf=2.5e9, capex=None)  # Yahoo left capex blank: no TTM FCF
-    assert no_capex["inputs"]["fcf_basis"] == "proxy"
+def test_value_ticker_prefers_sec_and_never_mixes_it_with_yahoo():
+    sec = {"ebit_ttm": 3e9, "da_ttm": 0.5e9, "capex_ttm": 0.6e9, "operating_through": "2026-06-30",
+           "ebit_basis": "SEC operating income"}
+    assert _yahoo_case(sec)[0]["inputs"]["nopat"] == pytest.approx(3e9 * 0.79)
+    gap = _yahoo_case({**sec, "ebit_ttm": float("nan")})[0]  # NaN as read from CSV
+    assert (gap["inputs"]["capex"], gap["inputs"]["ebit_basis"]) == (0.8e9, "Yahoo operating income")
 
 
-def test_value_ticker_no_dcf_when_real_fcf_not_positive():
-    val, _, _ = _fcf_case(ocf=0.5e9)  # capex exceeds operating cash flow
-    assert val is None  # n/a, never the net income proxy
+def test_value_ticker_is_na_without_usable_operating_profit():
+    assert _yahoo_case(ttm_ebit=-0.1e9)[0] is None  # a loss
+    assert _yahoo_case(ttm_ebit=None)[0] is None
+    assert _yahoo_case(ttm_da=float("nan"))[0] is None  # no D&A: today's reinvestment is unknown
+
+
+def test_fetch_quarterly_keeps_yahoo_ttm_and_refetches_an_old_cache(tmp_path, monkeypatch):
+    from datetime import date
+    from types import SimpleNamespace
+
+    from trg_workbench.sources import market
+
+    q3, q4 = pd.Timestamp("2026-07-31"), pd.Timestamp("2026-10-31")
+    stock = SimpleNamespace(  # Yahoo's trailing statement can be a quarter ahead of its quarters
+        quarterly_income_stmt=pd.DataFrame({q3: [5.0]}, index=["Operating Income"]),
+        quarterly_cashflow=pd.DataFrame(), quarterly_balance_sheet=pd.DataFrame(),
+        ttm_income_stmt=pd.DataFrame({q4: [20.0]}, index=["Operating Income"]),
+        ttm_cashflow=pd.DataFrame({q4: [4.0, -8.0]}, index=["Depreciation Amortization Depletion", "Capital Expenditure"]))
+    (tmp_path / "quarterly_2026-12-28.csv").write_text("ticker,period_end,revenue\nAAA,2026-09-30,1.0\n")
+    monkeypatch.setattr(market, "DEFAULT_US_TICKERS", ["AAA"])
+    monkeypatch.setattr(market.yf, "Ticker", lambda t: stock)
+    client = market.MarketDataClient(cache_dir=tmp_path)
+    row = client.fetch_quarterly(date(2026, 12, 28)).iloc[0]
+    assert (row["operating_income"], row["ttm_ebit"], row["ttm_da"], row["ttm_capex"]) == (5.0, 20.0, 4.0, -8.0)
+    assert row["ttm_through"] == "2026-10-31" and pd.isna(row["ttm_ocf"])
+
+    stock.ttm_cashflow = stock.ttm_cashflow.rename(columns={q4: q3})  # cash flow a quarter behind: not one period
+    assert pd.isna(client.fetch_quarterly(date(2026, 12, 28), refresh=True).iloc[0]["ttm_da"])

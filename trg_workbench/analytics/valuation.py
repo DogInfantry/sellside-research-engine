@@ -1,5 +1,5 @@
 """
-valuation.py — Valuation framework: DCF, comps, football field.
+valuation.py: Valuation framework: DCF, comps, football field.
 Produces: DCF intrinsic value, sensitivity matrix, peer comps table,
 football field data, bull/base/bear scenario valuations.
 """
@@ -10,6 +10,19 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
+
+
+TAX_RATE = 0.21
+FORECAST_YEARS = 10
+BASE_TERMINAL_GROWTH = 0.025
+BASE_FADE = 0.80  # share of the gap between this year's growth and terminal growth that is left a year later
+MIN_RONIC = 0.10  # return on new capital after year 10, or WACC when that is higher
+
+# Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), exhibit 4, 1950 to 2015: share of 1,099
+# ten year periods, starting with sales above $50bn, in which sales grew faster than this a year after inflation
+BASE_RATES_10Y = {0.20: 0.0, 0.15: 0.009, 0.10: 0.039, 0.05: 0.211, 0.0: 0.589}
+BASE_RATE_MIN_SALES = 70e9  # the book's $50bn is in 2015 dollars, about $70bn today (CPI up about 40%)
+INFLATION = 0.02  # the Fed's target, to turn our nominal growth into the book's real growth
 
 
 # ─── WACC estimation ──────────────────────────────────────────────────────────
@@ -23,7 +36,7 @@ def estimate_wacc(
     beta: float = 1.0,
     risk_free_rate: float = 0.053,
     equity_risk_premium: float = 0.055,
-    tax_rate: float = 0.21,
+    tax_rate: float = TAX_RATE,
     debt_to_equity: float = 0.30,
     cost_of_debt: float = 0.06,
 ) -> float:
@@ -42,202 +55,114 @@ def estimate_wacc(
 
 # ─── DCF engine ──────────────────────────────────────────────────────────────
 
-def dcf_valuation(
-    base_fcf: float,
-    growth_rates: List[float],  # explicit rate for each forecast year
-    terminal_growth_rate: float,
+def nopat_dcf(
+    nopat: float,
+    reinvestment: float,
+    growth: float,
+    terminal_growth: float,
     wacc: float,
+    fade: float = BASE_FADE,
     net_debt: float = 0.0,
     shares_outstanding: float = 1.0,
 ) -> Dict:
     """
-    Multi-stage DCF → equity value per share.
+    10 year operating profit DCF, value per share.
 
-    Args:
-        base_fcf: TTM free cash flow (CFO less capex), or net_income * 0.8 when there is no TTM.
-        growth_rates: List of growth rates for each explicit forecast year (e.g. [0.15, 0.12, 0.10, 0.09, 0.08]).
-        terminal_growth_rate: Long-run FCF growth rate for Gordon Growth terminal value.
-        wacc: Discount rate.
-        net_debt: Total debt minus cash (enterprise value → equity bridge).
-        shares_outstanding: For per-share value.
-
-    Returns dict with: pv_fcfs, terminal_value, enterprise_value, equity_value, intrinsic_value_per_share.
+    Growth starts at `growth` and closes in on `terminal_growth`, keeping `fade` of the gap each year. Free cash flow
+    is NOPAT x (1 - reinvestment rate). That rate moves in equal steps from today's `reinvestment` in year 1 to
+    terminal growth / RONIC in year 10, so a capex boom weighs on the first years and not on the terminal value
+    (value driver formula). Cash arrives mid-year, the perpetuity's too.
     """
-    if wacc <= terminal_growth_rate:
-        terminal_growth_rate = wacc - 0.01  # guard division by zero
-
-    fcfs: List[float] = []
-    pv_fcfs: List[float] = []
-    cf = base_fcf
-    for t, g in enumerate(growth_rates, start=1):
-        cf = cf * (1 + g)
-        fcfs.append(cf)
-        pv = cf / (1 + wacc) ** t
-        pv_fcfs.append(pv)
-
-    terminal_value = fcfs[-1] * (1 + terminal_growth_rate) / (wacc - terminal_growth_rate)
-    pv_terminal = terminal_value / (1 + wacc) ** len(growth_rates)
-
-    enterprise_value = sum(pv_fcfs) + pv_terminal
+    if wacc <= terminal_growth:
+        raise ValueError("wacc must be greater than terminal_growth")
+    if nopat <= 0 or shares_outstanding <= 0:
+        raise ValueError("nopat and shares_outstanding must be positive")
+    years = np.arange(1, FORECAST_YEARS + 1)
+    growth_rates = terminal_growth + (growth - terminal_growth) * fade ** (years - 1.0)
+    profits = nopat * np.cumprod(1 + growth_rates)
+    terminal_reinvestment = terminal_growth / max(wacc, MIN_RONIC)
+    fcff = profits * (1 - np.linspace(reinvestment, terminal_reinvestment, FORECAST_YEARS))
+    discount = (1 + wacc) ** (years - 0.5)
+    terminal_value = profits[-1] * (1 + terminal_growth) * (1 - terminal_reinvestment) / (wacc - terminal_growth)
+    pv_terminal = terminal_value / discount[-1]
+    enterprise_value = float((fcff / discount).sum() + pv_terminal)
     equity_value = enterprise_value - net_debt
-    intrinsic = equity_value / shares_outstanding if shares_outstanding > 0 else float("nan")
-
     return {
-        "fcf_projections": [round(f, 0) for f in fcfs],
-        "pv_fcfs": [round(p, 0) for p in pv_fcfs],
-        "pv_terminal": round(pv_terminal, 0),
-        "terminal_value": round(terminal_value, 0),
-        "enterprise_value": round(enterprise_value, 0),
-        "equity_value": round(equity_value, 0),
-        "intrinsic_value_per_share": round(intrinsic, 2),
+        "growth_rates": growth_rates.tolist(),
+        "growth_cagr": float((profits[-1] / nopat) ** (1 / FORECAST_YEARS) - 1),
+        "enterprise_value": enterprise_value,
+        "equity_value": equity_value,
+        "intrinsic_value_per_share": round(equity_value / shares_outstanding, 2),
         "wacc_used": wacc,
-        "tgr_used": terminal_growth_rate,
-        "terminal_pct_of_ev": round(pv_terminal / enterprise_value, 3) if enterprise_value != 0 else float("nan"),
+        "tgr_used": terminal_growth,
+        "fade_used": fade,
+        "terminal_pct_of_ev": round(float(pv_terminal) / enterprise_value, 3),
     }
 
 
-def dcf_sensitivity(
-    base_fcf: float,
-    growth_rates: List[float],
-    net_debt: float,
-    shares_outstanding: float,
-    wacc_range: Optional[List[float]] = None,
-    tgr_range: Optional[List[float]] = None,
-) -> pd.DataFrame:
-    """
-    Sensitivity table: rows = WACC values, cols = terminal growth rates.
-    Cell value = implied intrinsic value per share.
-    """
-    if wacc_range is None:
-        wacc_range = [0.07, 0.08, 0.09, 0.10, 0.11, 0.12]
-    if tgr_range is None:
-        tgr_range = [0.01, 0.02, 0.025, 0.03, 0.035, 0.04]
-
-    results = {}
-    for tgr in tgr_range:
-        col = {}
-        for wacc in wacc_range:
-            if wacc <= tgr:
-                col[f"{wacc:.1%}"] = float("nan")
-            else:
-                res = dcf_valuation(base_fcf, growth_rates, tgr, wacc, net_debt, shares_outstanding)
-                col[f"{wacc:.1%}"] = res["intrinsic_value_per_share"]
-        results[f"TGR {tgr:.1%}"] = col
-
-    df = pd.DataFrame(results)
+def dcf_sensitivity(growth: float, wacc_range: List[float], tgr_range: List[float], **firm: float) -> pd.DataFrame:
+    """Value per share: rows = WACC, columns = terminal growth. `firm` is nopat, reinvestment, net_debt and
+    shares_outstanding, as in nopat_dcf."""
+    df = pd.DataFrame({
+        f"TGR {tgr:.1%}": {
+            f"{wacc:.1%}": nopat_dcf(growth=growth, terminal_growth=tgr, wacc=wacc, **firm)["intrinsic_value_per_share"]
+            if wacc > tgr else float("nan") for wacc in wacc_range}
+        for tgr in tgr_range})
     df.index.name = "WACC"
-    return df.round(2)
+    return df
 
 
-def _enterprise_value_for_constant_growth(
-    base_fcf: float,
-    growth_rate: float,
-    wacc: float,
-    terminal_growth: float,
-    projection_years: int,
-) -> float:
-    if wacc <= terminal_growth:
-        raise ValueError("wacc must be greater than terminal_growth")
-
-    fcfs = [
-        base_fcf * (1 + growth_rate) ** year
-        for year in range(1, projection_years + 1)
-    ]
-    pv_fcfs = [
-        fcf / (1 + wacc) ** year
-        for year, fcf in enumerate(fcfs, start=1)
-    ]
-    terminal_value = fcfs[-1] * (1 + terminal_growth) / (wacc - terminal_growth)
-    pv_terminal = terminal_value / (1 + wacc) ** projection_years
-    return float(sum(pv_fcfs) + pv_terminal)
-
-
-def reverse_dcf(
-    current_price: float,
-    shares_outstanding: float,
-    net_debt: float,
-    base_fcf: float,
-    wacc: float,
-    terminal_growth: float,
-    projection_years: int = 10,
-) -> Dict:
+def reverse_dcf(current_price: float, wacc: float, terminal_growth: float, **firm: float) -> Dict:
     """
-    Solve for the constant annual FCF growth rate implied by the current share price.
-
-    Returns a dict with the implied growth rate, target enterprise value, and
-    WACC sensitivity using +/- 100 bps around the base WACC.
+    The same model run backwards: the year 1 growth, fading as in the base case, at which value equals the price.
+    `implied_cagr` is the 10 year growth of profit that this path adds up to, to compare with our own path.
     """
     if current_price <= 0:
         raise ValueError("current_price must be positive")
-    if shares_outstanding <= 0:
-        raise ValueError("shares_outstanding must be positive")
-    if base_fcf <= 0:
-        raise ValueError("base_fcf must be positive")
-    if projection_years <= 0:
-        raise ValueError("projection_years must be positive")
-    if wacc <= terminal_growth:
-        raise ValueError("wacc must be greater than terminal_growth")
+    target = current_price * firm["shares_outstanding"]
 
-    target_equity_value = current_price * shares_outstanding
-    implied_ev = target_equity_value + net_debt
+    def solve(discount_rate: float) -> Dict:
+        run = lambda g: nopat_dcf(growth=g, terminal_growth=terminal_growth, wacc=discount_rate, **firm)
+        gap = lambda g: run(g)["equity_value"] - target
+        if gap(-0.90) > 0 or gap(5.0) < 0:
+            raise ValueError("no growth rate between -90% and 500% explains this price")
+        g = float(brentq(gap, -0.90, 5.0))
+        return {"wacc": round(discount_rate, 4), "implied_growth_rate": round(g, 4),
+                "implied_cagr": round(run(g)["growth_cagr"], 4)}
 
-    def solve_for_wacc(discount_rate: float, *, allow_nan: bool = False) -> float:
-        if discount_rate <= terminal_growth:
-            return float("nan")
+    def shifted(discount_rate: float) -> Dict:
+        try:
+            return solve(discount_rate)
+        except ValueError:
+            return {"wacc": round(discount_rate, 4), "implied_growth_rate": float("nan"), "implied_cagr": float("nan")}
 
-        def objective(growth_rate: float) -> float:
-            return (
-                _enterprise_value_for_constant_growth(
-                    base_fcf=base_fcf,
-                    growth_rate=growth_rate,
-                    wacc=discount_rate,
-                    terminal_growth=terminal_growth,
-                    projection_years=projection_years,
-                )
-                - implied_ev
-            )
-
-        lower = -0.90
-        upper = 1.00
-        for candidate_upper in [upper, 1.50, 2.00, 3.00, 5.00]:
-            if objective(lower) * objective(candidate_upper) <= 0:
-                return float(brentq(objective, lower, candidate_upper))
-        if allow_nan:
-            return float("nan")
-        raise ValueError("could not bracket implied growth rate")
-
-    implied_growth_rate = solve_for_wacc(wacc)
-    sensitivity = {
-        "wacc_down_100bps": {
-            "wacc": round(wacc - 0.01, 4),
-            "implied_growth_rate": round(solve_for_wacc(wacc - 0.01, allow_nan=True), 4),
-        },
-        "base": {
-            "wacc": round(wacc, 4),
-            "implied_growth_rate": round(implied_growth_rate, 4),
-        },
-        "wacc_up_100bps": {
-            "wacc": round(wacc + 0.01, 4),
-            "implied_growth_rate": round(solve_for_wacc(wacc + 0.01, allow_nan=True), 4),
-        },
-    }
-
+    base = solve(wacc)
     return {
-        "implied_growth_rate": round(implied_growth_rate, 4),
-        "implied_ev": round(implied_ev, 0),
-        "target_equity_value": round(target_equity_value, 0),
+        **base,
+        "implied_ev": round(target + firm["net_debt"], 0),
         "current_price": current_price,
-        "wacc": wacc,
         "terminal_growth": terminal_growth,
-        "projection_years": projection_years,
-        "sensitivity": sensitivity,
+        "projection_years": FORECAST_YEARS,
+        "sensitivity": {"wacc_down_100bps": shifted(wacc - 0.01), "base": base, "wacc_up_100bps": shifted(wacc + 0.01)},
     }
+
+
+def base_rate(nominal_cagr: float, sales: Optional[float]) -> Optional[Dict]:
+    """How often the largest companies grew at least this fast for 10 years. None for smaller companies (the book has
+    other tables for them) and when growth is below inflation."""
+    if sales is None or pd.isna(sales) or sales < BASE_RATE_MIN_SALES:
+        return None
+    real = (1 + nominal_cagr) / (1 + INFLATION) - 1
+    threshold = next((t for t in BASE_RATES_10Y if real > t), None)
+    return None if threshold is None else {"real_cagr": real, "threshold": threshold, "share": BASE_RATES_10Y[threshold]}
 
 
 # ─── comps / peer table ───────────────────────────────────────────────────────
 
-# balance sheet businesses: debt and cash are operating items, so no FCF DCF and no EV multiples
+# balance sheet businesses: debt and cash are operating items, so no DCF and no EV multiples
 BALANCE_SHEET_INDUSTRIES = ("Banks", "Capital Markets", "Insurance")
+# they earn fees from people, not a return on book equity, so residual income does not fit either: not rated
+ADVISORY_FIRMS = ("LAZ", "PJT")
 
 
 def build_comps_table(security_master: pd.DataFrame) -> pd.DataFrame:
@@ -321,52 +246,27 @@ def football_field(
 
 # ─── scenario analysis ────────────────────────────────────────────────────────
 
-def scenario_analysis(
-    base_fcf: float,
-    base_growth: float,
-    wacc: float,
-    net_debt: float,
-    shares_outstanding: float,
-) -> Dict[str, Dict]:
+def scenario_analysis(base_growth: float, wacc: float, **firm: float) -> Dict[str, Dict]:
     """
     Three-scenario DCF: bear, base, bull.
-    Bull: growth +30%, TGR +0.5%, WACC -0.5%
-    Base: as given, TGR = 2.5%
-    Bear: growth -30%, TGR 1%, WACC +1%
+    Bull: year 1 growth 30% better, terminal growth 3.5%, WACC -0.5pp, growth above terminal lasts longer (fade 0.85)
+    Base: as given, terminal growth 2.5%, fade 0.80
+    Bear: year 1 growth 30% worse, terminal growth 1%, WACC +1pp, growth above terminal dies sooner (fade 0.70)
     """
-    base_rates = [base_growth * (0.85 ** i) for i in range(5)]
+    shift = 0.30 * abs(base_growth)  # a move, not a multiple: 1.3 x a decline would make the bull case the worse one
 
-    scenarios = {
-        "Bear Case": {
-            "growth_rates": [g * 0.70 for g in base_rates],
-            "tgr": 0.010,
-            "wacc": min(wacc + 0.01, 0.15),
-        },
-        "Base Case": {
-            "growth_rates": base_rates,
-            "tgr": 0.025,
-            "wacc": wacc,
-        },
-        "Bull Case": {
-            "growth_rates": [g * 1.30 for g in base_rates],
-            "tgr": 0.035,
-            "wacc": max(wacc - 0.005, 0.06),
-        },
+    def fade(growth: float, tgr: float, good: bool) -> float:
+        # below terminal growth a slow fade hurts, so the two swap
+        return 0.85 if good == (growth > tgr) else 0.70
+
+    bear, bull = base_growth - shift, base_growth + shift
+    return {
+        "Bear Case": nopat_dcf(growth=bear, terminal_growth=0.010, wacc=min(wacc + 0.01, 0.15),
+                               fade=fade(bear, 0.010, good=False), **firm),
+        "Base Case": nopat_dcf(growth=base_growth, terminal_growth=BASE_TERMINAL_GROWTH, wacc=wacc, **firm),
+        "Bull Case": nopat_dcf(growth=bull, terminal_growth=0.035, wacc=max(wacc - 0.005, 0.06),
+                               fade=fade(bull, 0.035, good=True), **firm),
     }
-
-    results = {}
-    for name, params in scenarios.items():
-        r = dcf_valuation(
-            base_fcf,
-            params["growth_rates"],
-            params["tgr"],
-            params["wacc"],
-            net_debt,
-            shares_outstanding,
-        )
-        results[name] = r
-
-    return results
 
 
 def residual_income_value(book_value_ps: float, roe: float, cost_of_equity: float, growth: float = 0.025) -> Optional[Dict]:
@@ -383,18 +283,17 @@ def residual_income_value(book_value_ps: float, roe: float, cost_of_equity: floa
 
 
 def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float = 0.053,
-                      ttm_fcf: Optional[float] = None, fcf_through: Optional[str] = None) -> Dict:
+                      operating: Optional[Dict] = None) -> Dict:
     """
     Derive DCF inputs from available data.
-    Base FCF is TTM CFO less capex when given; net income x 0.80 is the labeled proxy otherwise.
-    Falls back gracefully where data is missing.
+    `operating` is TTM ebit, da, capex (positive), through and basis. Without it nopat stays None: no proxy.
+    EBIT is after stock compensation and before interest, so neither needs an adjustment.
     """
     def pick(d: Dict, *keys, default=None):
         # security master is snake_case; camelCase kept for raw yfinance info. Skips None/NaN.
         return next((d[k] for k in keys if d.get(k) is not None and not pd.isna(d[k])), default)
 
-    net_income = pick(sec_data, "net_income") or pick(ticker_meta, "net_income_to_common", "netIncomeToCommon", default=0)
-    # consensus +1y revenue growth first: trailing growth carries one offs (M&A, commodity swings) into 5 years
+    # consensus +1y revenue growth first: trailing growth carries one offs (M&A, commodity swings) into the forecast
     consensus_growth = pick(ticker_meta, "revenue_growth_next_year")
     revenue_growth = consensus_growth or pick(sec_data, "revenue_growth") or pick(ticker_meta, "revenue_growth", "revenueGrowth", default=0.05)
     # security master shares first: it holds all share classes (GOOGL, META); SEC dei counts one class
@@ -405,8 +304,10 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     # ponytail: Blume adjusted beta (Bloomberg ADJ BETA), shrinks raw beta toward 1; industry betas are the upgrade
     beta_val = 0.67 * (pick(ticker_meta, "beta", default=1.0) or 1.0) + 0.33
 
-    has_ttm = ttm_fcf is not None and not pd.isna(ttm_fcf)
-    base_fcf = float(ttm_fcf) if has_ttm else (net_income or 0) * 0.80
+    op = operating or {}
+    nopat = op["ebit"] * (1 - TAX_RATE) if op else None
+    # net investment as a share of NOPAT; acquisitions and working capital are left out
+    reinvestment = min(max((op["capex"] - op["da"]) / nopat, 0.0), 0.90) if op and nopat > 0 else None
     net_debt = (total_debt or 0) - (total_cash or 0)
     # ponytail: bank debt/cash is operating balance sheet (JEF cash > 6x mcap), so no bridge for financials; also zeroes BLK/LAZ small corporate net debt
     if ticker_meta.get("sector") == "Financial Services":
@@ -414,9 +315,10 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     wacc = estimate_wacc(beta=beta_val, risk_free_rate=risk_free_rate)
 
     return {
-        "base_fcf": base_fcf,
-        "fcf_basis": "ttm" if has_ttm else "proxy",
-        "fcf_through": fcf_through if has_ttm else None,
+        "nopat": nopat,
+        "reinvestment": reinvestment,
+        "ebit": op.get("ebit"), "da": op.get("da"), "capex": op.get("capex"),
+        "ebit_basis": op.get("basis"), "ebit_through": op.get("through"),
         "base_growth": min(max(float(revenue_growth or 0.05), -0.20), 0.50),
         "consensus_growth": consensus_growth,
         "wacc": wacc,
