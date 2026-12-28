@@ -30,12 +30,13 @@
 
 ## What it is
 
-**Sellside Research Engine** is an open source Python pipeline and web dashboard that automates the core sell side analyst loop. It pulls audited fundamentals from SEC EDGAR, prices and consensus estimates from Yahoo Finance and rates from Yahoo Finance, FRED and the ECB. It screens 21 US stocks, values the top 10 with a DCF, a reverse DCF or residual income, and publishes the result to a static dashboard that GitHub Actions refreshes every weekday.
+**Sellside Research Engine** is an open source Python pipeline and web dashboard that automates the core sell side analyst loop. It pulls audited fundamentals from SEC EDGAR, prices and consensus estimates from Yahoo Finance and rates from Yahoo Finance, FRED and the ECB. It screens 21 US stocks, values them with a DCF, a reverse DCF or residual income, ranks them into its own relative rating, logs every daily call, and publishes the result to a static dashboard that GitHub Actions refreshes every weekday.
 
 | At a glance | |
 |---|---|
 | **Universe** | 21 US stocks in 8 sectors (`DEFAULT_US_TICKERS` in `trg_workbench/config.py`) |
-| **Dashboard** | Top 10 by research score, re-ranked on every refresh; comps, factors and scatters cover all 21 |
+| **Dashboard** | All 21 names in house rank order; the 2 advisory firms (LAZ, PJT) are not rated |
+| **House rating** | Overweight, Equal weight or Underweight by rank of our expected 12 month return, next to the Street rating. Every daily call is kept in [`calls.csv`](calls.csv) |
 | **Valuation** | Bear/base/bull DCF of 10 years of operating profit, reverse DCF (the profit growth the price needs) with a base rate check, residual income and justified P/B for banks and brokers, football field, peer multiples |
 | **Risk** | VaR and CVaR (95%, 1 day), volatility, beta vs the S&P 500, Sharpe, Sortino, max drawdown, correlation matrix |
 | **Sentiment** | EPS revisions, earnings surprises, recommendation trend, short interest, insider activity |
@@ -57,7 +58,7 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 <img src="docs/img/company-depth.png" alt="Company fundamentals: quarterly revenue and operating margin, TTM DuPont ROE and earnings quality, a WACC by terminal growth DCF value grid, and drawdown with 21 day volatility"/>
 
-- 8 KPI tiles, a 6 month price chart, a football field of real ranges (DCF bear to bull or residual income, analyst targets, 52 week range) and a reverse DCF grid
+- 8 KPI tiles with the house rating, its rank and main assumption, a 6 month price chart, a football field of real ranges (DCF bear to bull or residual income, analyst targets, 52 week range) and a reverse DCF grid
 - Relative performance vs the stock's sector ETF and the S&P 500, factor radar and risk metrics
 - Reported quarters, TTM DuPont, earnings quality, the DCF value grid, drawdown, estimate revisions, surprises, ratings and positioning
 
@@ -86,7 +87,7 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 <br/>
 <img src="docs/img/residual-income.png" alt="Bank valuation for JPM: residual income value with cost of equity and justified P/B vs actual P/B, next to drawdown and volatility"/>
-<img src="docs/img/factors-screener.png" alt="Factor score heatmap for the 21 stock universe and the top 10 research screener ranking"/>
+<img src="docs/img/factors-screener.png" alt="Factor score heatmap for the 21 stock universe and the research screener ranking"/>
 
 </details>
 
@@ -131,12 +132,14 @@ flowchart LR
   F[main_v2.py fetch-all] --> N[(data/normalized)]
   N --> E[export_dashboard_data.py]
   E --> J[dashboard_data.json]
+  E --> C[(calls.csv)]
+  C -. last house rating .-> E
   J --> V[Vercel] --> D[index.html dashboard]
   N --> R[main_v2.py build-report] --> O[HTML, PDF and Markdown note]
 ```
 
 - **One valuation path.** `trg_workbench/pipeline_v2.py::value_ticker()` (operating profit DCF) and `value_bank()` (residual income) feed both the research note and the dashboard with the same live risk free rate.
-- **Refresh and deploy.** The weekday workflow fetches, exports, validates the JSON and commits `dashboard_data.json` as `github-actions[bot]` only when it changed. The Vercel Git integration deploys every push to `main` and a preview for every PR.
+- **Refresh and deploy.** The weekday workflow fetches, exports, validates the JSON and commits `dashboard_data.json` and `calls.csv` as `github-actions[bot]` only when they changed. The Vercel Git integration deploys every push to `main` and a preview for every PR.
 
 <details>
 <summary><b>File map</b></summary>
@@ -156,7 +159,9 @@ flowchart LR
 | `trg_workbench/sources/` | Yahoo market data (`fetch_quarterly`, `fetch_sentiment`), SEC, ECB, US macro (Yahoo plus FRED) |
 | `trg_workbench/llm/` | Transcript fetch and keyword heuristic commentary (no LLM calls) |
 | `trg_workbench/reporting/` | Charts, HTML/PDF/Markdown renderers, Jinja templates |
-| `export_dashboard_data.py` | Builds `dashboard_data.json` |
+| `trg_workbench/calls.py` | House rating rule and the append only call log |
+| `export_dashboard_data.py` | Builds `dashboard_data.json`; `--log-calls` (CI only) appends to `calls.csv` |
+| `calls.csv` | Call log: one house and one Street row per name and price date |
 | `index.html` | Dashboard (single file, JSON loaded at runtime) |
 | `vercel.json` | Static build: `index.html`, `dashboard_data.json`, `robots.txt`, `sitemap.xml`, `llms.txt`, preview image |
 | `.github/workflows/refresh-data.yml` | Weekday data refresh |
@@ -195,7 +200,7 @@ Missing values are written as `null` (`allow_nan=False`) and render as n/a. Know
 | **Quality** | Net margin, ROE | 25% |
 | **Momentum** | 1M and 3M returns | 25% |
 
-The composite is the equal weighted mean of the four factors. A forward view scores forward EPS growth, consensus target upside, the analyst buy ratio and its 3 month change. The research score averages the composite, forward and (v1 only) discretionary scores. The dashboard ranks by research score, then target upside, 1M return and market cap.
+The composite is the equal weighted mean of the four factors. A forward view scores forward EPS growth, consensus target upside, the analyst buy ratio and its 3 month change. The research score averages the composite, forward and (v1 only) discretionary scores. The dashboard shows it as the composite; the names themselves are ordered by house rank, not by this score.
 
 </details>
 
@@ -224,7 +229,44 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 
 **Residual income**: banks, capital markets firms and insurers get no DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity. In the current universe that covers BAC, JPM, GS, JEF and MS. The note skips these names. LAZ and PJT are **not rated**: advisory firms earn fees from people, not a return on book equity, so neither model fits.
 
-**Rating**: mechanical, from consensus target upside. BUY above +10%, SELL below -10%, HOLD in between.
+</details>
+
+<details>
+<summary><b>House rating, Street rating and the call log</b></summary>
+
+<br/>
+
+**House rating (relative)**
+- Expected 12 month return = our value × (1 + cost of equity) / price less 1, dividends included. Our value is the DCF base case, or residual income for banks and brokers
+- The names with a value are ranked by it (19 today). Top third **Overweight**, middle **Equal weight**, bottom third **Underweight**: 6, 7 and 6 of 19
+- **It compares these names with each other. It is not a forecast that a stock will rise**: an Overweight can sit below its price, and the page says so when it does. Rank, our value, the gap to the price and the Street target are always shown beside it
+- A rating changes only when the rank is more than one place past the cutoff. With the cutoff at 6, an Overweight stays Overweight at rank 7 and changes at 8; an Equal weight needs rank 5. So the groups can differ from 6, 7 and 6 by a name or two. A name with no earlier call gets the plain third
+- LAZ and PJT, and any name without a usable value that day, are **Not rated**
+- The page names the main assumption behind each value, and flags a growth input that hit our 50% cap
+
+**Street rating**: mechanical, from the consensus mean target against the last close. BUY above +10%, SELL below -10%, HOLD in between.
+
+**Call log, [`calls.csv`](calls.csv)**: the weekday refresh adds one `house` and one `street` row per name and price date.
+- **Append only.** A row that exists for a price date, ticker and source is never changed, so a holiday or repeat run adds nothing
+- **Past house calls are never added.** House rows are written only by the refresh on `main`, on the day. Working them out later would be hindsight. Street rows from 2026-09-21 to 2026-12-24 were filled in once from the dashboard files already committed to this repository. They cover the 10 or so names shown on each day, leave out files made during trading hours, and keep the rating as it was published
+- The price date is the last finished New York session, not the run date. A name whose last close is older than the others' gets no row that day
+- **Compute returns from one current price series, never from the stored prices.** Prices are adjusted for dividends and splits, so older closes shift over time; `price` is what we saw that day
+
+| Column | Meaning |
+|---|---|
+| `price_date`, `ticker`, `source` | The key. `source` is `house` or `street` |
+| `recorded_at` | When the export ran, UTC |
+| `model_version` | Raised when the valuation or the rating rule changes |
+| `price` | Close on the price date, in USD |
+| `value` | Our value per share, or the mean target for Street rows |
+| `bear`, `bull` | Our range: DCF scenarios, or residual income with the cost of equity 1pp higher and lower |
+| `expected_return_pct`, `rank`, `rating` | As above; the Street rating is BUY, HOLD or SELL. `Not rated` when there is no value or target |
+| `cost_of_equity_pct`, `wacc_pct` | Discount rates. Banks and brokers have no WACC |
+| `growth_pct` | Year 1 growth in the DCF, or long run growth in residual income |
+| `ebit_usd_b`, `ebit_basis` | TTM operating profit in USD billions and its source, so a switch between SEC and Yahoo data is visible |
+| `eps_next_year` | Consensus EPS for the next fiscal year |
+
+Street rows leave the model columns blank. Percentages are in percent: 12.5 means 12.5%.
 
 </details>
 
@@ -295,14 +337,14 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 pytest -q
 ```
 
-Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
+Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the house rating rule, the call log, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
 
 </details>
 
 ## FAQ
 
 ### What is Sellside Research Engine?
-An open source Python pipeline and static web dashboard that screens 21 US stocks and values the top 10 with a DCF, a reverse DCF or residual income, using only public data. The live dashboard is at [sellside-research-engine.vercel.app](https://sellside-research-engine.vercel.app).
+An open source Python pipeline and static web dashboard that values 21 US stocks with a DCF, a reverse DCF or residual income and ranks them into its own relative rating, using only public data. The live dashboard is at [sellside-research-engine.vercel.app](https://sellside-research-engine.vercel.app).
 
 ### Where does the data come from?
 Audited fundamentals from SEC EDGAR XBRL; prices, consensus estimates, price targets, quarterly statements and positioning from Yahoo Finance via yfinance; the 2 year Treasury from FRED (`DGS2`); EUR/USD from the ECB. Missing values stay `null` and show as n/a.
@@ -311,13 +353,16 @@ Audited fundamentals from SEC EDGAR XBRL; prices, consensus estimates, price tar
 Every weekday at 22:00 UTC a GitHub Actions workflow rebuilds `dashboard_data.json` and commits it only if the data changed; that commit triggers a Vercel deploy. The dashboard header shows the as of date.
 
 ### Which stocks does it cover?
-AAPL, AMZN, BAC, BLK, CAT, CVX, GE, GOOGL, GS, HD, JEF, JPM, LAZ, META, MS, MSFT, NVDA, PJT, PG, UNH and XOM. The dashboard shows the top 10 by research score, so the list can change day to day; comps, the factor heatmap and the scatters cover all 21.
+AAPL, AMZN, BAC, BLK, CAT, CVX, GE, GOOGL, GS, HD, JEF, JPM, LAZ, META, MS, MSFT, NVDA, PJT, PG, UNH and XOM. The dashboard shows all of them in house rank order. LAZ and PJT are shown but not rated.
 
 ### How is fair value estimated?
 A bear/base/bull DCF of 10 years of after tax operating profit, with growth that fades, reinvestment that returns to a normal rate and a CAPM WACC on the live 10Y. A reverse DCF runs the same model backwards to show the growth the price needs. Banks and capital markets firms get residual income and justified P/B instead; the advisory firms LAZ and PJT are not rated.
 
+### What do Overweight, Equal weight and Underweight mean here?
+They are our own relative rating: the top, middle and bottom third of the rated names by expected 12 month return on our value. An Overweight only ranks above the others. Its value can still be below its price, and the page says so. They are not recommendations.
+
 ### What do BUY, HOLD and SELL mean here?
-They are mechanical: BUY when the consensus price target is more than 10% above the price, SELL when it is more than 10% below, HOLD otherwise. They are not recommendations.
+They are the Street's view, turned into a label mechanically: BUY when the consensus price target is more than 10% above the price, SELL when it is more than 10% below, HOLD otherwise. They are not recommendations.
 
 ### Does it use an LLM?
 No. Management commentary is a keyword heuristic over SEC 8-K earnings exhibits, and it shows n/a on the live site because CI has no cached transcripts.
@@ -365,6 +410,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: our own relative house rating for all 21 names, and `calls.csv`, an append only log of daily house and Street calls ([#70](https://github.com/DogInfantry/sellside-research-engine/pull/70))
 - **feat**: DCF of 10 years of operating profit instead of 5 years of free cash flow, so a capex boom no longer sets the terminal value; reverse DCF on the same model with a base rate check; LAZ and PJT not rated ([#68](https://github.com/DogInfantry/sellside-research-engine/pull/68))
 - **feat**: DCF base is real TTM free cash flow (CFO less capex) instead of net income × 0.8; n/a when it is not positive ([#66](https://github.com/DogInfantry/sellside-research-engine/pull/66))
 - **feat**: Sentiment and positioning: EPS revisions, surprises, recommendation trend, short interest, insiders ([#62](https://github.com/DogInfantry/sellside-research-engine/pull/62))

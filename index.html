@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Sellside Research Engine"/>
 <meta property="og:title" content="Sellside Research Engine: Open Source Equity Research Dashboard"/>
-<meta property="og:description" content="Screens 21 US stocks and values the top 10 with DCF and reverse DCF, plus peer comps and risk, from live SEC EDGAR, Yahoo Finance and FRED data, refreshed every weekday."/>
+<meta property="og:description" content="Covers 21 US stocks with its own DCF or residual income value and a relative rating, plus peer comps and risk, from live SEC EDGAR, Yahoo Finance and FRED data, refreshed every weekday."/>
 <meta property="og:url" content="https://sellside-research-engine.vercel.app/"/>
 <meta property="og:image" content="https://sellside-research-engine.vercel.app/docs/img/og.png"/>
 <meta property="og:image:width" content="1280"/>
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Sellside Research Engine","url":"https://sellside-research-engine.vercel.app/","description":"Open source equity research dashboard: DCF, reverse DCF, residual income, peer comps, factor screening and risk analytics: screens 21 US stocks and values the top 10, built from SEC EDGAR, Yahoo Finance, FRED and ECB data and refreshed every weekday.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}},
+{"@type":"WebApplication","name":"Sellside Research Engine","url":"https://sellside-research-engine.vercel.app/","description":"Open source equity research dashboard: DCF, reverse DCF, residual income, peer comps, relative ratings, factor screening and risk analytics for 21 US stocks, built from SEC EDGAR, Yahoo Finance, FRED and ECB data and refreshed every weekday.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}},
 {"@type":"SoftwareSourceCode","name":"sellside-research-engine","codeRepository":"https://github.com/DogInfantry/sellside-research-engine","programmingLanguage":["Python","JavaScript"],"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}}
 ]}
 </script>
@@ -120,7 +120,7 @@ tr.agg td:first-child{font-family:var(--sans)}
 .caption{margin-top:8px;font-size:12px;color:var(--t3);line-height:1.5}
 .sec-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--t2);text-transform:uppercase;margin-bottom:8px}
 .table-scroll{overflow-x:auto}
-#screenerTable{min-width:980px}
+#screenerTable{min-width:1400px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{padding:9px 12px;color:var(--t2);text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:9px 12px;border-bottom:1px solid var(--border2);white-space:nowrap}
@@ -150,6 +150,8 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 /* RISK GRID */
 .risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .risk-cell{background:var(--bg);border-radius:4px;padding:8px 10px;border:1px solid var(--border2)}
+/* first column stays put while a wide table scrolls */
+#screenerTable td:first-child,#screenerTable th:first-child,#corrContent td:first-child,#corrContent th:first-child{position:sticky;left:0;background:var(--card)}
 .risk-label{font-size:12px;color:var(--t2);margin-bottom:2px}
 .risk-val{font-size:16px;font-weight:500}
 
@@ -222,6 +224,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 <!-- KPI ROW -->
 <div class="kpi-grid" id="kpiGrid"></div>
+<div class="fullrow"><div class="card kpi-sub" id="houseNote"></div></div>
 
 <!-- ROW 2: Price + Football + Reverse DCF -->
 <div class="row2">
@@ -340,11 +343,11 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 <!-- SCREENER TABLE -->
 <div class="fullrow">
-  <div class="sec-label">SCREENER: WATCHLIST RANKING</div>
+  <div class="sec-label">SCREENER: ALL NAMES BY HOUSE RANK</div>
   <div class="card table-scroll" style="padding:0">
     <table id="screenerTable">
       <thead><tr>
-        <th>TICKER</th><th>COMPOSITE</th><th>VAL</th><th>GROWTH</th><th>QUALITY</th>
+        <th>TICKER</th><th>HOUSE RATING</th><th>RANK</th><th>OUR VALUE</th><th>VS PRICE</th><th>COMPOSITE</th><th>VAL</th><th>GROWTH</th><th>QUALITY</th>
         <th>MOM</th><th>CONSENSUS</th><th>PRICE</th><th>STREET TARGET</th><th>UPSIDE</th>
         <th>P/E</th><th>REV GRW</th><th>STREET RATING</th>
       </tr></thead>
@@ -370,7 +373,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
   </div>
   <div class="card">
     <div class="card-title">3M RETURN VS OWN SECTOR ETF</div>
-    <div style="position:relative;height:280px" id="excessWrap"></div>
+    <div style="position:relative;height:460px" id="excessWrap"></div>
     <div class="caption" id="excessNote"></div>
   </div>
 </div>
@@ -393,7 +396,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 </section>
 
 <div class="footer">
-  <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, peer comps, factor screening and risk for the top 10 of 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
+  <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, relative ratings, peer comps, factor screening and risk for 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
   <span>SELLSIDE RESEARCH ENGINE · <span class="gold">DogInfantry</span> · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a></span>
   <span id="genAt"></span>
 </div>
@@ -454,10 +457,27 @@ function buildStrip() {
         <span class="tick-price">${dollar(d.price)}</span>
         <span class="tick-chg ${d.price_change>=0?'pos':'neg'}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)})</span>
       </button>`).join('');
+  // keep the active name in view in the strip only: scrollIntoView would also move the page
+  const strip = document.getElementById('tickerStrip'), btn = strip.querySelector('.active');
+  const left = btn.offsetLeft - strip.offsetLeft;
+  if(left<strip.scrollLeft || left+btn.offsetWidth>strip.scrollLeft+strip.clientWidth) strip.scrollLeft = left-(strip.clientWidth-btn.offsetWidth)/2;
   document.getElementById('asof').textContent = 'AS OF '+new Date(DATA.as_of+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
   // the fallback is Yahoo for everything: never credit SEC when it refused the request
   document.getElementById('fundSrc').textContent = DATA.fundamentals_source==null || DATA.fundamentals_source==='SEC' ? 'SEC EDGAR' : 'SEC UNAVAILABLE TODAY';
   document.getElementById('genAt').textContent = 'GENERATED: '+new Date(DATA.generated_at).toUTCString();
+}
+
+// ─── HOUSE RATING: our own view, relative to the other names ─────────────────
+const housePill = h => h ? `<span class="pill pill-${{'Overweight':'buy','Equal weight':'hold','Underweight':'sell'}[h.rating]??''}">${h.rating}</span>` : 'n/a';
+function buildHouseNote() {
+  const d = DATA.tickers[active], h = d.house, box = document.getElementById('houseNote'), n = v => `<span class="num">${v}</span>`;
+  if(!h) { box.textContent = 'n/a: house rating, not in this data export.'; return; }
+  if(!ok(h.rank)) { box.textContent = `${active} is not rated: ${d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit or book value to value it on'}.`; return; }
+  const odd = h.rating==='Overweight'&&h.gap<0 ? `Overweight, but still below its price: our value is ${n(f(-h.gap,1)+'%')} under it. The others rank lower, that does not make ${active} cheap.`
+    : h.rating==='Underweight'&&h.gap>0 ? `Underweight, although our value is ${n(f(h.gap,1)+'%')} above the price: the others rank higher.` : '';
+  box.innerHTML = `${odd ? `<div style="color:var(--amber);margin-bottom:4px">${odd}</div>` : ''}
+    <div>The rating is relative. ${active} ranks ${n(h.rank)} of ${n(h.of)} by expected 12 month return, ${n(pct(h.expected_return))} if the price reached our value of ${n(dollar(h.value))} grown at a ${n(pc(h.cost_of_equity,1))} cost of equity, dividends included. The top third is Overweight, the bottom third Underweight, and a rating changes only when the rank is more than one place past the cutoff.</div>
+    <div style="margin-top:4px"><span style="color:${h.growth_capped?'var(--amber)':'var(--t1)'}">${h.growth_capped?'Main assumption, capped input:':'Main assumption:'}</span> ${h.assumption}</div>`;
 }
 
 // ─── KPI CARDS ───────────────────────────────────────────────────────────────
@@ -469,7 +489,7 @@ function buildKPIs() {
   const ri = d.residual_income, riGap = ri&&ok(ri.value) ? (ri.value-d.price)/d.price*100 : null, R = DATA.rates || {};
   document.getElementById('kpiGrid').innerHTML = [
     {label:'CURRENT PRICE', val:dollar(d.price),
-      sub:`<span class="${sign(d.price_change)}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)}) today</span>`},
+      sub:`<span class="${sign(d.price_change)}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)})</span> at the ${new Date(d.price_history[d.price_history.length-1].date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})} close`},
     ri ? {label:'RESIDUAL INCOME VALUE', val:dollar(ri.value),
       sub:`<span class="${sign(riGap)}">${pct(riGap)} vs price</span> · justified P/B ${ok(ri.justified_pb)?f(ri.justified_pb,2)+'×':'n/a'}`}
     : d.not_rated ? {label:'MODEL VALUE', val:'Not rated', sub:'Advisory firm: earns fees, not a return on assets'}
@@ -477,8 +497,8 @@ function buildKPIs() {
       sub:ok(dcfGap)?`<span class="${sign(dcfGap)}">${pct(dcfGap)} vs price</span>`:'n/a'},
     {label:'REVERSE DCF: GROWTH NEEDED', val:pc(rdcf.implied_cagr,1),
       sub:`profit growth a year for 10 years · our model ${pc(rdcf.own_cagr,1)}`},
-    {label:'STREET RATING (MEAN TARGET ±10%)', val:`<span class="pill pill-${d.rating.toLowerCase()}">${d.rating}</span>`,
-      sub:`Street target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span> · Composite <span class="gold">${d.composite_score??'n/a'}</span>`},
+    {label:'HOUSE RATING, RELATIVE', val:`${housePill(d.house)}${ok(d.house?.rank) ? ` <span style="font-size:14px;white-space:nowrap">${d.house.rank} of ${d.house.of}</span>` : ''}`,
+      sub:`Our value ${dollar(d.house?.value)} <span class="${sign(d.house?.gap)}">(${pct(d.house?.gap)})</span><br>Street ${d.rating}, target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span>`},
     {label:'MARKET CAP', val:ok(d.market_cap_b)?`$${d.market_cap_b.toLocaleString()}B`:'n/a', sub:d.sector??'n/a'},
     {label:'P/E (TTM)', val:times(d.financials.pe_ttm), sub:`EPS next year: ${dollar(d.financials.eps_next_yr)}`},
     {label:'NET MARGIN', val:`${pc(d.financials.net_margin,1)}`, sub:`Rev growth: <span class="${sign(d.financials.revenue_growth_yoy)}">${pct(d.financials.revenue_growth_yoy)}</span>`},
@@ -830,10 +850,12 @@ function buildCommentary() {
 function buildScreener() {
   const rows = Object.entries(DATA.tickers)
     .map(([t,d])=>({t,...d,upside:ok(d.price_target)?(d.price_target-d.price)/d.price*100:null}))
-    .sort((a,b)=>b.composite_score-a.composite_score);
+    .sort((a,b)=>(a.house?.rank??1e9)-(b.house?.rank??1e9) || b.composite_score-a.composite_score);  // unrated last
   document.getElementById('screenerBody').innerHTML = rows.map(r=>`
     <tr class="${r.t===active?'active-row':''}" onclick="setActive('${r.t}')">
       <td style="font-weight:600;color:${r.t===active?'#C9A84C':'var(--t1)'}">${r.t}</td>
+      <td>${housePill(r.house)}</td><td>${r.house?.rank??'n/a'}</td><td>${dollar(r.house?.value)}</td>
+      <td class="${sign(r.house?.gap)}">${pct(r.house?.gap)}</td>
       <td><div class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:${r.composite_score??0}%;background:var(--gold);opacity:.75"></div></div>
         <span style="font-weight:600">${r.composite_score??'n/a'}</span></div></td>
       <td style="color:var(--t2)">${r.factors.valuation??'n/a'}</td>
@@ -1100,6 +1122,7 @@ function renderAll() {
   buildStrip();
   buildHeads();
   buildKPIs();
+  buildHouseNote();
   buildPriceChart();
   buildFootball();
   buildRDCF();

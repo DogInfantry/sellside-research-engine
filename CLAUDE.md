@@ -11,12 +11,13 @@ Stack: Python 3.12 (pandas, yfinance, scipy, plotly, matplotlib, weasyprint), va
 ```
 python main_v2.py fetch-all --as-of D     -> data/normalized/*_D.csv   (gitignored)
 python export_dashboard_data.py --as-of D --skip-fetch -> dashboard_data.json (committed)
+                                 --log-calls (CI only) -> calls.csv (committed, append only)
 index.html fetch('dashboard_data.json')   -> renders the dashboard
 python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitignored)
 ```
 - One valuation path: `trg_workbench/pipeline_v2.py::value_ticker()` is used by both the report and the dashboard export, and `value_bank()` covers banks, brokers and insurers (residual income). Do not reimplement DCF logic elsewhere.
 - Deploys: the Vercel Git integration deploys every push to `main` and a preview for every PR. There is no deploy workflow (the old token-based one was removed).
-- Data refresh: `.github/workflows/refresh-data.yml` runs weekdays at 22:00 UTC (plus manual dispatch). It fetches, exports, validates the JSON strictly, and commits `dashboard_data.json` as github-actions[bot] only if it changed. That push triggers the deploy.
+- Data refresh: `.github/workflows/refresh-data.yml` runs weekdays at 22:00 UTC (plus manual dispatch). It runs on `main` only, fetches, exports with `--log-calls`, validates the JSON strictly, and commits `dashboard_data.json` and `calls.csv` as github-actions[bot] only if they changed. That push triggers the deploy.
 - Tests: `.github/workflows/tests.yml` runs `pytest -q` on every PR.
 
 ## File Map
@@ -29,10 +30,12 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 | `trg_workbench/analytics/valuation.py` | `derive_dcf_inputs`, `nopat_dcf` (the one DCF function), `scenario_analysis`, `dcf_sensitivity`, `reverse_dcf`, `base_rate`, `football_field`, `build_comps_table` (peer multiples from the security master) |
 | `trg_workbench/analytics/risk.py` | `build_risk_table` (vol, beta, Sharpe, Sortino, drawdown, VaR/CVaR 1d) |
 | `trg_workbench/analytics/summaries.py` | `build_catalyst_calendar` and report summaries |
+| `trg_workbench/calls.py` | House rating (`house_ratings`: thirds by rank plus the flicker rule), `MODEL_VERSION`, and the call log (`call_rows`, `append_calls`, `last_house_ratings`) |
 | `trg_workbench/llm/` | Transcript fetch + heuristic commentary (`build_management_commentary`) |
 | `trg_workbench/reporting/` | Charts, HTML/PDF/Markdown renderers, Jinja templates |
 | `trg_workbench/sources/` | Market (yfinance; also writes debt, cash, beta and short interest to the security master; `fetch_quarterly` for reported quarters and Yahoo's trailing 12 months, `fetch_sentiment` for EPS revisions, surprises, recommendations and insider activity), SEC, ECB, US macro (Yahoo, plus FRED for the 2Y) |
-| `export_dashboard_data.py` | Builds `dashboard_data.json`: `ticker_block`, `sector_context` (comps vs peer median), `sector_block`, `pe_growth_fit`, `quarterly_block`, `sentiment_block`, `macro_block` |
+| `export_dashboard_data.py` | Builds `dashboard_data.json` for all 21 names in house rank order: `ticker_block`, `house_block`, `sector_context` (comps vs peer median), `sector_block`, `pe_growth_fit`, `quarterly_block`, `sentiment_block`, `macro_block` |
+| `calls.csv` | Permanent log of house and Street calls; columns are documented in the README |
 | `index.html` | Dashboard (single file, JSON loaded at runtime). Its `<head>` carries the SEO tags (description, canonical, Open Graph, JSON-LD) and the footer has a static summary for crawlers that skip JS |
 | `vercel.json` | Static build of `index.html`, `dashboard_data.json`, `robots.txt`, `sitemap.xml`, `llms.txt` and `docs/img/og.png`, filesystem first, then SPA fallback |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler and LLM discovery files served from the site root |
@@ -54,6 +57,10 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 - SEC D&A tags differ per company: try the cash flow totals in `DA_CONCEPTS` order, then `Depreciation` plus `AmortizationOfIntangibleAssets` (MSFT, GOOGL). `Depreciation` alone understates AAPL and UNH. CAT's capex needs `PaymentsToAcquireEquipmentOnLease`, since its D&A covers leased equipment.
 - Yahoo can miss one quarter (AMZN, June 2026) or a whole row ("Total Revenue" on 2026-12-28), so TTM operating figures and the FCF yield use `ttm_income_stmt` and `ttm_cashflow`, not a sum of quarters. A cached `quarterly_{D}.csv` without a newer column or without any revenue is refetched. Quarterly revenue falls back to gross profit plus cost of revenue, then (banks have neither) to "Operating Revenue", which is never used for a name where the two differ (META, JEF, LAZ, PJT).
 - `ADVISORY_FIRMS` (LAZ, PJT) are not rated: `value_bank` returns None and the page says "Not rated".
+- House rating: relative by design (thirds by rank of `value * (1 + cost of equity) / price - 1`), so an Overweight can be below its price and the page must say so. `rating` in the JSON is still the Street's; ours is `house`. Raise `MODEL_VERSION` in `calls.py` whenever a change moves the values or the rule.
+- `calls.csv` is append only and permanent. Never edit, reorder or backfill it, and never commit house rows from a local run: only the refresh on `main` writes them. Local exports read it for the last ratings; test `--log-calls` with `--calls` pointing at a copy. New columns need a migration, `append_calls` refuses a file with other columns.
+- A late CI run can start while New York is trading, and Yahoo then returns a live price as the day's close. `drop_unfinished_session` cuts that day using the prices' `retrieved_at`, for the whole export.
+- Fundamentals source changes ranks: SEC and Yahoo operating profit differ for CVX, XOM and BLK, so `ebit_basis` is logged with every call.
 - Benchmarks: the export reads the S&P 500 from `data/cache/us_macro_spx_{as_of}.csv` (written by the macro client during `fetch-all`) as the market column for risk beta and the `benchmarks` series; sector ETFs come from the XL* prices via `SECTOR_ETF` in `export_dashboard_data.py`. `vs_sector` medians come from `build_comps_table` over the whole US universe and exclude the stock itself.
 - Yahoo drops single days per series (e.g. 09-22 for XLK and SPX but not XLE). Never count rows per series to build a window: read the closes on the window's exact first and last dates and show n/a when one is missing. `sector_block` does this over US sessions, the page's `relSeries` counts the stock's own sessions and looks up the ETF and S&P on those dates, and the 2s10s uses the last day both legs have (`spread_on_shared_dates`).
 - Dashboard design system (`index.html`): IBM Plex Sans for labels and prose, IBM Plex Mono with tabular numbers for numbers and tickers. Colors are `:root` tokens (`--t2`/`--t3` pass AA on `--card`); gold marks the selected ticker, green/red carry signal only. 12px minimum font. One `@media (max-width:900px)` rule; wide tables scroll inside their card, never the page. `Chart.defaults.animation=false`, Plotly uses `PLOT_FONT`/`PLOT_BASE`. Missing data is an n/a box or cell, never an empty chart. No em or en dashes in visible copy. Check with `detect.mjs` from the impeccable skill.

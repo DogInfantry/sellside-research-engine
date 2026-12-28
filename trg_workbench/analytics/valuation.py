@@ -16,6 +16,8 @@ TAX_RATE = 0.21
 FORECAST_YEARS = 10
 BASE_TERMINAL_GROWTH = 0.025
 BASE_FADE = 0.80  # share of the gap between this year's growth and terminal growth that is left a year later
+GROWTH_CAP = 0.50  # highest year 1 growth: consensus above it says little about the next 10 years
+REINVESTMENT_CAP = 0.90
 MIN_RONIC = 0.10  # return on new capital after year 10, or WACC when that is higher
 
 # Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), exhibit 4, 1950 to 2015: share of 1,099
@@ -307,7 +309,7 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     op = operating or {}
     nopat = op["ebit"] * (1 - TAX_RATE) if op else None
     # net investment as a share of NOPAT; acquisitions and working capital are left out
-    reinvestment = min(max((op["capex"] - op["da"]) / nopat, 0.0), 0.90) if op and nopat > 0 else None
+    reinvestment = min(max((op["capex"] - op["da"]) / nopat, 0.0), REINVESTMENT_CAP) if op and nopat > 0 else None
     net_debt = (total_debt or 0) - (total_cash or 0)
     # ponytail: bank debt/cash is operating balance sheet (JEF cash > 6x mcap), so no bridge for financials; also zeroes BLK/LAZ small corporate net debt
     if ticker_meta.get("sector") == "Financial Services":
@@ -319,7 +321,7 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
         "reinvestment": reinvestment,
         "ebit": op.get("ebit"), "da": op.get("da"), "capex": op.get("capex"),
         "ebit_basis": op.get("basis"), "ebit_through": op.get("through"),
-        "base_growth": min(max(float(revenue_growth or 0.05), -0.20), 0.50),
+        "base_growth": min(max(float(revenue_growth or 0.05), -0.20), GROWTH_CAP),
         "consensus_growth": consensus_growth,
         "wacc": wacc,
         "net_debt": net_debt,
