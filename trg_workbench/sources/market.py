@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import yfinance as yf
 
@@ -180,7 +181,8 @@ class MarketDataClient:
         cache_path = self.cache_dir / f"quarterly_{as_of_date.isoformat()}.csv"
         if cache_path.exists() and not refresh:
             cached = pd.read_csv(cache_path, parse_dates=["period_end"])
-            if set(cols).issubset(cached.columns):  # a file from before a column was added is refetched
+            # refetched: a file from before a column was added, or from a pull where Yahoo sent no revenue at all
+            if set(cols).issubset(cached.columns) and cached["revenue"].notna().any():
                 return cached
         frames, failed = [], False
         for ticker in DEFAULT_US_TICKERS:
@@ -191,7 +193,16 @@ class MarketDataClient:
             except Exception:  # noqa: BLE001  a missing statement leaves that ticker's quarters n/a
                 failed = True
                 continue
-            q = q[~q.index.duplicated()].reindex(list(QUARTERLY_ROWS)).T.rename(columns=QUARTERLY_ROWS)
+            q = q[~q.index.duplicated()]
+            total, operating, gross, cost = q.reindex(
+                ["Total Revenue", "Operating Revenue", "Gross Profit", "Cost Of Revenue"]).astype(float).to_numpy()
+            q = q.reindex(list(QUARTERLY_ROWS)).T.rename(columns=QUARTERLY_ROWS)
+            # Yahoo can drop "Total Revenue". "Operating Revenue" fills the gap unless any quarter shows it is another
+            # measure (META, JEF, LAZ, PJT): gross profit + cost of revenue is total revenue.
+            # ponytail: with neither to compare it is trusted, right for the banks (BAC, GS, JPM, MS match past totals)
+            known = np.where(np.isnan(total), gross + cost, total)
+            if not (abs(operating - known) > 0.001 * abs(known)).any():
+                q["revenue"] = np.where(np.isnan(total), operating, total)
             q = q.rename_axis("period_end").reset_index().assign(ticker=ticker)
             if len(ttm.columns) and (pd.Timestamp(as_of_date) - max(ttm.columns)).days <= STALE_DAYS:
                 through = max(ttm.columns)  # rows of a statement that ends earlier are NaN here: periods never mix

@@ -268,3 +268,40 @@ def test_fetch_quarterly_keeps_yahoo_ttm_and_refetches_an_old_cache(tmp_path, mo
     assert pd.isna(client.fetch_quarterly(date(2026, 12, 28), refresh=True).iloc[0]["ttm_da"])
     stale = client.fetch_quarterly(date(2027, 12, 28)).iloc[0]  # a statement over 200 days old is not current
     assert pd.isna(stale["ttm_ebit"]) and pd.isna(stale["ttm_through"])
+
+
+def _yahoo_quarters(monkeypatch, tmp_path, **rows):
+    """fetch_quarterly for one stock whose quarterly income statement has these rows, two quarters each."""
+    from types import SimpleNamespace
+
+    from trg_workbench.sources import market
+
+    income = pd.DataFrame.from_dict({k.replace("_", " "): v for k, v in rows.items()}, orient="index",
+                                    columns=pd.to_datetime(["2026-06-30", "2026-09-30"]))
+    none = pd.DataFrame()
+    stock = SimpleNamespace(quarterly_income_stmt=income, quarterly_cashflow=none, quarterly_balance_sheet=none,
+                            ttm_income_stmt=none, ttm_cashflow=none)
+    monkeypatch.setattr(market, "DEFAULT_US_TICKERS", ["AAA"])
+    monkeypatch.setattr(market.yf, "Ticker", lambda t: stock)
+    return market.MarketDataClient(cache_dir=tmp_path).fetch_quarterly(pd.Timestamp("2026-12-28").date())
+
+
+@pytest.mark.parametrize("rows, expected", [
+    # gross profit + cost of revenue is total revenue: it confirms the operating revenue row
+    (dict(Operating_Revenue=[90.0, 92.0], Gross_Profit=[60.0, 62.0], Cost_Of_Revenue=[30.0, 30.0]), [90.0, 92.0]),
+    (dict(Operating_Revenue=[90.0, 92.0]), [90.0, 92.0]),  # a bank has no gross profit row
+    # META: one quarter that disagrees shows a different measure, so no quarter uses it
+    (dict(Operating_Revenue=[59.8, 63.5], Gross_Profit=[50.0, None], Cost_Of_Revenue=[10.8, None]), [None, None]),
+    (dict(Total_Revenue=[90.0, None], Operating_Revenue=[90.0, 92.0]), [90.0, 92.0]),  # only the gap is filled
+    (dict(Total_Revenue=[60.8, None], Operating_Revenue=[59.8, 63.5]), [60.8, None]),
+])
+def test_fetch_quarterly_uses_operating_revenue_only_as_the_same_measure(tmp_path, monkeypatch, rows, expected):
+    got = _yahoo_quarters(monkeypatch, tmp_path, **rows)["revenue"]
+    assert [None if pd.isna(v) else v for v in got] == expected
+
+
+def test_fetch_quarterly_refetches_a_cache_without_any_revenue(tmp_path, monkeypatch):
+    rows = dict(Total_Revenue=[None, None], Net_Income=[1.0, 2.0])
+    assert _yahoo_quarters(monkeypatch, tmp_path, **rows)["revenue"].isna().all()  # every column, no revenue
+    assert _yahoo_quarters(monkeypatch, tmp_path, Total_Revenue=[90.0, 92.0])["revenue"].tolist() == [90.0, 92.0]
+    assert _yahoo_quarters(monkeypatch, tmp_path, Total_Revenue=[1.0, 1.0])["revenue"].tolist() == [90.0, 92.0]  # cached
