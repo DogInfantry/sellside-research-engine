@@ -125,7 +125,7 @@ def plot_dcf_sensitivity(
                     ax.text(j, i, f"${val:.0f}", ha="center", va="center",
                             fontsize=7, color=color, fontweight="bold")
         plt.colorbar(im, ax=ax, label="Implied Share Price ($)", shrink=0.8)
-        ax.set_title(f"{ticker} — DCF Sensitivity: WACC vs Terminal Growth Rate\n"
+        ax.set_title(f"{ticker} DCF Sensitivity: WACC vs Terminal Growth Rate\n"
                      f"Current Price: ${current_price:.2f}  |  Green = Undervalued, Red = Overvalued",
                      **FONT_TITLE, pad=12)
         ax.set_xlabel("Terminal Growth Rate", **FONT_LABEL)
@@ -150,7 +150,7 @@ def plot_dcf_sensitivity(
             hovertemplate="WACC: %{y}<br>Terminal Growth: %{x}<br>Implied Price: $%{z:.0f}<extra></extra>",
         ))
         fig.update_layout(
-            title=dict(text=f"{ticker} — DCF Sensitivity (hover for detail)<br>"
+            title=dict(text=f"{ticker} DCF Sensitivity (hover for detail)<br>"
                             f"<sup>Current: ${current_price:.2f} | Green=Undervalued, Red=Overvalued</sup>",
                        font=dict(size=14, color=GS_NAVY)),
             xaxis_title="Terminal Growth Rate",
@@ -203,7 +203,7 @@ def plot_football_field(
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(labels, fontsize=9)
     ax.set_xlabel("Implied Share Price ($)", **FONT_LABEL)
-    ax.set_title(f"{ticker} — Football Field: Valuation Summary", **FONT_TITLE, pad=12)
+    ax.set_title(f"{ticker} Football Field: Valuation Summary", **FONT_TITLE, pad=12)
 
     _gs_spine(ax)
     ax.legend(fontsize=8, loc="lower right")
@@ -221,7 +221,7 @@ def plot_factor_radar(
     benchmark_scores: Optional[Dict[str, float]] = None,
 ) -> Path:
     """
-    Radar / spider chart showing multi-factor scores (0–100 percentile).
+    Radar / spider chart showing multi-factor scores (0 to 100 percentile).
     Optional benchmark overlay (universe median = 50).
     """
     labels = list(factor_scores.keys())
@@ -253,7 +253,7 @@ def plot_factor_radar(
 
     ax.set_thetagrids(np.degrees(angles), labels_plot, fontsize=9.5, color=GS_NAVY, fontweight="bold")
 
-    ax.set_title(f"{ticker} — Factor Profile\n(Percentile vs Universe, 0–100)", **FONT_TITLE, pad=20)
+    ax.set_title(f"{ticker} Factor Profile\n(Percentile vs Universe, 0 to 100)", **FONT_TITLE, pad=20)
     ax.legend(loc="upper right", bbox_to_anchor=(1.25, 1.1), fontsize=8)
     fig.tight_layout()
     _save(fig, output_path)
@@ -378,7 +378,7 @@ def plot_price_chart(
     _gs_spine(ax_vol)
     ax_price.set_ylabel("Price ($)", **FONT_LABEL)
     ax_price.legend(fontsize=8, loc="upper left")
-    ax_price.set_title(f"{ticker} — Price Chart (1-Year)", **FONT_TITLE, pad=12)
+    ax_price.set_title(f"{ticker} Price Chart (1-Year)", **FONT_TITLE, pad=12)
     plt.setp(ax_price.get_xticklabels(), visible=False)
     fig.tight_layout()
     _save(fig, output_path)
@@ -423,7 +423,7 @@ def plot_pe_multiple_history(
     if forward_pe and np.isfinite(forward_pe):
         ax.axhline(forward_pe, color=GS_GREEN, linewidth=1.8, linestyle="-.", label=f"Forward: {forward_pe:.1f}x")
 
-    ax.set_title(f"{ticker} — Historical P/E Multiple vs. Mean ± 1σ/2σ", **FONT_TITLE, pad=12)
+    ax.set_title(f"{ticker} Historical P/E Multiple vs. Mean ± 1σ/2σ", **FONT_TITLE, pad=12)
     ax.set_ylabel("P/E Multiple (x)", **FONT_LABEL)
     ax.legend(fontsize=8, loc="upper left", ncol=2)
     ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.0fx"))
@@ -540,7 +540,7 @@ def plot_return_distribution(
 
     ax.set_xlabel("Daily Log-Return", **FONT_LABEL)
     ax.set_ylabel("Density", **FONT_LABEL)
-    ax.set_title(f"{ticker} — Daily Return Distribution & Risk Metrics\n"
+    ax.set_title(f"{ticker} Daily Return Distribution & Risk Metrics\n"
                  f"μ={mu:.3%}  σ={sigma:.3%}  Annualized Vol={sigma * np.sqrt(252):.1%}",
                  **FONT_TITLE, pad=12)
     ax.xaxis.set_major_formatter(mticker.PercentFormatter(xmax=1, decimals=1))
@@ -676,7 +676,7 @@ def plot_risk_return_scatter(
 
     ax.set_xlabel("Annualized Volatility (63-Day)", **FONT_LABEL)
     ax.set_ylabel("1-Year Return", **FONT_LABEL)
-    ax.set_title("Risk-Return Map — Universe Overview\n(Color = Relative Sharpe Ratio)",
+    ax.set_title("Risk-Return Map: Universe Overview\n(Color = Relative Sharpe Ratio)",
                  **FONT_TITLE, pad=12)
     ax.xaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
     ax.yaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
@@ -739,7 +739,7 @@ def plot_screen_dashboard(
     ax.set_yticks(range(len(df)))
     ax.set_yticklabels(df.index, fontsize=9)
     ax.set_xlabel("Factor Score Contribution", **FONT_LABEL)
-    ax.set_title(f"Top {top_n} Screen — Factor Score Breakdown",
+    ax.set_title(f"Top {top_n} Screen: Factor Score Breakdown",
                  **FONT_TITLE, pad=12)
     ax.legend(fontsize=8, loc="lower right", ncol=len(factor_cols))
     ax.set_xlim(0, bottom.max() * 1.15)
@@ -783,7 +783,7 @@ def plot_macro_dashboard(
         chg1m = float(row.get("chg_1m", 0))
 
         def _fmt_chg(c: float, is_pct: bool) -> str:
-            arrow = "▲" if c > 0 else "▼" if c < 0 else "—"
+            arrow = "▲" if c > 0 else "▼" if c < 0 else "="
             return f"{arrow} {abs(c):.2f}{'pp' if is_pct else ''}"
 
         table_data.append([

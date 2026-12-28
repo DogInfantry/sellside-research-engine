@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly-basic.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -204,7 +204,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
   <div class="brand-row">
     <h1 class="brand">SELL<span>SIDE</span> RESEARCH ENGINE <span style="font-size:12px;color:var(--t3);letter-spacing:.04em;margin-left:8px;font-weight:400">v1.4.0</span></h1>
     <div class="status-row">
-      <span>SEC EDGAR</span><span class="sep">|</span>
+      <span id="fundSrc">SEC EDGAR</span><span class="sep">|</span>
       <span>YAHOO FINANCE</span><span class="sep">|</span>
       <span>WEEKDAY REFRESH</span><span class="sep">|</span>
       <span id="asof" style="color:var(--t1)"></span>
@@ -345,8 +345,8 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
     <table id="screenerTable">
       <thead><tr>
         <th>TICKER</th><th>COMPOSITE</th><th>VAL</th><th>GROWTH</th><th>QUALITY</th>
-        <th>MOM</th><th>CONSENSUS</th><th>PRICE</th><th>TARGET</th><th>UPSIDE</th>
-        <th>P/E</th><th>REV GRW</th><th>RATING</th>
+        <th>MOM</th><th>CONSENSUS</th><th>PRICE</th><th>STREET TARGET</th><th>UPSIDE</th>
+        <th>P/E</th><th>REV GRW</th><th>STREET RATING</th>
       </tr></thead>
       <tbody id="screenerBody"></tbody>
     </table>
@@ -428,9 +428,6 @@ const vsTurns = (a,b) => ok(gap(a,b)) ? (a>=b?'+':'')+f(a-b,1)+'×' : 'n/a';
 const COMPS = [['Fwd P/E','fwd_pe',times,vsRatio],['EV/EBITDA','ev_ebitda',times,vsRatio],['EV/Sales','ev_sales',times,vsRatio],
   ['PEG','peg',n=>f(n,2),vsRatio],['FCF yield','fcf_yield',n=>pc(n,1),vsGap],['Rev growth +1y','growth',n=>pc(n,1),vsGap],
   ['Net margin','margin',n=>pc(n,1),vsGap],['ROE','roe',n=>pc(n,1),vsGap],['Net debt/EBITDA','net_debt_ebitda',times,vsTurns]];
-// market implied growth vs consensus revenue growth; no verdict without both numbers
-const rdcfVerdict = r => !ok(r.implied_growth)||!ok(r.consensus_growth) ? ['n/a','var(--t2)']
-  : r.stretched ? ['STRETCHED','#E57373'] : ['DISCOUNT','#4CAF50'];
 
 // one font setup for every chart, so canvases match the page
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
@@ -458,6 +455,8 @@ function buildStrip() {
         <span class="tick-chg ${d.price_change>=0?'pos':'neg'}">${d.price_change>=0?'+':''}${f(d.price_change)} (${pct(d.price_change_pct)})</span>
       </button>`).join('');
   document.getElementById('asof').textContent = 'AS OF '+new Date(DATA.as_of+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
+  // the fallback is Yahoo for everything: never credit SEC when it refused the request
+  document.getElementById('fundSrc').textContent = DATA.fundamentals_source==null || DATA.fundamentals_source==='SEC' ? 'SEC EDGAR' : 'SEC UNAVAILABLE TODAY';
   document.getElementById('genAt').textContent = 'GENERATED: '+new Date(DATA.generated_at).toUTCString();
 }
 
@@ -466,7 +465,7 @@ function buildKPIs() {
   const d = DATA.tickers[active];
   const upside = ok(d.price_target) ? (d.price_target - d.price)/d.price*100 : null;
   const dcfGap = ok(d.dcf.base) ? (d.dcf.base - d.price)/d.price*100 : null;
-  const rdcf = d.reverse_dcf, [verdict, vcol] = rdcfVerdict(rdcf);
+  const rdcf = d.reverse_dcf;
   const ri = d.residual_income, riGap = ri&&ok(ri.value) ? (ri.value-d.price)/d.price*100 : null, R = DATA.rates || {};
   document.getElementById('kpiGrid').innerHTML = [
     {label:'CURRENT PRICE', val:dollar(d.price),
@@ -475,10 +474,10 @@ function buildKPIs() {
       sub:`<span class="${sign(riGap)}">${pct(riGap)} vs price</span> · justified P/B ${ok(ri.justified_pb)?f(ri.justified_pb,2)+'×':'n/a'}`}
     : {label:'DCF VALUE (BASE)', val:dollar(d.dcf.base),
       sub:ok(dcfGap)?`<span class="${sign(dcfGap)}">${pct(dcfGap)} vs price</span>`:'n/a'},
-    {label:'REVERSE DCF: IMPLIED GROWTH', val:`<span style="color:${vcol}">${pc(rdcf.implied_growth,1)}</span>`,
-      sub:`Consensus rev +1y: ${pc(rdcf.consensus_growth,1)} · <span style="color:${vcol};font-weight:600">${verdict}</span>`},
-    {label:'RATING (VS CONSENSUS TARGET)', val:`<span class="pill pill-${d.rating.toLowerCase()}">${d.rating}</span>`,
-      sub:`Target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span> · Composite <span class="gold">${d.composite_score??'n/a'}</span>`},
+    {label:'REVERSE DCF: IMPLIED GROWTH', val:pc(rdcf.implied_growth,1),
+      sub:`FCF growth a year for 10 years · next year revenue consensus ${pc(rdcf.consensus_growth,1)}`},
+    {label:'STREET RATING (MEAN TARGET ±10%)', val:`<span class="pill pill-${d.rating.toLowerCase()}">${d.rating}</span>`,
+      sub:`Street target ${dollar(d.price_target)} <span class="${sign(upside)}">(${pct(upside)})</span> · Composite <span class="gold">${d.composite_score??'n/a'}</span>`},
     {label:'MARKET CAP', val:ok(d.market_cap_b)?`$${d.market_cap_b.toLocaleString()}B`:'n/a', sub:d.sector??'n/a'},
     {label:'P/E (TTM)', val:times(d.financials.pe_ttm), sub:`EPS next year: ${dollar(d.financials.eps_next_yr)}`},
     {label:'NET MARGIN', val:`${pc(d.financials.net_margin,1)}`, sub:`Rev growth: <span class="${sign(d.financials.revenue_growth_yoy)}">${pct(d.financials.revenue_growth_yoy)}</span>`},
@@ -496,7 +495,7 @@ function buildPriceChart() {
     // no fill: 'tozeroy' forced the axis to $0 and flattened the trend
     {x:dates,y:prices,type:'scatter',mode:'lines',name:'Price',line:{color:'#C9A84C',width:2}},
     {x:[dates[0],dates[dates.length-1]],y:[d.price_target,d.price_target],type:'scatter',mode:'lines',
-     name:'Target',line:{color:'#4CAF50',width:1,dash:'dot'},showlegend:ok(d.price_target)},
+     name:'Street target',line:{color:'#4CAF50',width:1,dash:'dot'},showlegend:ok(d.price_target)},
     {x:[dates[0],dates[dates.length-1]],y:[d.dcf.base,d.dcf.base],type:'scatter',mode:'lines',
      name:'DCF Base',line:{color:'rgba(255,255,255,0.45)',width:1,dash:'dash'},showlegend:ok(d.dcf.base)}
   ],{
@@ -644,22 +643,14 @@ function buildDrawdown() {
 // ─── REVERSE DCF HEATMAP ─────────────────────────────────────────────────────
 function buildRDCF() {
   const d = DATA.tickers[active];
-  const {sensitivity,implied_growth,consensus_growth} = d.reverse_dcf, [verdict, vcol] = rdcfVerdict(d.reverse_dcf);
+  const {sensitivity,implied_growth,consensus_growth} = d.reverse_dcf;
   const waccs=[...new Set(sensitivity.map(s=>s.wacc))],tgs=[...new Set(sensitivity.map(s=>s.tg))];
   const getV=(w,t)=>(sensitivity.find(s=>s.wacc===w&&s.tg===t)||{implied:null}).implied;
-  function cellStyle(v){
-    if(!ok(v)||!ok(consensus_growth))return{bg:'rgba(255,255,255,0.03)',col:'#a3a3a3'};
-    const diff=v-consensus_growth;
-    if(diff>3)return{bg:'rgba(229,115,115,0.35)',col:'#ffcdd2'};  // light text keeps 4.5:1 on the strong tints
-    if(diff>1)return{bg:'rgba(229,115,115,0.18)',col:'#ef9a9a'};
-    if(diff>-1)return{bg:'rgba(255,179,0,0.15)',col:'#FFB300'};
-    if(diff>-3)return{bg:'rgba(76,175,80,0.18)',col:'#81c784'};
-    return{bg:'rgba(76,175,80,0.30)',col:'#81c784'};
-  }
+  // no red or green: 10 years of FCF growth and one year of revenue growth are not the same thing
+  const cellStyle = v => ({bg:'rgba(255,255,255,0.03)',col:ok(v)?'#e8e6e0':'#a3a3a3'});
   let html=`<div style="font-size:13px;color:var(--t2);margin-bottom:10px">
-    Price implies <span class="num" style="color:${vcol};font-weight:600">${pc(implied_growth,1)}</span> a year FCF growth for 10 years
-    vs consensus revenue +1y <span class="num">${pc(consensus_growth,1)}</span> ·
-    <span style="color:${vcol};font-weight:600">${verdict}</span>
+    Price implies <span class="num" style="color:var(--t1);font-weight:600">${pc(implied_growth,1)}</span> a year FCF growth for 10 years.
+    Next year's revenue consensus, for context: <span class="num">${pc(consensus_growth,1)}</span>.
   </div>`;
   if(!sensitivity.length){document.getElementById('rdcfContent').innerHTML='<div class="signal-box">n/a: no reverse DCF without a DCF</div>';return;}
   html+=`
@@ -674,7 +665,7 @@ function buildRDCF() {
     });
     html+=`</tr>`;
   });
-  html+=`</table><div style="margin-top:8px;font-size:12px;color:var(--t3)">Cells: implied growth per WACC and terminal growth. Red: the price needs more growth than consensus.</div>`;
+  html+=`</table><div style="margin-top:8px;font-size:12px;color:var(--t3)">Cells: implied growth per WACC and terminal growth.</div>`;
   document.getElementById('rdcfContent').innerHTML=html;
 }
 
