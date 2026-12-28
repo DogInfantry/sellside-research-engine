@@ -624,7 +624,7 @@ function dcfNote(D) {
   if(!D.fades) return '<div class="caption">n/a: model inputs, not in this data export.</div>';
   const through = ok(Date.parse(D.ebit_through)) ? ` to ${new Date(D.ebit_through+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'})}` : '';
   return `<div class="caption">Starts from operating profit (EBIT) of $${f(D.ebit_b,1)}B, TTM${through}, ${D.ebit_basis}, taxed at 21%. Growth starts at ${pc(D.growth,1)} and fades toward 2.5%; ${pc(D.reinvestment,0)}${D.reinvestment>=90?' (our cap)':''} of after tax profit is reinvested today, easing to a normal rate by year 10. ${pc(D.terminal_share,0)} of the value lies beyond year 10.</div>
-    <div class="caption">Fade matters most: ${pc(D.fades.base,0)} of the growth gap is left after each year (bear ${pc(D.fades.bear,0)}, bull ${pc(D.fades.bull,0)}). Base value if only that changes: ${
+    <div class="caption">Fade: ${pc(D.fades.base,0)} of the growth gap is left after each year (bear ${pc(D.fades.bear,0)}, bull ${pc(D.fades.bull,0)}). Base value if only that changes: ${
       D.fade_values.map(v=>`<span class="num">$${f(v.value,0)}</span> at ${pc(v.fade,0)}`).join(', ')}.</div>`;
 }
 
@@ -658,8 +658,10 @@ function buildRDCF() {
   // no red or green: the gap to our own path is shown as numbers, not as a verdict
   const cellStyle = v => ({bg:'rgba(255,255,255,0.03)',col:ok(v)?'#e8e6e0':'#a3a3a3'});
   const b = v => `<span class="num" style="color:var(--t1);font-weight:600">${pc(v,1)}</span>`;
+  const start = !ok(consensus_growth) ? 'without a consensus estimate' : consensus_growth===d.dcf.growth ? "next year's revenue consensus"
+    : `our limit (next year's revenue consensus is ${pc(consensus_growth,1)})`;
   let html=`<div style="font-size:13px;color:var(--t2);margin-bottom:10px">
-    Today's price needs profit to grow ${b(implied_cagr)} a year for 10 years. Our model has ${b(own_cagr)}, starting from next year's revenue consensus of <span class="num">${pc(consensus_growth,1)}</span>.
+    Today's price needs profit to grow ${b(implied_cagr)} a year for 10 years. Our model has ${b(own_cagr)}: growth starts at <span class="num">${pc(d.dcf.growth,1)}</span>, ${start}, and fades.
     ${br ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${br.share ? pc(br.share,1) : 'none'} had sales growing more than ${f(br.threshold,0)}% a year.</div>` : ''}
   </div>`;
   html+=`

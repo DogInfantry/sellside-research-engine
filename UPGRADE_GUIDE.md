@@ -145,7 +145,7 @@ outputs/
 | `ModuleNotFoundError: scipy` | `pip install scipy` |
 | `ModuleNotFoundError: weasyprint` | Skip PDF — HTML output still works. Or install GTK first. |
 | `No price data available` | Run `python main_v2.py fetch-all --as-of DATE` first |
-| `DCF inputs base_fcf = 0` | Company has no net income data — valuation skipped for that ticker |
+| No DCF for a ticker | No positive TTM operating profit from SEC or Yahoo, or a bank or broker: valuation skipped |
 | Charts not appearing in HTML | PNG paths are embedded as base64 — check `outputs/charts/` exists and has write permission |
 | yfinance rate limit | Add `time.sleep(1)` in `sources/market.py` between ticker fetches |
 

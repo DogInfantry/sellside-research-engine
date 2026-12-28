@@ -36,7 +36,7 @@
 |---|---|
 | **Universe** | 21 US stocks in 8 sectors (`DEFAULT_US_TICKERS` in `trg_workbench/config.py`) |
 | **Dashboard** | Top 10 by research score, re-ranked on every refresh; comps, factors and scatters cover all 21 |
-| **Valuation** | Bear/base/bull FCF DCF, reverse DCF (the growth the price implies), residual income and justified P/B for banks and brokers, football field, peer multiples |
+| **Valuation** | Bear/base/bull DCF of 10 years of operating profit, reverse DCF (the profit growth the price needs) with a base rate check, residual income and justified P/B for banks and brokers, football field, peer multiples |
 | **Risk** | VaR and CVaR (95%, 1 day), volatility, beta vs the S&P 500, Sharpe, Sortino, max drawdown, correlation matrix |
 | **Sentiment** | EPS revisions, earnings surprises, recommendation trend, short interest, insider activity |
 | **Sector and macro** | 10 SPDR sector ETFs vs the S&P 500, rotation view, live 10Y, 2Y, 3M bill, VIX, DXY, WTI, EUR/USD |
@@ -135,7 +135,7 @@ flowchart LR
   N --> R[main_v2.py build-report] --> O[HTML, PDF and Markdown note]
 ```
 
-- **One valuation path.** `trg_workbench/pipeline_v2.py::value_ticker()` (FCF DCF) and `value_bank()` (residual income) feed both the research note and the dashboard with the same live risk free rate.
+- **One valuation path.** `trg_workbench/pipeline_v2.py::value_ticker()` (operating profit DCF) and `value_bank()` (residual income) feed both the research note and the dashboard with the same live risk free rate.
 - **Refresh and deploy.** The weekday workflow fetches, exports, validates the JSON and commits `dashboard_data.json` as `github-actions[bot]` only when it changed. The Vercel Git integration deploys every push to `main` and a preview for every PR.
 
 <details>
@@ -204,21 +204,25 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 
 <br/>
 
-**FCF DCF**
-- Base FCF = TTM operating cash flow less capex, from the last 4 back to back reported quarters (the same window as the DuPont card)
-- Without 4 such quarters: SEC net income (Yahoo fallback) × 0.80, labeled as the proxy on the page
-- No FCF DCF (n/a) when that FCF is not positive, e.g. when capex exceeds operating cash flow
-- Known limits: CFO adds back stock based compensation and is after interest (levered), while the EV bridge also subtracts net debt
+**DCF of operating profit (10 years)**
+- Starts from TTM operating profit (EBIT), taxed at 21% (NOPAT). EBIT is after stock based compensation and before interest, so stock pay counts as a cost and debt is counted once, in the bridge to equity
+- Source, in order: SEC operating income; SEC pretax income plus interest (CVX and XOM report no operating income; this includes affiliate and other income); Yahoo operating income (GE, and every name when SEC refuses the request). EBIT, D&A and capex always come from one source and end on the same date. The page names the source and the date
+- TTM from SEC filings = full year + year to date less prior year to date. No usable or positive EBIT means n/a, never a proxy
+- Growth in year t = 2.5% + (g0 less 2.5%) × 0.80^(t less 1). g0 = consensus +1y revenue growth, trailing growth as fallback, 5% when neither exists, clamped to the range -20% to 50%. Margins stay constant
+- **Fade (0.80) is the most sensitive input for fast growers** and barely matters when growth is near 2.5%. The page shows the base value at 0.70, 0.80 and 0.85
+- Free cash flow = NOPAT × (1 less reinvestment rate). The rate moves in equal steps from today's (capex less D&A) / NOPAT, kept between 0% and 90%, to terminal growth / RONIC in year 10. RONIC, the return on new capital, is WACC or 10%, whichever is higher
+- Terminal value = year 11 NOPAT × (1 less g / RONIC) / (WACC less g), with mid-year discounting
 - WACC = E/V × (Rf + Blume adjusted β × 5.5%) + D/V × 6% × (1 less 21% tax), with D/E fixed at 0.30, rounded to 0.1pp. Rf is the live 10Y Treasury; 5.3% only if the macro fetch fails. Blume beta = 0.67 × Yahoo beta + 0.33 (Yahoo beta 1.0 when missing)
-- Growth = consensus +1y revenue growth, trailing growth as fallback, 5% when neither exists, clamped to the range -20% to 50%
-- 5 year explicit forecast with growth fading ×0.85 a year, then a Gordon terminal value
-- Scenarios: Bear (growth × 0.7, TGR 1%, WACC +1pp, capped at 15%), Base (TGR 2.5%), Bull (growth × 1.3, TGR 3.5%, WACC -0.5pp, floored at 6%)
+- Scenarios: Bear (g0 30% worse, fade 0.70, terminal growth 1%, WACC +1pp, capped at 15%), Base, Bull (g0 30% better, fade 0.85, terminal growth 3.5%, WACC -0.5pp, floored at 6%). When growth is below the terminal rate the two fades swap, because a slow recovery is then the bad case
 - Shares from the security master (`impliedSharesOutstanding`, all share classes)
 - Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, and the football field
+- Known limits: one year of profit is the base, so a cyclical peak (oil) or a one off charge carries through; acquisitions and working capital are not in reinvestment; heavy capex lowers value without raising growth, so names above the 90% cap (AMZN, GOOGL, META) depend on how fast their spending normalizes; a flat 21% tax rate
 
-**Reverse DCF**: solves for the constant 10 year FCF growth rate the current price implies. The note shows it at WACC ±100bps; the dashboard shows it over a WACC × terminal growth grid, with next year's consensus revenue growth for context only (one year of revenue is not ten years of FCF).
+**Reverse DCF**: the same model run backwards. It solves for g0 at which value equals the price and reports the 10 year profit growth that path adds up to, next to our own 10 year growth. The note shows it at WACC ±100bps, the dashboard over a WACC × terminal growth grid. For companies with sales above about $70bn it adds a reality check from [The Base Rate Book](https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf) (Mauboussin, Callahan and Majd, Credit Suisse, 2016, exhibit 4): of 1,099 ten year periods from 1950 to 2015 that began with sales above $50bn in 2015 dollars, 3.9% had sales growing more than 10% a year after inflation and 0.9% more than 15%. Our nominal growth is turned into real growth with 2% inflation.
 
-**Residual income**: banks, capital markets firms and insurers get no FCF DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity. In the current universe that covers BAC, JPM, GS, JEF, LAZ, MS and PJT. The note skips these names.
+**FCF yield**: real TTM operating cash flow less capex over market cap, from Yahoo's trailing statement. It can be negative and is n/a for banks, brokers and insurers.
+
+**Residual income**: banks, capital markets firms and insurers get no DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity. In the current universe that covers BAC, JPM, GS, JEF and MS. The note skips these names. LAZ and PJT are **not rated**: advisory firms earn fees from people, not a return on book equity, so neither model fits.
 
 **Rating**: mechanical, from consensus target upside. BUY above +10%, SELL below -10%, HOLD in between.
 
@@ -266,7 +270,7 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 
 - **Universe**: edit `DEFAULT_US_TICKERS` in `trg_workbench/config.py`
 - **Factor weights**: change the `.mean(axis=1)` in `build_research_dataset` (`trg_workbench/analytics/screening.py`)
-- **DCF assumptions**: the `estimate_wacc` defaults and the scenario TGRs in `trg_workbench/analytics/valuation.py`
+- **DCF assumptions**: `BASE_FADE`, `MIN_RONIC`, the `estimate_wacc` defaults and the scenario shifts in `trg_workbench/analytics/valuation.py`
 - **Analyst views** (v1 `main.py` reports only): copy `data/analyst_views_template.csv` to `data/analyst_views.csv`
 
 | Column | Example | Description |
@@ -291,7 +295,7 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 pytest -q
 ```
 
-Covers SEC XBRL extraction, ECB normalization, screening, DCF inputs and scenarios, reverse DCF, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
+Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
 
 </details>
 
@@ -310,7 +314,7 @@ Every weekday at 22:00 UTC a GitHub Actions workflow rebuilds `dashboard_data.js
 AAPL, AMZN, BAC, BLK, CAT, CVX, GE, GOOGL, GS, HD, JEF, JPM, LAZ, META, MS, MSFT, NVDA, PJT, PG, UNH and XOM. The dashboard shows the top 10 by research score, so the list can change day to day; comps, the factor heatmap and the scatters cover all 21.
 
 ### How is fair value estimated?
-A bear/base/bull FCF DCF with a 5 year fading forecast, a Gordon terminal value and a CAPM WACC on the live 10Y. A reverse DCF solves for the growth the price implies. Banks and capital markets firms get residual income and justified P/B instead.
+A bear/base/bull DCF of 10 years of after tax operating profit, with growth that fades, reinvestment that returns to a normal rate and a CAPM WACC on the live 10Y. A reverse DCF runs the same model backwards to show the growth the price needs. Banks and capital markets firms get residual income and justified P/B instead; the advisory firms LAZ and PJT are not rated.
 
 ### What do BUY, HOLD and SELL mean here?
 They are mechanical: BUY when the consensus price target is more than 10% above the price, SELL when it is more than 10% below, HOLD otherwise. They are not recommendations.
@@ -329,7 +333,7 @@ No. It is a research and education tool. Its outputs are model estimates from pu
 See the [Issues tab](https://github.com/DogInfantry/sellside-research-engine/issues) for specs and acceptance criteria.
 
 - **Filings and estimates**: 10-K/10-Q intelligence ([#19](https://github.com/DogInfantry/sellside-research-engine/issues/19)); revision tracking and target drift ([#20](https://github.com/DogInfantry/sellside-research-engine/issues/20), revisions and surprises shipped in #62); Form 4 parser ([#25](https://github.com/DogInfantry/sellside-research-engine/issues/25), Yahoo insider summary shipped); FRED CPI, PCE and spreads ([#8](https://github.com/DogInfantry/sellside-research-engine/issues/8), the 2Y shipped)
-- **Valuation**: Monte Carlo DCF and EV bridge ([#23](https://github.com/DogInfantry/sellside-research-engine/issues/23)); historical multiple bands for the comps ([#24](https://github.com/DogInfantry/sellside-research-engine/issues/24)); Piotroski and Altman scores ([#7](https://github.com/DogInfantry/sellside-research-engine/issues/7))
+- **Valuation**: P/E based value for the advisory firms (LAZ, PJT); EV bridge and Monte Carlo ranges on the operating profit DCF ([#23](https://github.com/DogInfantry/sellside-research-engine/issues/23)); historical multiple bands for the comps ([#24](https://github.com/DogInfantry/sellside-research-engine/issues/24)); Piotroski and Altman scores ([#7](https://github.com/DogInfantry/sellside-research-engine/issues/7))
 - **Note quality**: executive summary ([#21](https://github.com/DogInfantry/sellside-research-engine/issues/21)); audit trail ([#22](https://github.com/DogInfantry/sellside-research-engine/issues/22)); what changed since the last note ([#26](https://github.com/DogInfantry/sellside-research-engine/issues/26))
 - **New outputs**: tearsheet ([#30](https://github.com/DogInfantry/sellside-research-engine/issues/30), #33 to #36); sector watchlists ([#31](https://github.com/DogInfantry/sellside-research-engine/issues/31), #37 to #40); PowerPoint export ([#32](https://github.com/DogInfantry/sellside-research-engine/issues/32), #41 to #46)
 - **Engineering**: Docker ([#11](https://github.com/DogInfantry/sellside-research-engine/issues/11)); `config.yaml` ([#27](https://github.com/DogInfantry/sellside-research-engine/issues/27)); mocked API tests ([#28](https://github.com/DogInfantry/sellside-research-engine/issues/28)); notebooks and demo artifacts ([#29](https://github.com/DogInfantry/sellside-research-engine/issues/29)); catalyst calendar tests ([#2](https://github.com/DogInfantry/sellside-research-engine/issues/2))
@@ -361,6 +365,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: DCF of 10 years of operating profit instead of 5 years of free cash flow, so a capex boom no longer sets the terminal value; reverse DCF on the same model with a base rate check; LAZ and PJT not rated ([#68](https://github.com/DogInfantry/sellside-research-engine/pull/68))
 - **feat**: DCF base is real TTM free cash flow (CFO less capex) instead of net income × 0.8; n/a when it is not positive ([#66](https://github.com/DogInfantry/sellside-research-engine/pull/66))
 - **feat**: Sentiment and positioning: EPS revisions, surprises, recommendation trend, short interest, insiders ([#62](https://github.com/DogInfantry/sellside-research-engine/pull/62))
 - **feat**: Company depth: live rates in WACC and Sharpe, residual income for banks and brokers, reported quarters, DuPont, drawdown and volatility ([#61](https://github.com/DogInfantry/sellside-research-engine/pull/61))

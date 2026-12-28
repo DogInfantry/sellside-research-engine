@@ -266,3 +266,5 @@ def test_fetch_quarterly_keeps_yahoo_ttm_and_refetches_an_old_cache(tmp_path, mo
 
     stock.ttm_cashflow = stock.ttm_cashflow.rename(columns={q4: q3})  # cash flow a quarter behind: not one period
     assert pd.isna(client.fetch_quarterly(date(2026, 12, 28), refresh=True).iloc[0]["ttm_da"])
+    stale = client.fetch_quarterly(date(2027, 12, 28)).iloc[0]  # a statement over 200 days old is not current
+    assert pd.isna(stale["ttm_ebit"]) and pd.isna(stale["ttm_through"])

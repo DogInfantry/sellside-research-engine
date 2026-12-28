@@ -12,6 +12,7 @@ import yfinance as yf
 
 from trg_workbench.config import CACHE_DIR, DEFAULT_US_TICKERS, EUROPE_INDICES, US_SECTOR_PROXIES
 from trg_workbench.io_utils import read_json, utc_now_iso, write_json
+from trg_workbench.sources.sec import STALE_DAYS
 
 # Yahoo statement rows kept per quarter (Yahoo keeps 4 to 7 quarters); banks have no operating income or capex
 QUARTERLY_ROWS = {"Total Revenue": "revenue", "Diluted EPS": "eps", "Net Income": "net_income",
@@ -192,7 +193,7 @@ class MarketDataClient:
                 continue
             q = q[~q.index.duplicated()].reindex(list(QUARTERLY_ROWS)).T.rename(columns=QUARTERLY_ROWS)
             q = q.rename_axis("period_end").reset_index().assign(ticker=ticker)
-            if len(ttm.columns):
+            if len(ttm.columns) and (pd.Timestamp(as_of_date) - max(ttm.columns)).days <= STALE_DAYS:
                 through = max(ttm.columns)  # rows of a statement that ends earlier are NaN here: periods never mix
                 last = ttm.loc[~ttm.index.duplicated(), through].reindex(list(TTM_ROWS)).rename(TTM_ROWS)
                 q = q.assign(**last, ttm_through=through.strftime("%Y-%m-%d"))

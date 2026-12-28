@@ -272,7 +272,7 @@ def value_ticker(
     axes = {"wacc": [round(inputs["wacc"] + d, 3) for d in (-0.02, -0.01, 0.0, 0.01, 0.02)],
             "tg": [0.015, 0.02, 0.025, 0.03, 0.035]}
     sensitivity_df = dcf_sensitivity(inputs["base_growth"], axes["wacc"], axes["tg"], **firm)
-    # the base case with only the fade changed: the most sensitive input, so the page shows it
+    # the base case with only the fade changed: the most sensitive input for fast growers, so the page shows it
     fade_values = {f: nopat_dcf(growth=inputs["base_growth"], terminal_growth=base["tgr_used"], wacc=inputs["wacc"],
                                 fade=f, **firm)["intrinsic_value_per_share"] for f in (0.70, 0.80, 0.85)}
     current_price = float(prices_wide[ticker].dropna().iloc[-1]) if ticker in prices_wide.columns else 0
