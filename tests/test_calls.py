@@ -3,9 +3,10 @@ import csv
 import pandas as pd
 import pytest
 
-from export_dashboard_data import drop_unfinished_session, house_block, main_assumption
+from export_dashboard_data import house_block, main_assumption
 from trg_workbench.calls import (COLUMNS, append_calls, call_rows, expected_return, house_ratings,
                                  last_house_ratings)
+from trg_workbench.pipeline_v2 import drop_unfinished_session
 
 OW, EW, UW, NR = "Overweight", "Equal weight", "Underweight", "Not rated"
 NAMES = [f"T{i:02d}" for i in range(1, 20)]  # T01 ranks 1 of 19

@@ -8,6 +8,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 CACHE_DIR = DATA_DIR / "cache"
 NORMALIZED_DIR = DATA_DIR / "normalized"
+CALLS_PATH = ROOT_DIR / "calls.csv"
+PRICE_DAYS = 400  # calendar days of prices behind the screen, the risk table and the charts
 LOGS_DIR = DATA_DIR / "logs"
 OUTPUTS_DIR = ROOT_DIR / "outputs"
 CHARTS_DIR = OUTPUTS_DIR / "charts"
@@ -60,6 +62,8 @@ US_SECTOR_PROXIES = {
     "XLV": "Health Care",
     "XLY": "Consumer Discretionary",
 }
+
+SP500_TOTAL_RETURN = "^SP500TR"  # dividends included, like the adjusted stock prices; ^GSPC is the price index
 
 EUROPE_INDICES = {
     "^STOXX50E": "Euro Stoxx 50",

@@ -1,5 +1,8 @@
+import re
+
 import pandas as pd
 
+from trg_workbench.pipeline_v2 import note_rows
 from trg_workbench.reporting.charts import build_research_charts
 from trg_workbench.reporting.pdf_renderer import render_html_report
 from trg_workbench.reporting.renderers import render_template
@@ -163,3 +166,28 @@ def test_daily_note_prints_missing_returns_as_na():
     content = render_template("daily_note.md.j2", {"as_of_date": "2026-12-28", "sector_rows": [row]})
     assert "| Energy | n/a | 1.23% | n/a |" in content
     assert "0.00%" not in content
+
+
+def test_note_rows_fill_both_templates_and_print_gaps_as_na():
+    nan = float("nan")
+    macro = pd.DataFrame([{"label": "UST 10Y Yield", "category": "rates", "unit": "pct", "value": 5.026, "chg_1d": -0.002, "chg_1w": 0.047, "chg_1m": nan},
+                          {"label": "Gold", "category": "commodities", "unit": "usd", "value": 3601.4, "chg_1d": -0.0124, "chg_1w": 0.0, "chg_1m": 0.02}])
+    ecb = pd.DataFrame([{"label": "ECB_DFR", "display_name": "ECB Deposit Facility Rate", "category": "rates", "latest_value": 2.75, "one_week_change": -0.25}])
+    scores = dict.fromkeys(["valuation_score", "growth_score", "quality_score", "momentum_score", "forward_score", "research_score"], 0.5)
+    stock = {**scores, "ticker": "AAA", "company_name": "Triple A", "sector": "Technology", "close": 100.0, "target_mean": 90.0,
+             "forward_pe": 20.0, "forward_eps_growth": -0.05, "market_cap": 5e9}
+    bare = {**dict.fromkeys(stock, nan), "ticker": "BBB", "close": 10.0}
+    catalysts = [{"ticker": "BBB", "company_name": nan, "next_earnings_date": pd.Timestamp("2027-01-14"),
+                  "calendar_earnings_average": nan, "calendar_revenue_average": 2.05e10}]
+    rows = note_rows(macro, ecb, pd.DataFrame([stock, bare]), ["AAA text", "BBB text"], catalysts, {"AAA": (1, "Overweight")})
+    context = {**rows, "as_of_date": "2026-12-28", "charts": {}, "tactical_takeaways": ["One line."]}
+    note, page = render_template("daily_note.md.j2", context), render_html_report(context)
+
+    assert "| UST 10Y Yield | 5.03% | -0.2 bps | +4.7 bps |" in note and "| Gold | $3,601.40 | -1.2% |" in note
+    assert "| ECB Deposit Facility Rate | 2.75% | -0.25 pp |" in note
+    assert "| 1 | AAA | Triple A | Technology | Overweight | HOLD | 0.50 |" in note
+    assert "| 2 | BBB | BBB | n/a | Not rated | n/a | n/a |" in note
+    assert "| BBB | BBB | 2027-01-14 |" in note and "$20.5B" in page
+    assert '<span class="neg">-10.0%</span>' in page  # a target below the price is not green
+    for text in (note, page.split("<body>")[1]):
+        assert not re.search(r"\b(nan|none)\b", text.lower())

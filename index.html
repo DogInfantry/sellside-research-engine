@@ -125,7 +125,7 @@ summary{cursor:pointer}
 .fold-pair,.risk-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .risk-row{grid-template-columns:1fr 1.6fr}
 .fold-pair>*,.risk-row>*{min-width:0}
-#dupontContent,#macroContent,#commentaryContent{max-width:640px}
+#dupontContent,#macroContent{max-width:640px}
 #catalystContent{columns:360px;column-gap:32px}
 .cat-row{break-inside:avoid}
 
@@ -176,9 +176,6 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 
 /* SIGNAL BOX */
 .signal-box{border:1px solid var(--border);padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:4px;margin-bottom:8px;font-size:13px;color:var(--t2);line-height:1.55}
-.signal-label{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--t1);margin-bottom:3px;text-transform:uppercase}
-.signal-box.risk .signal-label{color:var(--red)}
-.tag{font-size:12px;padding:2px 8px;border-radius:3px;display:inline-block;margin:2px}
 
 /* FOOTER */
 .footer{border-top:1px solid var(--border2);padding:14px 24px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:12px;color:var(--t3);letter-spacing:.04em}
@@ -214,15 +211,19 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 .cat-ticker{font-size:12px;color:var(--t1);font-weight:600;min-width:44px;font-family:var(--mono)}
 .cat-event{font-size:13px;color:var(--t2);flex:1;line-height:1.4}
 
-/* TONE BAR */
-.tone-bar-wrap{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;position:relative;margin-bottom:4px}
-.tone-bar-fill{position:absolute;left:0;height:100%;border-radius:2px}
-.tone-mid{position:absolute;left:50%;top:-2px;width:1px;height:7px;background:rgba(255,255,255,.15)}
-
 /* BAR CELL */
 .bar-cell{display:flex;align-items:center;gap:8px}
 .bar-bg{width:48px;height:4px;background:rgba(255,255,255,0.06);border-radius:2px;flex-shrink:0}
 .bar-fill{height:100%;border-radius:2px}
+
+/* SCORECARD */
+.score-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:14px;margin-bottom:4px}
+.score-now .num{font-size:26px;font-weight:500;line-height:1.25}
+.prose{font-size:13px;color:var(--t2);line-height:1.55}
+.prose ul{padding-left:16px}
+.prose li{margin-bottom:7px;text-wrap:pretty}
+.prose b{color:var(--t1);font-weight:600}
+.prose a,.v-note a,.caption a{color:var(--t1)}
 
 /* NARROW SCREENS: one column, tables scroll inside their card */
 @media (max-width:900px){
@@ -264,7 +265,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 </div>
 
 <nav class="secnav" aria-label="Sections">
-  <span id="navSym"></span><a href="#company">Company</a><a href="#peers">Peers</a><a href="#sector">Sector</a>
+  <span id="navSym"></span><a href="#company">Company</a><a href="#peers">Peers</a><a href="#sector">Sector</a><a href="#scorecard">Scorecard</a>
 </nav>
 
 <section id="company" aria-label="Company">
@@ -292,6 +293,8 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 </div>
 
 <div class="fullrow">
+  <details class="card fold" id="foldChanged"><summary><span class="card-title">WHAT CHANGED SINCE OUR LAST CALL</span><span class="teaser" id="changedTeaser"></span></summary>
+    <div id="changedContent"></div></details>
   <details class="card fold" id="foldTables" style="margin-bottom:0"><summary><span class="card-title">THE TABLES AND INPUTS BEHIND OUR VALUE</span><span class="teaser" id="tablesTeaser"></span></summary>
     <div class="fold-pair">
       <div><div class="sec-label" id="valueGridTitle"></div><div id="valueGrid"></div></div>
@@ -348,8 +351,6 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
     <div id="dupontContent"></div></details>
   <details class="card fold" id="foldPositioning"><summary><span class="card-title">ANALYST RATINGS AND POSITIONING</span><span class="teaser" id="positionTeaser"></span></summary>
     <div class="fold-pair"><div style="position:relative;height:220px" id="ratingWrap"></div><div id="positionContent"></div></div></details>
-  <details class="card fold" id="foldCommentary"><summary><span class="card-title">MGMT COMMENTARY: KEYWORD SIGNALS</span><span class="teaser" id="commentaryTeaser"></span></summary>
-    <div id="commentaryContent"></div></details>
 </div>
 
 </section>
@@ -424,6 +425,63 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 </div>
 </section>
 
+<section id="scorecard">
+<div class="sec-head"><h2>Scorecard</h2><span>What our logged calls earned, misses included, next to the Street's</span></div>
+
+<div class="rowpair">
+  <div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-title">OUR RATINGS</div>
+      <div id="houseScore"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">HOW MANY OF EACH RATING TODAY</div>
+      <div id="ratingSplit"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">THE STREET'S RATINGS</div>
+    <div id="streetScore"></div>
+  </div>
+</div>
+
+<div class="fullrow">
+  <div class="card prose">
+    <div class="card-title">HOW THE COUNTING WORKS</div>
+    <div class="fold-pair"><ul>
+      <li>A call counts from the first New York close after it was recorded, so no price we already knew is counted. It stands until the next call for that name starts to count.</li>
+      <li>Each rating is one basket: every name in it has the same weight, reset daily. No trading costs.</li>
+      <li>The fair test of a relative rating is the average of all rated names, not the market.</li>
+      <li>Returns use one current price series, dividends included. A name without a close on a needed day is left out for that day.</li>
+    </ul><ul>
+      <li>We judge nothing before 12 back to back windows of 21 sessions, about a year. Even then, with about 20 names, telling skill from luck takes years.</li>
+      <li>For scale: from 2000 to 2009, 38% of analysts' 12 month price targets were met at the end of the year (<a href="https://ideas.repec.org/a/spr/reaccs/v18y2013i4d10.1007_s11142-012-9216-5.html">Bradshaw, Brown and Huang, 2013</a>).</li>
+      <li>Check any call yourself: <a href="https://github.com/DogInfantry/sellside-research-engine/blob/main/calls.csv">the log</a> and <a href="https://github.com/DogInfantry/sellside-research-engine/commits/main/calls.csv">its full history</a> on GitHub. Rows are only ever added.</li>
+    </ul></div>
+  </div>
+</div>
+
+<div class="fullrow" style="margin-bottom:32px">
+  <div class="card prose" id="disclosure">
+    <div class="card-title">DISCLOSURE</div>
+    <div class="fold-pair">
+      <ul>
+        <li><b>A model, not a person.</b> Every value and rating on this page comes from fixed rules in open source code. No analyst reviews or changes them.</li>
+        <li><b>Values.</b> A discounted cash flow of 10 years of operating profit, or residual income for banks and brokers. Advisory firms are not rated.</li>
+        <li><b>Ratings are relative.</b> They rank these names against each other: top third Overweight, bottom third Underweight. An Overweight can be worth less than its price and can fall.</li>
+        <li><b>Known weak points.</b> One year of profit is the base, so a peak or a one off carries through. Growth starts from analysts' estimates and is capped at 50%. Heavy investment lowers a value without raising growth.</li>
+      </ul>
+      <ul>
+        <li><b>Main risks to a value.</b> Growth that fades faster than assumed, higher interest rates, lower margins, wrong or late source data.</li>
+        <li><b>Data.</b> <span id="discData"></span></li>
+        <li><b>Who we are not.</b> This is an open source project. It does no investment banking business and is not a member of FINRA. This block borrows its topics from <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241">FINRA Rule 2241</a> and does not claim to meet that rule.</li>
+        <li><b>Not investment advice.</b> For research and education. Do your own work before any decision.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
 <div class="footer">
   <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, relative ratings, peer comps, factor screening and risk for 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
   <span>SELLSIDE RESEARCH ENGINE · <span class="gold">DogInfantry</span> · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a></span>
@@ -445,7 +503,6 @@ const f = (n,d=2) => ok(n) ? Number(n).toFixed(d) : 'n/a';
 const pc = (n,d=2) => ok(n) ? f(n,d)+'%' : 'n/a';
 const pct = n => ok(n) ? (n>=0?'+':'')+f(n,1)+'%' : 'n/a';
 const dollar = n => ok(n) ? '$'+Number(n).toFixed(2) : 'n/a';
-const toneColor = t => t==='POSITIVE'?'#4CAF50':t==='CAUTIOUS'?'#E57373':'#FFB300';
 const sign = n => ok(n) ? (n>=0?'pos':'neg') : '';
 const times = n => ok(n) ? f(n,1)+'×' : 'n/a';
 const gap = (a,b) => ok(a)&&ok(b) ? a-b : null;
@@ -533,6 +590,7 @@ function buildVerdict() {
         <p class="v-note">The rating is relative: it ranks these names against each other by expected 12 month return, ${n(pct(h.expected_return))} for ${active}.</p>
         <details class="v-note"><summary>How the rating works</summary>That return is what you would earn if the price reached our value of ${n(dollar(h.value))} grown at a ${n(pc(h.cost_of_equity,1))} cost of equity, dividends included. The top third is Overweight, the bottom third Underweight, and a rating changes only when the rank is more than one place past the cutoff.</details>`
         : h ? `<p class="v-note">${active} is not rated: ${whyUnrated(d)}.</p>` : ''}
+      <p class="v-note"><a href="#scorecard">How our calls did</a>: ${trackLine(DATA.scorecard?.house)}</p>
     </div>
     <div class="case">${side('For',d.case?.for)}${side('Watch',d.case?.watch)}</div>
     ${dl('facts',facts)}`;
@@ -567,12 +625,16 @@ function buildOutlook() {
   const st = S ? [[S.high,`$${f(S.high,0)}`],[S.mid,`$${f(S.mid,0)}${small?'':' mean'}`],[S.low,`$${f(S.low,0)}`]] : [];
   const oy = spread(ours.map(o=>px(o[0])),H), sy = spread(st.map(s=>px(s[0])),H);
   const bar = (y0,y1,w) => ({type:'rect',xref:'paper',xsizemode:'pixel',xanchor:1,x0:col2,x1:col2+w,yref:'y',y0,y1,line:{width:0}});
+  const MARK = {first:'First call',rating:'New rating',value:'New value'};
+  const marks = (d.track?.marks||[]).filter(k=>k.date>=P[0].date&&k.date<=t0);
   plot('outlookWrap',[
     ...(cases.length ? [...(bull>now?[area(bull,'rgba(76,175,80,0.16)')]:[]), ...(bear<now?[area(bear,'rgba(229,115,115,0.16)')]:[]),
       line(now,{line:{color:'rgba(201,168,76,0.5)',width:1,dash:'dot'}}), ...cases.map(([k,v])=>line(v,k==='Base'?{line:{color:'#e8e6e0',width:2.5}}:{line:{color:'rgba(255,255,255,0.55)',width:1}}))] : []),
     ...(ok(yours) ? [line(yours,{mode:'lines+markers+text',cliponaxis:false,line:{color:'#e8e6e0',width:1.5,dash:'dash'},marker:{symbol:'diamond',size:[0,9]},
       text:['',`Yours $${f(yours,0)}`],textposition:yours>(lo+hi)/2?'bottom left':'top left',textfont:{...PLOT_FONT,color:'#e8e6e0'}})] : []),
     {x:P.map(p=>p.date),y:P.map(p=>p.price),type:'scatter',mode:'lines',line:{color:'#C9A84C',width:2},hovertemplate:'%{x|%b %d}: $%{y:.2f}<extra></extra>'},
+    {x:marks.map(k=>k.date),y:marks.map(k=>k.price),text:marks.map(k=>`${MARK[k.change]}: ${k.rating}${ok(k.value)?', value $'+f(k.value,0):''}`),type:'scatter',mode:'markers',
+      marker:{symbol:marks.map(k=>k.change==='value'?'circle-open':'diamond'),color:'#e8e6e0',size:9,line:{color:'#e8e6e0',width:1.5}},hovertemplate:'%{x|%b %d}, %{text}<extra></extra>'},
     {x:cases.map(()=>t1),y:cases.map(c=>c[1]),text:cases.map(c=>c[0]),type:'scatter',mode:'markers',cliponaxis:false,marker:{color:'#e8e6e0',size:8},hovertemplate:'Our %{text} case: $%{y:.2f}<extra></extra>'}],
     {...PLOT_BASE,margin:m,hovermode:'closest',
      xaxis:{showgrid:false,tickfont:PLOT_FONT,range:[P[0].date,cases.length?t1:t0],tickformat:small?"%b":"%b '%y",tickangle:0,nticks:small?4:wrap.clientWidth<700?5:7,zeroline:false,ticks:'outside',ticklen:7,tickcolor:'transparent'},
@@ -581,7 +643,8 @@ function buildOutlook() {
      annotations:[...ours.map((o,i)=>text(oy[i],o[1],12,o[2])), ...st.map((s,i)=>text(sy[i],s[1],col2+12,'#a3a3a3')),
        ...(S ? [text(-16,'Street',col2,'#a3a3a3')] : []), ...(cases.length ? [text(-16,'Ours',12,'#a3a3a3')] : [])]});
   note.textContent = (cases.length ? `White lines run to our values per share, drawn a year out to sit beside the Street's 12 month targets. ${bull>now ? "Green: what our bull case adds to today's price." : 'The price is above even our bull case, so there is no green.'} ${bear<now ? 'Red: what our bear case takes away.' : 'The price is below even our bear case, so there is no red.'} `
-    : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `) + (S ? "Grey bar: the Street's lowest to highest target." : 'n/a: Street targets.');
+    : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `) + (S ? "Grey bar: the Street's lowest to highest target." : 'n/a: Street targets.')
+    + (marks.length ? ' Diamond: our first call or a new rating. Circle: our value moved 5% or more. Each sits on the close it counts from.' : '');
 }
 
 // ─── WHAT YOU MUST BELIEVE: sliders that look values up in the exported grid ──
@@ -842,35 +905,70 @@ function buildRisk() {
     <div class="risk-val" style="color:${riskColor(k,parseFloat(val))}">${val}</div></div>`).join('');
 }
 
-// ─── COMMENTARY ───────────────────────────────────────────────────────────────
-function buildCommentary() {
-  const c = DATA.tickers[active].commentary;
-  if(!c){document.getElementById('commentaryContent').innerHTML='<div class="signal-box">n/a: no cached earnings call transcript for this ticker</div>';return;}
-  const tc = toneColor(c.tone);
-  document.getElementById('commentaryContent').innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <span style="font-size:12px;color:var(--t2);letter-spacing:.06em">TONE SCORE</span>
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="num" style="font-size:14px;font-weight:600;color:${tc}">${f(c.tone_score)}</span>
-        <span class="pill" style="background:${tc}1a;color:${tc};border:1px solid ${tc}4d">${c.tone}</span>
-      </div>
-    </div>
-    <div class="tone-bar-wrap">
-      <div class="tone-bar-fill" style="width:${c.tone_score*100}%;background:${tc};opacity:.7"></div>
-      <div class="tone-mid"></div>
-    </div>
-    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:12px;margin-top:3px">
-      <span>BEARISH</span><span>NEUTRAL</span><span>BULLISH</span>
-    </div>
-    <div class="signal-box"><div class="signal-label">GUIDANCE</div>${c.guidance}</div>
-    <div class="signal-box">
-      <div class="signal-label">KEY THEMES</div>
-      ${c.themes.map(t=>`<span class="tag" style="background:rgba(76,175,80,.08);color:#81c784;border:1px solid rgba(76,175,80,.2)">${t}</span>`).join('')}
-    </div>
-    <div class="signal-box risk">
-      <div class="signal-label">RISK FLAGS</div>
-      ${c.risk_flags.map(f=>`<span class="tag" style="background:rgba(229,115,115,.08);color:#ef9a9a;border:1px solid rgba(229,115,115,.2)">${f}</span>`).join('')}
-    </div>`;
+// ─── WHAT CHANGED since our last call for another price date ─────────────────
+const noChange = d => !d.track ? 'n/a: not in this data export' : d.not_rated ? 'Not rated, nothing to compare' : 'First call, nothing to compare yet';
+const changeNotes = C => [...C.notes.map(n=>n.what==='model' ? `Our model changed (version ${n.from} to ${n.to})` : `The profit source changed (${n.from} to ${n.to})`),
+  ...(DATA.rates?.dcf_rf_source==='default' ? ['The live 10Y rate is missing today, so a default is used'] : [])];
+function buildChanged() {
+  const d = DATA.tickers[active], C = d.track?.changed, S = d.track?.street_change, box = document.getElementById('changedContent');
+  const street = !d.track ? '' : `<div class="caption">${S ? `Last Street change: ${S.from} to ${S.to}, first logged with the ${day(S.date,{month:'short',day:'numeric',year:'numeric'})} close.` : 'The Street rating has not changed since we began logging it.'}</div>`;
+  if(!C || d.not_rated) { box.innerHTML = `<div>${noChange(d)}.</div>${street}`; return; }
+  const n0 = v => ok(v) ? f(v,0) : 'n/a', diff = (r,fmt) => ok(r.from)&&ok(r.to) ? fmt(r.to-r.from,r) : 'n/a', rel = (x,r) => r.from ? pct((r.to/r.from-1)*100) : 'n/a';
+  const R = C.rows, rows = [['Rating',R.rating,v=>v,()=>R.rating.from===R.rating.to?'same':'changed'],
+    ['Rank',R.rank,n0,r=>diff(r,x=>x===0?'same':`${f(Math.abs(x),0)} ${x<0?'up':'down'}`)], ['Our value',R.value,dollar,r=>diff(r,rel)], ['Price',R.price,dollar,r=>diff(r,rel)],
+    ['Growth input',R.growth,v=>pc(v,1),r=>diff(r,pp)], [d.residual_income?'Cost of equity':'WACC',R.rate,v=>pc(v,1),r=>diff(r,pp)],
+    ...(d.residual_income ? [] : [['Operating profit, TTM',R.ebit,v=>ok(v)?`$${f(v,1)}B`:'n/a',r=>diff(r,rel)]])];
+  const notes = changeNotes(C);
+  box.innerHTML = `${notes.length ? `<p class="warn" style="margin-bottom:8px">${notes.join('. ')}. Differences below can come from that, not from the company.</p>` : ''}
+    <div class="table-scroll"><table class="vs-table" style="max-width:640px"><tr><th></th><th>${day(C.since)}</th><th>Now</th><th>Change</th></tr>
+    ${rows.map(([l,r,fmt,ch])=>`<tr><td>${l}</td><td>${fmt(r.from)}</td><td>${fmt(r.to)}</td><td>${ch(r)}</td></tr>`).join('')}</table></div>
+    <div class="caption">Both prices come from today's dividend adjusted series, so the older one can differ a little from the log.</div>${street}`;
+}
+
+// ─── SCORECARD: every number is computed in trg_workbench/scorecard.py ────────
+const pp2 = n => ok(n) ? (n>=0?'+':'')+f(n,2)+' pp' : 'n/a', pc2 = n => ok(n) ? (n>=0?'+':'')+f(n,2)+'%' : 'n/a';
+const nyTime = s => new Date(s).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' New York time';
+const early = S => S.windows<S.windows_needed;
+const trackLine = S => !S ? 'n/a, not in this data export' : early(S) ? `too early to judge, ${S.windows} of ${S.windows_needed} windows`
+  : `${S.top} beat ${S.bottom} in ${S.wins} of ${S.windows} windows`;
+const LINES = {Overweight:'#4CAF50','Equal weight':'#FFB300',Underweight:'#E57373',BUY:'#4CAF50',HOLD:'#FFB300',SELL:'#E57373'};
+function buildScore(id, S, whose) {
+  const box = document.getElementById(id), market = DATA.scorecard?.market_name;
+  if(!S) return naBox(id, DATA.scorecard ? 'no rated calls in the log yet' : 'not in this data export');
+  const verdict = early(S) ? `<b>Too early to judge</b>: ${S.windows} of ${S.windows_needed} windows of ${S.window_sessions} sessions.`
+    : `${S.top} beat ${S.bottom} in <b>${S.wins} of ${S.windows}</b> windows of ${S.window_sessions} sessions (${f(S.wins/S.windows*100,0)}%). A coin would give about half. This does not prove skill.`;
+  if(!S.sessions) {
+    box.innerHTML = `<p style="font-size:14px;margin-bottom:8px">${verdict}</p><div class="signal-box">No counted return yet. ${S.start
+      ? `Our calls count from the ${day(S.start)} close, so the first return comes with the next session.`
+      : `The first calls were recorded on ${nyTime(S.first_call)} and count from the first close after that.`}</div>`;
+    return;
+  }
+  const row = (l,names,r,vs=pp2(gap(r,S.all))) => `<tr><td>${l}</td><td>${names}</td><td>${pc2(r)}</td><td>${vs}</td></tr>`;
+  box.innerHTML = `<div class="score-now"><span class="num">${pp2(S.spread)}</span><span>${S.top} less ${S.bottom}${early(S)?', so far':''}</span></div>
+    <p style="margin-bottom:10px">${verdict}</p>
+    <div style="position:relative;height:230px" id="${id}Chart"></div>
+    <div class="table-scroll"><table class="vs-table" style="margin-top:8px"><tr><th></th><th>Names</th><th>Return</th><th>vs all rated</th></tr>
+      ${S.baskets.filter(b=>b.days).map(b=>row(b.name+(b.days<S.sessions?` (${b.days} of ${S.sessions} sessions)`:''),b.names,b.ret,pp2(b.vs_all))).join('')}
+      ${row('All rated names',S.baskets.reduce((n,b)=>n+b.names,0),S.all,'')}${row(market,'',S.market)}</table></div>
+    <div class="caption">${S.sessions} session${S.sessions>1?'s':''} since the ${day(S.start,{month:'short',day:'numeric',year:'numeric'})} close, through ${day(S.series.dates[S.sessions])}. ${whose}${
+      S.cut_short ? ' Older calls exist, but the price history does not reach back to them.' : ''}${S.left_out ? ` Left out for a missing close: ${S.left_out} (one name, one day each).` : ''}</div>`;
+  const line = (y,name,color,dash='solid',width=2) => ({x:S.series.dates,y,name,type:'scatter',mode:S.sessions<3?'lines+markers':'lines',line:{color,width,dash},hovertemplate:`${name}: %{y:+.2f}%<extra></extra>`});
+  plot(id+'Chart',[...S.baskets.filter(b=>b.days).map(b=>line(S.series[b.name],b.name,LINES[b.name])),
+      line(S.series.all,'All rated','#e8e6e0','dot',1.5), ...(S.series.market ? [line(S.series.market,'S&P 500','#8a8a8a','dash',1.5)] : [])],
+    {...PLOT_BASE,showlegend:true,legend:{font:PLOT_FONT,bgcolor:'transparent',orientation:'h',y:-0.2},margin:{t:8,r:8,b:8,l:8},hovermode:'x unified',
+     xaxis:{...AXIS(''),showgrid:false,tickformat:'%b %d',...(S.sessions<8?{tickvals:[S.start,S.series.dates[S.sessions]],tickangle:0}:{nticks:5})},yaxis:{...AXIS('Return, %'),nticks:5}});
+}
+function buildScorecard() {
+  const C = DATA.scorecard, D = C?.distribution;
+  buildScore('houseScore', C?.house, 'Every name with a value is rated.');
+  buildScore('streetScore', C?.street, "Not analysts' own ratings: our label for the mean target, BUY above +10%, SELL below -10%. Until Dec 28, 2026 only about 10 screened names a day were logged, so do not read this side by side with ours.");
+  if(!D) naBox('ratingSplit','not in this data export');
+  else document.getElementById('ratingSplit').innerHTML = `<div class="fold-pair">${[['Ours',D.house],['The Street',D.street]].map(([who,R])=>`<table class="vs-table" style="align-self:start">
+      <tr><th>${who}</th><th>Names</th><th>Share</th></tr>${R.map(r=>`<tr><td>${r.rating}</td><td>${r.count}</td><td>${pc(r.share,0)}</td></tr>`).join('')}</table>`).join('')}</div>
+    <div class="caption">Our split is fixed by the rule, thirds by rank, so it says nothing about how cheap the market is. The Street rarely says SELL. Shares are rounded.</div>`;
+  const src = DATA.fundamentals_source;
+  document.getElementById('discData').textContent = `Company figures: ${src==null ? 'n/a' : src==='SEC' ? 'SEC filings and Yahoo Finance' : 'Yahoo Finance, SEC was unavailable'}. Prices, estimates and targets: Yahoo Finance. Rates: Yahoo Finance and FRED. Euro rate: ECB. Prices to ${
+    day(Object.values(DATA.tickers)[0].price_history.at(-1).date,{month:'short',day:'numeric',year:'numeric'})}, page built ${day(DATA.generated_at.slice(0,10),{month:'short',day:'numeric',year:'numeric'})}.`;
 }
 
 // ─── SCREENER TABLE ───────────────────────────────────────────────────────────
@@ -1126,14 +1224,16 @@ function buildPositioning() {
 
 // ─── FOLDS: drawn when opened, a chart in a closed <details> would get the wrong size ─
 const FOLDS = {foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldDupont:buildDupont, foldPositioning:buildPositioning,
-  foldCommentary:buildCommentary, foldCorr:buildCorr, foldMacro:buildMacro};
+  foldChanged:buildChanged, foldCorr:buildCorr, foldMacro:buildMacro};
 document.addEventListener('toggle', e=>{ if(e.target.open) FOLDS[e.target.id]?.(); }, true);  // toggle does not bubble
 function buildTeasers() {
   const d = DATA.tickers[active], m = DATA.macro, set = (id,t) => { document.getElementById(id).textContent = t; };
   set('tablesTeaser', d.residual_income ? 'Residual income, justified P/B' : 'WACC × terminal growth, reverse DCF, profit basis');
+  const C = d.track?.changed;
+  set('changedTeaser', !C || d.not_rated ? noChange(d) : [...changeNotes(C), `Since ${day(C.since)}: ${C.rows.rating.from===C.rows.rating.to ? `still ${C.rows.rating.to}` : `${C.rows.rating.from} to ${C.rows.rating.to}`}, value ${
+    ok(C.rows.value.from)?'$'+f(C.rows.value.from,0):'n/a'} to ${ok(C.rows.value.to)?'$'+f(C.rows.value.to,0):'n/a'}`].join('. '));
   set('dupontTeaser', `ROE ${pc(d.dupont?.roe,1)}, operating cash flow ${ok(d.quality?.cfo_ni) ? f(d.quality.cfo_ni,2)+'×' : 'n/a'} net income`);
   set('positionTeaser', `Short interest ${pc(d.sentiment?.short?.pct_float,1)} of float`);
-  set('commentaryTeaser', d.commentary ? `Tone ${d.commentary.tone??'n/a'}` : 'n/a, no cached transcript');
   set('macroTeaser', `10Y ${pc(m.ust_10y)}, VIX ${f(m.vix,1)}, WTI ${dollar(m.wti)}`);
 }
 
@@ -1200,8 +1300,9 @@ window.addEventListener('load',async()=>{
   document.getElementById('app').style.display='block';
   buildStrip();
   buildCatalysts();
+  buildScorecard();
   renderAll();
-  document.querySelector('section'+(/^#(peers|sector)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
+  document.querySelector('section'+(/^#(peers|sector|scorecard)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
 });
 </script>
 </body>

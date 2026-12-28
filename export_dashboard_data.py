@@ -21,13 +21,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from trg_workbench.analytics.risk import build_risk_table
 from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset
 from trg_workbench.analytics.summaries import build_catalyst_calendar
 from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
                                                 build_comps_table, football_field, nopat_dcf, residual_income_value, reverse_dcf)
-from trg_workbench.calls import NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_ratings, last_house_ratings
-from trg_workbench.config import CACHE_DIR, NORMALIZED_DIR, US_SECTOR_PROXIES
+from trg_workbench.calls import (NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_row,
+                                 last_house_ratings, read_calls, street_rating, street_row)
+from trg_workbench.config import CACHE_DIR, CALLS_PATH, NORMALIZED_DIR, SP500_TOTAL_RETURN, US_SECTOR_PROXIES
 from trg_workbench.io_utils import load_dataframe
 from trg_workbench.pipeline_v2 import (
     _load_ecb,
@@ -40,9 +40,11 @@ from trg_workbench.pipeline_v2 import (
     _market_ranges,
     _prices_wide,
     fetch_data_v2,
-    value_bank,
-    value_ticker,
+    house_value,
+    risk_with_market,
+    value_universe,
 )
+from trg_workbench.scorecard import BASKETS, last_street_change, rating_marks, scorecard, what_changed
 
 WACC_STEPS = [-2, -1, 0, 1, 2]  # pct points around each ticker's own WACC
 TGS = [1.5, 2.0, 2.5, 3.0]
@@ -188,21 +190,6 @@ def sentiment_block(s: dict | None, sm_row: dict) -> dict:
     }
 
 
-def drop_unfinished_session(prices: pd.DataFrame) -> pd.DataFrame:
-    """Prices without the day New York was still trading when they were fetched: a late CI run gets a live price
-    for it, not a close. 16:20 leaves Yahoo time to post the closing print."""
-    fetched = pd.Timestamp(prices["retrieved_at"].iloc[0]).tz_convert("America/New_York")
-    done = fetched.normalize() + pd.Timedelta(days=int(fetched.strftime("%H:%M") >= "16:20"))
-    return prices[prices["date"] < done.tz_localize(None)]
-
-
-def house_value(val: dict | None, bank: dict | None) -> tuple[float, float] | None:
-    """Our value per share (DCF base case or residual income) and the cost of equity; None when neither applies."""
-    if val:
-        return val["scenarios"]["Base Case"]["intrinsic_value_per_share"], val["inputs"]["cost_of_equity"]
-    return (bank["value_per_share"], bank["cost_of_equity"]) if bank else None
-
-
 def main_assumption(val: dict | None, bank: dict | None) -> tuple[str | None, bool]:
     """The input the value leans on most, in words, and whether the growth input hit our cap."""
     if bank:
@@ -334,10 +321,6 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
     price = float(px.iloc[-1])
     prev = float(px.iloc[-2]) if len(px) > 1 else price
     target = num(row.get("target_mean"))
-    upside = target / price - 1 if target else None  # against the close shown, not Yahoo's live price
-    # the Street's rating, not ours (see house_block)
-    # ponytail: rating derived from analyst consensus target upside, +/-10% bands
-    rating = "N/A" if upside is None else "BUY" if upside > 0.10 else "SELL" if upside < -0.10 else "HOLD"
 
     dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "rf", "ebit_b", "ebit_basis", "ebit_through",
                             "reinvestment", "growth", "terminal_share", "fades"]), "fade_values": [], "grid": []}
@@ -381,7 +364,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
         "price_change": num(price - prev),
         "price_change_pct": num((price / prev - 1) * 100) if prev else None,
         "market_cap_b": num(row.get("market_cap"), 1e-9, 0),
-        "rating": rating,
+        "rating": street_rating(target, price),  # the Street's, against the close shown; ours is `house`
         "price_target": num(row.get("target_mean")),
         "composite_score": num(row.get("research_score"), 100, 0),
         "dcf": dcf,
@@ -451,7 +434,23 @@ def macro_block(as_of: str) -> tuple[dict, dict, dict]:
     return macro, changes, dates
 
 
-def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> dict:
+def scorecard_block(log: list[dict], as_of: str, blocks: dict, spx: pd.Series | None) -> dict:
+    """House and Street track record from the call log, and today's spread of ratings."""
+    full = _prices_wide(_load_prices(as_of, full=True))
+    # stock prices include dividends, so the market should too; the price index is a labelled stand-in
+    tr = SP500_TOTAL_RETURN in full
+    market = full[SP500_TOTAL_RETURN] if tr else spx
+    px = full[[t for t in sorted({c["ticker"] for c in log}) if t in full]]  # also names no longer covered
+    # no "N/A" among the Street's labels: a name without a target is Not rated, as in the log
+    today = {"house": [b["house"]["rating"] for b in blocks.values()],
+             "street": [NOT_RATED if b["rating"] == "N/A" else b["rating"] for b in blocks.values()]}
+    return {"market_name": "S&P 500 total return" if tr else "S&P 500, without dividends",
+            "house": scorecard(log, px, market, "house"), "street": scorecard(log, px, market, "street"),
+            "distribution": {who: [{"rating": r, "count": got.count(r), "share": num(got.count(r) / len(got), 100, 0)}
+                                   for r in [*BASKETS[who][0], NOT_RATED]] for who, got in today.items() if got}}
+
+
+def build_dashboard(as_of: str, calls_path: Path | str = CALLS_PATH) -> dict:
     as_of_date = date.fromisoformat(as_of)
     prices = _load_prices(as_of)
     fundamentals = _load_fundamentals(as_of)
@@ -459,7 +458,6 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
     if prices.empty or fundamentals.empty:
         raise SystemExit(f"No normalized data for {as_of}. Run: python main_v2.py fetch-all --as-of {as_of}")
 
-    prices = drop_unfinished_session(prices)
     wide = _prices_wide(prices)
     macro, macro_chg, macro_as_of = macro_block(as_of)
     # live rates: 10Y for the DCF discount rate, 3M bill for Sharpe/Sortino; without them the old 5.3% default stays
@@ -467,11 +465,7 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
     cash_rf = macro["tbill_3m"] / 100 if macro["tbill_3m"] is not None else 0.053
     research = build_research_dataset(fundamentals, prices, security_master, as_of_date)
     universe = [t for t in research["ticker"] if t in wide.columns]
-    # S&P 500 level cached by macro_us during fetch-all; it is the market column for beta and the benchmark line
-    spx_path = CACHE_DIR / f"us_macro_spx_{as_of}.csv"
-    if spx_path.exists():
-        wide["SPX"] = load_dataframe(spx_path, parse_dates=["date"]).set_index("date")["value"].reindex(wide.index)
-    risk = build_risk_table(wide[universe + [c for c in ["SPX"] if c in wide]], market_col="SPX", rfr=cash_rf)
+    risk = risk_with_market(wide, universe, as_of, cash_rf)
 
     commentary = {}
     try:
@@ -481,18 +475,9 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
         pass
 
     quarterly = _load_quarterly(as_of)
-
-    def safe_value(t):
-        try:
-            return value_ticker(t, security_master, fundamentals, wide, risk_free_rate=dcf_rf, quarterly_df=quarterly)
-        except Exception:  # noqa: BLE001  same tolerance as build_research_report_v2
-            return None
-
-    vals = {t: safe_value(t) for t in universe}
-    bank_vals = {t: value_bank(t, security_master, wide, risk_free_rate=dcf_rf) for t in universe}
+    vals, bank_vals, calls = value_universe(universe, security_master, fundamentals, wide, quarterly, dcf_rf,
+                                            last_house_ratings(calls_path))
     close = {t: float(wide[t].dropna().iloc[-1]) for t in universe}
-    calls = house_ratings({t: expected_return(*house_value(vals[t], bank_vals[t]), close[t])
-                           for t in universe if vals[t] or bank_vals[t]}, last_ratings or {})
     # house rank first, then the names without a value in research score order (sorted is stable)
     order = sorted(universe, key=lambda t: calls[t][0] if t in calls else len(universe) + 1)
     comps = build_comps_table(security_master).merge(
@@ -506,6 +491,8 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
 
     sm_rows = security_master.drop_duplicates("ticker").set_index("ticker")
     sentiment = _load_sentiment(as_of)
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    log = read_calls(calls_path)
     blocks = {}
     rows = research.set_index("ticker", drop=False)
     for t in order:
@@ -523,6 +510,8 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
         blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, t in banks))
         blocks[t]["what_if"] = what_if(close[t], vals[t], bank)
         blocks[t]["case"] = case_lines(blocks[t])
+        blocks[t]["track"] = {"marks": rating_marks(log, t, wide[t]), "street_change": last_street_change(log, street_row(t, blocks[t], generated_at)),
+                              "changed": what_changed(log, house_row(t, blocks[t], generated_at), wide[t])}
 
     # same shape and window as price_history, so the page can rebase stock, sector and market together
     bench = {"SPX"} | {b["vs_sector"]["etf"] for b in blocks.values()}
@@ -533,7 +522,7 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
     corr = wide[corr_t].pct_change().tail(63).corr()
 
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": generated_at,
         "as_of": as_of,
         "macro": macro,
         "macro_chg": macro_chg,
@@ -543,6 +532,7 @@ def build_dashboard(as_of: str, last_ratings: dict[str, str] | None = None) -> d
         # "SEC", or the Yahoo fallback when SEC refuses the request: the page header shows which one was used
         "fundamentals_source": ", ".join(sorted(fundamentals["source"].dropna().unique())) if "source" in fundamentals else None,
         "tickers": blocks,
+        "scorecard": scorecard_block(log, as_of, blocks, wide.get("SPX")),
         "benchmarks": benchmarks,
         "comps": {c["ticker"]: {
             "sector": c["sector"] if isinstance(c["sector"], str) else None,
@@ -568,13 +558,13 @@ def main() -> int:
     p.add_argument("--as-of", default=date.today().isoformat(), type=lambda s: date.fromisoformat(s).isoformat())
     p.add_argument("--output", default="dashboard_data.json")
     p.add_argument("--skip-fetch", action="store_true", help="use existing data/normalized files")
-    p.add_argument("--calls", default="calls.csv", help="call log, read for each name's last house rating")
+    p.add_argument("--calls", default="calls.csv", help="call log, read for the last ratings and the scorecard")
     p.add_argument("--log-calls", action="store_true", help="append today's calls to the log (CI on main only)")
     args = p.parse_args()
 
     if not args.skip_fetch:
         fetch_data_v2(args.as_of)
-    data = build_dashboard(args.as_of, last_house_ratings(args.calls))
+    data = build_dashboard(args.as_of, args.calls)
     if not data["tickers"]:
         print("ERROR: no tickers exported", file=sys.stderr)
         return 1

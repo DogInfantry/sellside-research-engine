@@ -782,15 +782,16 @@ def plot_macro_dashboard(
         chg1w = float(row.get("chg_1w", 0))
         chg1m = float(row.get("chg_1m", 0))
 
-        def _fmt_chg(c: float, is_pct: bool) -> str:
+        def _fmt_chg(c: float) -> str:
             arrow = "▲" if c > 0 else "▼" if c < 0 else "="
-            return f"{arrow} {abs(c):.2f}{'pp' if is_pct else ''}"
+            # dollar prices change by a fraction, yields by points, index levels in their own units
+            return f"{arrow} {abs(c):.1%}" if unit == "usd" else f"{arrow} {abs(c):.2f}{'pp' if unit == 'pct' else ''}"
 
         table_data.append([
             row["label"], fmt,
-            _fmt_chg(chg1d, unit == "pct"),
-            _fmt_chg(chg1w, unit == "pct"),
-            _fmt_chg(chg1m, unit == "pct"),
+            _fmt_chg(chg1d),
+            _fmt_chg(chg1w),
+            _fmt_chg(chg1m),
             cat_labels.get(row["category"], row["category"]),
         ])
 
