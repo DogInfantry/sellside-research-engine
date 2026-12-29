@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-29T19:45:11+00:00",
+ "generated_at": "2026-12-29T21:02:30+00:00",
  "as_of": "2026-12-29",
  "macro": {
   "ust_10y": 5.064,
   "ust_2y": 4.85,
   "tbill_3m": 4.325,
-  "ust_30y": 5.461,
-  "vix": 15.91,
+  "ust_30y": 5.46,
+  "vix": 15.59,
   "dxy": 106.789,
-  "wti": 78.87,
+  "wti": 78.77,
   "spread_2s10s": 0.178,
   "eurusd": 1.0662
  },
@@ -16,9 +16,9 @@
   "ust_10y": "+2.8bps",
   "ust_2y": "-1.0bps",
   "tbill_3m": "+1.5bps",
-  "vix": "+0.48",
+  "vix": "+0.16",
   "dxy": "+0.39",
-  "wti": "-1.3%",
+  "wti": "-1.4%",
   "spread_2s10s": "+1.0bps",
   "eurusd": "-0.0015"
  },
@@ -883,8 +883,6 @@
     "bear": 141.34,
     "bull": 734.88,
     "gap": 122.6,
-    "skew": 1162.79,
-    "skew_note": null,
     "expected_return": 156.9,
     "cost_of_equity": 15.42,
     "assumption": "Growth starts at our 50% cap (consensus is 71.7%) and only 3% of after tax profit is reinvested today. If that growth fades fastest (0.70), the value is $219.",
@@ -893,8 +891,8 @@
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 8.4,
-    "fwd_pe_median": 25.74,
+    "fwd_pe": 8.42,
+    "fwd_pe_median": 25.75,
     "ev_ebitda": 13.84,
     "ev_ebitda_median": 23.22,
     "ev_sales": 9.3,
@@ -912,6 +910,42 @@
     "net_debt_ebitda": -0.16,
     "net_debt_ebitda_median": 0.28
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 433.85,
+     "gap": 205.9,
+     "peers": [
+      {
+       "ticker": "MSFT",
+       "multiple": 19.0,
+       "price": 320.52
+      },
+      {
+       "ticker": "AAPL",
+       "multiple": 32.5,
+       "price": 547.19
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 236.91,
+     "gap": 67.0,
+     "peers": [
+      {
+       "ticker": "MSFT",
+       "multiple": 17.1,
+       "price": 174.72
+      },
+      {
+       "ticker": "AAPL",
+       "multiple": 29.4,
+       "price": 299.11
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 16.64,
     "rev_30d": -0.3,
@@ -1215,7 +1249,7 @@
    "case": {
     "for": [
      "The price needs profit growth of 11.8% a year for 10 years. Our model has 23.0%.",
-     "Forward P/E of 8.4× is 67% below the sector peer median, 25.7×.",
+     "Forward P/E of 8.4× is 67% below the sector peer median, 25.8×.",
      "Analysts raised next fiscal year's EPS estimate by 6.1% in 90 days. In the last 30 days: 41 up, 4 down."
     ],
     "watch": [
@@ -2109,8 +2143,6 @@
     "bear": 115.16,
     "bull": 206.67,
     "gap": -5.5,
-    "skew": 0.98,
-    "skew_note": null,
     "expected_return": 1.7,
     "cost_of_equity": 7.59,
     "assumption": "Growth starts at -0.8% (next year's revenue consensus) and moves toward 2.5%.",
@@ -2119,7 +2151,7 @@
    "vs_sector": {
     "etf": "XLE",
     "peers": 1,
-    "fwd_pe": 13.4,
+    "fwd_pe": 13.37,
     "fwd_pe_median": 13.24,
     "ev_ebitda": 8.81,
     "ev_ebitda_median": 7.62,
@@ -2138,6 +2170,32 @@
     "net_debt_ebitda": 0.28,
     "net_debt_ebitda_median": 0.36
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 159.76,
+     "gap": -1.0,
+     "peers": [
+      {
+       "ticker": "CVX",
+       "multiple": 13.2,
+       "price": 159.76
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 138.72,
+     "gap": -14.1,
+     "peers": [
+      {
+       "ticker": "CVX",
+       "multiple": 7.6,
+       "price": 138.72
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 12.18,
     "rev_30d": -2.4,
@@ -2795,7 +2853,7 @@
     "growth": 81.0,
     "quality": 86.0,
     "momentum": 48.0,
-    "consensus": 48.0
+    "consensus": 49.0
    },
    "risk": {
     "var_95": -3.34,
@@ -3329,8 +3387,6 @@
     "bear": 125.85,
     "bull": 438.76,
     "gap": -19.6,
-    "skew": 0.9,
-    "skew_note": null,
     "expected_return": -10.6,
     "cost_of_equity": 11.29,
     "assumption": "Growth starts at 28.1% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
@@ -3339,8 +3395,8 @@
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 18.47,
-    "fwd_pe_median": 20.3,
+    "fwd_pe": 18.46,
+    "fwd_pe_median": 20.31,
     "ev_ebitda": 18.71,
     "ev_ebitda_median": 16.32,
     "ev_sales": 7.37,
@@ -3358,6 +3414,32 @@
     "net_debt_ebitda": -0.62,
     "net_debt_ebitda_median": 0.28
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 319.14,
+     "gap": 10.0,
+     "peers": [
+      {
+       "ticker": "META",
+       "multiple": 20.3,
+       "price": 319.14
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 254.31,
+     "gap": -12.4,
+     "peers": [
+      {
+       "ticker": "META",
+       "multiple": 16.3,
+       "price": 254.31
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 14.92,
     "rev_30d": 0.2,
@@ -4311,8 +4393,6 @@
     "bear": 224.06,
     "bull": 286.64,
     "gap": -19.2,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -10.6,
     "cost_of_equity": 10.66,
     "assumption": "Return on equity stays at 18.0% for good, against a cost of equity of 10.7% and 2.5% growth.",
@@ -4321,8 +4401,8 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 12.15,
-    "fwd_pe_median": 11.1,
+    "fwd_pe": 12.16,
+    "fwd_pe_median": 11.19,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
@@ -4340,6 +4420,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 286.69,
+     "gap": -7.9,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 234.67
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 235.58
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 280.95
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 286.69
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 314.43
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 387.65
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 454.15
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 25.6,
     "rev_30d": 0.1,
@@ -5186,8 +5310,6 @@
     "bear": 33.12,
     "bull": 41.67,
     "gap": -21.9,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -13.1,
     "cost_of_equity": 11.25,
     "assumption": "Return on equity stays at 10.7% for good, against a cost of equity of 11.3% and 2.5% growth.",
@@ -5197,13 +5319,13 @@
     "etf": "XLF",
     "peers": 7,
     "fwd_pe": 9.16,
-    "fwd_pe_median": 12.15,
+    "fwd_pe_median": 12.16,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
     "peg": 0.56,
-    "peg_median": 1.5,
+    "peg_median": 1.51,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 6.38,
@@ -5215,6 +5337,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 62.68,
+     "gap": 32.7,
+     "peers": [
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 47.41
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 56.55
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 57.7
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 62.68
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 63.28
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 78.02
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 91.4
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 5.06,
     "rev_30d": -0.5,
@@ -6307,8 +6473,6 @@
     "bear": 211.44,
     "bull": 342.93,
     "gap": -22.7,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -15.8,
     "cost_of_equity": 8.93,
     "assumption": "Growth starts at 2.2% (next year's revenue consensus) and moves toward 2.5%.",
@@ -6317,7 +6481,7 @@
    "vs_sector": {
     "etf": "XLV",
     "peers": 0,
-    "fwd_pe": 14.98,
+    "fwd_pe": 14.97,
     "fwd_pe_median": null,
     "ev_ebitda": 12.85,
     "ev_ebitda_median": null,
@@ -6336,6 +6500,7 @@
     "net_debt_ebitda": 1.58,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [],
    "sentiment": {
     "eps_next_fy": 23.63,
     "rev_30d": 0.7,
@@ -7289,8 +7454,6 @@
     "bear": 551.87,
     "bull": 687.89,
     "gap": -25.1,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -16.4,
     "cost_of_equity": 11.61,
     "assumption": "Return on equity stays at 17.7% for good, against a cost of equity of 11.6% and 2.5% growth.",
@@ -7299,13 +7462,13 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 10.99,
-    "fwd_pe_median": 12.15,
+    "fwd_pe": 10.97,
+    "fwd_pe_median": 12.16,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 2.47,
+    "peg": 2.46,
     "peg_median": 1.02,
     "fcf_yield": null,
     "fcf_yield_median": null,
@@ -7318,6 +7481,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 906.0,
+     "gap": 10.8,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 682.71
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 685.35
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 834.05
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 906.0
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 914.75
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 1127.77
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 1321.23
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 74.42,
     "rev_30d": -0.4,
@@ -7398,6 +7605,12 @@
    },
    "quarters": [
     {
+     "period": "2025-06-30",
+     "revenue_b": 14.58,
+     "eps": null,
+     "op_margin": null
+    },
+    {
      "period": "2025-09-30",
      "revenue_b": 15.18,
      "eps": 12.25,
@@ -7429,11 +7642,11 @@
     }
    ],
    "dupont": {
-    "net_margin": 31.8,
-    "asset_turnover": 0.032,
+    "net_margin": null,
+    "asset_turnover": null,
     "equity_multiplier": 17.45,
-    "roe": 17.7,
-    "through": "2026-09-30"
+    "roe": null,
+    "through": null
    },
    "quality": {
     "cfo_ni": null,
@@ -8161,8 +8374,6 @@
     "bear": 107.47,
     "bull": 134.62,
     "gap": -28.8,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -20.7,
     "cost_of_equity": 11.42,
     "assumption": "Return on equity stays at 18.0% for good, against a cost of equity of 11.4% and 2.5% growth.",
@@ -8171,8 +8382,8 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 12.28,
-    "fwd_pe_median": 11.1,
+    "fwd_pe": 12.27,
+    "fwd_pe_median": 11.19,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
@@ -8190,6 +8401,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 153.13,
+     "gap": -8.8,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 125.35
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 125.83
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 150.07
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 153.13
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 166.34
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 207.06
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 242.58
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 13.6,
     "rev_30d": -0.5,
@@ -9033,8 +9288,6 @@
     "bear": 25.97,
     "bull": 31.78,
     "gap": -30.6,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -21.9,
     "cost_of_equity": 12.45,
     "assumption": "Return on equity stays at 8.6% for good, against a cost of equity of 12.4% and 2.5% growth.",
@@ -9043,14 +9296,14 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 9.17,
-    "fwd_pe_median": 12.15,
+    "fwd_pe": 9.2,
+    "fwd_pe_median": 12.16,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
     "peg": 0.48,
-    "peg_median": 1.5,
+    "peg_median": 1.51,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 4.57,
@@ -9062,6 +9315,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 54.41,
+     "gap": 32.2,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 41.0
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 49.09
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 50.09
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 54.41
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 54.94
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 67.73
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 79.35
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 4.41,
     "rev_30d": -2.5,
@@ -9250,7 +9547,7 @@
    },
    "case": {
     "for": [
-     "Forward P/E of 9.2× is 25% below the sector peer median, 12.2×."
+     "Forward P/E of 9.2× is 24% below the sector peer median, 12.2×."
     ],
     "watch": [
      "The price needs a return on equity of 11.3% for good. The last 12 months had 8.6%.",
@@ -9313,7 +9610,7 @@
    "market_cap_b": 3444.0,
    "rating": "BUY",
    "price_target": 635.32,
-   "composite_score": 65.0,
+   "composite_score": 64.0,
    "dcf": {
     "bear": 188.81,
     "base": 326.47,
@@ -9613,7 +9910,7 @@
     "growth": 67.0,
     "quality": 81.0,
     "momentum": 31.0,
-    "consensus": 79.0
+    "consensus": 78.0
    },
    "risk": {
     "var_95": -3.22,
@@ -10147,8 +10444,6 @@
     "bear": 188.81,
     "bull": 555.25,
     "gap": -29.6,
-    "skew": 0.33,
-    "skew_note": null,
     "expected_return": -22.0,
     "cost_of_equity": 10.77,
     "assumption": "Growth starts at 20.8% (next year's revenue consensus) and moves toward 2.5%.",
@@ -10158,7 +10453,7 @@
     "etf": "XLK",
     "peers": 2,
     "fwd_pe": 19.02,
-    "fwd_pe_median": 20.43,
+    "fwd_pe_median": 20.45,
     "ev_ebitda": 17.08,
     "ev_ebitda_median": 21.59,
     "ev_sales": 10.14,
@@ -10176,6 +10471,42 @@
     "net_debt_ebitda": 0.34,
     "net_debt_ebitda_median": 0.03
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 498.46,
+     "gap": 7.5,
+     "peers": [
+      {
+       "ticker": "NVDA",
+       "multiple": 8.4,
+       "price": 205.23
+      },
+      {
+       "ticker": "AAPL",
+       "multiple": 32.5,
+       "price": 791.68
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 588.77,
+     "gap": 27.0,
+     "peers": [
+      {
+       "ticker": "NVDA",
+       "multiple": 13.8,
+       "price": 373.92
+      },
+      {
+       "ticker": "AAPL",
+       "multiple": 29.4,
+       "price": 803.63
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 24.27,
     "rev_30d": 0.1,
@@ -11374,8 +11705,6 @@
     "bear": 109.68,
     "bull": 205.15,
     "gap": -29.6,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -23.5,
     "cost_of_equity": 8.67,
     "assumption": "Growth starts at -5.2% (next year's revenue consensus) and moves toward 2.5%.",
@@ -11385,7 +11714,7 @@
     "etf": "XLE",
     "peers": 1,
     "fwd_pe": 13.24,
-    "fwd_pe_median": 13.4,
+    "fwd_pe_median": 13.37,
     "ev_ebitda": 7.62,
     "ev_ebitda_median": 8.81,
     "ev_sales": 1.95,
@@ -11403,6 +11732,32 @@
     "net_debt_ebitda": 0.36,
     "net_debt_ebitda_median": 0.28
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 215.4,
+     "gap": 1.0,
+     "peers": [
+      {
+       "ticker": "XOM",
+       "multiple": 13.4,
+       "price": 215.4
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 248.42,
+     "gap": 16.5,
+     "peers": [
+      {
+       "ticker": "XOM",
+       "multiple": 8.8,
+       "price": 248.42
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 16.25,
     "rev_30d": -1.6,
@@ -12596,8 +12951,6 @@
     "bear": 589.17,
     "bull": 994.49,
     "gap": -32.2,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -24.1,
     "cost_of_equity": 11.89,
     "assumption": "Growth starts at 10.8% (next year's revenue consensus) and moves toward 2.5%.",
@@ -12606,13 +12959,13 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 17.67,
-    "fwd_pe_median": 11.1,
+    "fwd_pe": 17.73,
+    "fwd_pe_median": 11.19,
     "ev_ebitda": 15.39,
     "ev_ebitda_median": null,
     "ev_sales": 6.47,
     "ev_sales_median": null,
-    "peg": 1.5,
+    "peg": 1.51,
     "peg_median": 1.02,
     "fcf_yield": 2.71,
     "fcf_yield_median": null,
@@ -12625,6 +12978,50 @@
     "net_debt_ebitda": -0.1,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 720.61,
+     "gap": -36.9,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 589.85
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 592.14
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 706.2
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 720.61
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 782.77
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 790.34
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 974.38
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 64.25,
     "rev_30d": -1.1,
@@ -12923,7 +13320,7 @@
     "for": [],
     "watch": [
      "The price needs profit growth of 11.2% a year for 10 years. Our model has 6.2%.",
-     "Forward P/E of 17.7× is 59% above the sector peer median, 11.1×.",
+     "Forward P/E of 17.7× is 58% above the sector peer median, 11.2×.",
      "Operating cash flow is 0.76× net income over the last 12 months."
     ]
    },
@@ -13817,8 +14214,6 @@
     "bear": 80.88,
     "bull": 145.04,
     "gap": -37.3,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -32.2,
     "cost_of_equity": 8.11,
     "assumption": "Growth starts at 3.2% (next year's revenue consensus) and moves toward 2.5%.",
@@ -13827,13 +14222,13 @@
    "vs_sector": {
     "etf": "XLP",
     "peers": 0,
-    "fwd_pe": 23.53,
+    "fwd_pe": 23.57,
     "fwd_pe_median": null,
     "ev_ebitda": 17.18,
     "ev_ebitda_median": null,
     "ev_sales": 4.9,
     "ev_sales_median": null,
-    "peg": 3.71,
+    "peg": 3.72,
     "peg_median": null,
     "fcf_yield": 3.77,
     "fcf_yield_median": null,
@@ -13846,6 +14241,7 @@
     "net_debt_ebitda": 0.94,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [],
    "sentiment": {
     "eps_next_fy": 7.44,
     "rev_30d": 0.2,
@@ -15038,8 +15434,6 @@
     "bear": 233.26,
     "bull": 707.27,
     "gap": -43.8,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -37.4,
     "cost_of_equity": 11.51,
     "assumption": "Growth starts at 22.0% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
@@ -15048,8 +15442,8 @@
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 20.3,
-    "fwd_pe_median": 18.47,
+    "fwd_pe": 20.31,
+    "fwd_pe_median": 18.46,
     "ev_ebitda": 16.32,
     "ev_ebitda_median": 18.71,
     "ev_sales": 7.85,
@@ -15067,6 +15461,32 @@
     "net_debt_ebitda": 0.28,
     "net_debt_ebitda_median": -0.62
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 662.89,
+     "gap": -9.1,
+     "peers": [
+      {
+       "ticker": "GOOGL",
+       "multiple": 18.5,
+       "price": 662.89
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 837.63,
+     "gap": 14.9,
+     "peers": [
+      {
+       "ticker": "GOOGL",
+       "multiple": 18.7,
+       "price": 837.63
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 33.69,
     "rev_30d": -0.1,
@@ -16264,8 +16684,6 @@
     "bear": 129.24,
     "bull": 204.54,
     "gap": -49.3,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -44.1,
     "cost_of_equity": 10.22,
     "assumption": "Growth starts at 3.0% (next year's revenue consensus) and moves toward 2.5%.",
@@ -16274,13 +16692,13 @@
    "vs_sector": {
     "etf": "XLY",
     "peers": 1,
-    "fwd_pe": 21.0,
-    "fwd_pe_median": 25.01,
+    "fwd_pe": 21.08,
+    "fwd_pe_median": 25.06,
     "ev_ebitda": 15.78,
     "ev_ebitda_median": 17.17,
     "ev_sales": 2.28,
     "ev_sales_median": 3.95,
-    "peg": 4.64,
+    "peg": 4.65,
     "peg_median": null,
     "fcf_yield": 4.57,
     "fcf_yield_median": -1.58,
@@ -16293,6 +16711,32 @@
     "net_debt_ebitda": 2.42,
     "net_debt_ebitda_median": 1.04
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 394.17,
+     "gap": 18.9,
+     "peers": [
+      {
+       "ticker": "AMZN",
+       "multiple": 25.1,
+       "price": 394.17
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 365.98,
+     "gap": 10.4,
+     "peers": [
+      {
+       "ticker": "AMZN",
+       "multiple": 17.2,
+       "price": 365.98
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 15.65,
     "rev_30d": -0.4,
@@ -16589,7 +17033,7 @@
    },
    "case": {
     "for": [
-     "Forward P/E of 21.0× is 16% below its only sector peer here, 25.0×.",
+     "Forward P/E of 21.1× is 16% below its only sector peer here, 25.1×.",
      "Operating cash flow is 1.31× net income over the last 12 months."
     ],
     "watch": [
@@ -17491,8 +17935,6 @@
     "bear": 165.52,
     "bull": 336.83,
     "gap": -58.1,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -52.7,
     "cost_of_equity": 12.97,
     "assumption": "Growth starts at 11.2% (next year's revenue consensus) and moves toward 2.5%.",
@@ -17501,14 +17943,14 @@
    "vs_sector": {
     "etf": "XLI",
     "peers": 1,
-    "fwd_pe": 18.19,
-    "fwd_pe_median": 37.83,
+    "fwd_pe": 18.15,
+    "fwd_pe_median": 37.93,
     "ev_ebitda": 18.08,
     "ev_ebitda_median": 32.91,
     "ev_sales": 3.94,
     "ev_sales_median": 7.27,
     "peg": 0.96,
-    "peg_median": 2.54,
+    "peg_median": 2.55,
     "fcf_yield": 3.58,
     "fcf_yield_median": 2.16,
     "growth": 11.19,
@@ -17520,6 +17962,32 @@
     "net_debt_ebitda": 2.25,
     "net_debt_ebitda_median": 0.93
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 1225.2,
+     "gap": 109.0,
+     "peers": [
+      {
+       "ticker": "GE",
+       "multiple": 37.9,
+       "price": 1225.2
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 1135.6,
+     "gap": 93.7,
+     "peers": [
+      {
+       "ticker": "GE",
+       "multiple": 32.9,
+       "price": 1135.6
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 32.19,
     "rev_30d": 0.0,
@@ -17816,7 +18284,7 @@
    },
    "case": {
     "for": [
-     "Forward P/E of 18.2× is 52% below its only sector peer here, 37.8×.",
+     "Forward P/E of 18.1× is 52% below its only sector peer here, 37.9×.",
      "Operating cash flow is 1.20× net income over the last 12 months."
     ],
     "watch": [
@@ -18715,8 +19183,6 @@
     "bear": 100.27,
     "bull": 164.82,
     "gap": -62.1,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -58.0,
     "cost_of_equity": 10.83,
     "assumption": "Growth starts at 8.1% (next year's revenue consensus) and moves toward 2.5%.",
@@ -18725,8 +19191,8 @@
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 32.46,
-    "fwd_pe_median": 13.71,
+    "fwd_pe": 32.48,
+    "fwd_pe_median": 13.72,
     "ev_ebitda": 29.35,
     "ev_ebitda_median": 15.46,
     "ev_sales": 10.51,
@@ -18744,6 +19210,42 @@
     "net_debt_ebitda": 0.22,
     "net_debt_ebitda_median": 0.09
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 145.24,
+     "gap": -57.8,
+     "peers": [
+      {
+       "ticker": "NVDA",
+       "multiple": 8.4,
+       "price": 89.11
+      },
+      {
+       "ticker": "MSFT",
+       "multiple": 19.0,
+       "price": 201.36
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 179.82,
+     "gap": -47.7,
+     "peers": [
+      {
+       "ticker": "NVDA",
+       "multiple": 13.8,
+       "price": 160.69
+      },
+      {
+       "ticker": "MSFT",
+       "multiple": 17.1,
+       "price": 198.95
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 10.6,
     "rev_30d": 0.0,
@@ -19937,8 +20439,6 @@
     "bear": 46.13,
     "bull": 125.54,
     "gap": -70.8,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -67.2,
     "cost_of_equity": 12.26,
     "assumption": "Growth starts at 15.9% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
@@ -19947,14 +20447,14 @@
    "vs_sector": {
     "etf": "XLY",
     "peers": 1,
-    "fwd_pe": 25.01,
-    "fwd_pe_median": 21.0,
+    "fwd_pe": 25.06,
+    "fwd_pe_median": 21.08,
     "ev_ebitda": 17.17,
     "ev_ebitda_median": 15.78,
     "ev_sales": 3.95,
     "ev_sales_median": 2.28,
     "peg": null,
-    "peg_median": 4.64,
+    "peg_median": 4.65,
     "fcf_yield": -1.58,
     "fcf_yield_median": 4.57,
     "growth": 15.88,
@@ -19966,6 +20466,32 @@
     "net_debt_ebitda": 1.04,
     "net_debt_ebitda_median": 2.42
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 230.5,
+     "gap": -15.9,
+     "peers": [
+      {
+       "ticker": "HD",
+       "multiple": 21.1,
+       "price": 230.5
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 250.47,
+     "gap": -8.6,
+     "peers": [
+      {
+       "ticker": "HD",
+       "multiple": 15.8,
+       "price": 250.47
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 10.7,
     "rev_30d": 0.2,
@@ -20271,7 +20797,7 @@
     "watch": [
      "The price needs profit growth of 21.7% a year for 10 years. Our model has 8.4%.",
      "Growing 21.7% a year is 19.3% after inflation, which is rare: of 10 year periods that began with sales above $50B, 0.9% had sales growing more than 15% a year after inflation.",
-     "Forward P/E of 25.0× is 19% above its only sector peer here, 21.0×."
+     "Forward P/E of 25.1× is 19% above its only sector peer here, 21.1×."
     ]
    },
    "track": {
@@ -21160,8 +21686,6 @@
     "bear": 75.17,
     "bull": 138.08,
     "gap": -71.1,
-    "skew": null,
-    "skew_note": "price above our bull case",
     "expected_return": -67.7,
     "cost_of_equity": 11.91,
     "assumption": "Growth starts at 11.7% (next year's revenue consensus) and moves toward 2.5%.",
@@ -21170,13 +21694,13 @@
    "vs_sector": {
     "etf": "XLI",
     "peers": 1,
-    "fwd_pe": 37.83,
-    "fwd_pe_median": 18.19,
+    "fwd_pe": 37.93,
+    "fwd_pe_median": 18.15,
     "ev_ebitda": 32.91,
     "ev_ebitda_median": 18.08,
     "ev_sales": 7.27,
     "ev_sales_median": 3.94,
-    "peg": 2.54,
+    "peg": 2.55,
     "peg_median": 0.96,
     "fcf_yield": 2.16,
     "fcf_yield_median": 3.58,
@@ -21189,6 +21713,32 @@
     "net_debt_ebitda": 0.93,
     "net_debt_ebitda_median": 2.25
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 171.91,
+     "gap": -52.1,
+     "peers": [
+      {
+       "ticker": "CAT",
+       "multiple": 18.2,
+       "price": 171.91
+      }
+     ]
+    },
+    {
+     "method": "Peer EV/EBITDA",
+     "mid": 192.64,
+     "gap": -46.4,
+     "peers": [
+      {
+       "ticker": "CAT",
+       "multiple": 18.1,
+       "price": 192.64
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 9.89,
     "rev_30d": -0.7,
@@ -21487,7 +22037,7 @@
     "for": [],
     "watch": [
      "The price needs profit growth of 22.2% a year for 10 years. Our model has 6.6%.",
-     "Forward P/E of 37.8× is 108% above its only sector peer here, 18.2×."
+     "Forward P/E of 37.9× is 109% above its only sector peer here, 18.1×."
     ]
    },
    "track": {
@@ -22128,8 +22678,6 @@
     "bear": null,
     "bull": null,
     "gap": null,
-    "skew": null,
-    "skew_note": null,
     "expected_return": null,
     "cost_of_equity": null,
     "assumption": null,
@@ -22140,14 +22688,14 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 11.1,
-    "fwd_pe_median": 12.15,
+    "fwd_pe": 11.19,
+    "fwd_pe_median": 12.16,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 0.06,
-    "peg_median": 1.5,
+    "peg": 0.07,
+    "peg_median": 1.51,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 19.38,
@@ -22159,6 +22707,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 37.53,
+     "gap": 8.6,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 28.28
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 28.39
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 33.86
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 37.53
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 37.89
+      },
+      {
+       "ticker": "PJT",
+       "multiple": 15.1,
+       "price": 46.72
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 54.73
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 3.08,
     "rev_30d": -3.8,
@@ -22914,8 +23506,6 @@
     "bear": null,
     "bull": null,
     "gap": null,
-    "skew": null,
-    "skew_note": null,
     "expected_return": null,
     "cost_of_equity": null,
     "assumption": null,
@@ -22926,14 +23516,14 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 15.09,
-    "fwd_pe_median": 11.1,
+    "fwd_pe": 15.13,
+    "fwd_pe_median": 11.19,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
     "peg": 1.02,
-    "peg_median": 1.5,
+    "peg_median": 1.51,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 14.51,
@@ -22945,6 +23535,50 @@
     "net_debt_ebitda": null,
     "net_debt_ebitda_median": null
    },
+   "peer_prices": [
+    {
+     "method": "Peer P/E",
+     "mid": 95.97,
+     "gap": -26.0,
+     "peers": [
+      {
+       "ticker": "BAC",
+       "multiple": 9.2,
+       "price": 78.55
+      },
+      {
+       "ticker": "JEF",
+       "multiple": 9.2,
+       "price": 78.86
+      },
+      {
+       "ticker": "GS",
+       "multiple": 11.0,
+       "price": 94.05
+      },
+      {
+       "ticker": "LAZ",
+       "multiple": 11.2,
+       "price": 95.97
+      },
+      {
+       "ticker": "JPM",
+       "multiple": 12.2,
+       "price": 104.24
+      },
+      {
+       "ticker": "MS",
+       "multiple": 12.3,
+       "price": 105.25
+      },
+      {
+       "ticker": "BLK",
+       "multiple": 17.7,
+       "price": 152.02
+      }
+     ]
+    }
+   ],
    "sentiment": {
     "eps_next_fy": 8.44,
     "rev_30d": -0.6,
@@ -23063,7 +23697,7 @@
    "case": {
     "for": [],
     "watch": [
-     "Forward P/E of 15.1× is 36% above the sector peer median, 11.1×.",
+     "Forward P/E of 15.1× is 35% above the sector peer median, 11.2×.",
      "Analysts cut next fiscal year's EPS estimate by 6.9% in 90 days. In the last 30 days: 0 up, 1 down.",
      "9.6% of the float is sold short, +11.5% on the month before.",
      "The price is 34% below its 52 week high of $196."
@@ -29702,7 +30336,7 @@
  "comps": {
   "AAPL": {
    "sector": "Technology",
-   "fwd_pe": 32.46,
+   "fwd_pe": 32.48,
    "ev_ebitda": 29.35,
    "ev_sales": 10.51,
    "peg": 2.63,
@@ -29716,7 +30350,7 @@
   },
   "AMZN": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 25.01,
+   "fwd_pe": 25.06,
    "ev_ebitda": 17.17,
    "ev_sales": 3.95,
    "peg": null,
@@ -29744,10 +30378,10 @@
   },
   "BLK": {
    "sector": "Financial Services",
-   "fwd_pe": 17.67,
+   "fwd_pe": 17.73,
    "ev_ebitda": 15.39,
    "ev_sales": 6.47,
-   "peg": 1.5,
+   "peg": 1.51,
    "fcf_yield": 2.71,
    "growth": 10.75,
    "margin": 24.22,
@@ -29758,7 +30392,7 @@
   },
   "CAT": {
    "sector": "Industrials",
-   "fwd_pe": 18.19,
+   "fwd_pe": 18.15,
    "ev_ebitda": 18.08,
    "ev_sales": 3.94,
    "peg": 0.96,
@@ -29786,10 +30420,10 @@
   },
   "GE": {
    "sector": "Industrials",
-   "fwd_pe": 37.83,
+   "fwd_pe": 37.93,
    "ev_ebitda": 32.91,
    "ev_sales": 7.27,
-   "peg": 2.54,
+   "peg": 2.55,
    "fcf_yield": 2.16,
    "growth": 11.68,
    "margin": 17.31,
@@ -29800,7 +30434,7 @@
   },
   "GOOGL": {
    "sector": "Communication Services",
-   "fwd_pe": 18.47,
+   "fwd_pe": 18.46,
    "ev_ebitda": 18.71,
    "ev_sales": 7.37,
    "peg": null,
@@ -29814,10 +30448,10 @@
   },
   "GS": {
    "sector": "Financial Services",
-   "fwd_pe": 10.99,
+   "fwd_pe": 10.97,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 2.47,
+   "peg": 2.46,
    "fcf_yield": null,
    "growth": 0.83,
    "margin": 31.21,
@@ -29828,10 +30462,10 @@
   },
   "HD": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 21.0,
+   "fwd_pe": 21.08,
    "ev_ebitda": 15.78,
    "ev_sales": 2.28,
-   "peg": 4.64,
+   "peg": 4.65,
    "fcf_yield": 4.57,
    "growth": 2.98,
    "margin": 8.38,
@@ -29842,7 +30476,7 @@
   },
   "JEF": {
    "sector": "Financial Services",
-   "fwd_pe": 9.17,
+   "fwd_pe": 9.2,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 0.48,
@@ -29856,7 +30490,7 @@
   },
   "JPM": {
    "sector": "Financial Services",
-   "fwd_pe": 12.15,
+   "fwd_pe": 12.16,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 1.67,
@@ -29870,10 +30504,10 @@
   },
   "LAZ": {
    "sector": "Financial Services",
-   "fwd_pe": 11.1,
+   "fwd_pe": 11.19,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 0.06,
+   "peg": 0.07,
    "fcf_yield": null,
    "growth": 19.38,
    "margin": 5.66,
@@ -29884,7 +30518,7 @@
   },
   "META": {
    "sector": "Communication Services",
-   "fwd_pe": 20.3,
+   "fwd_pe": 20.31,
    "ev_ebitda": 16.32,
    "ev_sales": 7.85,
    "peg": 1.26,
@@ -29898,7 +30532,7 @@
   },
   "MS": {
    "sector": "Financial Services",
-   "fwd_pe": 12.28,
+   "fwd_pe": 12.27,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 2.08,
@@ -29926,7 +30560,7 @@
   },
   "NVDA": {
    "sector": "Technology",
-   "fwd_pe": 8.4,
+   "fwd_pe": 8.42,
    "ev_ebitda": 13.84,
    "ev_sales": 9.3,
    "peg": 0.12,
@@ -29940,10 +30574,10 @@
   },
   "PG": {
    "sector": "Consumer Defensive",
-   "fwd_pe": 23.53,
+   "fwd_pe": 23.57,
    "ev_ebitda": 17.18,
    "ev_sales": 4.9,
-   "peg": 3.71,
+   "peg": 3.72,
    "fcf_yield": 3.77,
    "growth": 3.2,
    "margin": 18.23,
@@ -29954,7 +30588,7 @@
   },
   "PJT": {
    "sector": "Financial Services",
-   "fwd_pe": 15.09,
+   "fwd_pe": 15.13,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 1.02,
@@ -29968,7 +30602,7 @@
   },
   "UNH": {
    "sector": "Healthcare",
-   "fwd_pe": 14.98,
+   "fwd_pe": 14.97,
    "ev_ebitda": 12.85,
    "ev_sales": 0.83,
    "peg": 1.06,
@@ -29982,7 +30616,7 @@
   },
   "XOM": {
    "sector": "Energy",
-   "fwd_pe": 13.4,
+   "fwd_pe": 13.37,
    "ev_ebitda": 8.81,
    "ev_sales": 1.77,
    "peg": null,
@@ -29996,8 +30630,8 @@
   }
  },
  "pe_growth_fit": {
-  "slope": -0.05,
-  "intercept": 17.91,
+  "slope": -0.049,
+  "intercept": 17.93,
   "r2": 0.01,
   "n": 21
  },
