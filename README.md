@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Open source equity research dashboard and Python pipeline.</b><br/>
-  DCF, reverse DCF, residual income, peer comps, factor screening and risk analytics on live SEC EDGAR, Yahoo Finance, FRED and ECB data, refreshed every weekday.
+  DCF, reverse DCF, residual income, peer comps, factor screening and risk analytics on live SEC EDGAR, Yahoo Finance, FRED, FDIC and ECB data, refreshed every weekday.
 </p>
 
 <p align="center">
@@ -42,7 +42,8 @@
 | **Risk** | VaR and CVaR (95%, 1 day), volatility, beta vs the S&P 500, Sharpe, Sortino, max drawdown, correlation matrix |
 | **Sentiment** | EPS revisions, earnings surprises, recommendation trend, short interest, insider activity |
 | **Sector and macro** | 10 SPDR sector ETFs vs the S&P 500, rotation view, live 10Y, 2Y, 3M bill, VIX, DXY, WTI, EUR/USD |
-| **Data** | SEC EDGAR XBRL, Yahoo Finance, FRED, ECB. No API keys needed |
+| **Industry** | 1 to 4 official outside figures per industry (bank margins, oil, chip demand and so on) with date, trend and source, or a plain "no free figure we trust". Context only |
+| **Data** | SEC EDGAR XBRL, Yahoo Finance, FRED, FDIC, ECB. No API keys needed |
 | **Refresh** | Weekdays at 22:00 UTC via GitHub Actions; each data commit redeploys on Vercel |
 | **Stack** | Python 3.12, pandas, scipy, yfinance; vanilla JS, Plotly; Vercel static hosting |
 | **License** | Apache 2.0 |
@@ -65,8 +66,11 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 - **What you must believe**: sliders for growth, WACC and fade (return on equity and cost of equity for banks) show the value they lead to and the growth today's price needs
 - A football field of real ranges on one axis: DCF bear to bull or residual income, analyst targets, 52 week range
 - Relative performance vs the sector ETF and the S&P 500, reported quarters, estimate revisions and surprises, risk with drawdown
+- **Industry**: the outside figures a specialist looks at first, each with its period, change vs a year ago, source and why it matters ([list and method](#methodology))
 - Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning
 - **What changed** since our last call: rating, rank, value, price and inputs. A new data source or model version is named first. New ratings and value moves of 5% or more are marked on the price chart, at the close they count from
+
+<img src="docs/img/industry.png" alt="The Industry card for the bank JPM, the oil company XOM, and AAPL, where no free industry figure is good enough to show"/>
 
 ### Peers
 
@@ -141,7 +145,7 @@ Forks and redistributions must keep the [NOTICE](NOTICE) file and credit the ori
 flowchart LR
   SEC[SEC EDGAR XBRL] --> F
   YF[Yahoo Finance] --> F
-  FRED[FRED 2Y] --> F
+  FRED[FRED, FDIC] --> F
   ECB[ECB Data API] --> F
   GA[GitHub Actions<br/>weekdays 22:00 UTC] -. runs .-> F
   F[main_v2.py fetch-all] --> N[(data/normalized)]
@@ -172,6 +176,7 @@ flowchart LR
 | `trg_workbench/analytics/risk.py` | Vol, beta, Sharpe, Sortino, drawdown, VaR/CVaR |
 | `trg_workbench/analytics/summaries.py` | Catalyst calendar and report summaries |
 | `trg_workbench/sources/` | Yahoo market data (`fetch_quarterly`, `fetch_sentiment`), SEC, ECB, US macro (Yahoo plus FRED) |
+| `trg_workbench/industry.py` | Outside figures per industry: the table of series, the fetch and the card's values |
 | `trg_workbench/llm/` | Transcript fetch and keyword heuristic commentary (no LLM calls) |
 | `trg_workbench/reporting/` | Charts, HTML/PDF/Markdown renderers, Jinja templates |
 | `trg_workbench/calls.py` | House rating rule and the append only call log |
@@ -197,7 +202,9 @@ flowchart LR
 | **SEC EDGAR XBRL** (`companyfacts`) | Audited revenue, net income, equity and assets from 10-K and 20-F filings |
 | **Yahoo Finance** (yfinance) | Prices, security master (shares, debt, cash, beta, EV/EBITDA, book value, short interest), EPS and revenue estimates, price targets, recommendation trend, EPS trend and revisions, earnings history, insider summary, quarterly statements, earnings dates, 10 SPDR sector ETFs, 5 European indices |
 | **US macro via Yahoo** | 10Y (`^TNX`), 30Y (`^TYX`), 3M bill (`^IRX`), VIX, DXY, WTI, gold, S&P 500 (`^GSPC`), Nasdaq 100 (`^NDX`) |
-| **FRED** (`DGS2`, no key) | 2 year Treasury yield |
+| **FRED** (no key) | 2 year Treasury yield (`DGS2`) and most industry figures, republished from US agencies |
+| **FDIC BankFind API** (no key) | Net interest margin and bad loans of the US banks inside JPM, BAC, GS and MS |
+| **Federal Reserve Board** | Company bond spread (Gilchrist and Zakrajsek), monthly CSV |
 | **ECB Data API** | EUR/USD, GBP/EUR, deposit facility rate and main refinancing rate (the dashboard shows EUR/USD) |
 
 Missing values are written as `null` (`allow_nan=False`) and render as n/a. Known gaps: FRED can lag Yahoo by a day (the macro card shows the date), and Yahoo drops single days per series, so every return window reads closes on exact dates and shows n/a when one is missing.
@@ -333,6 +340,39 @@ Computed in `trg_workbench/scorecard.py` from `calls.csv` and one current price 
 </details>
 
 <details>
+<summary><b>Industry figures</b></summary>
+
+<br/>
+
+One table, `SERIES` and `INDUSTRIES` in `trg_workbench/industry.py`, maps each industry to the few official numbers someone covering it looks at first. **Context only**: they never feed a value, a rating, the For and Watch lines or `calls.csv`.
+
+| Industry | Names | Figures (FRED id unless noted) |
+|---|---|---|
+| Banks | BAC, JPM | Net interest margin and bad loans of the bank itself (FDIC), all US bank loans (`LOANS`), card loans past due (`DRCCLACBS`) |
+| Capital markets | GS, JEF, LAZ, MS, PJT | Proxies only: company bond spread (Federal Reserve Board), company bonds outstanding (`CBLBSNNCB`). GS and MS also show the net interest margin of their US bank (FDIC) |
+| Asset management | BLK | Assets in US ETFs (`BOGZ1LM564090005Q`) and mutual funds (`BOGZ1LM654090000Q`) |
+| Integrated oil | CVX, XOM | Brent (`DCOILBRENTEU`), Henry Hub gas (`DHHNGSP`), refining margin (ours, from `DGASNYH`, `DDFUELNYH`, `DCOILWTICO`) |
+| Semiconductors | NVDA | Company spending on computers (`B935RC1Q027SBEA`), US chip output (`IPG3344S`) |
+| Software | MSFT | Company spending on software (`B985RC1Q027SBEA`), hosting and data processing revenue (`REV518TMSA`) |
+| Internet content | GOOGL, META | Price of online ads (`WPU366`) |
+| Internet retail | AMZN | Nonstore retail sales (`RSNSR`), online share of retail (`ECOMPCTSA`), hosting and data processing revenue (`REV518TMSA`) |
+| Home improvement | HD | Building supply dealers' sales (`MRTSSM4441USS`), house prices (`HPIPONM226S`), homes started (`HOUST`) |
+| Household products | PG | Personal care prices (`CUUR0000SEGB`), wood pulp (`WPU0911`), plastic resin (`WPU0662`) |
+| Health plans | UNH | Spending on health care services (`DHLCRC1Q027SBEA`), hospital prices (`PCU622622`) |
+| Aerospace | GE | Civil aircraft order backlog (`ANAPUO`), air travel (`AIRRPMTSID11`) |
+| Heavy machinery | CAT | Construction machinery orders (`A33CNO`), nonresidential construction (`TLNRESCONS`) |
+| Consumer electronics | AAPL | None. No free figure is good enough |
+
+- **Change** compares the same month or quarter a year earlier, looked up by date. A month that was never published gives n/a. Daily prices compare with the same date, or the last price in the 6 days before it. Rates and shares change in points, the refining margin in dollars
+- **Dates.** Every figure shows the period it covers. It is marked late when the next one should already be out, given how long that source normally takes
+- **Bank figures cover the US bank subsidiary**, not the listed group. FDIC certificates: JPMorgan Chase Bank 628, Bank of America 3510, Goldman Sachs Bank USA 33124, Morgan Stanley Bank 32992. Morgan Stanley's second, smaller US bank is not included
+- **Refining margin** = (2 barrels of gasoline + 1 of diesel, New York Harbor, less 3 of WTI) / 3, on days with all three prices. It leaves out every refinery cost
+- **Licensing.** Every FRED series used here carries FRED's "Public Domain: Citation Requested" tag. Left out because their owners restrict republishing: ICE BofA spreads, Freddie Mac mortgage rates, home resales from the Realtors' association, the Chicago Fed's financial conditions index
+- **If a source fails** the refresh logs it and the page shows n/a. One try per series, 8 at a time
+
+</details>
+
+<details>
 <summary><b>Risk metrics</b></summary>
 
 <br/>
@@ -399,7 +439,7 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 pytest -q
 ```
 
-Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the house rating rule, the call log, the scorecard and its no hindsight rule, the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
+Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, DCF inputs and scenarios, reverse DCF and base rates, residual income, comps and sector peer medians, the football field, exact date return windows, quarterly TTM and DuPont, sentiment, the house rating rule, the call log, the scorecard and its no hindsight rule, the industry figures (exact year ago periods, late and missing data, a failing source), the dashboard JSON export, commentary extraction, templates and charts. They run on every pull request (`.github/workflows/tests.yml`).
 
 </details>
 
@@ -409,7 +449,7 @@ Covers SEC XBRL extraction, ECB normalization, screening, TTM operating profit, 
 An open source Python pipeline and static web dashboard that values 21 US stocks with a DCF, a reverse DCF or residual income and ranks them into its own relative rating, using only public data. The live dashboard is at [sellside-research-engine.vercel.app](https://sellside-research-engine.vercel.app).
 
 ### Where does the data come from?
-Audited fundamentals from SEC EDGAR XBRL; prices, consensus estimates, price targets, quarterly statements and positioning from Yahoo Finance via yfinance; the 2 year Treasury from FRED (`DGS2`); EUR/USD from the ECB. Missing values stay `null` and show as n/a.
+Audited fundamentals from SEC EDGAR XBRL; prices, consensus estimates, price targets, quarterly statements and positioning from Yahoo Finance via yfinance; the 2 year Treasury and most industry figures from FRED; bank ratios from the FDIC; EUR/USD from the ECB. Missing values stay `null` and show as n/a.
 
 ### How often is it refreshed?
 Every weekday at 22:00 UTC a GitHub Actions workflow rebuilds `dashboard_data.json` and commits it only if the data changed; that commit triggers a Vercel deploy. The dashboard header shows the as of date.
@@ -444,6 +484,7 @@ See the [Issues tab](https://github.com/DogInfantry/sellside-research-engine/iss
 
 - **Filings and estimates**: 10-K/10-Q intelligence ([#19](https://github.com/DogInfantry/sellside-research-engine/issues/19)); revision tracking and target drift ([#20](https://github.com/DogInfantry/sellside-research-engine/issues/20), revisions and surprises shipped in #62); Form 4 parser ([#25](https://github.com/DogInfantry/sellside-research-engine/issues/25), Yahoo insider summary shipped); FRED CPI, PCE and spreads ([#8](https://github.com/DogInfantry/sellside-research-engine/issues/8), the 2Y shipped)
 - **Valuation**: P/E based value for the advisory firms (LAZ, PJT); EV bridge and Monte Carlo ranges on the operating profit DCF ([#23](https://github.com/DogInfantry/sellside-research-engine/issues/23)); historical multiple bands for the comps ([#24](https://github.com/DogInfantry/sellside-research-engine/issues/24)); Piotroski and Altman scores ([#7](https://github.com/DogInfantry/sellside-research-engine/issues/7))
+- **Industry figures**: shipped for 13 of 14 industries. Still wanted from a free and reusable source: a count of merger deals, data center construction, a figure for consumer electronics
 - **Note quality**: executive summary ([#21](https://github.com/DogInfantry/sellside-research-engine/issues/21)); audit trail ([#22](https://github.com/DogInfantry/sellside-research-engine/issues/22)); what changed since the last note, the dashboard has it since the last call ([#26](https://github.com/DogInfantry/sellside-research-engine/issues/26))
 - **New outputs**: tearsheet ([#30](https://github.com/DogInfantry/sellside-research-engine/issues/30), #33 to #36); sector watchlists ([#31](https://github.com/DogInfantry/sellside-research-engine/issues/31), #37 to #40); PowerPoint export ([#32](https://github.com/DogInfantry/sellside-research-engine/issues/32), #41 to #46)
 - **Engineering**: Docker ([#11](https://github.com/DogInfantry/sellside-research-engine/issues/11)); `config.yaml` ([#27](https://github.com/DogInfantry/sellside-research-engine/issues/27)); mocked API tests ([#28](https://github.com/DogInfantry/sellside-research-engine/issues/28)); notebooks and demo artifacts ([#29](https://github.com/DogInfantry/sellside-research-engine/issues/29)); catalyst calendar tests ([#2](https://github.com/DogInfantry/sellside-research-engine/issues/2))
@@ -475,6 +516,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: Industry card: 1 to 4 official outside figures per industry with date, change vs a year ago, 3 year trend and source, for context only. The research note lists the same figures ([#73](https://github.com/DogInfantry/sellside-research-engine/pull/73))
 - **feat**: Scorecard: what our logged calls and the Street's earned, with no hindsight and no judgement before 12 windows; what changed since the last call; ratings distribution and a plain disclosure. The commentary card is gone. The research note's blank sections are filled and show the house rating next to the Street's ([#72](https://github.com/DogInfantry/sellside-research-engine/pull/72))
 - **feat**: New first screen: one verdict per company, reasons for and against from fixed rules, a bear, base and bull chart next to the Street range, and sliders for what you must believe. The KPI tiles and the radar are gone, secondary tables fold away ([#71](https://github.com/DogInfantry/sellside-research-engine/pull/71))
 - **feat**: our own relative house rating for all 21 names, and `calls.csv`, an append only log of daily house and Street calls ([#70](https://github.com/DogInfantry/sellside-research-engine/pull/70))
@@ -504,6 +546,6 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 
 Apache 2.0, see [LICENSE](LICENSE). Forks and redistributions must keep the [NOTICE](NOTICE) file and credit the original author. To cite this project, use the "Cite this repository" button (from [CITATION.cff](CITATION.cff)).
 
-**Data**: SEC EDGAR · Yahoo Finance (yfinance) · FRED · ECB Data API<br/>
+**Data**: SEC EDGAR · Yahoo Finance (yfinance) · FRED · FDIC · ECB Data API<br/>
 **Stack**: Python · pandas · numpy · scipy · matplotlib · seaborn · plotly · Jinja2 · WeasyPrint · yfinance · requests · tqdm<br/>
 **Dashboard**: vanilla JS · Plotly · Vercel · GitHub Actions

@@ -28,10 +28,12 @@ from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_IND
 from trg_workbench.calls import (NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_row,
                                  last_house_ratings, read_calls, street_rating, street_row)
 from trg_workbench.config import CACHE_DIR, CALLS_PATH, NORMALIZED_DIR, SP500_TOTAL_RETURN, US_SECTOR_PROXIES
+from trg_workbench.industry import industry_block
 from trg_workbench.io_utils import load_dataframe
 from trg_workbench.pipeline_v2 import (
     _load_ecb,
     _load_fundamentals,
+    _load_industry,
     _load_prices,
     _load_quarterly,
     ttm_quarters,
@@ -532,6 +534,7 @@ def build_dashboard(as_of: str, calls_path: Path | str = CALLS_PATH) -> dict:
         # "SEC", or the Yahoo fallback when SEC refuses the request: the page header shows which one was used
         "fundamentals_source": ", ".join(sorted(fundamentals["source"].dropna().unique())) if "source" in fundamentals else None,
         "tickers": blocks,
+        "industry": industry_block(_load_industry(as_of), as_of, order, sm_rows["industry"].to_dict()),
         "scorecard": scorecard_block(log, as_of, blocks, wide.get("SPX")),
         "benchmarks": benchmarks,
         "comps": {c["ticker"]: {

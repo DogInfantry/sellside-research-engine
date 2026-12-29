@@ -35,6 +35,7 @@ from trg_workbench.config import (
     PRICE_DAYS,
     US_SECTOR_PROXIES,
 )
+from trg_workbench.industry import fetch_industry, industry_block
 from trg_workbench.io_utils import (
     append_jsonl,
     ensure_directories,
@@ -138,6 +139,13 @@ def _load_sentiment(as_of: str) -> Dict[str, Any]:
     return read_json(path) if path.exists() else {}
 
 
+def _load_industry(as_of: str) -> pd.DataFrame:
+    path = NORMALIZED_DIR / f"industry_{as_of}.csv"
+    if path.exists() and path.stat().st_size:  # an interrupted write leaves an empty file: fetched again
+        return load_dataframe(path, parse_dates=["date"])
+    return pd.DataFrame(columns=["series", "date", "value"])
+
+
 def _load_ecb(as_of: str) -> pd.DataFrame:
     path = NORMALIZED_DIR / f"ecb_macro_{as_of}.csv"
     if not path.exists():
@@ -173,6 +181,11 @@ def fetch_data_v2(as_of: str) -> Dict[str, Any]:
         write_json(NORMALIZED_DIR / f"sentiment_{as_of}.json", MarketDataClient().fetch_sentiment(as_of_date_obj))
     except Exception as exc:  # noqa: BLE001  sentiment is optional, shown as n/a
         logger.warning("Sentiment fetch failed: %s", exc)
+
+    try:
+        save_dataframe(fetch_industry(as_of, _load_industry(as_of)), NORMALIZED_DIR / f"industry_{as_of}.csv")
+    except Exception as exc:  # noqa: BLE001  industry figures are context, shown as n/a
+        logger.warning("Industry figures fetch failed: %s", exc)
 
     # Fetch US macro
     logger.info("Fetching US macro data...")
@@ -548,6 +561,9 @@ def build_research_report_v2(
             d["ticker"] = ticker
             risk_rows.append(d)
 
+    listed = security_master_df[security_master_df["ticker"].isin(research_df["ticker"])].set_index("ticker")["industry"].to_dict()
+    industry = industry_block(_load_industry(as_of), as_of, list(listed), listed)
+
     context = {
         "report_title": f"TRG Research Note: {as_of}",
         "as_of_date": as_of,
@@ -557,6 +573,8 @@ def build_research_report_v2(
         "management_commentary": management_commentary,
         "charts": charts,
         **note_rows(us_macro_df, macro_summary, top_candidates, callouts, catalyst_rows, calls),
+        "industry_rows": [{**fig, "names": ", ".join(t for t, v in industry["tickers"].items() if i in v["series"])}
+                          for i, fig in industry["series"].items()],
         "macro_regime": USMacroClient(cache_dir=CACHE_DIR).macro_regime(us_macro_df),
         "vix_level": macro_values.get("vix"),
         "top_screen_count": len(top_candidates),
