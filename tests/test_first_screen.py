@@ -1,4 +1,4 @@
-"""The first screen's numbers: the slider grid, the up/down skew and the For and Watch lines."""
+"""The first screen's numbers: the slider grid, the For and Against lines and the peer prices."""
 import copy
 import json
 
@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from export_dashboard_data import case_lines, skew, what_if
-from trg_workbench.analytics.valuation import nopat_dcf
+from export_dashboard_data import case_lines, what_if
+from trg_workbench.analytics.valuation import nopat_dcf, peer_prices
 from trg_workbench.pipeline_v2 import value_bank, value_ticker
 
 
@@ -81,23 +81,6 @@ def test_low_rates_leave_na_cells_and_do_not_stop_the_export():
 
 def test_no_grid_without_a_value():
     assert what_if(100.0, None, None) is None
-
-
-# ─── up/down skew ────────────────────────────────────────────────────────────
-
-@pytest.mark.parametrize("price, bear, bull, want, note", [
-    (100.0, 80.0, 160.0, 3.0, None),
-    (100.0, 80.0, 100.0, 0.0, None),         # at the bull case: nothing left above
-    (350.35, 214.57, 352.09, 0.01, None),    # small, not rounded away
-    (100.0, 100.0, 150.0, None, "bear"),     # at the bear case: no downside to divide by
-    (100.0, 120.0, 150.0, None, "bear"),
-    (100.0, 40.0, 90.0, None, "bull"),
-    (100.0, None, None, None, None),
-])
-def test_skew(price, bear, bull, want, note):
-    got, why = skew(price, bear, bull)
-    assert got == want
-    assert (why is None) if note is None else note in why
 
 
 # ─── For and Watch ───────────────────────────────────────────────────────────
@@ -177,3 +160,28 @@ def test_no_advice_and_no_dashes():
 def test_estimate_changes_that_have_turned_around_are_not_listed(change, up, down, side):
     got = lines(sentiment={"rev_90d": change, "up_30d": up, "down_30d": down, "short": {"pct_float": None, "change_pct": None}})
     assert [k for k in ("for", "watch") if has(got[k], "EPS estimate")] == ([side] if side else [])
+
+
+def peer_comps():
+    nan = float("nan")
+    rows = [("OWN", "Tech", 10.0, 14.0, -1.0), ("AAA", "Tech", 20.0, 17.0, 3.0), ("BBB", "Tech", 30.0, nan, nan),
+            ("LOW", "Tech", nan, -5.0, 0.0), ("BNK", "Fin", 9.0, nan, nan), ("BK2", "Fin", 12.0, nan, nan), ("ONE", "Alone", 15.0, 9.0, 1.0)]
+    return pd.DataFrame(rows, columns=["ticker", "sector", "fwd_pe", "ev_ebitda", "net_debt_ebitda"])
+
+
+def test_peer_prices_use_the_stocks_own_earnings_and_debt():
+    pe, ev = peer_prices(peer_comps(), "OWN", 100.0)
+    assert pe["method"] == "Peer P/E" and [(p["ticker"], p["price"]) for p in pe["peers"]] == [("AAA", 200.0), ("BBB", 300.0)]
+    assert pe["mid"] == 250.0
+    # 100 x (17 + 1) / (14 + 1): net cash stays with the shareholders, the peer's own debt plays no part.
+    # LOW would give a price below zero and BBB has no multiple: both are left out
+    assert [(p["ticker"], p["multiple"]) for p in ev["peers"]] == [("AAA", 17.0)]
+    assert ev["peers"][0]["price"] == ev["mid"] == pytest.approx(120.0)
+
+
+def test_peer_prices_leave_out_a_method_instead_of_inventing_one():
+    comps = peer_comps()
+    assert [m["method"] for m in peer_prices(comps, "BNK", 50.0)] == ["Peer P/E"]  # no EV multiple for a bank
+    assert peer_prices(comps, "ONE", 50.0) == []   # no sector peer
+    assert peer_prices(comps, "GONE", 50.0) == []  # not in the comps
+    assert [m["method"] for m in peer_prices(comps, "BBB", 50.0)] == ["Peer P/E"]  # its own EV multiple is missing

@@ -24,7 +24,8 @@ import pandas as pd
 from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset
 from trg_workbench.analytics.summaries import build_catalyst_calendar
 from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
-                                                build_comps_table, football_field, nopat_dcf, residual_income_value, reverse_dcf)
+                                                build_comps_table, football_field, nopat_dcf, peer_prices, residual_income_value,
+                                                reverse_dcf)
 from trg_workbench.calls import (NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_row,
                                  last_house_ratings, read_calls, street_rating, street_row)
 from trg_workbench.config import CACHE_DIR, CALLS_PATH, NORMALIZED_DIR, SP500_TOTAL_RETURN, US_SECTOR_PROXIES
@@ -215,16 +216,15 @@ def main_assumption(val: dict | None, bank: dict | None) -> tuple[str | None, bo
 def house_block(price: float, val: dict | None, bank: dict | None, call: tuple[int, str] | None, of: int) -> dict:
     """Our relative rating with what it rests on: rank, value, gap to price, 12 month return, main assumption."""
     if not call:
-        return {**dict.fromkeys(["rank", "value", "bear", "bull", "gap", "skew", "skew_note", "expected_return",
+        return {**dict.fromkeys(["rank", "value", "bear", "bull", "gap", "expected_return",
                                  "cost_of_equity", "assumption"]),
                 "rating": NOT_RATED, "of": of, "growth_capped": False}
     value, ke = house_value(val, bank)
     bear, bull = ((val["scenarios"][f"{k} Case"]["intrinsic_value_per_share"] for k in ("Bear", "Bull")) if val
                   else bank["football_field"]["methods"]["Residual Income"][::2])
     text, capped = main_assumption(val, bank)
-    ratio, why = skew(price, bear, bull)
     return {"rating": call[1], "rank": call[0], "of": of, "value": num(value), "bear": num(bear), "bull": num(bull),
-            "gap": num(value / price - 1, 100, 1), "skew": ratio, "skew_note": why,
+            "gap": num(value / price - 1, 100, 1),
             "expected_return": num(expected_return(value, ke, price), 100, 1), "cost_of_equity": num(ke, 100),
             "assumption": text, "growth_capped": capped}
 
@@ -259,17 +259,6 @@ def what_if(price: float, val: dict | None, bank: dict | None) -> dict | None:
                 "values": [num(c["value_per_share"]) if c else None for c in cells],
                 "needs": [num(need(c), 100, 1) if c > g else None for c in coes]}
     return None
-
-
-def skew(price: float, bear: float | None, bull: float | None) -> tuple[float | None, str | None]:
-    """Upside to our bull case over downside to our bear case, or None and the reason."""
-    if bear is None or bull is None:
-        return None, None
-    if price <= bear:
-        return None, "price at or below our bear case"
-    if price > bull:
-        return None, "price above our bull case"
-    return num((bull - price) / (price - bear)), None
 
 
 def case_lines(b: dict) -> dict:
@@ -508,6 +497,11 @@ def build_dashboard(as_of: str, calls_path: Path | str = CALLS_PATH) -> dict:
         blocks[t]["house"] = house_block(close[t], vals[t], bank, calls.get(t), of=len(calls))
         blocks[t]["vs_sector"] = sector_context(comps, t)
         blocks[t]["dcf"]["fcf_yield"] = blocks[t]["vs_sector"]["fcf_yield"]
+        # context for the valuation chart: never in a value, a rating, case_lines or calls.csv
+        blocks[t]["peer_prices"] = [
+            {"method": m["method"], "mid": num(m["mid"]), "gap": num(m["mid"] / close[t] - 1, 100, 1),
+             "peers": [{"ticker": p["ticker"], "multiple": num(p["multiple"], nd=1), "price": num(p["price"])} for p in m["peers"]]}
+            for m in peer_prices(comps, t, close[t])]
         blocks[t]["sentiment"] = sentiment_block(sentiment.get(t), sm_rows.loc[t].to_dict() if t in sm_rows.index else {})
         blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, t in banks))
         blocks[t]["what_if"] = what_if(close[t], vals[t], bank)

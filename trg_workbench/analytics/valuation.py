@@ -198,6 +198,31 @@ def build_comps_table(security_master: pd.DataFrame) -> pd.DataFrame:
     }).reset_index(drop=True)
 
 
+def peer_prices(comps: pd.DataFrame, ticker: str, price: float) -> List[Dict]:
+    """
+    What the stock would cost at each sector peer's forward P/E and EV/EBITDA, one price per peer.
+    Context only: it never feeds a value, a rating or the football field.
+    P/E: price x peer / own. EV/EBITDA: price x (peer - nd) / (own - nd), nd = own net debt / EBITDA, so the
+    stock keeps its own debt. A peer without the multiple is left out, and a method without peers returns no row.
+    """
+    me = comps[comps["ticker"] == ticker]
+    if me.empty:
+        return []
+    me = me.iloc[0]
+    peers = comps[(comps["sector"] == me["sector"]) & (comps["ticker"] != ticker)]
+    out = []
+    for method, key, nd in (("Peer P/E", "fwd_pe", 0.0), ("Peer EV/EBITDA", "ev_ebitda", me["net_debt_ebitda"])):
+        equity = me[key] - nd  # the equity's own multiple, NaN when an input is missing
+        if not equity > 0:
+            continue
+        implied = (price * (peers[key] - nd) / equity).where(lambda s: s > 0).dropna().sort_values()
+        if len(implied):
+            out.append({"method": method, "mid": float(implied.median()),
+                        "peers": [{"ticker": peers.at[i, "ticker"], "multiple": float(peers.at[i, key]), "price": float(v)}
+                                  for i, v in implied.items()]})
+    return out
+
+
 def football_field(
     ticker: str,
     current_price: float,

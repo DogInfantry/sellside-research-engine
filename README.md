@@ -60,11 +60,12 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 <img src="docs/img/company-depth.png" alt="Every valuation method on one dollar axis with the price line, the DCF value and reverse DCF tables, and relative performance against the sector ETF and the S&P 500"/>
 
-- **One verdict**: the house rating and rank, our value against the price, the Street target, the up/down skew and the next earnings date
-- **For and Watch**: short lines from fixed rules, each tied to a number. A line disappears when its data is missing (rules under Methodology)
-- **Risk reward chart**: 6 months of price, then our bear, base and bull values next to the Street's range of targets
+- **Rank strip**: all 21 stocks in our order, brighter gold for a higher rank, with our value against the price
+- **One headline**: what we say, what the Street says and what the market pays, then our rating, its rank and any warning
+- **For and Against**: short lines from fixed rules, each tied to a number. A line disappears when its data is missing (rules under Methodology)
+- **Main chart**: 6 months of price opening into every saved run of our model, with bear, base and bull next to the Street's range. What if runs, not probabilities
 - **What you must believe**: sliders for growth, WACC and fade (return on equity and cost of equity for banks) show the value they lead to and the growth today's price needs
-- A football field of real ranges on one axis: DCF bear to bull or residual income, analyst targets, 52 week range
+- **Every method on one axis**: each model run, the Street's targets, the price at each sector peer's forward P/E and EV/EBITDA, and the daily closes
 - Relative performance vs the sector ETF and the S&P 500, reported quarters, estimate revisions and surprises, risk with drawdown
 - **Industry**: the outside figures a specialist looks at first, each with its period, change vs a year ago, source and why it matters ([list and method](#methodology))
 - Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning
@@ -172,7 +173,7 @@ flowchart LR
 | `trg_workbench/pipeline_v2.py` | Orchestration: `fetch_data_v2`, `value_ticker`, `value_bank`, `build_research_report_v2` |
 | `trg_workbench/pipeline.py` | v1 fetch (market, SEC, ECB), called by v2 |
 | `trg_workbench/analytics/screening.py` | `build_research_dataset` (factor scores, analyst targets, earnings dates), `top_screen_candidates` |
-| `trg_workbench/analytics/valuation.py` | WACC, DCF scenarios, value grid, reverse DCF, football field, `build_comps_table`, `residual_income_value` |
+| `trg_workbench/analytics/valuation.py` | WACC, DCF scenarios, value grid, reverse DCF, football field, `build_comps_table`, `peer_prices`, `residual_income_value` |
 | `trg_workbench/analytics/risk.py` | Vol, beta, Sharpe, Sortino, drawdown, VaR/CVaR |
 | `trg_workbench/analytics/summaries.py` | Catalyst calendar and report summaries |
 | `trg_workbench/sources/` | Yahoo market data (`fetch_quarterly`, `fetch_sentiment`), SEC, ECB, US macro (Yahoo plus FRED) |
@@ -243,7 +244,7 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 - WACC = E/V × (Rf + Blume adjusted β × 5.5%) + D/V × 6% × (1 less 21% tax), with D/E fixed at 0.30, rounded to 0.1pp. Rf is the live 10Y Treasury; 5.3% only if the macro fetch fails. Blume beta = 0.67 × Yahoo beta + 0.33 (Yahoo beta 1.0 when missing)
 - Scenarios: Bear (g0 30% worse, fade 0.70, terminal growth 1%, WACC +1pp, capped at 15%), Base, Bull (g0 30% better, fade 0.85, terminal growth 3.5%, WACC -0.5pp, floored at 6%). When growth is below the terminal rate the two fades swap, because a slow recovery is then the bad case
 - Shares from the security master (`impliedSharesOutstanding`, all share classes)
-- Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, the football field and the sliders
+- Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, the sliders and the price at each peer's multiple
 - Sliders: 7 growth × 5 WACC (own ±2pp) × 3 fade stops per name, all computed by the same Python function and only looked up by the page. The middle stop is the published value. The growth step is 1 to 10 points, wide enough to reach the growth today's price needs where 3 steps of 10 points can. Terminal growth stays at 2.5%
 - Known limits: one year of profit is the base, so a cyclical peak (oil) or a one off charge carries through; acquisitions and working capital are not in reinvestment; heavy capex lowers value without raising growth, so names above the 90% cap (AMZN, GOOGL, META) depend on how fast their spending normalizes; a flat 21% tax rate
 
@@ -256,15 +257,15 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 </details>
 
 <details>
-<summary><b>First screen: skew, For and Watch rules</b></summary>
+<summary><b>First screen: peer prices, For and Against rules</b></summary>
 
 <br/>
 
-**Up/down skew** = (our bull case less price) / (price less our bear case). n/a, with the reason, when the price is outside bear to bull. Today that is most names, because most prices are above our bull case.
+**Peer prices** (`peer_prices()`): what the stock would cost at each sector peer's multiple. Forward P/E: price × peer / own. EV/EBITDA: price × (peer less nd) / (own less nd), where nd is the stock's own net debt / EBITDA. A peer without the multiple is left out. Context only: they never feed a value, a rating or the call log.
 
-**For and Watch** are fixed rules in `case_lines()`, not opinions. Small differences say nothing.
+**For and Against** are fixed rules in `case_lines()`, not opinions. Small differences say nothing.
 
-| Rule | For | Watch |
+| Rule | For | Against |
 |---|---|---|
 | 10 year profit growth the price needs vs our model (banks: return on equity needed vs the last 12 months) | 1 point or more below ours | 1 point or more above ours |
 | Base rate for that growth, companies with sales above about $70bn | | Under 5% of the periods grew that fast |
@@ -516,6 +517,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: New look and first screen: a rank strip instead of the price tape, one headline for us, the Street and the market, price history that opens into every model run, and a valuation chart with peer prices
 - **feat**: Industry card: 1 to 4 official outside figures per industry with date, change vs a year ago, 3 year trend and source, for context only. The research note lists the same figures ([#73](https://github.com/DogInfantry/sellside-research-engine/pull/73))
 - **feat**: Scorecard: what our logged calls and the Street's earned, with no hindsight and no judgement before 12 windows; what changed since the last call; ratings distribution and a plain disclosure. The commentary card is gone. The research note's blank sections are filled and show the house rating next to the Street's ([#72](https://github.com/DogInfantry/sellside-research-engine/pull/72))
 - **feat**: New first screen: one verdict per company, reasons for and against from fixed rules, a bear, base and bull chart next to the Street range, and sliders for what you must believe. The KPI tiles and the radar are gone, secondary tables fold away ([#71](https://github.com/DogInfantry/sellside-research-engine/pull/71))
