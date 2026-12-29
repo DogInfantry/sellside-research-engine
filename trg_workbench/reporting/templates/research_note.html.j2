@@ -375,6 +375,22 @@
 {% endif %}
 
 <!-- ═══════════════════════════════════════════════════════
+     INDUSTRY FIGURES (context only)
+══════════════════════════════════════════════════════════ -->
+{% if industry_rows %}
+<h2 class="section-title">Industry Figures</h2>
+<table class="research-table">
+  <thead><tr><th>Names</th><th>Figure</th><th>Latest</th><th>Period</th><th>vs a Year Ago</th><th>Source</th></tr></thead>
+  <tbody>
+  {% for row in industry_rows %}
+  <tr><td>{{ row.names }}</td><td>{{ row.label }}</td><td>{{ row.value or "n/a" }}</td>
+    <td>{{ row.period or "n/a" }}{{ " (late)" if row.late }}</td><td>{{ row.change or "n/a" }}</td><td>{{ row.source }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════
      ECB / EUROPE MACRO
 ══════════════════════════════════════════════════════════ -->
 {% if ecb_rows %}

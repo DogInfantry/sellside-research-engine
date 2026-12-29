@@ -199,6 +199,11 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 .risk-label{font-size:12px;color:var(--t2);margin-bottom:2px}
 .risk-val{font-size:16px;font-weight:500}
 
+/* INDUSTRY: one cell per outside figure */
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:10px}
+.ind-now{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ind-now svg{flex:0 0 96px;height:32px;overflow:visible}
+
 /* CORR TABLE */
 .corr-cell{padding:4px 5px;text-align:center;border-radius:3px;font-size:12px}
 
@@ -330,6 +335,14 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
     <div id="revisionContent"></div>
     <div style="position:relative;height:170px;margin-top:10px" id="surpriseWrap"></div>
     <div class="caption" id="surpriseNote"></div>
+  </div>
+</div>
+
+<!-- INDUSTRY: official figures from outside the company, context only -->
+<div class="fullrow">
+  <div class="card">
+    <div class="card-title" id="industryTitle">INDUSTRY</div>
+    <div id="industryContent"></div>
   </div>
 </div>
 
@@ -483,7 +496,7 @@ tr.active-row td{background:rgba(201,168,76,0.06)}
 </section>
 
 <div class="footer">
-  <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, relative ratings, peer comps, factor screening and risk for 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
+  <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, relative ratings, peer comps, factor screening and risk for 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED, FDIC and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
   <span>SELLSIDE RESEARCH ENGINE · <span class="gold">DogInfantry</span> · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a></span>
   <span id="genAt"></span>
 </div>
@@ -883,6 +896,28 @@ function buildRelative() {
       ? `Peers: ${v.peers} other ${d.sector??''} names in the fetched universe.` : 'n/a: no sector peers in the fetched universe.'}</div>`;
 }
 
+// ─── INDUSTRY: outside figures. Values, changes and texts come ready from trg_workbench/industry.py ─
+function spark(h) {
+  const y = h.filter(ok), lo = Math.min(...y), span = Math.max(...y)-lo || 1;
+  if(y.length<2) return '';
+  const at = (v,i) => `${f(i/(h.length-1)*96,1)},${f(30-(v-lo)/span*28,1)}`;
+  // a missing month breaks the line instead of being drawn over
+  const lines = h.map((v,i)=>ok(v)?at(v,i):'|').join(' ').split('|').filter(p=>p.trim()).map(p=>`<polyline points="${p.trim()}"/>`).join('');
+  return `<svg viewBox="0 0 96 32" aria-hidden="true" fill="none" stroke="#a3a3a3" stroke-width="1.5">${lines}<circle cx="96" cy="${at(y.at(-1),0).split(',')[1]}" r="2.5" fill="#e8e6e0" stroke="none"/></svg>`;
+}
+function buildIndustry() {
+  const I = DATA.industry, me = I?.tickers[active];
+  document.getElementById('industryTitle').textContent = 'INDUSTRY'+(me?.industry ? ': '+me.industry : '');
+  if(!me) return naBox('industryContent','not in this data export');
+  document.getElementById('industryContent').innerHTML = (me.series.length ? `<div class="ind-grid">${me.series.map(i=>I.series[i]).map(s=>`
+    <div class="risk-cell"><div class="risk-label">${s.label}</div>
+      <div class="ind-now"><div class="risk-val">${s.value??'n/a'}</div>${spark(s.history)}</div>
+      <div style="margin:2px 0 6px">${s.value ? `${s.period}, ${s.change ? s.change+' vs a year ago' : 'change vs a year ago n/a'}${s.late ? '. <span class="warn">Late, a newer figure was due</span>' : ''}` : 'The source did not answer today'}</div>
+      <div style="color:var(--t2)">${s.why}</div>
+      <div class="caption" style="margin-top:4px">Source: <a href="${s.url}">${s.source}</a></div></div>`).join('')}</div>` : '')
+    + `<div class="${me.series.length?'caption':'signal-box'}" ${me.series.length?'':'style="margin:0"'}>${me.note}${me.series.length ? ' Lines show about 3 years. For context only: none of this feeds our value or rating.' : ''}</div>`;
+}
+
 // ─── RISK PANEL ───────────────────────────────────────────────────────────────
 function buildRisk() {
   const r = DATA.tickers[active].risk;
@@ -967,7 +1002,7 @@ function buildScorecard() {
       <tr><th>${who}</th><th>Names</th><th>Share</th></tr>${R.map(r=>`<tr><td>${r.rating}</td><td>${r.count}</td><td>${pc(r.share,0)}</td></tr>`).join('')}</table>`).join('')}</div>
     <div class="caption">Our split is fixed by the rule, thirds by rank, so it says nothing about how cheap the market is. The Street rarely says SELL. Shares are rounded.</div>`;
   const src = DATA.fundamentals_source;
-  document.getElementById('discData').textContent = `Company figures: ${src==null ? 'n/a' : src==='SEC' ? 'SEC filings and Yahoo Finance' : 'Yahoo Finance, SEC was unavailable'}. Prices, estimates and targets: Yahoo Finance. Rates: Yahoo Finance and FRED. Euro rate: ECB. Prices to ${
+  document.getElementById('discData').textContent = `Company figures: ${src==null ? 'n/a' : src==='SEC' ? 'SEC filings and Yahoo Finance' : 'Yahoo Finance, SEC was unavailable'}. Prices, estimates and targets: Yahoo Finance. Rates: Yahoo Finance and FRED. Industry figures: FRED, FDIC and the Federal Reserve Board. Euro rate: ECB. Prices to ${
     day(Object.values(DATA.tickers)[0].price_history.at(-1).date,{month:'short',day:'numeric',year:'numeric'})}, page built ${day(DATA.generated_at.slice(0,10),{month:'short',day:'numeric',year:'numeric'})}.`;
 }
 
@@ -1249,6 +1284,7 @@ function renderAll() {
   buildRelative();
   buildQuarters();
   buildRevisions();
+  buildIndustry();
   buildRisk();
   buildDrawdown();
   buildComps();

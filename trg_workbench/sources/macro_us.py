@@ -35,6 +35,20 @@ US_MACRO_TICKERS = {
 }
 
 
+def csv_series(url: str, column, timeout) -> pd.Series:
+    """One column of a public CSV whose first column is the date. "." and blanks (FRED's gaps) become NaN."""
+    resp = requests.get(url, timeout=timeout)
+    resp.raise_for_status()
+    raw = pd.read_csv(io.StringIO(resp.text))
+    values = raw[column] if isinstance(column, str) else raw.iloc[:, column]
+    return pd.Series(pd.to_numeric(values, errors="coerce").to_numpy(), index=pd.to_datetime(raw.iloc[:, 0]))
+
+
+def fred_series(series_id: str, start: str, timeout=30) -> pd.Series:
+    """A FRED series from a start date, no key needed."""
+    return csv_series(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}", 1, timeout)
+
+
 class USMacroClient:
     """
     Fetches US macro data from Yahoo Finance.
@@ -71,12 +85,9 @@ class USMacroClient:
         end = (datetime.strptime(as_of, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
 
         try:
-            if "fred" in meta:  # FRED csv, no key; "." marks a holiday. Yahoo has no 2Y Treasury.
-                resp = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={meta['fred']}", timeout=30)
-                resp.raise_for_status()
-                raw = pd.read_csv(io.StringIO(resp.text))
-                df = pd.DataFrame({"date": pd.to_datetime(raw.iloc[:, 0]), "value": pd.to_numeric(raw.iloc[:, 1], errors="coerce")})
-                df = df[(df["date"] >= start) & (df["date"] < end)].dropna().reset_index(drop=True)
+            if "fred" in meta:  # Yahoo has no 2Y Treasury
+                got = fred_series(meta["fred"], start).dropna()
+                df = got[got.index < end].rename_axis("date").reset_index(name="value")
             else:
                 raw = yf.download(meta["ticker"], start=start, end=end, auto_adjust=True, progress=False)
                 df = raw[["Close"]].copy() if not raw.empty else pd.DataFrame()
