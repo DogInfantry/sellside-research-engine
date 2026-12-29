@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-29T04:11:06+00:00",
+ "generated_at": "2026-12-29T19:45:11+00:00",
  "as_of": "2026-12-29",
  "macro": {
-  "ust_10y": 5.036,
+  "ust_10y": 5.064,
   "ust_2y": 4.85,
-  "tbill_3m": 4.31,
-  "ust_30y": 5.438,
-  "vix": 15.43,
-  "dxy": 106.459,
-  "wti": 80.92,
+  "tbill_3m": 4.325,
+  "ust_30y": 5.461,
+  "vix": 15.91,
+  "dxy": 106.789,
+  "wti": 78.87,
   "spread_2s10s": 0.178,
-  "eurusd": 1.0677
+  "eurusd": 1.0662
  },
  "macro_chg": {
-  "ust_10y": "+0.8bps",
+  "ust_10y": "+2.8bps",
   "ust_2y": "-1.0bps",
-  "tbill_3m": "-2.0bps",
-  "vix": "+0.61",
-  "dxy": "+0.40",
-  "wti": "+1.3%",
+  "tbill_3m": "+1.5bps",
+  "vix": "+0.48",
+  "dxy": "+0.39",
+  "wti": "-1.3%",
   "spread_2s10s": "+1.0bps",
-  "eurusd": "-0.0018"
+  "eurusd": "-0.0015"
  },
  "macro_as_of": {
-  "ust_10y": "2026-12-28",
+  "ust_10y": "2026-12-29",
   "ust_2y": "2026-12-24",
-  "tbill_3m": "2026-12-28",
-  "ust_30y": "2026-12-28",
-  "vix": "2026-12-28",
-  "dxy": "2026-12-28",
+  "tbill_3m": "2026-12-29",
+  "ust_30y": "2026-12-29",
+  "vix": "2026-12-29",
+  "dxy": "2026-12-29",
   "wti": "2026-12-29",
   "spread_2s10s": "2026-12-24"
  },
  "rates": {
-  "dcf_rf": 5.04,
+  "dcf_rf": 5.06,
   "dcf_rf_source": "UST 10Y",
-  "cash_rf": 4.31,
+  "cash_rf": 4.33,
   "cash_rf_source": "UST 3M bill"
  },
  "fundamentals_source": "Yahoo Finance fallback",
@@ -51,18 +51,18 @@
    "price_target": 233.39,
    "composite_score": 65.0,
    "dcf": {
-    "bear": 142.45,
-    "base": 318.82,
-    "bull": 743.33,
-    "wacc": 12.9,
+    "bear": 141.34,
+    "base": 315.71,
+    "bull": 734.88,
+    "wacc": 13.0,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 239.09,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-10-31",
     "reinvestment": 3.0,
     "growth": 50.0,
-    "terminal_share": 50.0,
+    "terminal_share": 49.0,
     "fades": {
      "bear": 70.0,
      "base": 80.0,
@@ -71,264 +71,264 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 221.44
+      "value": 219.48
      },
      {
       "fade": 80.0,
-      "value": 318.82
+      "value": 315.71
      },
      {
       "fade": 85.0,
-      "value": 415.24
+      "value": 410.92
      }
     ],
     "grid": [
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 1.5,
-      "value": 388.35
+      "value": 383.97
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 1.5,
-      "value": 348.05
+      "value": 344.41
      },
      {
-      "wacc": 12.9,
+      "wacc": 13.0,
       "tg": 1.5,
-      "value": 314.4
+      "value": 311.34
      },
      {
-      "wacc": 13.9,
+      "wacc": 14.0,
       "tg": 1.5,
-      "value": 285.95
+      "value": 283.34
      },
      {
-      "wacc": 14.9,
+      "wacc": 15.0,
       "tg": 1.5,
-      "value": 261.62
+      "value": 259.38
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.0,
-      "value": 391.2
+      "value": 386.78
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 2.0,
-      "value": 350.54
+      "value": 346.87
      },
      {
-      "wacc": 12.9,
+      "wacc": 13.0,
       "tg": 2.0,
-      "value": 316.6
+      "value": 313.51
      },
      {
-      "wacc": 13.9,
+      "wacc": 14.0,
       "tg": 2.0,
-      "value": 287.9
+      "value": 285.28
      },
      {
-      "wacc": 14.9,
+      "wacc": 15.0,
       "tg": 2.0,
-      "value": 263.37
+      "value": 261.11
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.5,
-      "value": 394.07
+      "value": 389.61
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 2.5,
-      "value": 353.06
+      "value": 349.36
      },
      {
-      "wacc": 12.9,
+      "wacc": 13.0,
       "tg": 2.5,
-      "value": 318.82
+      "value": 315.71
      },
      {
-      "wacc": 13.9,
+      "wacc": 14.0,
       "tg": 2.5,
-      "value": 289.87
+      "value": 287.23
      },
      {
-      "wacc": 14.9,
+      "wacc": 15.0,
       "tg": 2.5,
-      "value": 265.13
+      "value": 262.86
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.0,
-      "value": 396.98
+      "value": 392.48
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 3.0,
-      "value": 355.6
+      "value": 351.86
      },
      {
-      "wacc": 12.9,
+      "wacc": 13.0,
       "tg": 3.0,
-      "value": 321.06
+      "value": 317.92
      },
      {
-      "wacc": 13.9,
+      "wacc": 14.0,
       "tg": 3.0,
-      "value": 291.87
+      "value": 289.2
      },
      {
-      "wacc": 14.9,
+      "wacc": 15.0,
       "tg": 3.0,
-      "value": 266.91
+      "value": 264.62
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.5,
-      "value": 399.91
+      "value": 395.37
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 3.5,
-      "value": 358.16
+      "value": 354.4
      },
      {
-      "wacc": 12.9,
+      "wacc": 13.0,
       "tg": 3.5,
-      "value": 323.33
+      "value": 320.16
      },
      {
-      "wacc": 13.9,
+      "wacc": 14.0,
       "tg": 3.5,
-      "value": 293.88
+      "value": 291.18
      },
      {
-      "wacc": 14.9,
+      "wacc": 15.0,
       "tg": 3.5,
-      "value": 268.71
+      "value": 266.4
      }
     ],
     "fcf_yield": 4.37
    },
    "reverse_dcf": {
-    "implied_cagr": 11.6,
+    "implied_cagr": 11.8,
     "own_cagr": 23.0,
     "consensus_growth": 71.7,
     "base_rate": {
-     "real_cagr": 9.5,
+     "real_cagr": 9.6,
      "threshold": 5.0,
      "share": 21.1
     },
     "sensitivity": [
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 1.5,
-      "implied": 8.7
-     },
-     {
-      "wacc": 11.9,
-      "tg": 1.5,
-      "implied": 10.0
-     },
-     {
-      "wacc": 12.9,
-      "tg": 1.5,
-      "implied": 11.2
-     },
-     {
-      "wacc": 13.9,
-      "tg": 1.5,
-      "implied": 12.4
-     },
-     {
-      "wacc": 14.9,
-      "tg": 1.5,
-      "implied": 13.6
-     },
-     {
-      "wacc": 10.9,
-      "tg": 2.0,
       "implied": 8.9
      },
      {
-      "wacc": 11.9,
-      "tg": 2.0,
-      "implied": 10.2
+      "wacc": 12.0,
+      "tg": 1.5,
+      "implied": 10.1
      },
      {
-      "wacc": 12.9,
-      "tg": 2.0,
+      "wacc": 13.0,
+      "tg": 1.5,
       "implied": 11.4
      },
      {
-      "wacc": 13.9,
-      "tg": 2.0,
-      "implied": 12.6
+      "wacc": 14.0,
+      "tg": 1.5,
+      "implied": 12.5
      },
      {
-      "wacc": 14.9,
-      "tg": 2.0,
-      "implied": 13.8
+      "wacc": 15.0,
+      "tg": 1.5,
+      "implied": 13.7
      },
      {
-      "wacc": 10.9,
-      "tg": 2.5,
+      "wacc": 11.0,
+      "tg": 2.0,
       "implied": 9.1
      },
      {
-      "wacc": 11.9,
-      "tg": 2.5,
-      "implied": 10.4
+      "wacc": 12.0,
+      "tg": 2.0,
+      "implied": 10.3
      },
      {
-      "wacc": 12.9,
-      "tg": 2.5,
+      "wacc": 13.0,
+      "tg": 2.0,
       "implied": 11.6
      },
      {
-      "wacc": 13.9,
-      "tg": 2.5,
-      "implied": 12.8
+      "wacc": 14.0,
+      "tg": 2.0,
+      "implied": 12.7
      },
      {
-      "wacc": 14.9,
-      "tg": 2.5,
-      "implied": 14.0
+      "wacc": 15.0,
+      "tg": 2.0,
+      "implied": 13.9
      },
      {
-      "wacc": 10.9,
-      "tg": 3.0,
+      "wacc": 11.0,
+      "tg": 2.5,
       "implied": 9.3
      },
      {
-      "wacc": 11.9,
-      "tg": 3.0,
-      "implied": 10.6
+      "wacc": 12.0,
+      "tg": 2.5,
+      "implied": 10.5
      },
      {
-      "wacc": 12.9,
-      "tg": 3.0,
+      "wacc": 13.0,
+      "tg": 2.5,
       "implied": 11.8
      },
      {
-      "wacc": 13.9,
-      "tg": 3.0,
-      "implied": 13.0
+      "wacc": 14.0,
+      "tg": 2.5,
+      "implied": 12.9
      },
      {
-      "wacc": 14.9,
-      "tg": 3.0,
+      "wacc": 15.0,
+      "tg": 2.5,
       "implied": 14.1
+     },
+     {
+      "wacc": 11.0,
+      "tg": 3.0,
+      "implied": 9.5
+     },
+     {
+      "wacc": 12.0,
+      "tg": 3.0,
+      "implied": 10.7
+     },
+     {
+      "wacc": 13.0,
+      "tg": 3.0,
+      "implied": 12.0
+     },
+     {
+      "wacc": 14.0,
+      "tg": 3.0,
+      "implied": 13.1
+     },
+     {
+      "wacc": 15.0,
+      "tg": 3.0,
+      "implied": 14.3
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 142.45,
-     "mid": 318.82,
-     "high": 743.33
+     "low": 141.34,
+     "mid": 315.71,
+     "high": 734.88
     },
     {
      "method": "Analyst Consensus Target",
@@ -879,22 +879,22 @@
     "rating": "Overweight",
     "rank": 1,
     "of": 19,
-    "value": 318.82,
-    "bear": 142.45,
-    "bull": 743.33,
-    "gap": 124.8,
-    "skew": null,
-    "skew_note": "price at or below our bear case",
-    "expected_return": 159.4,
-    "cost_of_equity": 15.39,
-    "assumption": "Growth starts at our 50% cap (consensus is 71.7%) and only 3% of after tax profit is reinvested today. If that growth fades fastest (0.70), the value is $221.",
+    "value": 315.71,
+    "bear": 141.34,
+    "bull": 734.88,
+    "gap": 122.6,
+    "skew": 1162.79,
+    "skew_note": null,
+    "expected_return": 156.9,
+    "cost_of_equity": 15.42,
+    "assumption": "Growth starts at our 50% cap (consensus is 71.7%) and only 3% of after tax profit is reinvested today. If that growth fades fastest (0.70), the value is $219.",
     "growth_capped": true
    },
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 8.52,
-    "fwd_pe_median": 25.81,
+    "fwd_pe": 8.4,
+    "fwd_pe_median": 25.74,
     "ev_ebitda": 13.84,
     "ev_ebitda_median": 23.22,
     "ev_sales": 9.3,
@@ -979,10 +979,10 @@
      }
     ],
     "insider": {
-     "purchases": 2236134,
+     "purchases": 3204134,
      "sales": 4358102,
-     "net_shares": -2121968,
-     "net_pct": -0.2
+     "net_shares": -1153968,
+     "net_pct": -0.1
     },
     "short": {
      "pct_float": 1.6,
@@ -1052,11 +1052,11 @@
       77.0
      ],
      "wacc": [
-      10.9,
-      11.9,
-      12.9,
-      13.9,
-      14.9
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
      ],
      "fade": [
       70.0,
@@ -1065,128 +1065,128 @@
      ]
     },
     "values": [
-     143.78,
-     169.49,
-     190.68,
-     131.1,
-     153.74,
-     172.31,
-     120.44,
-     140.54,
-     156.93,
-     111.34,
-     129.31,
-     143.88,
-     103.5,
-     119.66,
-     132.68,
-     178.21,
-     226.08,
-     268.36,
-     162.04,
-     204.14,
-     241.1,
-     148.44,
-     185.77,
-     218.33,
-     136.87,
-     170.18,
-     199.07,
-     126.9,
-     156.81,
-     182.59,
-     219.42,
-     299.51,
-     375.02,
-     198.99,
-     269.33,
-     335.22,
-     181.83,
-     244.1,
-     302.06,
-     167.23,
-     222.73,
-     274.06,
-     154.68,
-     204.44,
-     250.17,
-     268.49,
-     394.07,
-     520.06,
-     242.9,
-     353.06,
-     462.84,
-     221.44,
-     318.82,
-     415.24,
-     203.19,
-     289.87,
-     375.13,
-     187.52,
-     265.13,
-     340.98,
-     326.65,
-     514.97,
-     715.47,
-     294.86,
-     459.85,
-     634.31,
-     268.22,
-     413.9,
-     566.92,
-     245.6,
-     375.12,
-     510.24,
-     226.18,
-     342.01,
-     462.04,
-     395.26,
-     668.49,
-     976.35,
-     356.06,
-     595.17,
-     862.73,
-     323.23,
-     534.13,
-     768.5,
-     295.38,
-     482.68,
-     689.38,
+     142.41,
+     167.78,
+     188.69,
+     129.95,
+     152.32,
+     170.65,
+     119.46,
+     139.33,
+     155.53,
+     110.51,
+     128.28,
+     142.68,
+     102.78,
+     118.77,
+     131.65,
+     176.46,
+     223.7,
+     265.4,
+     160.57,
+     202.16,
+     238.64,
+     147.2,
+     184.09,
+     216.26,
+     135.8,
+     168.75,
+     197.3,
+     125.98,
+     155.57,
+     181.07,
+     217.21,
+     296.23,
+     370.69,
+     197.14,
+     266.61,
+     331.64,
+     180.26,
+     241.8,
+     299.05,
+     165.89,
+     220.77,
      271.5,
-     438.81,
-     622.21,
-     475.85,
-     862.16,
-     1321.67,
-     427.84,
-     765.55,
-     1164.46,
-     387.67,
-     685.23,
-     1034.26,
-     353.61,
-     617.59,
-     925.06,
-     324.43,
-     560.0,
-     832.49
+     153.52,
+     202.75,
+     247.97,
+     265.72,
+     389.61,
+     513.83,
+     240.59,
+     349.36,
+     457.68,
+     219.48,
+     315.71,
+     410.92,
+     201.52,
+     287.23,
+     371.47,
+     186.07,
+     262.86,
+     337.84,
+     323.2,
+     508.97,
+     706.62,
+     291.99,
+     454.88,
+     627.01,
+     265.79,
+     409.73,
+     560.81,
+     243.52,
+     371.57,
+     505.07,
+     224.38,
+     338.97,
+     457.62,
+     391.0,
+     660.51,
+     963.96,
+     352.52,
+     588.56,
+     852.51,
+     320.24,
+     528.6,
+     759.97,
+     292.83,
+     477.97,
+     682.17,
+     269.29,
+     434.78,
+     616.05,
+     470.63,
+     851.63,
+     1304.52,
+     423.51,
+     756.86,
+     1150.34,
+     384.01,
+     677.94,
+     1022.48,
+     350.49,
+     611.41,
+     915.12,
+     321.74,
+     554.71,
+     824.02
     ],
     "needs": [
-     8.8,
-     9.1,
+     8.9,
      9.3,
-     10.0,
-     10.4,
-     10.7,
-     11.1,
-     11.6,
-     11.9,
-     12.2,
-     12.8,
-     13.2,
-     13.2,
-     14.0,
-     14.3
+     9.5,
+     10.1,
+     10.5,
+     10.8,
+     11.2,
+     11.8,
+     12.1,
+     12.3,
+     12.9,
+     13.3,
+     13.3,
+     14.1,
+     14.5
     ],
     "path": [
      9.0,
@@ -1214,8 +1214,8 @@
    },
    "case": {
     "for": [
-     "The price needs profit growth of 11.6% a year for 10 years. Our model has 23.0%.",
-     "Forward P/E of 8.5× is 67% below the sector peer median, 25.8×.",
+     "The price needs profit growth of 11.8% a year for 10 years. Our model has 23.0%.",
+     "Forward P/E of 8.4× is 67% below the sector peer median, 25.7×.",
      "Analysts raised next fiscal year's EPS estimate by 6.1% in 90 days. In the last 30 days: 41 up, 4 down."
     ],
     "watch": [
@@ -1248,7 +1248,7 @@
       },
       "value": {
        "from": 318.82,
-       "to": 318.82
+       "to": 315.71
       },
       "price": {
        "from": 141.83,
@@ -1260,7 +1260,7 @@
       },
       "rate": {
        "from": 12.9,
-       "to": 12.9
+       "to": 13.0
       },
       "ebit": {
        "from": 239.09,
@@ -1286,7 +1286,7 @@
     "bull": 206.67,
     "wacc": 6.9,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 48.283,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -1575,7 +1575,7 @@
     "growth": 90.0,
     "quality": 21.0,
     "momentum": 62.0,
-    "consensus": 29.0
+    "consensus": 27.0
    },
    "risk": {
     "var_95": -3.3,
@@ -2111,16 +2111,16 @@
     "gap": -5.5,
     "skew": 0.98,
     "skew_note": null,
-    "expected_return": 1.6,
-    "cost_of_equity": 7.56,
+    "expected_return": 1.7,
+    "cost_of_equity": 7.59,
     "assumption": "Growth starts at -0.8% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLE",
     "peers": 1,
-    "fwd_pe": 13.25,
-    "fwd_pe_median": 13.12,
+    "fwd_pe": 13.4,
+    "fwd_pe_median": 13.24,
     "ev_ebitda": 8.81,
     "ev_ebitda_median": 7.62,
     "ev_sales": 1.77,
@@ -2486,881 +2486,6 @@
     }
    }
   },
-  "JPM": {
-   "name": "JPMorgan Chase & Co.",
-   "sector": "Financial Services",
-   "price": 311.42,
-   "price_change": -0.08,
-   "price_change_pct": -0.03,
-   "market_cap_b": 827.0,
-   "rating": "BUY",
-   "price_target": 369.96,
-   "composite_score": 51.0,
-   "dcf": {
-    "bear": null,
-    "base": null,
-    "bull": null,
-    "wacc": null,
-    "terminal_growth": null,
-    "rf": null,
-    "ebit_b": null,
-    "ebit_basis": null,
-    "ebit_through": null,
-    "reinvestment": null,
-    "growth": null,
-    "terminal_share": null,
-    "fades": null,
-    "fade_values": [],
-    "grid": [],
-    "fcf_yield": null
-   },
-   "reverse_dcf": {
-    "implied_cagr": null,
-    "own_cagr": null,
-    "consensus_growth": null,
-    "base_rate": null,
-    "sensitivity": []
-   },
-   "football": [
-    {
-     "method": "Residual Income",
-     "low": 224.74,
-     "mid": 252.38,
-     "high": 287.77
-    },
-    {
-     "method": "Analyst Consensus Target",
-     "low": 312.0,
-     "mid": 369.96,
-     "high": 425.0
-    },
-    {
-     "method": "52-Week Range",
-     "low": 279.1,
-     "mid": 322.8,
-     "high": 366.5
-    }
-   ],
-   "residual_income": {
-    "value": 252.38,
-    "justified_pb": 1.91,
-    "actual_pb": 2.35,
-    "roe": 18.0,
-    "book_value": 132.3,
-    "cost_of_equity": 10.6,
-    "growth": 2.5
-   },
-   "factors": {
-    "valuation": 64.0,
-    "growth": 38.0,
-    "quality": 62.0,
-    "momentum": 43.0,
-    "consensus": 49.0
-   },
-   "risk": {
-    "var_95": -2.53,
-    "cvar": -3.33,
-    "beta": 0.77,
-    "sharpe": 0.07,
-    "sortino": 0.09,
-    "max_drawdown": -20.08,
-    "vol_21d": 22.6,
-    "vol_63d": 23.3
-   },
-   "price_history": [
-    {
-     "date": "2026-06-30",
-     "price": 324.24
-    },
-    {
-     "date": "2026-07-01",
-     "price": 330.92
-    },
-    {
-     "date": "2026-07-02",
-     "price": 331.32
-    },
-    {
-     "date": "2026-07-06",
-     "price": 336.04
-    },
-    {
-     "date": "2026-07-07",
-     "price": 337.54
-    },
-    {
-     "date": "2026-07-08",
-     "price": 328.98
-    },
-    {
-     "date": "2026-07-09",
-     "price": 333.8
-    },
-    {
-     "date": "2026-07-10",
-     "price": 334.8
-    },
-    {
-     "date": "2026-07-13",
-     "price": 332.87
-    },
-    {
-     "date": "2026-07-14",
-     "price": 341.19
-    },
-    {
-     "date": "2026-07-15",
-     "price": 345.19
-    },
-    {
-     "date": "2026-07-16",
-     "price": 341.45
-    },
-    {
-     "date": "2026-07-17",
-     "price": 339.41
-    },
-    {
-     "date": "2026-07-20",
-     "price": 337.19
-    },
-    {
-     "date": "2026-07-21",
-     "price": 343.52
-    },
-    {
-     "date": "2026-07-22",
-     "price": 346.48
-    },
-    {
-     "date": "2026-07-23",
-     "price": 348.16
-    },
-    {
-     "date": "2026-07-24",
-     "price": 351.46
-    },
-    {
-     "date": "2026-07-27",
-     "price": 354.43
-    },
-    {
-     "date": "2026-07-28",
-     "price": 355.54
-    },
-    {
-     "date": "2026-07-29",
-     "price": 343.0
-    },
-    {
-     "date": "2026-07-30",
-     "price": 349.11
-    },
-    {
-     "date": "2026-07-31",
-     "price": 350.04
-    },
-    {
-     "date": "2026-08-03",
-     "price": 350.89
-    },
-    {
-     "date": "2026-08-04",
-     "price": 355.75
-    },
-    {
-     "date": "2026-08-05",
-     "price": 357.46
-    },
-    {
-     "date": "2026-08-06",
-     "price": 354.53
-    },
-    {
-     "date": "2026-08-07",
-     "price": 355.75
-    },
-    {
-     "date": "2026-08-10",
-     "price": 358.0
-    },
-    {
-     "date": "2026-08-11",
-     "price": 360.24
-    },
-    {
-     "date": "2026-08-12",
-     "price": 363.37
-    },
-    {
-     "date": "2026-08-13",
-     "price": 361.31
-    },
-    {
-     "date": "2026-08-14",
-     "price": 361.04
-    },
-    {
-     "date": "2026-08-17",
-     "price": 359.17
-    },
-    {
-     "date": "2026-08-18",
-     "price": 361.45
-    },
-    {
-     "date": "2026-08-19",
-     "price": 355.49
-    },
-    {
-     "date": "2026-08-20",
-     "price": 349.8
-    },
-    {
-     "date": "2026-08-21",
-     "price": 349.83
-    },
-    {
-     "date": "2026-08-24",
-     "price": 354.62
-    },
-    {
-     "date": "2026-08-25",
-     "price": 354.92
-    },
-    {
-     "date": "2026-08-26",
-     "price": 354.73
-    },
-    {
-     "date": "2026-08-27",
-     "price": 352.46
-    },
-    {
-     "date": "2026-08-28",
-     "price": 355.84
-    },
-    {
-     "date": "2026-08-31",
-     "price": 354.25
-    },
-    {
-     "date": "2026-09-01",
-     "price": 353.19
-    },
-    {
-     "date": "2026-09-02",
-     "price": 354.45
-    },
-    {
-     "date": "2026-09-03",
-     "price": 360.26
-    },
-    {
-     "date": "2026-09-04",
-     "price": 356.86
-    },
-    {
-     "date": "2026-09-08",
-     "price": 351.76
-    },
-    {
-     "date": "2026-09-09",
-     "price": 352.95
-    },
-    {
-     "date": "2026-09-10",
-     "price": 351.8
-    },
-    {
-     "date": "2026-09-11",
-     "price": 354.46
-    },
-    {
-     "date": "2026-09-14",
-     "price": 348.39
-    },
-    {
-     "date": "2026-09-15",
-     "price": 350.74
-    },
-    {
-     "date": "2026-09-16",
-     "price": 347.19
-    },
-    {
-     "date": "2026-09-17",
-     "price": 347.58
-    },
-    {
-     "date": "2026-09-18",
-     "price": 347.93
-    },
-    {
-     "date": "2026-09-21",
-     "price": 350.29
-    },
-    {
-     "date": "2026-09-22",
-     "price": 338.31
-    },
-    {
-     "date": "2026-09-23",
-     "price": 335.85
-    },
-    {
-     "date": "2026-09-24",
-     "price": 336.88
-    },
-    {
-     "date": "2026-09-25",
-     "price": 341.36
-    },
-    {
-     "date": "2026-09-28",
-     "price": 334.92
-    },
-    {
-     "date": "2026-09-29",
-     "price": 333.32
-    },
-    {
-     "date": "2026-09-30",
-     "price": 329.19
-    },
-    {
-     "date": "2026-10-01",
-     "price": 331.53
-    },
-    {
-     "date": "2026-10-02",
-     "price": 330.73
-    },
-    {
-     "date": "2026-10-05",
-     "price": 330.73
-    },
-    {
-     "date": "2026-10-06",
-     "price": 331.28
-    },
-    {
-     "date": "2026-10-07",
-     "price": 329.58
-    },
-    {
-     "date": "2026-10-08",
-     "price": 331.42
-    },
-    {
-     "date": "2026-10-09",
-     "price": 332.99
-    },
-    {
-     "date": "2026-10-12",
-     "price": 334.3
-    },
-    {
-     "date": "2026-10-13",
-     "price": 331.43
-    },
-    {
-     "date": "2026-10-14",
-     "price": 335.28
-    },
-    {
-     "date": "2026-10-15",
-     "price": 335.53
-    },
-    {
-     "date": "2026-10-16",
-     "price": 339.72
-    },
-    {
-     "date": "2026-10-19",
-     "price": 333.53
-    },
-    {
-     "date": "2026-10-20",
-     "price": 335.26
-    },
-    {
-     "date": "2026-10-21",
-     "price": 335.19
-    },
-    {
-     "date": "2026-10-22",
-     "price": 336.54
-    },
-    {
-     "date": "2026-10-23",
-     "price": 331.58
-    },
-    {
-     "date": "2026-10-26",
-     "price": 334.04
-    },
-    {
-     "date": "2026-10-27",
-     "price": 335.79
-    },
-    {
-     "date": "2026-10-28",
-     "price": 339.3
-    },
-    {
-     "date": "2026-10-29",
-     "price": 343.58
-    },
-    {
-     "date": "2026-10-30",
-     "price": 337.04
-    },
-    {
-     "date": "2026-11-02",
-     "price": 340.58
-    },
-    {
-     "date": "2026-11-03",
-     "price": 337.98
-    },
-    {
-     "date": "2026-11-04",
-     "price": 352.11
-    },
-    {
-     "date": "2026-11-05",
-     "price": 337.34
-    },
-    {
-     "date": "2026-11-06",
-     "price": 334.49
-    },
-    {
-     "date": "2026-11-09",
-     "price": 342.08
-    },
-    {
-     "date": "2026-11-10",
-     "price": 342.07
-    },
-    {
-     "date": "2026-11-11",
-     "price": 343.39
-    },
-    {
-     "date": "2026-11-12",
-     "price": 342.82
-    },
-    {
-     "date": "2026-11-13",
-     "price": 346.19
-    },
-    {
-     "date": "2026-11-16",
-     "price": 338.21
-    },
-    {
-     "date": "2026-11-17",
-     "price": 329.96
-    },
-    {
-     "date": "2026-11-18",
-     "price": 324.11
-    },
-    {
-     "date": "2026-11-19",
-     "price": 320.22
-    },
-    {
-     "date": "2026-11-20",
-     "price": 310.53
-    },
-    {
-     "date": "2026-11-23",
-     "price": 316.66
-    },
-    {
-     "date": "2026-11-24",
-     "price": 317.1
-    },
-    {
-     "date": "2026-11-25",
-     "price": 316.74
-    },
-    {
-     "date": "2026-11-27",
-     "price": 322.96
-    },
-    {
-     "date": "2026-11-30",
-     "price": 322.31
-    },
-    {
-     "date": "2026-12-01",
-     "price": 324.11
-    },
-    {
-     "date": "2026-12-02",
-     "price": 325.1
-    },
-    {
-     "date": "2026-12-03",
-     "price": 320.91
-    },
-    {
-     "date": "2026-12-04",
-     "price": 317.85
-    },
-    {
-     "date": "2026-12-07",
-     "price": 314.78
-    },
-    {
-     "date": "2026-12-08",
-     "price": 311.53
-    },
-    {
-     "date": "2026-12-09",
-     "price": 312.69
-    },
-    {
-     "date": "2026-12-10",
-     "price": 303.18
-    },
-    {
-     "date": "2026-12-11",
-     "price": 302.9
-    },
-    {
-     "date": "2026-12-14",
-     "price": 294.09
-    },
-    {
-     "date": "2026-12-15",
-     "price": 290.41
-    },
-    {
-     "date": "2026-12-16",
-     "price": 292.01
-    },
-    {
-     "date": "2026-12-17",
-     "price": 300.9
-    },
-    {
-     "date": "2026-12-18",
-     "price": 304.23
-    },
-    {
-     "date": "2026-12-21",
-     "price": 305.93
-    },
-    {
-     "date": "2026-12-22",
-     "price": 307.5
-    },
-    {
-     "date": "2026-12-23",
-     "price": 308.99
-    },
-    {
-     "date": "2026-12-24",
-     "price": 311.5
-    },
-    {
-     "date": "2026-12-28",
-     "price": 311.42
-    }
-   ],
-   "commentary": null,
-   "financials": {
-    "revenue_growth_yoy": 10.2,
-    "net_margin": 34.6,
-    "pe_ttm": 12.8,
-    "eps_next_yr": 25.6
-   },
-   "not_rated": false,
-   "house": {
-    "rating": "Overweight",
-    "rank": 3,
-    "of": 19,
-    "value": 252.38,
-    "bear": 224.74,
-    "bull": 287.77,
-    "gap": -19.0,
-    "skew": null,
-    "skew_note": "price above our bull case",
-    "expected_return": -10.3,
-    "cost_of_equity": 10.63,
-    "assumption": "Return on equity stays at 18.0% for good, against a cost of equity of 10.6% and 2.5% growth.",
-    "growth_capped": false
-   },
-   "vs_sector": {
-    "etf": "XLF",
-    "peers": 7,
-    "fwd_pe": 12.16,
-    "fwd_pe_median": 11.21,
-    "ev_ebitda": null,
-    "ev_ebitda_median": null,
-    "ev_sales": null,
-    "ev_sales_median": null,
-    "peg": 1.67,
-    "peg_median": 1.03,
-    "fcf_yield": null,
-    "fcf_yield_median": null,
-    "growth": 4.95,
-    "growth_median": 6.38,
-    "margin": 34.59,
-    "margin_median": 24.22,
-    "roe": 18.01,
-    "roe_median": 17.71,
-    "net_debt_ebitda": null,
-    "net_debt_ebitda_median": null
-   },
-   "sentiment": {
-    "eps_next_fy": 25.6,
-    "rev_30d": 0.1,
-    "rev_90d": 2.8,
-    "up_30d": 0,
-    "down_30d": 2,
-    "surprises": [
-     {
-      "quarter": "2025-12-31",
-      "actual": 4.63,
-      "estimate": 4.82,
-      "surprise_pct": -3.9
-     },
-     {
-      "quarter": "2026-03-31",
-      "actual": 5.94,
-      "estimate": 5.51,
-      "surprise_pct": 7.8
-     },
-     {
-      "quarter": "2026-06-30",
-      "actual": 6.14,
-      "estimate": 5.8,
-      "surprise_pct": 5.9
-     },
-     {
-      "quarter": "2026-09-30",
-      "actual": 5.75,
-      "estimate": 5.94,
-      "surprise_pct": -3.2
-     }
-    ],
-    "recommendations": [
-     {
-      "period": "0m",
-      "strongBuy": 5,
-      "buy": 11,
-      "hold": 11,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-1m",
-      "strongBuy": 5,
-      "buy": 11,
-      "hold": 11,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-2m",
-      "strongBuy": 5,
-      "buy": 10,
-      "hold": 11,
-      "sell": 0,
-      "strongSell": 0
-     },
-     {
-      "period": "-3m",
-      "strongBuy": 4,
-      "buy": 9,
-      "hold": 11,
-      "sell": 0,
-      "strongSell": 0
-     }
-    ],
-    "insider": {
-     "purchases": 1583,
-     "sales": 5000,
-     "net_shares": -3417,
-     "net_pct": -0.0
-    },
-    "short": {
-     "pct_float": 1.0,
-     "days_to_cover": 3.3,
-     "change_pct": 11.1
-    }
-   },
-   "quarters": [
-    {
-     "period": "2025-09-30",
-     "revenue_b": 46.43,
-     "eps": 5.07,
-     "op_margin": null
-    },
-    {
-     "period": "2025-12-31",
-     "revenue_b": 45.8,
-     "eps": 4.63,
-     "op_margin": null
-    },
-    {
-     "period": "2026-03-31",
-     "revenue_b": 49.84,
-     "eps": 5.94,
-     "op_margin": null
-    },
-    {
-     "period": "2026-06-30",
-     "revenue_b": 57.35,
-     "eps": 7.7,
-     "op_margin": null
-    },
-    {
-     "period": "2026-09-30",
-     "revenue_b": 50.17,
-     "eps": 5.57,
-     "op_margin": null
-    }
-   ],
-   "dupont": {
-    "net_margin": 32.5,
-    "asset_turnover": 0.04,
-    "equity_multiplier": 13.67,
-    "roe": 17.7,
-    "through": "2026-09-30"
-   },
-   "quality": {
-    "cfo_ni": null,
-    "capex_pct_revenue": null,
-    "fcf_margin": null
-   },
-   "what_if": {
-    "axes": {
-     "roe": [
-      12.0,
-      14.0,
-      16.0,
-      18.0,
-      20.0,
-      22.0,
-      24.0
-     ],
-     "coe": [
-      8.6,
-      9.6,
-      10.6,
-      11.6,
-      12.6
-     ]
-    },
-    "values": [
-     205.25,
-     176.47,
-     154.77,
-     137.82,
-     124.22,
-     248.4,
-     213.57,
-     187.31,
-     166.79,
-     150.33,
-     291.55,
-     250.67,
-     219.84,
-     195.77,
-     176.45,
-     334.7,
-     287.77,
-     252.38,
-     224.74,
-     202.56,
-     377.85,
-     324.87,
-     284.92,
-     253.72,
-     228.68,
-     421.0,
-     361.97,
-     317.46,
-     282.69,
-     254.79,
-     464.15,
-     399.07,
-     350.0,
-     311.67,
-     280.91
-    ],
-    "needs": [
-     16.9,
-     19.3,
-     21.6,
-     24.0,
-     26.3
-    ]
-   },
-   "case": {
-    "for": [],
-    "watch": [
-     "The price needs a return on equity of 21.6% for good. The last 12 months had 18.0%."
-    ]
-   },
-   "track": {
-    "marks": [
-     {
-      "date": "2026-12-28",
-      "price": 311.42,
-      "rating": "Overweight",
-      "value": 252.32,
-      "change": "first"
-     }
-    ],
-    "street_change": {
-     "date": "2026-09-28",
-     "from": "HOLD",
-     "to": "BUY"
-    },
-    "changed": {
-     "since": "2026-12-24",
-     "notes": [],
-     "rows": {
-      "rating": {
-       "from": "Overweight",
-       "to": "Overweight"
-      },
-      "rank": {
-       "from": 3.0,
-       "to": 3.0
-      },
-      "value": {
-       "from": 252.32,
-       "to": 252.38
-      },
-      "price": {
-       "from": 311.5,
-       "to": 311.42
-      },
-      "growth": {
-       "from": 2.5,
-       "to": 2.5
-      },
-      "rate": {
-       "from": 10.63,
-       "to": 10.63
-      },
-      "ebit": {
-       "from": null,
-       "to": null
-      }
-     }
-    }
-   }
-  },
   "GOOGL": {
    "name": "Alphabet Inc.",
    "sector": "Communication Services",
@@ -3369,20 +2494,20 @@
    "price_change_pct": -0.94,
    "market_cap_b": 3567.0,
    "rating": "BUY",
-   "price_target": 391.76,
+   "price_target": 393.44,
    "composite_score": 57.0,
    "dcf": {
-    "bear": 125.49,
-    "base": 231.9,
-    "bull": 435.09,
+    "bear": 125.85,
+    "base": 233.19,
+    "bull": 438.76,
     "wacc": 9.8,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 156.976,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
     "reinvestment": 90.0,
-    "growth": 27.9,
+    "growth": 28.1,
     "terminal_share": 70.0,
     "fades": {
      "bear": 70.0,
@@ -3392,150 +2517,150 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 182.18
+      "value": 182.91
      },
      {
       "fade": 80.0,
-      "value": 231.9
+      "value": 233.19
      },
      {
       "fade": 85.0,
-      "value": 275.76
+      "value": 277.59
      }
     ],
     "grid": [
      {
       "wacc": 7.8,
       "tg": 1.5,
-      "value": 320.74
+      "value": 322.56
      },
      {
       "wacc": 8.8,
       "tg": 1.5,
-      "value": 267.69
+      "value": 269.19
      },
      {
       "wacc": 9.8,
       "tg": 1.5,
-      "value": 228.0
+      "value": 229.26
      },
      {
       "wacc": 10.8,
       "tg": 1.5,
-      "value": 199.67
+      "value": 200.76
      },
      {
       "wacc": 11.8,
       "tg": 1.5,
-      "value": 177.19
+      "value": 178.14
      },
      {
       "wacc": 7.8,
       "tg": 2.0,
-      "value": 329.95
+      "value": 331.83
      },
      {
       "wacc": 8.8,
       "tg": 2.0,
-      "value": 272.25
+      "value": 273.78
      },
      {
       "wacc": 9.8,
       "tg": 2.0,
-      "value": 229.92
+      "value": 231.19
      },
      {
       "wacc": 10.8,
       "tg": 2.0,
-      "value": 201.03
+      "value": 202.13
      },
      {
       "wacc": 11.8,
       "tg": 2.0,
-      "value": 178.36
+      "value": 179.32
      },
      {
       "wacc": 7.8,
       "tg": 2.5,
-      "value": 340.58
+      "value": 342.52
      },
      {
       "wacc": 8.8,
       "tg": 2.5,
-      "value": 277.28
+      "value": 278.84
      },
      {
       "wacc": 9.8,
       "tg": 2.5,
-      "value": 231.9
+      "value": 233.19
      },
      {
       "wacc": 10.8,
       "tg": 2.5,
-      "value": 202.41
+      "value": 203.52
      },
      {
       "wacc": 11.8,
       "tg": 2.5,
-      "value": 179.55
+      "value": 180.52
      },
      {
       "wacc": 7.8,
       "tg": 3.0,
-      "value": 353.09
+      "value": 355.1
      },
      {
       "wacc": 8.8,
       "tg": 3.0,
-      "value": 282.92
+      "value": 284.51
      },
      {
       "wacc": 9.8,
       "tg": 3.0,
-      "value": 233.97
+      "value": 235.27
      },
      {
       "wacc": 10.8,
       "tg": 3.0,
-      "value": 203.8
+      "value": 204.92
      },
      {
       "wacc": 11.8,
       "tg": 3.0,
-      "value": 180.75
+      "value": 181.73
      },
      {
       "wacc": 7.8,
       "tg": 3.5,
-      "value": 368.11
+      "value": 370.21
      },
      {
       "wacc": 8.8,
       "tg": 3.5,
-      "value": 289.32
+      "value": 290.95
      },
      {
       "wacc": 9.8,
       "tg": 3.5,
-      "value": 236.12
+      "value": 237.44
      },
      {
       "wacc": 10.8,
       "tg": 3.5,
-      "value": 205.21
+      "value": 206.33
      },
      {
       "wacc": 11.8,
       "tg": 3.5,
-      "value": 181.97
+      "value": 182.95
      }
     ],
     "fcf_yield": 0.55
    },
    "reverse_dcf": {
     "implied_cagr": 16.4,
-    "own_cagr": 13.6,
-    "consensus_growth": 27.9,
+    "own_cagr": 13.7,
+    "consensus_growth": 28.1,
     "base_rate": {
      "real_cagr": 14.2,
      "threshold": 10.0,
@@ -3647,14 +2772,14 @@
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 125.49,
-     "mid": 231.9,
-     "high": 435.09
+     "low": 125.85,
+     "mid": 233.19,
+     "high": 438.76
     },
     {
      "method": "Analyst Consensus Target",
      "low": 300.0,
-     "mid": 391.76,
+     "mid": 393.44,
      "high": 500.0
     },
     {
@@ -4198,33 +3323,33 @@
    "not_rated": false,
    "house": {
     "rating": "Overweight",
-    "rank": 4,
+    "rank": 3,
     "of": 19,
-    "value": 231.9,
-    "bear": 125.49,
-    "bull": 435.09,
-    "gap": -20.1,
-    "skew": 0.88,
+    "value": 233.19,
+    "bear": 125.85,
+    "bull": 438.76,
+    "gap": -19.6,
+    "skew": 0.9,
     "skew_note": null,
-    "expected_return": -11.1,
-    "cost_of_equity": 11.26,
-    "assumption": "Growth starts at 27.9% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
+    "expected_return": -10.6,
+    "cost_of_equity": 11.29,
+    "assumption": "Growth starts at 28.1% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 18.76,
-    "fwd_pe_median": 20.5,
+    "fwd_pe": 18.47,
+    "fwd_pe_median": 20.3,
     "ev_ebitda": 18.71,
     "ev_ebitda_median": 16.32,
     "ev_sales": 7.37,
     "ev_sales_median": 7.85,
     "peg": null,
-    "peg_median": 1.27,
+    "peg_median": 1.26,
     "fcf_yield": 0.55,
     "fcf_yield_median": 1.54,
-    "growth": 27.89,
+    "growth": 28.05,
     "growth_median": 22.02,
     "margin": 50.03,
     "margin_median": 31.14,
@@ -4358,13 +3483,13 @@
    "what_if": {
     "axes": {
      "growth": [
-      18.9,
-      21.9,
-      24.9,
-      27.9,
-      30.9,
-      33.9,
-      36.9
+      19.1,
+      22.1,
+      25.1,
+      28.1,
+      31.1,
+      34.1,
+      37.1
      ],
      "wacc": [
       7.8,
@@ -4380,111 +3505,111 @@
      ]
     },
     "values": [
-     208.76,
-     246.08,
-     276.96,
-     171.5,
-     201.33,
-     225.91,
-     144.75,
-     169.22,
-     189.32,
-     127.39,
-     148.37,
-     165.54,
-     113.93,
-     132.21,
-     147.11,
-     226.12,
-     274.55,
-     315.6,
-     185.54,
-     224.23,
-     256.9,
-     156.4,
-     188.13,
-     214.83,
-     137.49,
-     164.68,
-     187.48,
-     122.82,
-     146.51,
-     166.29,
-     244.71,
-     305.96,
-     359.15,
-     200.56,
-     249.48,
-     291.78,
-     168.86,
-     208.97,
-     243.53,
-     148.29,
-     182.65,
-     212.14,
-     132.33,
-     162.25,
-     187.83,
-     264.6,
-     340.58,
-     408.13,
-     216.62,
-     277.28,
-     331.0,
-     182.18,
-     231.9,
-     275.76,
-     159.82,
-     202.41,
-     239.82,
-     142.49,
-     179.55,
-     211.99,
-     285.85,
-     378.68,
-     463.14,
-     233.78,
-     307.87,
-     375.01,
-     196.4,
-     257.12,
-     311.91,
-     172.14,
-     224.12,
-     270.84,
-     153.32,
-     198.55,
-     239.05,
-     308.55,
-     420.56,
-     524.82,
-     252.1,
-     341.47,
-     424.31,
-     211.59,
-     284.8,
-     352.38,
-     185.28,
-     247.95,
-     305.56,
-     164.88,
-     219.39,
-     269.3,
-     332.78,
-     466.55,
-     593.86,
-     271.65,
-     378.35,
-     479.47,
-     227.78,
-     315.16,
-     397.63,
-     199.29,
-     274.06,
-     344.34,
-     177.2,
-     242.23,
-     303.08
+     209.65,
+     247.53,
+     278.9,
+     172.23,
+     202.5,
+     227.47,
+     145.35,
+     170.19,
+     190.6,
+     127.91,
+     149.2,
+     166.64,
+     114.39,
+     132.94,
+     148.07,
+     227.08,
+     276.15,
+     317.8,
+     186.31,
+     225.51,
+     258.66,
+     157.04,
+     189.19,
+     216.27,
+     138.05,
+     165.6,
+     188.72,
+     123.31,
+     147.31,
+     167.37,
+     245.74,
+     307.73,
+     361.62,
+     201.39,
+     250.89,
+     293.76,
+     169.55,
+     210.14,
+     245.15,
+     148.88,
+     183.66,
+     213.54,
+     132.85,
+     163.13,
+     189.05,
+     265.69,
+     342.52,
+     410.91,
+     217.51,
+     278.84,
+     333.22,
+     182.91,
+     233.19,
+     277.59,
+     160.46,
+     203.52,
+     241.39,
+     143.05,
+     180.52,
+     213.36,
+     287.02,
+     380.82,
+     466.26,
+     234.73,
+     309.58,
+     377.5,
+     197.19,
+     258.53,
+     313.95,
+     172.82,
+     225.34,
+     272.6,
+     153.92,
+     199.62,
+     240.58,
+     309.8,
+     422.91,
+     528.31,
+     253.11,
+     343.36,
+     427.1,
+     212.43,
+     286.35,
+     354.67,
+     186.01,
+     249.28,
+     307.52,
+     165.52,
+     220.56,
+     271.01,
+     334.11,
+     469.12,
+     597.77,
+     272.72,
+     380.41,
+     482.59,
+     228.67,
+     316.86,
+     400.19,
+     200.07,
+     275.53,
+     346.53,
+     177.88,
+     243.5,
+     304.99
     ],
     "needs": [
      11.6,
@@ -4505,32 +3630,32 @@
     ],
     "path": [
      7.7,
-     9.7,
-     11.2,
-     8.6,
-     11.0,
-     12.8,
+     9.8,
+     11.3,
+     8.7,
+     11.1,
+     12.9,
      9.6,
-     12.3,
+     12.4,
      14.4,
      10.5,
-     13.6,
-     15.9,
+     13.7,
+     16.0,
      11.4,
-     14.9,
-     17.5,
+     15.0,
+     17.6,
      12.3,
-     16.2,
+     16.3,
      19.1,
      13.2,
-     17.5,
-     20.6
+     17.6,
+     20.7
     ]
    },
    "case": {
     "for": [],
     "watch": [
-     "The price needs profit growth of 16.4% a year for 10 years. Our model has 13.6%.",
+     "The price needs profit growth of 16.4% a year for 10 years. Our model has 13.7%.",
      "Growing 16.4% a year is 14.2% after inflation, which is rare: of 10 year periods that began with sales above $50B, 3.9% had sales growing more than 10% a year after inflation.",
      "Operating cash flow is 0.76× net income over the last 12 months.",
      "The price is 29% below its 52 week high of $409."
@@ -4557,11 +3682,11 @@
       },
       "rank": {
        "from": 4.0,
-       "to": 4.0
+       "to": 3.0
       },
       "value": {
        "from": 231.9,
-       "to": 231.9
+       "to": 233.19
       },
       "price": {
        "from": 292.91,
@@ -4569,7 +3694,7 @@
       },
       "growth": {
        "from": 27.9,
-       "to": 27.9
+       "to": 28.1
       },
       "rate": {
        "from": 9.8,
@@ -4578,6 +3703,881 @@
       "ebit": {
        "from": 156.976,
        "to": 156.976
+      }
+     }
+    }
+   }
+  },
+  "JPM": {
+   "name": "JPMorgan Chase & Co.",
+   "sector": "Financial Services",
+   "price": 311.42,
+   "price_change": -0.08,
+   "price_change_pct": -0.03,
+   "market_cap_b": 827.0,
+   "rating": "BUY",
+   "price_target": 369.96,
+   "composite_score": 51.0,
+   "dcf": {
+    "bear": null,
+    "base": null,
+    "bull": null,
+    "wacc": null,
+    "terminal_growth": null,
+    "rf": null,
+    "ebit_b": null,
+    "ebit_basis": null,
+    "ebit_through": null,
+    "reinvestment": null,
+    "growth": null,
+    "terminal_share": null,
+    "fades": null,
+    "fade_values": [],
+    "grid": [],
+    "fcf_yield": null
+   },
+   "reverse_dcf": {
+    "implied_cagr": null,
+    "own_cagr": null,
+    "consensus_growth": null,
+    "base_rate": null,
+    "sensitivity": []
+   },
+   "football": [
+    {
+     "method": "Residual Income",
+     "low": 224.06,
+     "mid": 251.52,
+     "high": 286.64
+    },
+    {
+     "method": "Analyst Consensus Target",
+     "low": 312.0,
+     "mid": 369.96,
+     "high": 425.0
+    },
+    {
+     "method": "52-Week Range",
+     "low": 279.1,
+     "mid": 322.8,
+     "high": 366.5
+    }
+   ],
+   "residual_income": {
+    "value": 251.52,
+    "justified_pb": 1.9,
+    "actual_pb": 2.35,
+    "roe": 18.0,
+    "book_value": 132.3,
+    "cost_of_equity": 10.7,
+    "growth": 2.5
+   },
+   "factors": {
+    "valuation": 64.0,
+    "growth": 38.0,
+    "quality": 62.0,
+    "momentum": 43.0,
+    "consensus": 49.0
+   },
+   "risk": {
+    "var_95": -2.53,
+    "cvar": -3.33,
+    "beta": 0.77,
+    "sharpe": 0.07,
+    "sortino": 0.09,
+    "max_drawdown": -20.08,
+    "vol_21d": 22.6,
+    "vol_63d": 23.3
+   },
+   "price_history": [
+    {
+     "date": "2026-06-30",
+     "price": 324.24
+    },
+    {
+     "date": "2026-07-01",
+     "price": 330.92
+    },
+    {
+     "date": "2026-07-02",
+     "price": 331.32
+    },
+    {
+     "date": "2026-07-06",
+     "price": 336.04
+    },
+    {
+     "date": "2026-07-07",
+     "price": 337.54
+    },
+    {
+     "date": "2026-07-08",
+     "price": 328.98
+    },
+    {
+     "date": "2026-07-09",
+     "price": 333.8
+    },
+    {
+     "date": "2026-07-10",
+     "price": 334.8
+    },
+    {
+     "date": "2026-07-13",
+     "price": 332.87
+    },
+    {
+     "date": "2026-07-14",
+     "price": 341.19
+    },
+    {
+     "date": "2026-07-15",
+     "price": 345.19
+    },
+    {
+     "date": "2026-07-16",
+     "price": 341.45
+    },
+    {
+     "date": "2026-07-17",
+     "price": 339.41
+    },
+    {
+     "date": "2026-07-20",
+     "price": 337.19
+    },
+    {
+     "date": "2026-07-21",
+     "price": 343.52
+    },
+    {
+     "date": "2026-07-22",
+     "price": 346.48
+    },
+    {
+     "date": "2026-07-23",
+     "price": 348.16
+    },
+    {
+     "date": "2026-07-24",
+     "price": 351.46
+    },
+    {
+     "date": "2026-07-27",
+     "price": 354.43
+    },
+    {
+     "date": "2026-07-28",
+     "price": 355.54
+    },
+    {
+     "date": "2026-07-29",
+     "price": 343.0
+    },
+    {
+     "date": "2026-07-30",
+     "price": 349.11
+    },
+    {
+     "date": "2026-07-31",
+     "price": 350.04
+    },
+    {
+     "date": "2026-08-03",
+     "price": 350.89
+    },
+    {
+     "date": "2026-08-04",
+     "price": 355.75
+    },
+    {
+     "date": "2026-08-05",
+     "price": 357.46
+    },
+    {
+     "date": "2026-08-06",
+     "price": 354.53
+    },
+    {
+     "date": "2026-08-07",
+     "price": 355.75
+    },
+    {
+     "date": "2026-08-10",
+     "price": 358.0
+    },
+    {
+     "date": "2026-08-11",
+     "price": 360.24
+    },
+    {
+     "date": "2026-08-12",
+     "price": 363.37
+    },
+    {
+     "date": "2026-08-13",
+     "price": 361.31
+    },
+    {
+     "date": "2026-08-14",
+     "price": 361.04
+    },
+    {
+     "date": "2026-08-17",
+     "price": 359.17
+    },
+    {
+     "date": "2026-08-18",
+     "price": 361.45
+    },
+    {
+     "date": "2026-08-19",
+     "price": 355.49
+    },
+    {
+     "date": "2026-08-20",
+     "price": 349.8
+    },
+    {
+     "date": "2026-08-21",
+     "price": 349.83
+    },
+    {
+     "date": "2026-08-24",
+     "price": 354.62
+    },
+    {
+     "date": "2026-08-25",
+     "price": 354.92
+    },
+    {
+     "date": "2026-08-26",
+     "price": 354.73
+    },
+    {
+     "date": "2026-08-27",
+     "price": 352.46
+    },
+    {
+     "date": "2026-08-28",
+     "price": 355.84
+    },
+    {
+     "date": "2026-08-31",
+     "price": 354.25
+    },
+    {
+     "date": "2026-09-01",
+     "price": 353.19
+    },
+    {
+     "date": "2026-09-02",
+     "price": 354.45
+    },
+    {
+     "date": "2026-09-03",
+     "price": 360.26
+    },
+    {
+     "date": "2026-09-04",
+     "price": 356.86
+    },
+    {
+     "date": "2026-09-08",
+     "price": 351.76
+    },
+    {
+     "date": "2026-09-09",
+     "price": 352.95
+    },
+    {
+     "date": "2026-09-10",
+     "price": 351.8
+    },
+    {
+     "date": "2026-09-11",
+     "price": 354.46
+    },
+    {
+     "date": "2026-09-14",
+     "price": 348.39
+    },
+    {
+     "date": "2026-09-15",
+     "price": 350.74
+    },
+    {
+     "date": "2026-09-16",
+     "price": 347.19
+    },
+    {
+     "date": "2026-09-17",
+     "price": 347.58
+    },
+    {
+     "date": "2026-09-18",
+     "price": 347.93
+    },
+    {
+     "date": "2026-09-21",
+     "price": 350.29
+    },
+    {
+     "date": "2026-09-22",
+     "price": 338.31
+    },
+    {
+     "date": "2026-09-23",
+     "price": 335.85
+    },
+    {
+     "date": "2026-09-24",
+     "price": 336.88
+    },
+    {
+     "date": "2026-09-25",
+     "price": 341.36
+    },
+    {
+     "date": "2026-09-28",
+     "price": 334.92
+    },
+    {
+     "date": "2026-09-29",
+     "price": 333.32
+    },
+    {
+     "date": "2026-09-30",
+     "price": 329.19
+    },
+    {
+     "date": "2026-10-01",
+     "price": 331.53
+    },
+    {
+     "date": "2026-10-02",
+     "price": 330.73
+    },
+    {
+     "date": "2026-10-05",
+     "price": 330.73
+    },
+    {
+     "date": "2026-10-06",
+     "price": 331.28
+    },
+    {
+     "date": "2026-10-07",
+     "price": 329.58
+    },
+    {
+     "date": "2026-10-08",
+     "price": 331.42
+    },
+    {
+     "date": "2026-10-09",
+     "price": 332.99
+    },
+    {
+     "date": "2026-10-12",
+     "price": 334.3
+    },
+    {
+     "date": "2026-10-13",
+     "price": 331.43
+    },
+    {
+     "date": "2026-10-14",
+     "price": 335.28
+    },
+    {
+     "date": "2026-10-15",
+     "price": 335.53
+    },
+    {
+     "date": "2026-10-16",
+     "price": 339.72
+    },
+    {
+     "date": "2026-10-19",
+     "price": 333.53
+    },
+    {
+     "date": "2026-10-20",
+     "price": 335.26
+    },
+    {
+     "date": "2026-10-21",
+     "price": 335.19
+    },
+    {
+     "date": "2026-10-22",
+     "price": 336.54
+    },
+    {
+     "date": "2026-10-23",
+     "price": 331.58
+    },
+    {
+     "date": "2026-10-26",
+     "price": 334.04
+    },
+    {
+     "date": "2026-10-27",
+     "price": 335.79
+    },
+    {
+     "date": "2026-10-28",
+     "price": 339.3
+    },
+    {
+     "date": "2026-10-29",
+     "price": 343.58
+    },
+    {
+     "date": "2026-10-30",
+     "price": 337.04
+    },
+    {
+     "date": "2026-11-02",
+     "price": 340.58
+    },
+    {
+     "date": "2026-11-03",
+     "price": 337.98
+    },
+    {
+     "date": "2026-11-04",
+     "price": 352.11
+    },
+    {
+     "date": "2026-11-05",
+     "price": 337.34
+    },
+    {
+     "date": "2026-11-06",
+     "price": 334.49
+    },
+    {
+     "date": "2026-11-09",
+     "price": 342.08
+    },
+    {
+     "date": "2026-11-10",
+     "price": 342.07
+    },
+    {
+     "date": "2026-11-11",
+     "price": 343.39
+    },
+    {
+     "date": "2026-11-12",
+     "price": 342.82
+    },
+    {
+     "date": "2026-11-13",
+     "price": 346.19
+    },
+    {
+     "date": "2026-11-16",
+     "price": 338.21
+    },
+    {
+     "date": "2026-11-17",
+     "price": 329.96
+    },
+    {
+     "date": "2026-11-18",
+     "price": 324.11
+    },
+    {
+     "date": "2026-11-19",
+     "price": 320.22
+    },
+    {
+     "date": "2026-11-20",
+     "price": 310.53
+    },
+    {
+     "date": "2026-11-23",
+     "price": 316.66
+    },
+    {
+     "date": "2026-11-24",
+     "price": 317.1
+    },
+    {
+     "date": "2026-11-25",
+     "price": 316.74
+    },
+    {
+     "date": "2026-11-27",
+     "price": 322.96
+    },
+    {
+     "date": "2026-11-30",
+     "price": 322.31
+    },
+    {
+     "date": "2026-12-01",
+     "price": 324.11
+    },
+    {
+     "date": "2026-12-02",
+     "price": 325.1
+    },
+    {
+     "date": "2026-12-03",
+     "price": 320.91
+    },
+    {
+     "date": "2026-12-04",
+     "price": 317.85
+    },
+    {
+     "date": "2026-12-07",
+     "price": 314.78
+    },
+    {
+     "date": "2026-12-08",
+     "price": 311.53
+    },
+    {
+     "date": "2026-12-09",
+     "price": 312.69
+    },
+    {
+     "date": "2026-12-10",
+     "price": 303.18
+    },
+    {
+     "date": "2026-12-11",
+     "price": 302.9
+    },
+    {
+     "date": "2026-12-14",
+     "price": 294.09
+    },
+    {
+     "date": "2026-12-15",
+     "price": 290.41
+    },
+    {
+     "date": "2026-12-16",
+     "price": 292.01
+    },
+    {
+     "date": "2026-12-17",
+     "price": 300.9
+    },
+    {
+     "date": "2026-12-18",
+     "price": 304.23
+    },
+    {
+     "date": "2026-12-21",
+     "price": 305.93
+    },
+    {
+     "date": "2026-12-22",
+     "price": 307.5
+    },
+    {
+     "date": "2026-12-23",
+     "price": 308.99
+    },
+    {
+     "date": "2026-12-24",
+     "price": 311.5
+    },
+    {
+     "date": "2026-12-28",
+     "price": 311.42
+    }
+   ],
+   "commentary": null,
+   "financials": {
+    "revenue_growth_yoy": 10.2,
+    "net_margin": 34.6,
+    "pe_ttm": 12.8,
+    "eps_next_yr": 25.6
+   },
+   "not_rated": false,
+   "house": {
+    "rating": "Overweight",
+    "rank": 4,
+    "of": 19,
+    "value": 251.52,
+    "bear": 224.06,
+    "bull": 286.64,
+    "gap": -19.2,
+    "skew": null,
+    "skew_note": "price above our bull case",
+    "expected_return": -10.6,
+    "cost_of_equity": 10.66,
+    "assumption": "Return on equity stays at 18.0% for good, against a cost of equity of 10.7% and 2.5% growth.",
+    "growth_capped": false
+   },
+   "vs_sector": {
+    "etf": "XLF",
+    "peers": 7,
+    "fwd_pe": 12.15,
+    "fwd_pe_median": 11.1,
+    "ev_ebitda": null,
+    "ev_ebitda_median": null,
+    "ev_sales": null,
+    "ev_sales_median": null,
+    "peg": 1.67,
+    "peg_median": 1.02,
+    "fcf_yield": null,
+    "fcf_yield_median": null,
+    "growth": 4.95,
+    "growth_median": 6.38,
+    "margin": 34.59,
+    "margin_median": 24.22,
+    "roe": 18.01,
+    "roe_median": 17.71,
+    "net_debt_ebitda": null,
+    "net_debt_ebitda_median": null
+   },
+   "sentiment": {
+    "eps_next_fy": 25.6,
+    "rev_30d": 0.1,
+    "rev_90d": 2.8,
+    "up_30d": 0,
+    "down_30d": 2,
+    "surprises": [
+     {
+      "quarter": "2025-12-31",
+      "actual": 4.63,
+      "estimate": 4.82,
+      "surprise_pct": -3.9
+     },
+     {
+      "quarter": "2026-03-31",
+      "actual": 5.94,
+      "estimate": 5.51,
+      "surprise_pct": 7.8
+     },
+     {
+      "quarter": "2026-06-30",
+      "actual": 6.14,
+      "estimate": 5.8,
+      "surprise_pct": 5.9
+     },
+     {
+      "quarter": "2026-09-30",
+      "actual": 5.75,
+      "estimate": 5.94,
+      "surprise_pct": -3.2
+     }
+    ],
+    "recommendations": [
+     {
+      "period": "0m",
+      "strongBuy": 5,
+      "buy": 11,
+      "hold": 11,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-1m",
+      "strongBuy": 5,
+      "buy": 11,
+      "hold": 11,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-2m",
+      "strongBuy": 5,
+      "buy": 10,
+      "hold": 11,
+      "sell": 0,
+      "strongSell": 0
+     },
+     {
+      "period": "-3m",
+      "strongBuy": 4,
+      "buy": 9,
+      "hold": 11,
+      "sell": 0,
+      "strongSell": 0
+     }
+    ],
+    "insider": {
+     "purchases": 1583,
+     "sales": 5000,
+     "net_shares": -3417,
+     "net_pct": -0.0
+    },
+    "short": {
+     "pct_float": 1.0,
+     "days_to_cover": 3.3,
+     "change_pct": 11.1
+    }
+   },
+   "quarters": [
+    {
+     "period": "2025-09-30",
+     "revenue_b": 46.43,
+     "eps": 5.07,
+     "op_margin": null
+    },
+    {
+     "period": "2025-12-31",
+     "revenue_b": 45.8,
+     "eps": 4.63,
+     "op_margin": null
+    },
+    {
+     "period": "2026-03-31",
+     "revenue_b": 49.84,
+     "eps": 5.94,
+     "op_margin": null
+    },
+    {
+     "period": "2026-06-30",
+     "revenue_b": 57.35,
+     "eps": 7.7,
+     "op_margin": null
+    },
+    {
+     "period": "2026-09-30",
+     "revenue_b": 50.17,
+     "eps": 5.57,
+     "op_margin": null
+    }
+   ],
+   "dupont": {
+    "net_margin": 32.5,
+    "asset_turnover": 0.04,
+    "equity_multiplier": 13.67,
+    "roe": 17.7,
+    "through": "2026-09-30"
+   },
+   "quality": {
+    "cfo_ni": null,
+    "capex_pct_revenue": null,
+    "fcf_margin": null
+   },
+   "what_if": {
+    "axes": {
+     "roe": [
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0
+     ],
+     "coe": [
+      8.7,
+      9.7,
+      10.7,
+      11.7,
+      12.7
+     ]
+    },
+    "values": [
+     204.31,
+     175.78,
+     154.24,
+     137.4,
+     123.87,
+     247.27,
+     212.73,
+     186.66,
+     166.28,
+     149.92,
+     290.22,
+     249.69,
+     219.09,
+     195.17,
+     175.96,
+     333.18,
+     286.64,
+     251.52,
+     224.06,
+     202.0,
+     376.13,
+     323.6,
+     283.94,
+     252.94,
+     228.05,
+     419.09,
+     360.56,
+     316.37,
+     281.83,
+     254.09,
+     462.04,
+     397.51,
+     348.8,
+     310.72,
+     280.13
+    ],
+    "needs": [
+     17.0,
+     19.4,
+     21.7,
+     24.1,
+     26.4
+    ]
+   },
+   "case": {
+    "for": [],
+    "watch": [
+     "The price needs a return on equity of 21.7% for good. The last 12 months had 18.0%."
+    ]
+   },
+   "track": {
+    "marks": [
+     {
+      "date": "2026-12-28",
+      "price": 311.42,
+      "rating": "Overweight",
+      "value": 252.32,
+      "change": "first"
+     }
+    ],
+    "street_change": {
+     "date": "2026-09-28",
+     "from": "HOLD",
+     "to": "BUY"
+    },
+    "changed": {
+     "since": "2026-12-24",
+     "notes": [],
+     "rows": {
+      "rating": {
+       "from": "Overweight",
+       "to": "Overweight"
+      },
+      "rank": {
+       "from": 3.0,
+       "to": 4.0
+      },
+      "value": {
+       "from": 252.32,
+       "to": 251.52
+      },
+      "price": {
+       "from": 311.5,
+       "to": 311.42
+      },
+      "growth": {
+       "from": 2.5,
+       "to": 2.5
+      },
+      "rate": {
+       "from": 10.63,
+       "to": 10.66
+      },
+      "ebit": {
+       "from": null,
+       "to": null
       }
      }
     }
@@ -4621,9 +4621,9 @@
    "football": [
     {
      "method": "Residual Income",
-     "low": 33.22,
-     "mid": 37.03,
-     "high": 41.82
+     "low": 33.12,
+     "mid": 36.91,
+     "high": 41.67
     },
     {
      "method": "Analyst Consensus Target",
@@ -4639,12 +4639,12 @@
     }
    ],
    "residual_income": {
-    "value": 37.03,
+    "value": 36.91,
     "justified_pb": 0.94,
     "actual_pb": 1.2,
     "roe": 10.7,
     "book_value": 39.26,
-    "cost_of_equity": 11.2,
+    "cost_of_equity": 11.3,
     "growth": 2.5
    },
    "factors": {
@@ -5182,28 +5182,28 @@
     "rating": "Overweight",
     "rank": 5,
     "of": 19,
-    "value": 37.03,
-    "bear": 33.22,
-    "bull": 41.82,
-    "gap": -21.6,
+    "value": 36.91,
+    "bear": 33.12,
+    "bull": 41.67,
+    "gap": -21.9,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -12.8,
-    "cost_of_equity": 11.23,
-    "assumption": "Return on equity stays at 10.7% for good, against a cost of equity of 11.2% and 2.5% growth.",
+    "expected_return": -13.1,
+    "cost_of_equity": 11.25,
+    "assumption": "Return on equity stays at 10.7% for good, against a cost of equity of 11.3% and 2.5% growth.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 9.17,
-    "fwd_pe_median": 12.16,
+    "fwd_pe": 9.16,
+    "fwd_pe_median": 12.15,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
     "peg": 0.56,
-    "peg_median": 1.51,
+    "peg_median": 1.5,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 6.38,
@@ -5355,49 +5355,49 @@
       13.7
      ],
      "coe": [
-      9.2,
-      10.2,
-      11.2,
-      12.2,
-      13.2
+      9.3,
+      10.3,
+      11.3,
+      12.3,
+      13.3
      ]
     },
     "values": [
-     30.53,
-     26.58,
-     23.53,
-     21.11,
-     19.14,
-     36.37,
-     31.66,
-     28.03,
-     25.15,
-     22.8,
-     42.2,
-     36.74,
-     32.53,
-     29.18,
-     26.46,
-     48.04,
-     41.82,
-     37.03,
-     33.22,
-     30.12,
-     53.88,
-     46.9,
-     41.53,
-     37.26,
-     33.78,
-     59.71,
-     51.98,
-     46.03,
-     41.29,
-     37.44,
-     65.55,
-     57.07,
-     50.52,
-     45.33,
-     41.1
+     30.4,
+     26.48,
+     23.45,
+     21.05,
+     19.09,
+     36.21,
+     31.54,
+     27.94,
+     25.07,
+     22.74,
+     42.03,
+     36.61,
+     32.42,
+     29.1,
+     26.39,
+     47.84,
+     41.67,
+     36.91,
+     33.12,
+     30.04,
+     53.65,
+     46.73,
+     41.39,
+     37.15,
+     33.69,
+     59.47,
+     51.8,
+     45.88,
+     41.17,
+     37.35,
+     65.28,
+     56.86,
+     50.36,
+     45.2,
+     41.0
     ],
     "needs": [
      10.6,
@@ -5442,7 +5442,7 @@
       },
       "value": {
        "from": 37.02,
-       "to": 37.03
+       "to": 36.91
       },
       "price": {
        "from": 47.45,
@@ -5454,7 +5454,7 @@
       },
       "rate": {
        "from": 11.23,
-       "to": 11.23
+       "to": 11.25
       },
       "ebit": {
        "from": null,
@@ -5475,18 +5475,18 @@
    "price_target": 464.69,
    "composite_score": 53.0,
    "dcf": {
-    "bear": 214.57,
-    "base": 279.96,
-    "bull": 352.09,
-    "wacc": 7.9,
+    "bear": 211.44,
+    "base": 274.44,
+    "bull": 342.93,
+    "wacc": 8.0,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 23.924,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
     "reinvestment": 0.0,
     "growth": 2.2,
-    "terminal_share": 56.0,
+    "terminal_share": 55.0,
     "fades": {
      "bear": 70.0,
      "base": 80.0,
@@ -5495,264 +5495,264 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 280.85
+      "value": 275.31
      },
      {
       "fade": 80.0,
-      "value": 279.96
+      "value": 274.44
      },
      {
       "fade": 85.0,
-      "value": 279.33
+      "value": 273.82
      }
     ],
     "grid": [
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 1.5,
-      "value": 400.6
+      "value": 391.02
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 1.5,
-      "value": 320.65
+      "value": 314.25
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "value": 265.59
+      "value": 261.01
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "value": 225.32
+      "value": 221.88
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 1.5,
-      "value": 194.58
+      "value": 191.9
      },
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 2.0,
-      "value": 425.75
+      "value": 414.46
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 2.0,
-      "value": 333.45
+      "value": 326.24
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.0,
-      "value": 272.28
+      "value": 267.28
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.0,
-      "value": 228.72
+      "value": 225.04
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.0,
-      "value": 196.09
+      "value": 193.27
      },
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 2.5,
-      "value": 457.82
+      "value": 444.13
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 2.5,
-      "value": 348.81
+      "value": 340.56
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.5,
-      "value": 279.96
+      "value": 274.44
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.5,
-      "value": 232.44
+      "value": 228.49
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.5,
-      "value": 197.63
+      "value": 194.65
      },
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 3.0,
-      "value": 500.37
+      "value": 483.14
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 3.0,
-      "value": 367.71
+      "value": 358.07
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.0,
-      "value": 288.89
+      "value": 282.73
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.0,
-      "value": 236.56
+      "value": 232.28
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.0,
-      "value": 199.21
+      "value": 196.05
      },
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 3.5,
-      "value": 559.94
+      "value": 537.1
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 3.5,
-      "value": 391.7
+      "value": 380.14
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.5,
-      "value": 299.53
+      "value": 292.54
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.5,
-      "value": 241.18
+      "value": 236.5
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.5,
-      "value": 200.83
+      "value": 197.47
      }
     ],
     "fcf_yield": 7.17
    },
    "reverse_dcf": {
-    "implied_cagr": 4.8,
+    "implied_cagr": 5.1,
     "own_cagr": 2.4,
     "consensus_growth": 2.2,
     "base_rate": {
-     "real_cagr": 2.8,
+     "real_cagr": 3.0,
      "threshold": 0.0,
      "share": 58.9
     },
     "sensitivity": [
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 1.5,
-      "implied": 0.6
+      "implied": 0.8
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 1.5,
-      "implied": 2.9
+      "implied": 3.1
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "implied": 4.9
+      "implied": 5.0
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "implied": 6.6
+      "implied": 6.8
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 1.5,
-      "implied": 8.3
+      "implied": 8.4
      },
      {
-      "wacc": 5.9,
+      "wacc": 6.0,
       "tg": 2.0,
-      "implied": 0.3
+      "implied": 0.5
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 2.0,
-      "implied": 2.7
+      "implied": 3.0
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.0,
-      "implied": 4.9
+      "implied": 5.1
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.0,
-      "implied": 6.7
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.0,
-      "implied": 8.5
-     },
-     {
-      "wacc": 5.9,
-      "tg": 2.5,
-      "implied": -0.2
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.5,
-      "implied": 2.5
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.5,
-      "implied": 4.8
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.5,
       "implied": 6.9
      },
      {
-      "wacc": 9.9,
-      "tg": 2.5,
+      "wacc": 10.0,
+      "tg": 2.0,
       "implied": 8.6
      },
      {
-      "wacc": 5.9,
-      "tg": 3.0,
-      "implied": -0.8
+      "wacc": 6.0,
+      "tg": 2.5,
+      "implied": 0.1
      },
      {
-      "wacc": 6.9,
-      "tg": 3.0,
-      "implied": 2.3
+      "wacc": 7.0,
+      "tg": 2.5,
+      "implied": 2.8
      },
      {
-      "wacc": 7.9,
-      "tg": 3.0,
-      "implied": 4.8
+      "wacc": 8.0,
+      "tg": 2.5,
+      "implied": 5.1
      },
      {
-      "wacc": 8.9,
-      "tg": 3.0,
-      "implied": 6.9
+      "wacc": 9.0,
+      "tg": 2.5,
+      "implied": 7.0
      },
      {
-      "wacc": 9.9,
-      "tg": 3.0,
+      "wacc": 10.0,
+      "tg": 2.5,
       "implied": 8.8
+     },
+     {
+      "wacc": 6.0,
+      "tg": 3.0,
+      "implied": -0.4
+     },
+     {
+      "wacc": 7.0,
+      "tg": 3.0,
+      "implied": 2.6
+     },
+     {
+      "wacc": 8.0,
+      "tg": 3.0,
+      "implied": 5.0
+     },
+     {
+      "wacc": 9.0,
+      "tg": 3.0,
+      "implied": 7.1
+     },
+     {
+      "wacc": 10.0,
+      "tg": 3.0,
+      "implied": 9.0
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 214.57,
-     "mid": 279.96,
-     "high": 352.09
+     "low": 211.44,
+     "mid": 274.44,
+     "high": 342.93
     },
     {
      "method": "Analyst Consensus Target",
@@ -6303,27 +6303,27 @@
     "rating": "Overweight",
     "rank": 6,
     "of": 19,
-    "value": 279.96,
-    "bear": 214.57,
-    "bull": 352.09,
-    "gap": -21.2,
+    "value": 274.44,
+    "bear": 211.44,
+    "bull": 342.93,
+    "gap": -22.7,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -14.2,
-    "cost_of_equity": 8.9,
+    "expected_return": -15.8,
+    "cost_of_equity": 8.93,
     "assumption": "Growth starts at 2.2% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLV",
     "peers": 0,
-    "fwd_pe": 15.03,
+    "fwd_pe": 14.98,
     "fwd_pe_median": null,
     "ev_ebitda": 12.85,
     "ev_ebitda_median": null,
     "ev_sales": 0.83,
     "ev_sales_median": null,
-    "peg": 1.07,
+    "peg": 1.06,
     "peg_median": null,
     "fcf_yield": 7.17,
     "fcf_yield_median": null,
@@ -6461,20 +6461,20 @@
    "what_if": {
     "axes": {
      "growth": [
+      -6.8,
       -3.8,
-      -1.8,
-      0.2,
+      -0.8,
       2.2,
-      4.2,
-      6.2,
-      8.2
+      5.2,
+      8.2,
+      11.2
      ],
      "wacc": [
-      5.9,
-      6.9,
-      7.9,
-      8.9,
-      9.9
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
      ],
      "fade": [
       70.0,
@@ -6483,151 +6483,151 @@
      ]
     },
     "values": [
-     375.95,
-     349.98,
-     332.5,
-     285.68,
-     266.25,
-     253.23,
-     228.63,
-     213.28,
-     203.05,
-     189.23,
-     176.67,
-     168.34,
-     160.34,
-     149.8,
-     142.84,
-     402.4,
-     383.41,
-     370.38,
-     306.08,
-     291.88,
-     282.19,
-     245.22,
-     234.01,
-     226.4,
-     203.21,
-     194.04,
-     187.84,
-     172.41,
-     164.72,
-     159.54,
-     430.17,
-     419.3,
-     411.7,
-     327.49,
-     319.36,
-     313.71,
-     262.62,
-     256.21,
-     251.77,
-     217.84,
-     212.6,
-     209.0,
-     185.03,
-     180.64,
-     177.63,
-     459.33,
-     457.82,
-     456.74,
-     349.94,
-     348.81,
-     348.01,
-     280.85,
-     279.96,
-     279.33,
-     233.17,
-     232.44,
-     231.93,
-     198.24,
-     197.63,
-     197.21,
-     489.93,
-     499.13,
-     505.79,
-     373.49,
-     380.35,
-     385.3,
-     299.95,
-     305.36,
-     309.23,
-     249.22,
-     253.63,
-     256.78,
-     212.06,
-     215.76,
-     218.38,
-     522.03,
-     543.4,
-     559.19,
-     398.16,
-     414.11,
-     425.82,
-     319.94,
-     332.51,
-     341.68,
-     266.0,
-     276.26,
-     283.7,
-     226.51,
-     235.09,
-     241.28,
-     555.68,
-     590.83,
-     617.26,
-     424.0,
-     450.22,
-     469.81,
-     340.88,
-     361.51,
-     376.85,
-     283.56,
-     300.4,
-     312.83,
-     241.6,
-     255.69,
-     266.03
+     328.39,
+     294.97,
+     273.13,
+     250.69,
+     225.49,
+     209.1,
+     201.02,
+     181.03,
+     168.07,
+     166.48,
+     150.05,
+     139.46,
+     141.01,
+     127.18,
+     118.3,
+     364.62,
+     339.47,
+     322.56,
+     278.85,
+     259.91,
+     247.23,
+     224.05,
+     209.03,
+     199.02,
+     185.95,
+     173.62,
+     165.45,
+     157.87,
+     147.5,
+     140.66,
+     403.63,
+     389.03,
+     378.92,
+     309.13,
+     298.14,
+     290.57,
+     248.78,
+     240.07,
+     234.11,
+     206.83,
+     199.69,
+     194.82,
+     175.93,
+     169.93,
+     165.86,
+     445.6,
+     444.13,
+     443.08,
+     341.66,
+     340.56,
+     339.78,
+     275.31,
+     274.44,
+     273.82,
+     229.2,
+     228.49,
+     227.99,
+     195.26,
+     194.65,
+     194.24,
+     490.71,
+     505.32,
+     516.0,
+     376.59,
+     387.56,
+     395.55,
+     303.75,
+     312.44,
+     318.72,
+     253.16,
+     260.27,
+     265.38,
+     215.93,
+     221.89,
+     226.16,
+     539.14,
+     573.17,
+     598.73,
+     414.04,
+     439.58,
+     458.66,
+     334.22,
+     354.41,
+     369.4,
+     278.79,
+     295.31,
+     307.51,
+     238.02,
+     251.87,
+     262.04,
+     591.11,
+     648.31,
+     692.43,
+     454.17,
+     497.08,
+     529.98,
+     366.82,
+     400.72,
+     426.55,
+     306.19,
+     333.9,
+     354.89,
+     261.6,
+     284.83,
+     302.31
     ],
     "needs": [
-     -0.1,
-     -0.2,
-     -0.2,
-     2.5,
-     2.5,
-     2.5,
-     4.8,
-     4.8,
-     4.9,
-     6.7,
-     6.9,
+     0.2,
+     0.1,
+     0.1,
+     2.8,
+     2.8,
+     2.8,
+     5.0,
+     5.1,
+     5.1,
+     6.8,
      7.0,
-     8.3,
-     8.6,
-     8.8
+     7.1,
+     8.5,
+     8.8,
+     9.0
     ],
     "path": [
+     -0.6,
+     -1.7,
+     -2.5,
      0.4,
      -0.3,
      -0.9,
-     1.1,
-     0.6,
-     0.2,
-     1.8,
-     1.5,
-     1.3,
+     1.4,
+     1.0,
+     0.7,
      2.4,
      2.4,
      2.3,
-     3.0,
-     3.3,
      3.4,
      3.7,
-     4.1,
-     4.5,
+     3.9,
      4.3,
      5.0,
-     5.5
+     5.5,
+     5.3,
+     6.4,
+     7.1
     ]
    },
    "case": {
@@ -6636,7 +6636,7 @@
      "Operating cash flow is 1.65× net income over the last 12 months."
     ],
     "watch": [
-     "The price needs profit growth of 4.8% a year for 10 years. Our model has 2.4%."
+     "The price needs profit growth of 5.1% a year for 10 years. Our model has 2.4%."
     ]
    },
    "track": {
@@ -6664,7 +6664,7 @@
       },
       "value": {
        "from": 279.96,
-       "to": 279.96
+       "to": 274.44
       },
       "price": {
        "from": 350.35,
@@ -6676,7 +6676,7 @@
       },
       "rate": {
        "from": 7.9,
-       "to": 7.9
+       "to": 8.0
       },
       "ebit": {
        "from": 23.924,
@@ -6724,9 +6724,9 @@
    "football": [
     {
      "method": "Residual Income",
-     "low": 553.4,
-     "mid": 614.3,
-     "high": 690.27
+     "low": 551.87,
+     "mid": 612.42,
+     "high": 687.89
     },
     {
      "method": "Analyst Consensus Target",
@@ -6742,7 +6742,7 @@
     }
    ],
    "residual_income": {
-    "value": 614.3,
+    "value": 612.42,
     "justified_pb": 1.67,
     "actual_pb": 2.23,
     "roe": 17.7,
@@ -7285,28 +7285,28 @@
     "rating": "Equal weight",
     "rank": 7,
     "of": 19,
-    "value": 614.3,
-    "bear": 553.4,
-    "bull": 690.27,
-    "gap": -24.8,
+    "value": 612.42,
+    "bear": 551.87,
+    "bull": 687.89,
+    "gap": -25.1,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -16.1,
-    "cost_of_equity": 11.59,
+    "expected_return": -16.4,
+    "cost_of_equity": 11.61,
     "assumption": "Return on equity stays at 17.7% for good, against a cost of equity of 11.6% and 2.5% growth.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 11.02,
-    "fwd_pe_median": 12.16,
+    "fwd_pe": 10.99,
+    "fwd_pe_median": 12.15,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 2.48,
-    "peg_median": 1.03,
+    "peg": 2.47,
+    "peg_median": 1.02,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 0.83,
@@ -7398,12 +7398,6 @@
    },
    "quarters": [
     {
-     "period": "2025-06-30",
-     "revenue_b": 14.58,
-     "eps": null,
-     "op_margin": null
-    },
-    {
      "period": "2025-09-30",
      "revenue_b": 15.18,
      "eps": 12.25,
@@ -7435,11 +7429,11 @@
     }
    ],
    "dupont": {
-    "net_margin": null,
-    "asset_turnover": null,
+    "net_margin": 31.8,
+    "asset_turnover": 0.032,
     "equity_multiplier": 17.45,
-    "roe": null,
-    "through": null
+    "roe": 17.7,
+    "through": "2026-09-30"
    },
    "quality": {
     "cfo_ni": null,
@@ -7466,54 +7460,54 @@
      ]
     },
     "values": [
-     477.0,
-     418.01,
-     372.01,
-     335.12,
-     304.89,
-     580.56,
-     508.76,
-     452.77,
-     407.88,
-     371.09,
-     684.12,
-     599.52,
-     533.54,
-     480.64,
-     437.28,
-     787.68,
-     690.27,
-     614.3,
-     553.4,
-     503.48,
-     891.24,
-     781.03,
-     695.07,
-     626.16,
-     569.68,
-     994.8,
-     871.78,
-     775.83,
-     698.91,
-     635.87,
-     1098.36,
-     962.53,
-     856.6,
-     771.67,
-     702.07
+     475.12,
+     416.57,
+     370.86,
+     334.2,
+     304.13,
+     578.28,
+     507.01,
+     451.38,
+     406.75,
+     370.15,
+     681.43,
+     597.45,
+     531.9,
+     479.31,
+     436.18,
+     784.58,
+     687.89,
+     612.42,
+     551.87,
+     502.21,
+     887.74,
+     778.33,
+     692.93,
+     624.42,
+     568.24,
+     990.89,
+     868.77,
+     773.45,
+     696.98,
+     634.27,
+     1094.04,
+     959.21,
+     853.97,
+     769.54,
+     700.3
     ],
     "needs": [
      18.3,
-     20.5,
-     22.7,
+     20.6,
+     22.8,
      25.0,
-     27.2
+     27.3
     ]
    },
    "case": {
     "for": [],
     "watch": [
-     "The price needs a return on equity of 22.7% for good. The last 12 months had 17.7%.",
+     "The price needs a return on equity of 22.8% for good. The last 12 months had 17.7%.",
      "The price is 29% below its 52 week high of $1,154."
     ]
    },
@@ -7542,7 +7536,7 @@
       },
       "value": {
        "from": 614.17,
-       "to": 614.3
+       "to": 612.42
       },
       "price": {
        "from": 819.19,
@@ -7554,7 +7548,7 @@
       },
       "rate": {
        "from": 11.59,
-       "to": 11.59
+       "to": 11.61
       },
       "ebit": {
        "from": null,
@@ -7602,9 +7596,9 @@
    "football": [
     {
      "method": "Residual Income",
-     "low": 107.77,
-     "mid": 119.9,
-     "high": 135.1
+     "low": 107.47,
+     "mid": 119.52,
+     "high": 134.62
     },
     {
      "method": "Analyst Consensus Target",
@@ -7620,8 +7614,8 @@
     }
    ],
    "residual_income": {
-    "value": 119.9,
-    "justified_pb": 1.75,
+    "value": 119.52,
+    "justified_pb": 1.74,
     "actual_pb": 2.45,
     "roe": 18.0,
     "book_value": 68.59,
@@ -8163,28 +8157,28 @@
     "rating": "Equal weight",
     "rank": 8,
     "of": 19,
-    "value": 119.9,
-    "bear": 107.77,
-    "bull": 135.1,
-    "gap": -28.6,
+    "value": 119.52,
+    "bear": 107.47,
+    "bull": 134.62,
+    "gap": -28.8,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -20.5,
-    "cost_of_equity": 11.39,
+    "expected_return": -20.7,
+    "cost_of_equity": 11.42,
     "assumption": "Return on equity stays at 18.0% for good, against a cost of equity of 11.4% and 2.5% growth.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 12.36,
-    "fwd_pe_median": 11.21,
+    "fwd_pe": 12.28,
+    "fwd_pe_median": 11.1,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 2.09,
-    "peg_median": 1.03,
+    "peg": 2.08,
+    "peg_median": 1.02,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 4.96,
@@ -8338,47 +8332,47 @@
      ]
     },
     "values": [
-     65.08,
-     56.83,
-     50.44,
-     45.34,
-     41.17,
-     94.96,
-     82.92,
-     73.59,
-     66.15,
-     60.07,
-     124.84,
-     109.01,
-     96.74,
-     86.96,
-     78.97,
-     154.72,
-     135.1,
-     119.9,
-     107.77,
-     97.87,
-     184.59,
-     161.19,
-     143.05,
-     128.58,
-     116.77,
-     214.47,
-     187.28,
-     166.21,
-     149.4,
-     135.67,
-     244.35,
-     213.37,
-     189.36,
-     170.21,
-     154.57
+     64.82,
+     56.63,
+     50.28,
+     45.21,
+     41.07,
+     94.58,
+     82.63,
+     73.36,
+     65.96,
+     59.92,
+     124.33,
+     108.62,
+     96.44,
+     86.71,
+     78.77,
+     154.09,
+     134.62,
+     119.52,
+     107.47,
+     97.62,
+     183.85,
+     160.62,
+     142.6,
+     128.22,
+     116.47,
+     213.6,
+     186.62,
+     165.68,
+     148.97,
+     135.33,
+     243.36,
+     212.61,
+     188.76,
+     169.73,
+     154.18
     ],
     "needs": [
      19.4,
-     21.8,
+     21.9,
      24.3,
-     26.7,
+     26.8,
      29.2
     ]
    },
@@ -8414,7 +8408,7 @@
       },
       "value": {
        "from": 119.87,
-       "to": 119.9
+       "to": 119.52
       },
       "price": {
        "from": 168.66,
@@ -8426,7 +8420,7 @@
       },
       "rate": {
        "from": 11.39,
-       "to": 11.39
+       "to": 11.42
       },
       "ebit": {
        "from": null,
@@ -8445,7 +8439,7 @@
    "market_cap_b": 9.0,
    "rating": "BUY",
    "price_target": 49.57,
-   "composite_score": 56.0,
+   "composite_score": 55.0,
    "dcf": {
     "bear": null,
     "base": null,
@@ -8474,9 +8468,9 @@
    "football": [
     {
      "method": "Residual Income",
-     "low": 26.04,
-     "mid": 28.66,
-     "high": 31.88
+     "low": 25.97,
+     "mid": 28.58,
+     "high": 31.78
     },
     {
      "method": "Analyst Consensus Target",
@@ -8492,7 +8486,7 @@
     }
    ],
    "residual_income": {
-    "value": 28.66,
+    "value": 28.58,
     "justified_pb": 0.61,
     "actual_pb": 0.88,
     "roe": 8.6,
@@ -8505,7 +8499,7 @@
     "growth": 29.0,
     "quality": 17.0,
     "momentum": 50.0,
-    "consensus": 64.0
+    "consensus": 63.0
    },
    "risk": {
     "var_95": -4.24,
@@ -9028,38 +9022,38 @@
     "revenue_growth_yoy": 8.5,
     "net_margin": 11.0,
     "pe_ttm": 11.0,
-    "eps_next_yr": 4.5
+    "eps_next_yr": 4.41
    },
    "not_rated": false,
    "house": {
     "rating": "Equal weight",
     "rank": 9,
     "of": 19,
-    "value": 28.66,
-    "bear": 26.04,
-    "bull": 31.88,
-    "gap": -30.4,
+    "value": 28.58,
+    "bear": 25.97,
+    "bull": 31.78,
+    "gap": -30.6,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -21.7,
-    "cost_of_equity": 12.42,
+    "expected_return": -21.9,
+    "cost_of_equity": 12.45,
     "assumption": "Return on equity stays at 8.6% for good, against a cost of equity of 12.4% and 2.5% growth.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 9.34,
-    "fwd_pe_median": 12.16,
+    "fwd_pe": 9.17,
+    "fwd_pe_median": 12.15,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
     "peg": 0.48,
-    "peg_median": 1.51,
+    "peg_median": 1.5,
     "fcf_yield": null,
     "fcf_yield_median": null,
-    "growth": 4.43,
+    "growth": 4.57,
     "growth_median": 6.38,
     "margin": 11.0,
     "margin_median": 25.63,
@@ -9069,9 +9063,9 @@
     "net_debt_ebitda_median": null
    },
    "sentiment": {
-    "eps_next_fy": 4.5,
-    "rev_30d": -0.5,
-    "rev_90d": 1.0,
+    "eps_next_fy": 4.41,
+    "rev_30d": -2.5,
+    "rev_90d": -1.1,
     "up_30d": 2,
     "down_30d": 2,
     "surprises": [
@@ -9210,53 +9204,53 @@
      ]
     },
     "values": [
-     18.23,
-     16.18,
-     14.55,
-     13.22,
-     12.11,
-     24.12,
-     21.42,
-     19.26,
-     17.49,
-     16.02,
-     30.01,
-     26.65,
-     23.96,
-     21.77,
-     19.94,
-     35.9,
-     31.88,
-     28.66,
-     26.04,
-     23.85,
-     41.79,
-     37.11,
-     33.37,
-     30.31,
-     27.77,
-     47.68,
-     42.34,
-     38.07,
-     34.58,
-     31.68,
-     53.58,
-     47.57,
-     42.77,
-     38.86,
-     35.6
+     18.16,
+     16.13,
+     14.51,
+     13.19,
+     12.08,
+     24.03,
+     21.35,
+     19.2,
+     17.45,
+     15.99,
+     29.9,
+     26.56,
+     23.89,
+     21.71,
+     19.89,
+     35.78,
+     31.78,
+     28.58,
+     25.97,
+     23.8,
+     41.65,
+     36.99,
+     33.27,
+     30.23,
+     27.7,
+     47.52,
+     42.21,
+     37.96,
+     34.49,
+     31.61,
+     53.39,
+     47.42,
+     42.65,
+     38.76,
+     35.51
     ],
     "needs": [
      9.5,
      10.4,
      11.3,
-     12.1,
+     12.2,
      13.0
     ]
    },
    "case": {
     "for": [
-     "Forward P/E of 9.3× is 23% below the sector peer median, 12.2×."
+     "Forward P/E of 9.2× is 25% below the sector peer median, 12.2×."
     ],
     "watch": [
      "The price needs a return on equity of 11.3% for good. The last 12 months had 8.6%.",
@@ -9288,7 +9282,7 @@
       },
       "value": {
        "from": 28.66,
-       "to": 28.66
+       "to": 28.58
       },
       "price": {
        "from": 41.13,
@@ -9300,7 +9294,7 @@
       },
       "rate": {
        "from": 12.42,
-       "to": 12.42
+       "to": 12.45
       },
       "ebit": {
        "from": null,
@@ -9326,7 +9320,7 @@
     "bull": 555.25,
     "wacc": 9.4,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 163.191,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -9625,7 +9619,7 @@
     "var_95": -3.22,
     "cvar": -4.37,
     "beta": 0.93,
-    "sharpe": -0.16,
+    "sharpe": -0.17,
     "sortino": -0.26,
     "max_drawdown": -27.97,
     "vol_21d": 37.3,
@@ -10156,21 +10150,21 @@
     "skew": 0.33,
     "skew_note": null,
     "expected_return": -22.0,
-    "cost_of_equity": 10.75,
+    "cost_of_equity": 10.77,
     "assumption": "Growth starts at 20.8% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 19.1,
-    "fwd_pe_median": 20.52,
+    "fwd_pe": 19.02,
+    "fwd_pe_median": 20.43,
     "ev_ebitda": 17.08,
     "ev_ebitda_median": 21.59,
     "ev_sales": 10.14,
     "ev_sales_median": 9.91,
     "peg": 0.91,
-    "peg_median": 1.38,
+    "peg_median": 1.37,
     "fcf_yield": 1.74,
     "fcf_yield_median": 3.55,
     "growth": 20.78,
@@ -10548,18 +10542,18 @@
    "price_target": 241.52,
    "composite_score": 46.0,
    "dcf": {
-    "bear": 111.04,
-    "base": 152.86,
-    "bull": 210.36,
-    "wacc": 7.7,
+    "bear": 109.68,
+    "base": 150.14,
+    "bull": 205.15,
+    "wacc": 7.8,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 32.906,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
     "reinvestment": 0.0,
     "growth": -5.2,
-    "terminal_share": 54.0,
+    "terminal_share": 53.0,
     "fades": {
      "bear": 85.0,
      "base": 80.0,
@@ -10568,264 +10562,264 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 164.69
+      "value": 161.72
      },
      {
       "fade": 80.0,
-      "value": 152.86
+      "value": 150.14
      },
      {
       "fade": 85.0,
-      "value": 145.07
+      "value": 142.53
      }
     ],
     "grid": [
      {
-      "wacc": 5.7,
+      "wacc": 5.8,
       "tg": 1.5,
-      "value": 211.82
+      "value": 207.04
      },
      {
-      "wacc": 6.7,
+      "wacc": 6.8,
       "tg": 1.5,
-      "value": 172.27
+      "value": 169.13
      },
      {
-      "wacc": 7.7,
+      "wacc": 7.8,
       "tg": 1.5,
-      "value": 145.38
+      "value": 143.15
      },
      {
-      "wacc": 8.7,
+      "wacc": 8.8,
       "tg": 1.5,
+      "value": 124.22
+     },
+     {
+      "wacc": 9.8,
+      "tg": 1.5,
+      "value": 109.78
+     },
+     {
+      "wacc": 5.8,
+      "tg": 2.0,
+      "value": 219.32
+     },
+     {
+      "wacc": 6.8,
+      "tg": 2.0,
+      "value": 175.34
+     },
+     {
+      "wacc": 7.8,
+      "tg": 2.0,
+      "value": 146.4
+     },
+     {
+      "wacc": 8.8,
+      "tg": 2.0,
       "value": 125.88
      },
      {
-      "wacc": 9.7,
-      "tg": 1.5,
-      "value": 111.07
-     },
-     {
-      "wacc": 5.7,
+      "wacc": 9.8,
       "tg": 2.0,
-      "value": 225.02
+      "value": 110.53
      },
      {
-      "wacc": 6.7,
-      "tg": 2.0,
-      "value": 178.91
-     },
-     {
-      "wacc": 7.7,
-      "tg": 2.0,
-      "value": 148.85
-     },
-     {
-      "wacc": 8.7,
-      "tg": 2.0,
-      "value": 127.66
-     },
-     {
-      "wacc": 9.7,
-      "tg": 2.0,
-      "value": 111.89
-     },
-     {
-      "wacc": 5.7,
+      "wacc": 5.8,
       "tg": 2.5,
-      "value": 242.11
+      "value": 235.1
      },
      {
-      "wacc": 6.7,
+      "wacc": 6.8,
       "tg": 2.5,
-      "value": 186.96
+      "value": 182.84
      },
      {
-      "wacc": 7.7,
+      "wacc": 7.8,
       "tg": 2.5,
-      "value": 152.86
+      "value": 150.14
      },
      {
-      "wacc": 8.7,
+      "wacc": 8.8,
       "tg": 2.5,
-      "value": 129.62
+      "value": 127.7
      },
      {
-      "wacc": 9.7,
+      "wacc": 9.8,
       "tg": 2.5,
-      "value": 112.74
+      "value": 111.3
      },
      {
-      "wacc": 5.7,
+      "wacc": 5.8,
       "tg": 3.0,
-      "value": 265.25
+      "value": 256.25
      },
      {
-      "wacc": 6.7,
+      "wacc": 6.8,
       "tg": 3.0,
-      "value": 197.0
+      "value": 192.13
      },
      {
-      "wacc": 7.7,
+      "wacc": 7.8,
       "tg": 3.0,
-      "value": 157.58
+      "value": 154.53
      },
      {
-      "wacc": 8.7,
+      "wacc": 8.8,
       "tg": 3.0,
-      "value": 131.82
+      "value": 129.73
      },
      {
-      "wacc": 9.7,
+      "wacc": 9.8,
       "tg": 3.0,
-      "value": 113.63
+      "value": 112.1
      },
      {
-      "wacc": 5.7,
+      "wacc": 5.8,
       "tg": 3.5,
-      "value": 298.57
+      "value": 286.26
      },
      {
-      "wacc": 6.7,
+      "wacc": 6.8,
       "tg": 3.5,
-      "value": 209.95
+      "value": 204.02
      },
      {
-      "wacc": 7.7,
+      "wacc": 7.8,
       "tg": 3.5,
-      "value": 163.26
+      "value": 159.77
      },
      {
-      "wacc": 8.7,
+      "wacc": 8.8,
       "tg": 3.5,
-      "value": 134.33
+      "value": 132.02
      },
      {
-      "wacc": 9.7,
+      "wacc": 9.8,
       "tg": 3.5,
-      "value": 114.57
+      "value": 112.93
      }
     ],
     "fcf_yield": 8.19
    },
    "reverse_dcf": {
-    "implied_cagr": 2.8,
+    "implied_cagr": 3.0,
     "own_cagr": -1.0,
     "consensus_growth": -5.2,
     "base_rate": {
-     "real_cagr": 0.8,
+     "real_cagr": 1.0,
      "threshold": 0.0,
      "share": 58.9
     },
     "sensitivity": [
      {
-      "wacc": 5.7,
+      "wacc": 5.8,
       "tg": 1.5,
-      "implied": -1.5
+      "implied": -1.2
      },
      {
-      "wacc": 6.7,
+      "wacc": 6.8,
       "tg": 1.5,
-      "implied": 0.8
+      "implied": 1.0
      },
      {
-      "wacc": 7.7,
+      "wacc": 7.8,
       "tg": 1.5,
-      "implied": 2.8
+      "implied": 3.0
      },
      {
-      "wacc": 8.7,
+      "wacc": 8.8,
       "tg": 1.5,
-      "implied": 4.6
-     },
-     {
-      "wacc": 9.7,
-      "tg": 1.5,
-      "implied": 6.2
-     },
-     {
-      "wacc": 5.7,
-      "tg": 2.0,
-      "implied": -1.8
-     },
-     {
-      "wacc": 6.7,
-      "tg": 2.0,
-      "implied": 0.7
-     },
-     {
-      "wacc": 7.7,
-      "tg": 2.0,
-      "implied": 2.8
-     },
-     {
-      "wacc": 8.7,
-      "tg": 2.0,
       "implied": 4.7
      },
      {
-      "wacc": 9.7,
+      "wacc": 9.8,
+      "tg": 1.5,
+      "implied": 6.3
+     },
+     {
+      "wacc": 5.8,
       "tg": 2.0,
-      "implied": 6.4
+      "implied": -1.6
      },
      {
-      "wacc": 5.7,
-      "tg": 2.5,
-      "implied": -2.3
+      "wacc": 6.8,
+      "tg": 2.0,
+      "implied": 0.9
      },
      {
-      "wacc": 6.7,
-      "tg": 2.5,
-      "implied": 0.5
+      "wacc": 7.8,
+      "tg": 2.0,
+      "implied": 3.0
      },
      {
-      "wacc": 7.7,
-      "tg": 2.5,
-      "implied": 2.8
+      "wacc": 8.8,
+      "tg": 2.0,
+      "implied": 4.9
      },
      {
-      "wacc": 8.7,
-      "tg": 2.5,
-      "implied": 4.8
-     },
-     {
-      "wacc": 9.7,
-      "tg": 2.5,
+      "wacc": 9.8,
+      "tg": 2.0,
       "implied": 6.5
      },
      {
-      "wacc": 5.7,
-      "tg": 3.0,
-      "implied": -3.0
+      "wacc": 5.8,
+      "tg": 2.5,
+      "implied": -2.0
      },
      {
-      "wacc": 6.7,
-      "tg": 3.0,
-      "implied": 0.2
+      "wacc": 6.8,
+      "tg": 2.5,
+      "implied": 0.7
      },
      {
-      "wacc": 7.7,
-      "tg": 3.0,
-      "implied": 2.7
+      "wacc": 7.8,
+      "tg": 2.5,
+      "implied": 3.0
      },
      {
-      "wacc": 8.7,
-      "tg": 3.0,
-      "implied": 4.8
+      "wacc": 8.8,
+      "tg": 2.5,
+      "implied": 5.0
      },
      {
-      "wacc": 9.7,
-      "tg": 3.0,
+      "wacc": 9.8,
+      "tg": 2.5,
       "implied": 6.7
+     },
+     {
+      "wacc": 5.8,
+      "tg": 3.0,
+      "implied": -2.6
+     },
+     {
+      "wacc": 6.8,
+      "tg": 3.0,
+      "implied": 0.4
+     },
+     {
+      "wacc": 7.8,
+      "tg": 3.0,
+      "implied": 2.9
+     },
+     {
+      "wacc": 8.8,
+      "tg": 3.0,
+      "implied": 5.0
+     },
+     {
+      "wacc": 9.8,
+      "tg": 3.0,
+      "implied": 6.9
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 111.04,
-     "mid": 152.86,
-     "high": 210.36
+     "low": 109.68,
+     "mid": 150.14,
+     "high": 205.15
     },
     {
      "method": "Analyst Consensus Target",
@@ -10835,8 +10829,8 @@
     },
     {
      "method": "52-Week Range",
-     "low": 150.09,
-     "mid": 193.28,
+     "low": 151.25,
+     "mid": 193.87,
      "high": 236.48
     }
    ],
@@ -11376,22 +11370,22 @@
     "rating": "Equal weight",
     "rank": 11,
     "of": 19,
-    "value": 152.86,
-    "bear": 111.04,
-    "bull": 210.36,
-    "gap": -28.3,
+    "value": 150.14,
+    "bear": 109.68,
+    "bull": 205.15,
+    "gap": -29.6,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -22.1,
-    "cost_of_equity": 8.64,
+    "expected_return": -23.5,
+    "cost_of_equity": 8.67,
     "assumption": "Growth starts at -5.2% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLE",
     "peers": 1,
-    "fwd_pe": 13.12,
-    "fwd_pe_median": 13.25,
+    "fwd_pe": 13.24,
+    "fwd_pe_median": 13.4,
     "ev_ebitda": 7.62,
     "ev_ebitda_median": 8.81,
     "ev_sales": 1.95,
@@ -11543,11 +11537,11 @@
       3.8
      ],
      "wacc": [
-      5.7,
-      6.7,
-      7.7,
-      8.7,
-      9.7
+      5.8,
+      6.8,
+      7.8,
+      8.8,
+      9.8
      ],
      "fade": [
       70.0,
@@ -11556,128 +11550,128 @@
      ]
     },
     "values": [
-     195.35,
-     163.31,
-     143.86,
-     150.75,
-     127.04,
-     112.69,
-     123.17,
-     104.56,
-     93.33,
-     104.38,
-     89.2,
-     80.07,
-     90.73,
-     78.0,
-     70.37,
-     216.06,
-     186.71,
-     168.33,
-     166.59,
-     144.88,
-     131.35,
-     136.01,
-     118.98,
-     108.4,
-     115.18,
-     101.3,
-     92.71,
-     100.05,
-     88.43,
-     81.26,
-     238.44,
-     212.88,
-     196.39,
-     183.67,
-     164.79,
-     152.66,
-     149.82,
-     135.03,
-     125.56,
-     126.78,
-     114.73,
-     107.06,
-     110.05,
-     99.97,
-     93.58,
-     262.58,
-     242.11,
-     228.51,
-     202.07,
-     186.96,
-     176.97,
-     164.69,
-     152.86,
-     145.07,
-     139.25,
-     129.62,
-     123.31,
-     120.79,
-     112.74,
-     107.49,
-     288.61,
-     274.71,
-     265.2,
-     221.88,
-     211.62,
-     204.65,
-     180.66,
-     172.64,
-     167.21,
-     152.63,
-     146.11,
-     141.71,
-     132.29,
-     126.84,
-     123.19,
-     316.64,
-     311.0,
-     307.04,
-     243.17,
-     239.02,
-     236.12,
-     197.82,
-     194.57,
-     192.31,
-     166.98,
-     164.34,
-     162.52,
-     144.61,
-     142.41,
-     140.9,
-     346.79,
-     351.36,
-     354.67,
-     266.05,
-     269.42,
-     271.84,
-     216.22,
-     218.85,
-     220.73,
-     182.35,
-     184.49,
-     186.01,
-     157.8,
-     159.58,
-     160.84
+     189.68,
+     158.7,
+     139.91,
+     147.43,
+     124.33,
+     110.36,
+     120.98,
+     102.77,
+     91.78,
+     102.83,
+     87.92,
+     78.96,
+     89.56,
+     77.04,
+     69.54,
+     209.77,
+     181.4,
+     163.64,
+     162.9,
+     141.76,
+     128.58,
+     133.57,
+     116.92,
+     106.58,
+     113.45,
+     99.84,
+     91.41,
+     98.76,
+     87.33,
+     80.28,
+     231.48,
+     206.77,
+     190.84,
+     179.58,
+     161.2,
+     149.39,
+     147.13,
+     132.66,
+     123.4,
+     124.87,
+     113.05,
+     105.52,
+     108.63,
+     98.71,
+     92.42,
+     254.89,
+     235.1,
+     221.96,
+     197.56,
+     182.84,
+     173.12,
+     161.72,
+     150.14,
+     142.53,
+     137.14,
+     127.7,
+     121.51,
+     119.21,
+     111.3,
+     106.14,
+     280.13,
+     266.69,
+     257.5,
+     216.9,
+     206.92,
+     200.13,
+     177.39,
+     169.54,
+     164.23,
+     150.31,
+     143.91,
+     139.6,
+     130.56,
+     125.2,
+     121.61,
+     307.3,
+     301.85,
+     298.02,
+     237.7,
+     233.66,
+     230.83,
+     194.22,
+     191.04,
+     188.83,
+     164.43,
+     161.84,
+     160.05,
+     142.71,
+     140.55,
+     139.06,
+     336.52,
+     340.94,
+     344.14,
+     260.03,
+     263.31,
+     265.67,
+     212.27,
+     214.84,
+     216.68,
+     179.55,
+     181.65,
+     183.14,
+     155.71,
+     157.46,
+     158.7
     ],
     "needs": [
-     -2.2,
-     -2.3,
-     -2.4,
-     0.5,
-     0.5,
-     0.4,
-     2.8,
-     2.8,
-     2.8,
-     4.7,
+     -1.9,
+     -2.0,
+     -2.1,
+     0.8,
+     0.7,
+     0.7,
+     3.0,
+     3.0,
+     3.0,
      4.8,
-     4.8,
-     6.3,
+     5.0,
+     5.0,
      6.5,
-     6.7
+     6.7,
+     6.8
     ],
     "path": [
      -3.1,
@@ -11709,7 +11703,7 @@
      "Operating cash flow is 1.93× net income over the last 12 months."
     ],
     "watch": [
-     "The price needs profit growth of 2.8% a year for 10 years. Our model has -1.0%."
+     "The price needs profit growth of 3.0% a year for 10 years. Our model has -1.0%."
     ]
    },
    "track": {
@@ -11741,7 +11735,7 @@
       },
       "value": {
        "from": 152.86,
-       "to": 152.86
+       "to": 150.14
       },
       "price": {
        "from": 209.73,
@@ -11753,7 +11747,7 @@
       },
       "rate": {
        "from": 7.7,
-       "to": 7.7
+       "to": 7.8
       },
       "ebit": {
        "from": 32.906,
@@ -11772,14 +11766,14 @@
    "market_cap_b": 176.0,
    "rating": "BUY",
    "price_target": 1372.78,
-   "composite_score": 55.0,
+   "composite_score": 54.0,
    "dcf": {
     "bear": 589.17,
     "base": 774.4,
     "bull": 994.49,
     "wacc": 10.2,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 9.853,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -12068,7 +12062,7 @@
     "growth": 71.0,
     "quality": 36.0,
     "momentum": 64.0,
-    "consensus": 59.0
+    "consensus": 58.0
    },
    "risk": {
     "var_95": -2.84,
@@ -12605,21 +12599,21 @@
     "skew": null,
     "skew_note": "price above our bull case",
     "expected_return": -24.1,
-    "cost_of_equity": 11.87,
+    "cost_of_equity": 11.89,
     "assumption": "Growth starts at 10.8% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 17.77,
-    "fwd_pe_median": 11.21,
+    "fwd_pe": 17.67,
+    "fwd_pe_median": 11.1,
     "ev_ebitda": 15.39,
     "ev_ebitda_median": null,
     "ev_sales": 6.47,
     "ev_sales_median": null,
-    "peg": 1.51,
-    "peg_median": 1.03,
+    "peg": 1.5,
+    "peg_median": 1.02,
     "fcf_yield": 2.71,
     "fcf_yield_median": null,
     "growth": 10.75,
@@ -12929,7 +12923,7 @@
     "for": [],
     "watch": [
      "The price needs profit growth of 11.2% a year for 10 years. Our model has 6.2%.",
-     "Forward P/E of 17.8× is 59% above the sector peer median, 11.2×.",
+     "Forward P/E of 17.7× is 59% above the sector peer median, 11.1×.",
      "Operating cash flow is 0.76× net income over the last 12 months."
     ]
    },
@@ -12988,7 +12982,7 @@
    "price_change_pct": -0.65,
    "market_cap_b": 406.0,
    "rating": "HOLD",
-   "price_target": 181.39,
+   "price_target": 181.48,
    "composite_score": 48.0,
    "dcf": {
     "bear": 80.88,
@@ -12996,7 +12990,7 @@
     "bull": 145.04,
     "wacc": 7.3,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 19.829,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -13273,7 +13267,7 @@
     {
      "method": "Analyst Consensus Target",
      "low": 151.0,
-     "mid": 181.39,
+     "mid": 181.48,
      "high": 205.0
     },
     {
@@ -13826,20 +13820,20 @@
     "skew": null,
     "skew_note": "price above our bull case",
     "expected_return": -32.2,
-    "cost_of_equity": 8.08,
+    "cost_of_equity": 8.11,
     "assumption": "Growth starts at 3.2% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLP",
     "peers": 0,
-    "fwd_pe": 23.57,
+    "fwd_pe": 23.53,
     "fwd_pe_median": null,
     "ev_ebitda": 17.18,
     "ev_ebitda_median": null,
     "ev_sales": 4.9,
     "ev_sales_median": null,
-    "peg": 3.72,
+    "peg": 3.71,
     "peg_median": null,
     "fcf_yield": 3.77,
     "fcf_yield_median": null,
@@ -13854,7 +13848,7 @@
    },
    "sentiment": {
     "eps_next_fy": 7.44,
-    "rev_30d": 0.3,
+    "rev_30d": 0.2,
     "rev_90d": 0.5,
     "up_30d": 3,
     "down_30d": 1,
@@ -14212,12 +14206,12 @@
    "price_target": 840.88,
    "composite_score": 66.0,
    "dcf": {
-    "bear": 236.31,
-    "base": 416.81,
-    "bull": 722.46,
-    "wacc": 9.9,
+    "bear": 233.26,
+    "base": 409.56,
+    "bull": 707.27,
+    "wacc": 10.0,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 79.38,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -14232,264 +14226,264 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 340.24
+      "value": 334.4
      },
      {
       "fade": 80.0,
-      "value": 416.81
+      "value": 409.56
      },
      {
       "fade": 85.0,
-      "value": 481.26
+      "value": 472.81
      }
     ],
     "grid": [
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "value": 585.18
+      "value": 573.73
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "value": 485.23
+      "value": 476.77
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 1.5,
-      "value": 410.13
+      "value": 403.64
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 1.5,
-      "value": 356.96
+      "value": 352.28
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 1.5,
-      "value": 314.08
+      "value": 310.22
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.0,
-      "value": 601.87
+      "value": 589.33
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.0,
-      "value": 493.39
+      "value": 484.32
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.0,
-      "value": 413.43
+      "value": 406.59
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.0,
-      "value": 359.52
+      "value": 354.8
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 2.0,
-      "value": 316.29
+      "value": 312.4
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.5,
-      "value": 621.08
+      "value": 607.2
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.5,
-      "value": 502.37
+      "value": 492.58
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.5,
-      "value": 416.81
+      "value": 409.56
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.5,
-      "value": 362.1
+      "value": 357.35
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 2.5,
-      "value": 318.53
+      "value": 314.61
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.0,
-      "value": 643.57
+      "value": 628.02
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.0,
-      "value": 512.38
+      "value": 501.73
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.0,
-      "value": 420.27
+      "value": 412.56
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.0,
-      "value": 364.72
+      "value": 359.93
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 3.0,
-      "value": 320.79
+      "value": 316.84
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.5,
-      "value": 670.45
+      "value": 652.76
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.5,
-      "value": 523.68
+      "value": 512.0
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.5,
-      "value": 423.84
+      "value": 415.6
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.5,
-      "value": 367.36
+      "value": 362.53
      },
      {
-      "wacc": 11.9,
+      "wacc": 12.0,
       "tg": 3.5,
-      "value": 323.07
+      "value": 319.09
      }
     ],
     "fcf_yield": 1.54
    },
    "reverse_dcf": {
-    "implied_cagr": 17.7,
+    "implied_cagr": 17.9,
     "own_cagr": 11.1,
     "consensus_growth": 22.0,
     "base_rate": {
-     "real_cagr": 15.4,
+     "real_cagr": 15.6,
      "threshold": 15.0,
      "share": 0.9
     },
     "sensitivity": [
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "implied": 13.0
+      "implied": 13.3
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "implied": 15.2
-     },
-     {
-      "wacc": 9.9,
-      "tg": 1.5,
-      "implied": 17.3
-     },
-     {
-      "wacc": 10.9,
-      "tg": 1.5,
-      "implied": 19.0
-     },
-     {
-      "wacc": 11.9,
-      "tg": 1.5,
-      "implied": 20.7
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.0,
-      "implied": 13.0
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.0,
-      "implied": 15.3
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.0,
-      "implied": 17.5
-     },
-     {
-      "wacc": 10.9,
-      "tg": 2.0,
-      "implied": 19.2
-     },
-     {
-      "wacc": 11.9,
-      "tg": 2.0,
-      "implied": 20.9
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.5,
-      "implied": 12.9
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.5,
-      "implied": 15.4
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.5,
-      "implied": 17.7
-     },
-     {
-      "wacc": 10.9,
-      "tg": 2.5,
-      "implied": 19.4
-     },
-     {
-      "wacc": 11.9,
-      "tg": 2.5,
-      "implied": 21.1
-     },
-     {
-      "wacc": 7.9,
-      "tg": 3.0,
-      "implied": 12.8
-     },
-     {
-      "wacc": 8.9,
-      "tg": 3.0,
       "implied": 15.5
      },
      {
-      "wacc": 9.9,
-      "tg": 3.0,
-      "implied": 17.8
+      "wacc": 10.0,
+      "tg": 1.5,
+      "implied": 17.5
      },
      {
-      "wacc": 10.9,
-      "tg": 3.0,
+      "wacc": 11.0,
+      "tg": 1.5,
+      "implied": 19.2
+     },
+     {
+      "wacc": 12.0,
+      "tg": 1.5,
+      "implied": 20.8
+     },
+     {
+      "wacc": 8.0,
+      "tg": 2.0,
+      "implied": 13.2
+     },
+     {
+      "wacc": 9.0,
+      "tg": 2.0,
+      "implied": 15.6
+     },
+     {
+      "wacc": 10.0,
+      "tg": 2.0,
+      "implied": 17.7
+     },
+     {
+      "wacc": 11.0,
+      "tg": 2.0,
+      "implied": 19.4
+     },
+     {
+      "wacc": 12.0,
+      "tg": 2.0,
+      "implied": 21.0
+     },
+     {
+      "wacc": 8.0,
+      "tg": 2.5,
+      "implied": 13.2
+     },
+     {
+      "wacc": 9.0,
+      "tg": 2.5,
+      "implied": 15.6
+     },
+     {
+      "wacc": 10.0,
+      "tg": 2.5,
+      "implied": 17.9
+     },
+     {
+      "wacc": 11.0,
+      "tg": 2.5,
       "implied": 19.6
      },
      {
-      "wacc": 11.9,
-      "tg": 3.0,
+      "wacc": 12.0,
+      "tg": 2.5,
       "implied": 21.2
+     },
+     {
+      "wacc": 8.0,
+      "tg": 3.0,
+      "implied": 13.1
+     },
+     {
+      "wacc": 9.0,
+      "tg": 3.0,
+      "implied": 15.7
+     },
+     {
+      "wacc": 10.0,
+      "tg": 3.0,
+      "implied": 18.1
+     },
+     {
+      "wacc": 11.0,
+      "tg": 3.0,
+      "implied": 19.8
+     },
+     {
+      "wacc": 12.0,
+      "tg": 3.0,
+      "implied": 21.4
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 236.31,
-     "mid": 416.81,
-     "high": 722.46
+     "low": 233.26,
+     "mid": 409.56,
+     "high": 707.27
     },
     {
      "method": "Analyst Consensus Target",
@@ -15040,32 +15034,32 @@
     "rating": "Underweight",
     "rank": 14,
     "of": 19,
-    "value": 416.81,
-    "bear": 236.31,
-    "bull": 722.46,
-    "gap": -42.8,
+    "value": 409.56,
+    "bear": 233.26,
+    "bull": 707.27,
+    "gap": -43.8,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -36.3,
-    "cost_of_equity": 11.49,
+    "expected_return": -37.4,
+    "cost_of_equity": 11.51,
     "assumption": "Growth starts at 22.0% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLC",
     "peers": 1,
-    "fwd_pe": 20.5,
-    "fwd_pe_median": 18.76,
+    "fwd_pe": 20.3,
+    "fwd_pe_median": 18.47,
     "ev_ebitda": 16.32,
     "ev_ebitda_median": 18.71,
     "ev_sales": 7.85,
     "ev_sales_median": 7.37,
-    "peg": 1.27,
+    "peg": 1.26,
     "peg_median": null,
     "fcf_yield": 1.54,
     "fcf_yield_median": 0.55,
     "growth": 22.02,
-    "growth_median": 27.89,
+    "growth_median": 28.05,
     "margin": 31.14,
     "margin_median": 50.03,
     "roe": 32.26,
@@ -15207,11 +15201,11 @@
       40.0
      ],
      "wacc": [
-      7.9,
-      8.9,
-      9.9,
-      10.9,
-      11.9
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0
      ],
      "fade": [
       70.0,
@@ -15220,128 +15214,128 @@
      ]
     },
     "values": [
-     294.97,
-     300.07,
-     303.77,
-     238.92,
-     243.01,
-     245.98,
-     198.44,
-     201.81,
-     204.25,
-     172.64,
-     175.54,
-     177.64,
-     152.05,
-     154.59,
-     156.41,
-     355.23,
-     385.93,
-     409.47,
-     287.87,
-     312.5,
-     331.33,
-     239.23,
-     259.51,
-     274.96,
-     208.21,
-     225.69,
-     238.97,
-     183.47,
-     198.72,
-     210.27,
-     424.81,
-     491.66,
-     545.63,
-     344.33,
-     397.94,
-     441.06,
-     286.25,
-     330.34,
-     365.69,
-     249.19,
-     287.16,
-     317.5,
-     219.62,
-     252.75,
-     279.12,
-     504.84,
-     621.08,
-     719.67,
-     409.24,
-     502.37,
-     581.07,
-     340.24,
-     416.81,
-     481.26,
-     296.2,
-     362.1,
-     417.37,
-     261.08,
-     318.53,
-     366.53,
-     596.58,
-     778.63,
-     940.57,
-     483.56,
-     629.34,
-     758.51,
-     402.03,
-     521.79,
-     627.48,
-     349.97,
-     452.98,
-     543.54,
-     308.46,
-     398.2,
-     476.78,
-     701.36,
-     969.42,
-     1219.05,
-     568.4,
-     782.93,
-     981.88,
-     472.51,
-     648.63,
-     811.3,
-     411.24,
-     562.66,
-     701.93,
-     362.41,
-     494.24,
-     615.0,
-     820.67,
-     1199.34,
-     1567.92,
-     664.94,
-     967.81,
-     1261.34,
-     552.64,
-     801.16,
-     1040.98,
-     480.87,
-     694.4,
-     899.6,
-     423.68,
-     609.48,
-     787.27
+     288.42,
+     293.4,
+     297.01,
+     234.29,
+     238.3,
+     241.2,
+     195.01,
+     198.32,
+     200.71,
+     170.4,
+     173.26,
+     175.33,
+     150.19,
+     152.7,
+     154.5,
+     347.36,
+     377.35,
+     400.34,
+     282.3,
+     306.44,
+     324.88,
+     235.11,
+     255.02,
+     270.18,
+     205.52,
+     222.75,
+     235.84,
+     181.24,
+     196.3,
+     207.69,
+     415.4,
+     480.7,
+     533.4,
+     337.69,
+     390.2,
+     432.43,
+     281.32,
+     324.62,
+     359.3,
+     245.97,
+     283.41,
+     313.32,
+     216.96,
+     249.66,
+     275.67,
+     493.67,
+     607.2,
+     703.46,
+     401.34,
+     492.58,
+     569.64,
+     334.4,
+     409.56,
+     472.81,
+     292.38,
+     357.35,
+     411.83,
+     257.92,
+     314.61,
+     361.96,
+     583.37,
+     761.17,
+     919.27,
+     474.24,
+     617.03,
+     743.5,
+     395.12,
+     512.69,
+     616.39,
+     345.44,
+     447.01,
+     536.26,
+     304.72,
+     393.27,
+     470.78,
+     685.82,
+     947.6,
+     1191.29,
+     557.43,
+     767.55,
+     962.33,
+     464.38,
+     637.27,
+     796.87,
+     405.92,
+     555.2,
+     692.44,
+     358.02,
+     488.09,
+     607.2,
+     802.46,
+     1172.26,
+     1532.03,
+     652.09,
+     948.72,
+     1236.09,
+     543.13,
+     787.06,
+     1022.35,
+     474.64,
+     685.14,
+     887.33,
+     418.54,
+     601.85,
+     777.19
     ],
     "needs": [
-     12.8,
-     12.9,
      13.0,
-     15.2,
+     13.2,
+     13.3,
      15.4,
-     15.5,
-     17.4,
-     17.7,
-     17.8,
-     19.1,
-     19.4,
+     15.6,
+     15.8,
+     17.6,
+     17.9,
+     18.0,
+     19.2,
      19.6,
-     20.6,
-     21.1,
-     21.3
+     19.8,
+     20.8,
+     21.2,
+     21.4
     ],
     "path": [
      3.0,
@@ -15372,8 +15366,8 @@
      "Operating cash flow is 1.77× net income over the last 12 months."
     ],
     "watch": [
-     "The price needs profit growth of 17.7% a year for 10 years. Our model has 11.1%.",
-     "Growing 17.7% a year is 15.4% after inflation, which is rare: of 10 year periods that began with sales above $50B, 0.9% had sales growing more than 15% a year after inflation."
+     "The price needs profit growth of 17.9% a year for 10 years. Our model has 11.1%.",
+     "Growing 17.9% a year is 15.6% after inflation, which is rare: of 10 year periods that began with sales above $50B, 0.9% had sales growing more than 15% a year after inflation."
     ]
    },
    "track": {
@@ -15405,7 +15399,7 @@
       },
       "value": {
        "from": 416.81,
-       "to": 416.81
+       "to": 409.56
       },
       "price": {
        "from": 736.89,
@@ -15417,7 +15411,7 @@
       },
       "rate": {
        "from": 9.9,
-       "to": 9.9
+       "to": 10.0
       },
       "ebit": {
        "from": 79.38,
@@ -15436,14 +15430,14 @@
    "market_cap_b": 331.0,
    "rating": "BUY",
    "price_target": 375.66,
-   "composite_score": 44.0,
+   "composite_score": 45.0,
    "dcf": {
-    "bear": 131.23,
-    "base": 171.36,
-    "bull": 209.38,
-    "wacc": 8.9,
+    "bear": 129.24,
+    "base": 168.11,
+    "bull": 204.54,
+    "wacc": 9.0,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 21.148,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-10-31",
@@ -15458,264 +15452,264 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 170.41
+      "value": 167.18
      },
      {
       "fade": 80.0,
-      "value": 171.36
+      "value": 168.11
      },
      {
       "fade": 85.0,
-      "value": 172.03
+      "value": 168.77
      }
     ],
     "grid": [
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 1.5,
-      "value": 243.74
+      "value": 238.49
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "value": 198.55
+      "value": 194.79
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "value": 165.51
+      "value": 162.69
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 1.5,
-      "value": 140.29
+      "value": 138.09
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 1.5,
-      "value": 122.04
+      "value": 120.42
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 2.0,
-      "value": 254.25
+      "value": 248.33
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.0,
-      "value": 204.05
+      "value": 199.94
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.0,
-      "value": 168.3
+      "value": 165.28
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.0,
-      "value": 141.53
+      "value": 139.22
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.0,
-      "value": 123.05
+      "value": 121.42
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 2.5,
-      "value": 266.86
+      "value": 260.08
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 2.5,
-      "value": 210.34
+      "value": 205.81
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 2.5,
-      "value": 171.36
+      "value": 168.11
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 2.5,
-      "value": 142.8
+      "value": 140.36
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 2.5,
-      "value": 124.07
+      "value": 122.43
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 3.0,
-      "value": 282.37
+      "value": 274.46
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.0,
-      "value": 217.68
+      "value": 212.62
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.0,
-      "value": 174.74
+      "value": 171.22
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.0,
-      "value": 144.1
+      "value": 141.51
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.0,
-      "value": 125.1
+      "value": 123.44
      },
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 3.5,
-      "value": 302.06
+      "value": 292.57
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 3.5,
-      "value": 226.41
+      "value": 220.68
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 3.5,
-      "value": 178.53
+      "value": 174.69
      },
      {
-      "wacc": 9.9,
+      "wacc": 10.0,
       "tg": 3.5,
-      "value": 145.43
+      "value": 142.67
      },
      {
-      "wacc": 10.9,
+      "wacc": 11.0,
       "tg": 3.5,
-      "value": 126.13
+      "value": 124.47
      }
     ],
     "fcf_yield": 4.57
    },
    "reverse_dcf": {
-    "implied_cagr": 9.3,
+    "implied_cagr": 9.5,
     "own_cagr": 2.7,
     "consensus_growth": 3.0,
     "base_rate": {
-     "real_cagr": 7.2,
+     "real_cagr": 7.4,
      "threshold": 5.0,
      "share": 21.1
     },
     "sensitivity": [
      {
-      "wacc": 6.9,
+      "wacc": 7.0,
       "tg": 1.5,
-      "implied": 5.2
+      "implied": 5.4
      },
      {
-      "wacc": 7.9,
+      "wacc": 8.0,
       "tg": 1.5,
-      "implied": 7.2
+      "implied": 7.4
      },
      {
-      "wacc": 8.9,
+      "wacc": 9.0,
       "tg": 1.5,
-      "implied": 9.1
-     },
-     {
-      "wacc": 9.9,
-      "tg": 1.5,
-      "implied": 10.8
-     },
-     {
-      "wacc": 10.9,
-      "tg": 1.5,
-      "implied": 12.2
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.0,
-      "implied": 5.1
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.0,
-      "implied": 7.2
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.0,
-      "implied": 9.2
-     },
-     {
-      "wacc": 9.9,
-      "tg": 2.0,
-      "implied": 11.0
-     },
-     {
-      "wacc": 10.9,
-      "tg": 2.0,
-      "implied": 12.4
-     },
-     {
-      "wacc": 6.9,
-      "tg": 2.5,
-      "implied": 4.8
-     },
-     {
-      "wacc": 7.9,
-      "tg": 2.5,
-      "implied": 7.2
-     },
-     {
-      "wacc": 8.9,
-      "tg": 2.5,
       "implied": 9.3
      },
      {
-      "wacc": 9.9,
-      "tg": 2.5,
-      "implied": 11.2
+      "wacc": 10.0,
+      "tg": 1.5,
+      "implied": 10.9
      },
      {
-      "wacc": 10.9,
-      "tg": 2.5,
-      "implied": 12.6
+      "wacc": 11.0,
+      "tg": 1.5,
+      "implied": 12.4
      },
      {
-      "wacc": 6.9,
-      "tg": 3.0,
-      "implied": 4.6
+      "wacc": 7.0,
+      "tg": 2.0,
+      "implied": 5.3
      },
      {
-      "wacc": 7.9,
-      "tg": 3.0,
-      "implied": 7.2
+      "wacc": 8.0,
+      "tg": 2.0,
+      "implied": 7.4
      },
      {
-      "wacc": 8.9,
-      "tg": 3.0,
+      "wacc": 9.0,
+      "tg": 2.0,
       "implied": 9.4
      },
      {
-      "wacc": 9.9,
-      "tg": 3.0,
+      "wacc": 10.0,
+      "tg": 2.0,
+      "implied": 11.2
+     },
+     {
+      "wacc": 11.0,
+      "tg": 2.0,
+      "implied": 12.6
+     },
+     {
+      "wacc": 7.0,
+      "tg": 2.5,
+      "implied": 5.1
+     },
+     {
+      "wacc": 8.0,
+      "tg": 2.5,
+      "implied": 7.4
+     },
+     {
+      "wacc": 9.0,
+      "tg": 2.5,
+      "implied": 9.5
+     },
+     {
+      "wacc": 10.0,
+      "tg": 2.5,
       "implied": 11.3
      },
      {
-      "wacc": 10.9,
-      "tg": 3.0,
+      "wacc": 11.0,
+      "tg": 2.5,
       "implied": 12.8
+     },
+     {
+      "wacc": 7.0,
+      "tg": 3.0,
+      "implied": 4.9
+     },
+     {
+      "wacc": 8.0,
+      "tg": 3.0,
+      "implied": 7.4
+     },
+     {
+      "wacc": 9.0,
+      "tg": 3.0,
+      "implied": 9.6
+     },
+     {
+      "wacc": 10.0,
+      "tg": 3.0,
+      "implied": 11.5
+     },
+     {
+      "wacc": 11.0,
+      "tg": 3.0,
+      "implied": 13.0
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 131.23,
-     "mid": 171.36,
-     "high": 209.38
+     "low": 129.24,
+     "mid": 168.11,
+     "high": 204.54
     },
     {
      "method": "Analyst Consensus Target",
@@ -15736,7 +15730,7 @@
     "growth": 24.0,
     "quality": 52.0,
     "momentum": 55.0,
-    "consensus": 41.0
+    "consensus": 42.0
    },
    "risk": {
     "var_95": -2.48,
@@ -16266,27 +16260,27 @@
     "rating": "Underweight",
     "rank": 15,
     "of": 19,
-    "value": 171.36,
-    "bear": 131.23,
-    "bull": 209.38,
-    "gap": -48.3,
+    "value": 168.11,
+    "bear": 129.24,
+    "bull": 204.54,
+    "gap": -49.3,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -43.0,
-    "cost_of_equity": 10.19,
+    "expected_return": -44.1,
+    "cost_of_equity": 10.22,
     "assumption": "Growth starts at 3.0% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLY",
     "peers": 1,
-    "fwd_pe": 21.17,
-    "fwd_pe_median": 25.07,
+    "fwd_pe": 21.0,
+    "fwd_pe_median": 25.01,
     "ev_ebitda": 15.78,
     "ev_ebitda_median": 17.17,
     "ev_sales": 2.28,
     "ev_sales_median": 3.95,
-    "peg": 4.67,
+    "peg": 4.64,
     "peg_median": null,
     "fcf_yield": 4.57,
     "fcf_yield_median": -1.58,
@@ -16424,20 +16418,20 @@
    "what_if": {
     "axes": {
      "growth": [
-      -12.0,
-      -7.0,
-      -2.0,
+      -15.0,
+      -9.0,
+      -3.0,
       3.0,
-      8.0,
-      13.0,
-      18.0
+      9.0,
+      15.0,
+      21.0
      ],
      "wacc": [
-      6.9,
-      7.9,
-      8.9,
-      9.9,
-      10.9
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0
      ],
      "fade": [
       70.0,
@@ -16446,160 +16440,160 @@
      ]
     },
     "values": [
-     148.36,
-     121.76,
-     105.31,
-     113.94,
-     92.88,
-     79.91,
-     90.14,
-     72.87,
-     62.26,
-     72.67,
-     58.14,
-     49.25,
-     61.19,
-     48.45,
-     40.67,
-     182.71,
-     161.87,
-     148.34,
-     141.97,
-     125.5,
-     114.84,
-     113.82,
-     100.33,
-     91.64,
-     93.17,
-     81.84,
-     74.57,
-     79.62,
-     69.69,
-     63.34,
-     221.56,
-     209.8,
-     201.79,
-     173.59,
-     164.31,
-     158.02,
-     140.47,
-     132.88,
-     127.76,
-     116.2,
-     109.83,
-     105.55,
-     100.27,
-     94.7,
-     90.97,
-     265.38,
-     266.86,
-     267.91,
-     209.18,
-     210.34,
-     211.17,
-     170.41,
-     171.36,
-     172.03,
-     142.0,
-     142.8,
-     143.36,
-     123.37,
-     124.07,
-     124.56,
-     314.68,
-     334.54,
-     349.36,
-     249.13,
-     264.77,
-     276.37,
-     203.94,
-     216.7,
-     226.1,
-     170.86,
-     181.53,
-     189.35,
-     149.17,
-     158.49,
-     165.28,
-     370.0,
-     414.56,
-     449.26,
-     293.89,
-     328.92,
-     356.03,
-     241.43,
-     269.98,
-     291.93,
-     203.05,
-     226.91,
-     245.15,
-     177.91,
-     198.71,
-     214.54,
-     431.95,
-     508.84,
-     571.28,
-     343.9,
-     404.29,
-     453.0,
-     283.26,
-     332.4,
-     371.79,
-     238.91,
-     279.94,
-     312.62,
-     209.87,
-     245.62,
-     273.93
+     126.01,
+     97.96,
+     81.14,
+     96.21,
+     73.89,
+     60.55,
+     75.46,
+     57.08,
+     46.12,
+     60.13,
+     44.62,
+     35.41,
+     50.21,
+     36.55,
+     28.45,
+     163.89,
+     140.98,
+     126.4,
+     127.29,
+     109.09,
+     97.55,
+     101.81,
+     86.86,
+     77.41,
+     83.03,
+     70.43,
+     62.51,
+     70.88,
+     59.79,
+     52.84,
+     207.84,
+     194.31,
+     185.19,
+     163.24,
+     152.51,
+     145.31,
+     132.22,
+     123.42,
+     117.54,
+     109.37,
+     101.97,
+     97.04,
+     94.59,
+     88.09,
+     83.79,
+     258.64,
+     260.08,
+     261.11,
+     204.67,
+     205.81,
+     206.62,
+     167.18,
+     168.11,
+     168.77,
+     139.57,
+     140.36,
+     140.91,
+     121.74,
+     122.43,
+     122.91,
+     317.14,
+     340.78,
+     358.56,
+     252.27,
+     270.95,
+     284.92,
+     207.23,
+     222.51,
+     233.87,
+     174.1,
+     186.91,
+     196.38,
+     152.71,
+     163.94,
+     172.19,
+     384.27,
+     439.31,
+     482.87,
+     306.77,
+     350.2,
+     384.36,
+     252.99,
+     288.47,
+     316.19,
+     213.46,
+     243.16,
+     266.23,
+     187.95,
+     213.95,
+     234.03,
+     461.06,
+     559.04,
+     640.52,
+     368.97,
+     446.19,
+     509.98,
+     305.11,
+     368.1,
+     419.79,
+     258.21,
+     310.87,
+     353.81,
+     227.95,
+     273.99,
+     311.31
     ],
     "needs": [
-     4.8,
-     4.8,
-     4.9,
-     7.0,
-     7.2,
+     5.0,
+     5.1,
+     5.1,
      7.3,
-     9.0,
-     9.3,
+     7.4,
+     7.5,
+     9.2,
      9.5,
-     10.8,
-     11.2,
-     11.4,
-     12.1,
-     12.6,
-     12.9
+     9.7,
+     10.9,
+     11.3,
+     11.6,
+     12.3,
+     12.8,
+     13.0
     ],
     "path": [
-     -2.3,
-     -4.1,
-     -5.3,
-     -0.6,
-     -1.8,
-     -2.6,
-     1.0,
-     0.5,
-     0.1,
+     -3.3,
+     -5.4,
+     -7.0,
+     -1.3,
+     -2.7,
+     -3.7,
+     0.7,
+     0.0,
+     -0.5,
      2.7,
      2.7,
      2.8,
-     4.3,
-     4.9,
+     4.6,
      5.4,
-     5.8,
-     7.1,
-     8.1,
-     7.4,
-     9.3,
-     10.7
+     6.0,
+     6.5,
+     8.0,
+     9.1,
+     8.3,
+     10.6,
+     12.3
     ]
    },
    "case": {
     "for": [
-     "Forward P/E of 21.2× is 16% below its only sector peer here, 25.1×.",
+     "Forward P/E of 21.0× is 16% below its only sector peer here, 25.0×.",
      "Operating cash flow is 1.31× net income over the last 12 months."
     ],
     "watch": [
-     "The price needs profit growth of 9.3% a year for 10 years. Our model has 2.7%.",
+     "The price needs profit growth of 9.5% a year for 10 years. Our model has 2.7%.",
      "Analysts cut next fiscal year's EPS estimate by 2.3% in 90 days. In the last 30 days: 2 up, 28 down."
     ]
    },
@@ -16632,7 +16626,7 @@
       },
       "value": {
        "from": 171.36,
-       "to": 171.36
+       "to": 168.11
       },
       "price": {
        "from": 332.4,
@@ -16644,7 +16638,7 @@
       },
       "rate": {
        "from": 8.9,
-       "to": 8.9
+       "to": 9.0
       },
       "ebit": {
        "from": 21.148,
@@ -16670,7 +16664,7 @@
     "bull": 336.83,
     "wacc": 11.1,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 14.254,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -16963,7 +16957,7 @@
     "growth": 62.0,
     "quality": 62.0,
     "momentum": 48.0,
-    "consensus": 75.0
+    "consensus": 76.0
    },
    "risk": {
     "var_95": -4.53,
@@ -17500,21 +17494,21 @@
     "skew": null,
     "skew_note": "price above our bull case",
     "expected_return": -52.7,
-    "cost_of_equity": 12.95,
+    "cost_of_equity": 12.97,
     "assumption": "Growth starts at 11.2% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLI",
     "peers": 1,
-    "fwd_pe": 18.21,
-    "fwd_pe_median": 38.44,
+    "fwd_pe": 18.19,
+    "fwd_pe_median": 37.83,
     "ev_ebitda": 18.08,
     "ev_ebitda_median": 32.91,
     "ev_sales": 3.94,
     "ev_sales_median": 7.27,
     "peg": 0.96,
-    "peg_median": 2.58,
+    "peg_median": 2.54,
     "fcf_yield": 3.58,
     "fcf_yield_median": 2.16,
     "growth": 11.19,
@@ -17822,7 +17816,7 @@
    },
    "case": {
     "for": [
-     "Forward P/E of 18.2× is 53% below its only sector peer here, 38.4×.",
+     "Forward P/E of 18.2× is 52% below its only sector peer here, 37.8×.",
      "Operating cash flow is 1.20× net income over the last 12 months."
     ],
     "watch": [
@@ -17894,7 +17888,7 @@
     "bull": 164.82,
     "wacc": 9.4,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 158.063,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -18724,21 +18718,21 @@
     "skew": null,
     "skew_note": "price above our bull case",
     "expected_return": -58.0,
-    "cost_of_equity": 10.8,
+    "cost_of_equity": 10.83,
     "assumption": "Growth starts at 8.1% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLK",
     "peers": 2,
-    "fwd_pe": 32.51,
-    "fwd_pe_median": 13.81,
+    "fwd_pe": 32.46,
+    "fwd_pe_median": 13.71,
     "ev_ebitda": 29.35,
     "ev_ebitda_median": 15.46,
     "ev_sales": 10.51,
     "ev_sales_median": 9.72,
     "peg": 2.63,
-    "peg_median": 0.52,
+    "peg_median": 0.51,
     "fcf_yield": 2.72,
     "fcf_yield_median": 3.05,
     "growth": 8.07,
@@ -19049,7 +19043,7 @@
     "watch": [
      "The price needs profit growth of 17.4% a year for 10 years. Our model has 5.0%.",
      "Growing 17.4% a year is 15.1% after inflation, which is rare: of 10 year periods that began with sales above $50B, 0.9% had sales growing more than 15% a year after inflation.",
-     "Forward P/E of 32.5× is 135% above the sector peer median, 13.8×.",
+     "Forward P/E of 32.5× is 137% above the sector peer median, 13.7×.",
      "Analysts cut next fiscal year's EPS estimate by 2.2% in 90 days. In the last 30 days: 5 up, 10 down."
     ]
    },
@@ -19116,7 +19110,7 @@
     "bull": 125.54,
     "wacc": 10.5,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 104.366,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -19416,7 +19410,7 @@
     "cvar": -4.22,
     "beta": 1.04,
     "sharpe": 0.4,
-    "sortino": 0.71,
+    "sortino": 0.7,
     "max_drawdown": -19.64,
     "vol_21d": 26.4,
     "vol_63d": 35.4
@@ -19945,22 +19939,22 @@
     "gap": -70.8,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -67.3,
-    "cost_of_equity": 12.23,
+    "expected_return": -67.2,
+    "cost_of_equity": 12.26,
     "assumption": "Growth starts at 15.9% (next year's revenue consensus) and moves toward 2.5%. Reinvestment eases from 90% of after tax profit (our cap) to a normal rate by year 10.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLY",
     "peers": 1,
-    "fwd_pe": 25.07,
-    "fwd_pe_median": 21.17,
+    "fwd_pe": 25.01,
+    "fwd_pe_median": 21.0,
     "ev_ebitda": 17.17,
     "ev_ebitda_median": 15.78,
     "ev_sales": 3.95,
     "ev_sales_median": 2.28,
     "peg": null,
-    "peg_median": 4.67,
+    "peg_median": 4.64,
     "fcf_yield": -1.58,
     "fcf_yield_median": 4.57,
     "growth": 15.88,
@@ -20277,7 +20271,7 @@
     "watch": [
      "The price needs profit growth of 21.7% a year for 10 years. Our model has 8.4%.",
      "Growing 21.7% a year is 19.3% after inflation, which is rare: of 10 year periods that began with sales above $50B, 0.9% had sales growing more than 15% a year after inflation.",
-     "Forward P/E of 25.1× is 18% above its only sector peer here, 21.2×."
+     "Forward P/E of 25.0× is 19% above its only sector peer here, 21.0×."
     ]
    },
    "track": {
@@ -20338,12 +20332,12 @@
    "price_target": 379.27,
    "composite_score": 55.0,
    "dcf": {
-    "bear": 75.93,
-    "base": 104.92,
-    "bull": 140.39,
-    "wacc": 10.2,
+    "bear": 75.17,
+    "base": 103.75,
+    "bull": 138.08,
+    "wacc": 10.3,
     "terminal_growth": 2.5,
-    "rf": 5.04,
+    "rf": 5.06,
     "ebit_b": 9.581,
     "ebit_basis": "Yahoo operating income",
     "ebit_through": "2026-09-30",
@@ -20358,260 +20352,260 @@
     "fade_values": [
      {
       "fade": 70.0,
-      "value": 96.54
+      "value": 95.48
      },
      {
       "fade": 80.0,
-      "value": 104.92
+      "value": 103.75
      },
      {
       "fade": 85.0,
-      "value": 111.25
+      "value": 109.99
      }
     ],
     "grid": [
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 1.5,
-      "value": 136.89
+      "value": 134.73
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 1.5,
-      "value": 117.88
+      "value": 116.25
      },
      {
-      "wacc": 10.2,
+      "wacc": 10.3,
       "tg": 1.5,
-      "value": 103.52
+      "value": 102.37
      },
      {
-      "wacc": 11.2,
+      "wacc": 11.3,
       "tg": 1.5,
-      "value": 92.93
+      "value": 91.97
      },
      {
-      "wacc": 12.2,
+      "wacc": 12.3,
       "tg": 1.5,
-      "value": 84.1
+      "value": 83.3
      },
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 2.0,
-      "value": 139.73
+      "value": 137.39
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 2.0,
-      "value": 119.29
+      "value": 117.55
      },
      {
-      "wacc": 10.2,
+      "wacc": 10.3,
       "tg": 2.0,
-      "value": 104.22
+      "value": 103.06
      },
      {
-      "wacc": 11.2,
+      "wacc": 11.3,
       "tg": 2.0,
-      "value": 93.54
+      "value": 92.58
      },
      {
-      "wacc": 12.2,
+      "wacc": 12.3,
       "tg": 2.0,
-      "value": 84.64
+      "value": 83.83
      },
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 2.5,
-      "value": 142.94
+      "value": 140.38
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 2.5,
-      "value": 120.81
+      "value": 118.95
      },
      {
-      "wacc": 10.2,
+      "wacc": 10.3,
       "tg": 2.5,
-      "value": 104.92
+      "value": 103.75
      },
      {
-      "wacc": 11.2,
+      "wacc": 11.3,
       "tg": 2.5,
-      "value": 94.16
+      "value": 93.19
      },
      {
-      "wacc": 12.2,
+      "wacc": 12.3,
       "tg": 2.5,
-      "value": 85.19
+      "value": 84.38
      },
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 3.0,
-      "value": 146.62
+      "value": 143.8
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 3.0,
-      "value": 122.46
+      "value": 120.46
      },
      {
-      "wacc": 10.2,
+      "wacc": 10.3,
       "tg": 3.0,
-      "value": 105.63
+      "value": 104.45
      },
      {
-      "wacc": 11.2,
+      "wacc": 11.3,
       "tg": 3.0,
-      "value": 94.78
+      "value": 93.8
      },
      {
-      "wacc": 12.2,
+      "wacc": 12.3,
       "tg": 3.0,
-      "value": 85.75
+      "value": 84.92
      },
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 3.5,
-      "value": 150.93
+      "value": 147.77
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 3.5,
-      "value": 124.27
+      "value": 122.1
      },
      {
-      "wacc": 10.2,
+      "wacc": 10.3,
       "tg": 3.5,
-      "value": 106.35
+      "value": 105.16
      },
      {
-      "wacc": 11.2,
+      "wacc": 11.3,
       "tg": 3.5,
-      "value": 95.41
+      "value": 94.43
      },
      {
-      "wacc": 12.2,
+      "wacc": 12.3,
       "tg": 3.5,
-      "value": 86.31
+      "value": 85.48
      }
     ],
     "fcf_yield": 2.16
    },
    "reverse_dcf": {
-    "implied_cagr": 22.0,
+    "implied_cagr": 22.2,
     "own_cagr": 6.6,
     "consensus_growth": 11.7,
     "base_rate": null,
     "sensitivity": [
      {
-      "wacc": 8.2,
+      "wacc": 8.3,
       "tg": 1.5,
-      "implied": 17.7
+      "implied": 17.9
      },
      {
-      "wacc": 9.2,
+      "wacc": 9.3,
       "tg": 1.5,
-      "implied": 19.8
-     },
-     {
-      "wacc": 10.2,
-      "tg": 1.5,
-      "implied": 21.7
-     },
-     {
-      "wacc": 11.2,
-      "tg": 1.5,
-      "implied": 23.3
-     },
-     {
-      "wacc": 12.2,
-      "tg": 1.5,
-      "implied": 24.8
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.0,
-      "implied": 17.7
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.0,
-      "implied": 19.9
-     },
-     {
-      "wacc": 10.2,
-      "tg": 2.0,
-      "implied": 21.9
-     },
-     {
-      "wacc": 11.2,
-      "tg": 2.0,
-      "implied": 23.5
-     },
-     {
-      "wacc": 12.2,
-      "tg": 2.0,
-      "implied": 25.0
-     },
-     {
-      "wacc": 8.2,
-      "tg": 2.5,
-      "implied": 17.7
-     },
-     {
-      "wacc": 9.2,
-      "tg": 2.5,
       "implied": 20.0
      },
      {
-      "wacc": 10.2,
-      "tg": 2.5,
-      "implied": 22.0
+      "wacc": 10.3,
+      "tg": 1.5,
+      "implied": 21.8
      },
      {
-      "wacc": 11.2,
-      "tg": 2.5,
-      "implied": 23.6
+      "wacc": 11.3,
+      "tg": 1.5,
+      "implied": 23.4
      },
      {
-      "wacc": 12.2,
-      "tg": 2.5,
-      "implied": 25.2
+      "wacc": 12.3,
+      "tg": 1.5,
+      "implied": 25.0
      },
      {
-      "wacc": 8.2,
-      "tg": 3.0,
-      "implied": 17.6
+      "wacc": 8.3,
+      "tg": 2.0,
+      "implied": 17.9
      },
      {
-      "wacc": 9.2,
-      "tg": 3.0,
+      "wacc": 9.3,
+      "tg": 2.0,
       "implied": 20.1
      },
      {
-      "wacc": 10.2,
-      "tg": 3.0,
+      "wacc": 10.3,
+      "tg": 2.0,
+      "implied": 22.0
+     },
+     {
+      "wacc": 11.3,
+      "tg": 2.0,
+      "implied": 23.6
+     },
+     {
+      "wacc": 12.3,
+      "tg": 2.0,
+      "implied": 25.2
+     },
+     {
+      "wacc": 8.3,
+      "tg": 2.5,
+      "implied": 17.9
+     },
+     {
+      "wacc": 9.3,
+      "tg": 2.5,
+      "implied": 20.2
+     },
+     {
+      "wacc": 10.3,
+      "tg": 2.5,
       "implied": 22.2
      },
      {
-      "wacc": 11.2,
-      "tg": 3.0,
+      "wacc": 11.3,
+      "tg": 2.5,
       "implied": 23.8
      },
      {
-      "wacc": 12.2,
-      "tg": 3.0,
+      "wacc": 12.3,
+      "tg": 2.5,
       "implied": 25.4
+     },
+     {
+      "wacc": 8.3,
+      "tg": 3.0,
+      "implied": 17.9
+     },
+     {
+      "wacc": 9.3,
+      "tg": 3.0,
+      "implied": 20.3
+     },
+     {
+      "wacc": 10.3,
+      "tg": 3.0,
+      "implied": 22.4
+     },
+     {
+      "wacc": 11.3,
+      "tg": 3.0,
+      "implied": 24.0
+     },
+     {
+      "wacc": 12.3,
+      "tg": 3.0,
+      "implied": 25.5
      }
     ]
    },
    "football": [
     {
      "method": "DCF Scenarios (Bear/Base/Bull)",
-     "low": 75.93,
-     "mid": 104.92,
-     "high": 140.39
+     "low": 75.17,
+     "mid": 103.75,
+     "high": 138.08
     },
     {
      "method": "Analyst Consensus Target",
@@ -21162,27 +21156,27 @@
     "rating": "Underweight",
     "rank": 19,
     "of": 19,
-    "value": 104.92,
-    "bear": 75.93,
-    "bull": 140.39,
-    "gap": -70.8,
+    "value": 103.75,
+    "bear": 75.17,
+    "bull": 138.08,
+    "gap": -71.1,
     "skew": null,
     "skew_note": "price above our bull case",
-    "expected_return": -67.3,
-    "cost_of_equity": 11.88,
+    "expected_return": -67.7,
+    "cost_of_equity": 11.91,
     "assumption": "Growth starts at 11.7% (next year's revenue consensus) and moves toward 2.5%.",
     "growth_capped": false
    },
    "vs_sector": {
     "etf": "XLI",
     "peers": 1,
-    "fwd_pe": 38.44,
-    "fwd_pe_median": 18.21,
+    "fwd_pe": 37.83,
+    "fwd_pe_median": 18.19,
     "ev_ebitda": 32.91,
     "ev_ebitda_median": 18.08,
     "ev_sales": 7.27,
     "ev_sales_median": 3.94,
-    "peg": 2.58,
+    "peg": 2.54,
     "peg_median": 0.96,
     "fcf_yield": 2.16,
     "fcf_yield_median": 3.58,
@@ -21329,11 +21323,11 @@
       41.7
      ],
      "wacc": [
-      8.2,
-      9.2,
-      10.2,
-      11.2,
-      12.2
+      8.3,
+      9.3,
+      10.3,
+      11.3,
+      12.3
      ],
      "fade": [
       70.0,
@@ -21342,128 +21336,128 @@
      ]
     },
     "values": [
-     49.03,
-     39.19,
-     33.51,
-     41.46,
-     33.31,
-     28.61,
-     36.0,
-     29.05,
-     25.05,
-     32.28,
-     26.14,
-     22.62,
-     29.17,
-     23.7,
-     20.57,
-     70.13,
-     62.8,
-     58.12,
-     59.45,
-     53.4,
-     49.55,
-     51.76,
-     46.61,
-     43.36,
-     46.53,
-     42.0,
-     39.14,
-     42.16,
-     38.13,
-     35.6,
-     97.0,
-     96.22,
-     95.68,
-     82.26,
-     81.62,
-     81.17,
-     71.66,
-     71.11,
-     70.73,
-     64.46,
-     63.98,
-     63.65,
-     58.44,
-     58.02,
-     57.73,
-     130.88,
-     142.94,
-     152.15,
-     110.9,
-     120.81,
-     128.34,
-     96.54,
-     104.92,
-     111.25,
-     86.81,
-     94.16,
-     99.68,
-     78.69,
-     85.19,
-     90.06,
-     173.21,
-     207.43,
-     235.84,
-     146.55,
-     174.62,
-     197.75,
-     127.42,
-     151.11,
-     170.51,
-     114.46,
-     135.2,
-     152.09,
-     103.66,
-     121.98,
-     136.82,
-     225.66,
-     295.43,
-     358.02,
-     190.6,
-     247.69,
-     298.54,
-     165.45,
-     213.55,
-     256.09,
-     148.43,
-     190.47,
-     227.43,
-     134.27,
-     171.34,
-     203.74,
-     290.16,
-     414.17,
-     533.86,
-     244.61,
-     345.89,
-     442.93,
-     211.97,
-     297.14,
-     378.16,
-     189.89,
-     264.22,
-     334.47,
-     171.53,
-     236.98,
-     298.44
+     48.15,
+     38.51,
+     32.94,
+     40.82,
+     32.81,
+     28.2,
+     35.59,
+     28.74,
+     24.79,
+     31.95,
+     25.88,
+     22.4,
+     28.88,
+     23.48,
+     20.38,
+     68.9,
+     61.72,
+     57.14,
+     58.56,
+     52.61,
+     48.83,
+     51.19,
+     46.11,
+     42.9,
+     46.06,
+     41.58,
+     38.76,
+     41.76,
+     37.78,
+     35.27,
+     95.3,
+     94.54,
+     94.0,
+     81.02,
+     80.39,
+     79.95,
+     70.87,
+     70.33,
+     69.96,
+     63.81,
+     63.33,
+     63.01,
+     57.9,
+     57.48,
+     57.19,
+     128.57,
+     140.38,
+     149.4,
+     109.22,
+     118.95,
+     126.34,
+     95.48,
+     103.75,
+     109.99,
+     85.93,
+     93.19,
+     98.64,
+     77.95,
+     84.38,
+     89.18,
+     170.13,
+     203.64,
+     231.43,
+     144.32,
+     171.87,
+     194.56,
+     126.01,
+     149.37,
+     168.5,
+     113.29,
+     133.77,
+     150.43,
+     102.68,
+     120.78,
+     135.44,
+     221.61,
+     289.91,
+     351.13,
+     187.66,
+     243.69,
+     293.57,
+     163.6,
+     211.03,
+     252.96,
+     146.9,
+     188.4,
+     224.86,
+     132.98,
+     169.61,
+     201.59,
+     284.9,
+     406.26,
+     523.33,
+     240.79,
+     340.18,
+     435.34,
+     209.56,
+     293.54,
+     373.38,
+     187.9,
+     261.26,
+     330.56,
+     169.87,
+     234.51,
+     295.19
     ],
     "needs": [
-     17.2,
-     17.7,
-     18.0,
-     19.4,
-     20.0,
-     20.3,
-     21.3,
-     22.0,
-     22.4,
-     22.8,
-     23.6,
-     24.1,
-     24.2,
-     25.2,
-     25.7
+     17.5,
+     17.9,
+     18.2,
+     19.6,
+     20.2,
+     20.5,
+     21.5,
+     22.2,
+     22.6,
+     23.0,
+     23.8,
+     24.3,
+     24.4,
+     25.4,
+     25.9
     ],
     "path": [
      -4.5,
@@ -21492,8 +21486,8 @@
    "case": {
     "for": [],
     "watch": [
-     "The price needs profit growth of 22.0% a year for 10 years. Our model has 6.6%.",
-     "Forward P/E of 38.4× is 111% above its only sector peer here, 18.2×."
+     "The price needs profit growth of 22.2% a year for 10 years. Our model has 6.6%.",
+     "Forward P/E of 37.8× is 108% above its only sector peer here, 18.2×."
     ]
    },
    "track": {
@@ -21525,7 +21519,7 @@
       },
       "value": {
        "from": 104.92,
-       "to": 104.92
+       "to": 103.75
       },
       "price": {
        "from": 359.65,
@@ -21537,7 +21531,7 @@
       },
       "rate": {
        "from": 10.2,
-       "to": 10.2
+       "to": 10.3
       },
       "ebit": {
        "from": 9.581,
@@ -22146,14 +22140,14 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 11.21,
-    "fwd_pe_median": 12.16,
+    "fwd_pe": 11.1,
+    "fwd_pe_median": 12.15,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 0.07,
-    "peg_median": 1.51,
+    "peg": 0.06,
+    "peg_median": 1.5,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 19.38,
@@ -22932,14 +22926,14 @@
    "vs_sector": {
     "etf": "XLF",
     "peers": 7,
-    "fwd_pe": 15.28,
-    "fwd_pe_median": 11.21,
+    "fwd_pe": 15.09,
+    "fwd_pe_median": 11.1,
     "ev_ebitda": null,
     "ev_ebitda_median": null,
     "ev_sales": null,
     "ev_sales_median": null,
-    "peg": 1.03,
-    "peg_median": 1.51,
+    "peg": 1.02,
+    "peg_median": 1.5,
     "fcf_yield": null,
     "fcf_yield_median": null,
     "growth": 14.51,
@@ -23069,7 +23063,7 @@
    "case": {
     "for": [],
     "watch": [
-     "Forward P/E of 15.3× is 36% above the sector peer median, 11.2×.",
+     "Forward P/E of 15.1× is 36% above the sector peer median, 11.1×.",
      "Analysts cut next fiscal year's EPS estimate by 6.9% in 90 days. In the last 30 days: 0 up, 1 down.",
      "9.6% of the float is sold short, +11.5% on the month before.",
      "The price is 34% below its 52 week high of $196."
@@ -23116,6 +23110,1492 @@
       }
      }
     }
+   }
+  }
+ },
+ "industry": {
+  "tickers": {
+   "NVDA": {
+    "industry": "Semiconductors",
+    "series": [
+     "B935RC1Q027SBEA",
+     "IPG3344S"
+    ],
+    "note": "US only. Worldwide chip sales are published by an industry group that restricts reuse."
+   },
+   "XOM": {
+    "industry": "Oil & Gas Integrated",
+    "series": [
+     "DCOILBRENTEU",
+     "DHHNGSP",
+     "MARGIN"
+    ],
+    "note": "Spot prices. What a company gets for its oil and gas differs by place and contract."
+   },
+   "GOOGL": {
+    "industry": "Internet Content & Information",
+    "series": [
+     "WPU366"
+    ],
+    "note": "This is a price only. There is no free and current official count of online ad spending."
+   },
+   "JPM": {
+    "industry": "Banks - Diversified",
+    "series": [
+     "NIMYQ:628",
+     "NCLNLSR:628",
+     "LOANS",
+     "DRCCLACBS"
+    ],
+    "note": "FDIC figures cover the US bank inside the group, not the listed company."
+   },
+   "BAC": {
+    "industry": "Banks - Diversified",
+    "series": [
+     "NIMYQ:3510",
+     "NCLNLSR:3510",
+     "LOANS",
+     "DRCCLACBS"
+    ],
+    "note": "FDIC figures cover the US bank inside the group, not the listed company."
+   },
+   "UNH": {
+    "industry": "Healthcare Plans",
+    "series": [
+     "DHLCRC1Q027SBEA",
+     "PCU622622"
+    ],
+    "note": "These cover all US patients, not the members of one insurer."
+   },
+   "GS": {
+    "industry": "Capital Markets",
+    "series": [
+     "GZ",
+     "CBLBSNNCB",
+     "NIMYQ:33124"
+    ],
+    "note": "There is no free official count of deals. The two proxies show conditions for selling bonds and funding deals, not fees earned. FDIC figures cover the US bank inside the group, not the listed company."
+   },
+   "MS": {
+    "industry": "Capital Markets",
+    "series": [
+     "GZ",
+     "CBLBSNNCB",
+     "NIMYQ:32992"
+    ],
+    "note": "There is no free official count of deals. The two proxies show conditions for selling bonds and funding deals, not fees earned. FDIC figures cover the US bank inside the group, not the listed company."
+   },
+   "JEF": {
+    "industry": "Capital Markets",
+    "series": [
+     "GZ",
+     "CBLBSNNCB"
+    ],
+    "note": "There is no free official count of deals. The two proxies show conditions for selling bonds and funding deals, not fees earned."
+   },
+   "MSFT": {
+    "industry": "Software - Infrastructure",
+    "series": [
+     "B985RC1Q027SBEA",
+     "REV518TMSA"
+    ],
+    "note": "US only. No free official figure shows cloud services alone."
+   },
+   "CVX": {
+    "industry": "Oil & Gas Integrated",
+    "series": [
+     "DCOILBRENTEU",
+     "DHHNGSP",
+     "MARGIN"
+    ],
+    "note": "Spot prices. What a company gets for its oil and gas differs by place and contract."
+   },
+   "BLK": {
+    "industry": "Asset Management",
+    "series": [
+     "BOGZ1LM564090005Q",
+     "BOGZ1LM654090000Q"
+    ],
+    "note": "US funds only. Monthly flows by manager belong to private data firms."
+   },
+   "PG": {
+    "industry": "Household & Personal Products",
+    "series": [
+     "CUUR0000SEGB",
+     "WPU0911",
+     "WPU0662"
+    ],
+    "note": "US prices only. Market shares belong to private data firms."
+   },
+   "META": {
+    "industry": "Internet Content & Information",
+    "series": [
+     "WPU366"
+    ],
+    "note": "This is a price only. There is no free and current official count of online ad spending."
+   },
+   "HD": {
+    "industry": "Home Improvement Retail",
+    "series": [
+     "MRTSSM4441USS",
+     "HPIPONM226S",
+     "HOUST"
+    ],
+    "note": "Home resales and mortgage rates matter too, but their owners restrict reuse."
+   },
+   "CAT": {
+    "industry": "Farm & Heavy Construction Machinery",
+    "series": [
+     "A33CNO",
+     "TLNRESCONS"
+    ],
+    "note": "US only. Neither covers mining or power equipment."
+   },
+   "AAPL": {
+    "industry": "Consumer Electronics",
+    "series": [],
+    "note": "No free industry figure we trust. Counts of phones and computers sold belong to private research firms."
+   },
+   "AMZN": {
+    "industry": "Internet Retail",
+    "series": [
+     "RSNSR",
+     "ECOMPCTSA",
+     "REV518TMSA"
+    ],
+    "note": "US only. No free official figure shows cloud services alone."
+   },
+   "GE": {
+    "industry": "Aerospace & Defense",
+    "series": [
+     "ANAPUO",
+     "AIRRPMTSID11"
+    ],
+    "note": "US factories and US airlines only."
+   },
+   "LAZ": {
+    "industry": "Capital Markets",
+    "series": [
+     "GZ",
+     "CBLBSNNCB"
+    ],
+    "note": "There is no free official count of deals. The two proxies show conditions for selling bonds and funding deals, not fees earned."
+   },
+   "PJT": {
+    "industry": "Capital Markets",
+    "series": [
+     "GZ",
+     "CBLBSNNCB"
+    ],
+    "note": "There is no free official count of deals. The two proxies show conditions for selling bonds and funding deals, not fees earned."
+   }
+  },
+  "series": {
+   "B935RC1Q027SBEA": {
+    "label": "Company spending on computers",
+    "value": "$513.2B annual rate",
+    "period": "Q3 2026",
+    "change": "+73.5%",
+    "late": false,
+    "history": [
+     144.7,
+     155.4,
+     164.0,
+     174.7,
+     194.0,
+     186.5,
+     222.1,
+     263.3,
+     295.7,
+     339.5,
+     399.6,
+     420.1,
+     513.2
+    ],
+    "why": "What US companies invest in servers and other computers, imports included. The closest official measure of demand for data center chips.",
+    "source": "US Bureau of Economic Analysis via FRED",
+    "url": "https://fred.stlouisfed.org/series/B935RC1Q027SBEA"
+   },
+   "IPG3344S": {
+    "label": "US chip and component output",
+    "value": "index 137.2",
+    "period": "Nov 2026",
+    "change": "+13.7%",
+    "late": false,
+    "history": [
+     106.4,
+     107.3,
+     106.9,
+     106.5,
+     106.7,
+     112.2,
+     110.1,
+     109.9,
+     109.3,
+     113.0,
+     108.8,
+     111.5,
+     111.3,
+     111.3,
+     117.0,
+     117.8,
+     115.8,
+     118.2,
+     117.5,
+     113.4,
+     120.9,
+     119.4,
+     116.6,
+     120.1,
+     120.7,
+     121.3,
+     125.2,
+     123.5,
+     120.7,
+     122.4,
+     126.7,
+     127.4,
+     131.0,
+     132.3,
+     133.1,
+     136.1,
+     137.2
+    ],
+    "why": "Output of plants in the US. It shows the cycle but misses plants abroad, where most advanced chips are made.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/IPG3344S"
+   },
+   "DCOILBRENTEU": {
+    "label": "Brent crude oil",
+    "value": "$93.05 a barrel",
+    "period": "Dec 22, 2026",
+    "change": "+49.5%",
+    "late": false,
+    "history": [
+     77.69,
+     82.98,
+     84.57,
+     86.17,
+     88.23,
+     79.41,
+     87.26,
+     81.39,
+     80.2,
+     72.35,
+     73.25,
+     74.16,
+     74.58,
+     77.11,
+     74.76,
+     77.23,
+     63.37,
+     64.32,
+     68.15,
+     73.43,
+     67.83,
+     68.52,
+     65.44,
+     64.07,
+     61.35,
+     72.25,
+     71.32,
+     126.7,
+     124.2,
+     92.88,
+     70.46,
+     96.95,
+     89.75,
+     115.9,
+     120.2,
+     99.13,
+     93.05
+    ],
+    "why": "The benchmark that most traded crude is priced against. Income from pumping oil moves with it.",
+    "source": "US Energy Information Administration via FRED",
+    "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   "DHHNGSP": {
+    "label": "Natural gas, Henry Hub, per million BTU",
+    "value": "$2.70",
+    "period": "Dec 22, 2026",
+    "change": "-26.4%",
+    "late": false,
+    "history": [
+     2.58,
+     2.19,
+     1.67,
+     1.54,
+     1.68,
+     1.78,
+     2.42,
+     1.94,
+     1.93,
+     2.65,
+     1.82,
+     3.39,
+     3.4,
+     2.93,
+     3.91,
+     4.11,
+     3.12,
+     2.86,
+     3.26,
+     2.99,
+     2.88,
+     3.12,
+     3.57,
+     4.59,
+     4.0,
+     7.18,
+     2.99,
+     2.88,
+     2.64,
+     3.34,
+     3.34,
+     2.59,
+     2.9,
+     3.02,
+     2.42,
+     3.1,
+     2.7
+    ],
+    "why": "The US benchmark for gas, the other main product these companies pump.",
+    "source": "US Energy Information Administration via FRED",
+    "url": "https://fred.stlouisfed.org/series/DHHNGSP"
+   },
+   "MARGIN": {
+    "label": "Refining margin (our calculation)",
+    "value": "$25.30 a barrel",
+    "period": "Dec 22, 2026",
+    "change": "+$3.60",
+    "late": false,
+    "history": [
+     24.0,
+     25.89,
+     25.07,
+     24.86,
+     28.2,
+     23.08,
+     23.01,
+     23.46,
+     18.58,
+     18.09,
+     20.01,
+     19.03,
+     17.92,
+     20.93,
+     16.86,
+     19.3,
+     21.27,
+     20.29,
+     25.69,
+     26.55,
+     31.29,
+     25.72,
+     25.82,
+     27.28,
+     21.81,
+     31.51,
+     28.77,
+     49.17,
+     58.0,
+     47.62,
+     58.8,
+     62.42,
+     75.24,
+     72.04,
+     43.81,
+     31.54,
+     25.3
+    ],
+    "why": "Two barrels of gasoline and one of diesel in New York Harbor, less three of WTI crude, per barrel. A rough guide to what refineries earn.",
+    "source": "US Energy Information Administration via FRED",
+    "url": "https://fred.stlouisfed.org/series/DGASNYH"
+   },
+   "WPU366": {
+    "label": "Price of online ads",
+    "value": "index 138.6",
+    "period": "Nov 2026",
+    "change": "+7.9%",
+    "late": false,
+    "history": [
+     102.1,
+     102.1,
+     107.5,
+     107.5,
+     107.5,
+     116.0,
+     116.1,
+     116.0,
+     123.8,
+     123.8,
+     123.8,
+     121.9,
+     122.0,
+     122.0,
+     113.9,
+     113.8,
+     113.9,
+     124.0,
+     124.0,
+     124.0,
+     131.2,
+     131.2,
+     131.2,
+     128.4,
+     128.4,
+     128.5,
+     118.5,
+     118.5,
+     118.5,
+     127.7,
+     127.8,
+     127.9,
+     136.9,
+     136.6,
+     136.7,
+     138.7,
+     138.6
+    ],
+    "why": "What sellers of online ads charge in the US. Ads are the main income of search and social sites.",
+    "source": "US Bureau of Labor Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/WPU366"
+   },
+   "NIMYQ:628": {
+    "label": "Net interest margin",
+    "value": "2.92%",
+    "period": "Q3 2026",
+    "change": "+0.02 pts",
+    "late": false,
+    "history": [
+     3.17,
+     3.25,
+     3.05,
+     2.98,
+     3.04,
+     3.04,
+     3.01,
+     2.87,
+     2.9,
+     2.98,
+     2.92,
+     2.82,
+     2.92
+    ],
+    "why": "Interest earned less interest paid, as a share of the assets that earn it, at an annual rate. It shows what lending earns.",
+    "source": "FDIC, JPMorgan Chase Bank, N.A. only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/628"
+   },
+   "NCLNLSR:628": {
+    "label": "Bad loans",
+    "value": "0.76%",
+    "period": "Q3 2026",
+    "change": "-0.14 pts",
+    "late": false,
+    "history": [
+     0.739,
+     0.713,
+     0.7816,
+     0.7758,
+     0.8147,
+     0.8716,
+     0.8421,
+     0.8755,
+     0.9026,
+     0.8575,
+     0.8463,
+     0.7793,
+     0.7588
+    ],
+    "why": "Share of the bank's loans 90 days or more late, or no longer earning interest. It shows the health of the loan book.",
+    "source": "FDIC, JPMorgan Chase Bank, N.A. only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/628"
+   },
+   "LOANS": {
+    "label": "Loans at all US banks",
+    "value": "$14.29T",
+    "period": "Nov 2026",
+    "change": "+7.9%",
+    "late": false,
+    "history": [
+     12.27,
+     12.27,
+     12.3,
+     12.34,
+     12.34,
+     12.35,
+     12.39,
+     12.41,
+     12.44,
+     12.47,
+     12.5,
+     12.53,
+     12.56,
+     12.6,
+     12.63,
+     12.67,
+     12.73,
+     12.8,
+     12.85,
+     12.91,
+     12.98,
+     13.04,
+     13.1,
+     13.17,
+     13.24,
+     13.31,
+     13.42,
+     13.53,
+     13.62,
+     13.73,
+     13.8,
+     13.87,
+     13.91,
+     14.02,
+     14.12,
+     14.22,
+     14.29
+    ],
+    "why": "Loans are what banks earn most of their interest on.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/LOANS"
+   },
+   "DRCCLACBS": {
+    "label": "Credit card loans past due",
+    "value": "2.83%",
+    "period": "Q3 2026",
+    "change": "-0.15 pts",
+    "late": false,
+    "history": [
+     2.94,
+     3.1,
+     3.17,
+     3.23,
+     3.2,
+     3.08,
+     3.05,
+     3.04,
+     2.98,
+     2.94,
+     2.91,
+     2.85,
+     2.83
+    ],
+    "why": "Share of card loans at US banks at least 30 days late. Cards have no collateral, so lenders watch them for stress among households.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/DRCCLACBS"
+   },
+   "NIMYQ:3510": {
+    "label": "Net interest margin",
+    "value": "2.62%",
+    "period": "Q3 2026",
+    "change": "+0.12 pts",
+    "late": false,
+    "history": [
+     2.75,
+     2.58,
+     2.54,
+     2.45,
+     2.5,
+     2.5,
+     2.46,
+     2.47,
+     2.5,
+     2.57,
+     2.5,
+     2.54,
+     2.62
+    ],
+    "why": "Interest earned less interest paid, as a share of the assets that earn it, at an annual rate. It shows what lending earns.",
+    "source": "FDIC, Bank of America, N.A. only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/3510"
+   },
+   "NCLNLSR:3510": {
+    "label": "Bad loans",
+    "value": "0.62%",
+    "period": "Q3 2026",
+    "change": "-0.06 pts",
+    "late": false,
+    "history": [
+     0.6088,
+     0.6894,
+     0.7624,
+     0.7425,
+     0.7893,
+     0.7783,
+     0.7587,
+     0.7076,
+     0.6756,
+     0.7055,
+     0.6827,
+     0.6482,
+     0.6153
+    ],
+    "why": "Share of the bank's loans 90 days or more late, or no longer earning interest. It shows the health of the loan book.",
+    "source": "FDIC, Bank of America, N.A. only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/3510"
+   },
+   "DHLCRC1Q027SBEA": {
+    "label": "US spending on health care services",
+    "value": "$3.83T annual rate",
+    "period": "Q3 2026",
+    "change": "+6.1%",
+    "late": false,
+    "history": [
+     3.079,
+     3.159,
+     3.244,
+     3.288,
+     3.358,
+     3.418,
+     3.465,
+     3.53,
+     3.615,
+     3.667,
+     3.7,
+     3.79,
+     3.835
+    ],
+    "why": "Doctors, hospitals and other care, whoever pays. Care is the largest cost of a health insurer.",
+    "source": "US Bureau of Economic Analysis via FRED",
+    "url": "https://fred.stlouisfed.org/series/DHLCRC1Q027SBEA"
+   },
+   "PCU622622": {
+    "label": "Hospital prices",
+    "value": "index 254.1",
+    "period": "Nov 2026",
+    "change": "+2.2%",
+    "late": false,
+    "history": [
+     231.7,
+     231.3,
+     234.3,
+     234.9,
+     234.8,
+     235.0,
+     235.9,
+     236.0,
+     236.5,
+     237.3,
+     237.3,
+     238.8,
+     238.9,
+     239.1,
+     240.6,
+     242.0,
+     242.1,
+     242.7,
+     242.9,
+     243.7,
+     243.9,
+     244.9,
+     244.5,
+     248.0,
+     248.5,
+     247.5,
+     249.1,
+     249.2,
+     249.7,
+     249.8,
+     250.2,
+     252.0,
+     252.0,
+     252.6,
+     252.6,
+     254.2,
+     254.1
+    ],
+    "why": "What US hospitals get paid for care, a large part of what insurers pay out.",
+    "source": "US Bureau of Labor Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/PCU622622"
+   },
+   "GZ": {
+    "label": "Company bond spread (proxy)",
+    "value": "1.08% over Treasuries",
+    "period": "Nov 2026",
+    "change": "+0.14 pts",
+    "late": false,
+    "history": [
+     1.199,
+     1.149,
+     1.11,
+     1.11,
+     1.061,
+     1.024,
+     0.9913,
+     1.102,
+     1.079,
+     1.102,
+     1.058,
+     0.9902,
+     0.955,
+     0.9407,
+     0.9022,
+     1.001,
+     1.125,
+     1.269,
+     1.026,
+     0.9936,
+     0.9274,
+     0.942,
+     0.8941,
+     0.9394,
+     0.9452,
+     0.9095,
+     0.8558,
+     0.974,
+     1.032,
+     0.9206,
+     0.8349,
+     0.8621,
+     0.8415,
+     0.8793,
+     0.9268,
+     1.018,
+     1.085
+    ],
+    "why": "The extra yield companies pay to borrow. Cheaper credit makes it easier to sell bonds and to fund deals.",
+    "source": "Federal Reserve Board",
+    "url": "https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html"
+   },
+   "CBLBSNNCB": {
+    "label": "Company bonds outstanding (proxy)",
+    "value": "$7.42T",
+    "period": "Q3 2026",
+    "change": "+6.9%",
+    "late": false,
+    "history": [
+     6.417,
+     6.445,
+     6.586,
+     6.624,
+     6.733,
+     6.717,
+     6.847,
+     6.843,
+     6.941,
+     7.053,
+     7.195,
+     7.34,
+     7.424
+    ],
+    "why": "All bonds of US nonfinancial companies. It grows when companies issue more bonds than they repay.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/CBLBSNNCB"
+   },
+   "NIMYQ:33124": {
+    "label": "Net interest margin",
+    "value": "1.81%",
+    "period": "Q3 2026",
+    "change": "-0.33 pts",
+    "late": false,
+    "history": [
+     1.83,
+     1.66,
+     1.94,
+     1.72,
+     1.87,
+     1.93,
+     1.92,
+     2.06,
+     2.14,
+     1.93,
+     1.68,
+     1.85,
+     1.81
+    ],
+    "why": "Interest earned less interest paid, as a share of the assets that earn it, at an annual rate. It shows what lending earns.",
+    "source": "FDIC, Goldman Sachs Bank USA only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/33124"
+   },
+   "NIMYQ:32992": {
+    "label": "Net interest margin",
+    "value": "1.16%",
+    "period": "Q3 2026",
+    "change": "-0.78 pts",
+    "late": false,
+    "history": [
+     2.95,
+     2.48,
+     2.47,
+     2.55,
+     2.41,
+     2.18,
+     1.96,
+     2.04,
+     1.94,
+     1.8,
+     1.68,
+     1.35,
+     1.16
+    ],
+    "why": "Interest earned less interest paid, as a share of the assets that earn it, at an annual rate. It shows what lending earns.",
+    "source": "FDIC, Morgan Stanley Bank, N.A. only",
+    "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/32992"
+   },
+   "B985RC1Q027SBEA": {
+    "label": "Company spending on software",
+    "value": "$839.3B annual rate",
+    "period": "Q3 2026",
+    "change": "+10.0%",
+    "late": false,
+    "history": [
+     637.8,
+     650.5,
+     663.9,
+     680.3,
+     694.5,
+     705.3,
+     723.0,
+     744.7,
+     762.8,
+     774.9,
+     790.8,
+     809.3,
+     839.3
+    ],
+    "why": "What US companies invest in software, bought or written in house. The closest official measure of business demand.",
+    "source": "US Bureau of Economic Analysis via FRED",
+    "url": "https://fred.stlouisfed.org/series/B985RC1Q027SBEA"
+   },
+   "REV518TMSA": {
+    "label": "Hosting and data processing revenue",
+    "value": "$137.6B",
+    "period": "Q3 2026",
+    "change": "+21.7%",
+    "late": false,
+    "history": [
+     86.76,
+     90.28,
+     93.98,
+     97.2,
+     100.7,
+     103.0,
+     105.6,
+     109.0,
+     113.1,
+     117.5,
+     124.2,
+     131.3,
+     137.6
+    ],
+    "why": "Quarterly US revenue of companies that rent out computing power or process data. Cloud hosting is part of it.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/REV518TMSA"
+   },
+   "BOGZ1LM564090005Q": {
+    "label": "Assets in US ETFs",
+    "value": "$16.15T",
+    "period": "Q3 2026",
+    "change": "+27.8%",
+    "late": false,
+    "history": [
+     7.134,
+     8.086,
+     8.843,
+     9.143,
+     9.969,
+     10.31,
+     10.37,
+     11.49,
+     12.63,
+     13.37,
+     13.55,
+     15.7,
+     16.15
+    ],
+    "why": "Fund fees are a share of assets. The total moves with markets as well as with new money.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/BOGZ1LM564090005Q"
+   },
+   "BOGZ1LM654090000Q": {
+    "label": "Assets in US mutual funds",
+    "value": "$24.80T",
+    "period": "Q3 2026",
+    "change": "+5.7%",
+    "late": false,
+    "history": [
+     18.11,
+     19.6,
+     20.83,
+     20.99,
+     22.03,
+     21.68,
+     21.18,
+     22.69,
+     23.47,
+     23.64,
+     23.02,
+     25.32,
+     24.8
+    ],
+    "why": "Fund assets outside ETFs and money market funds, so the two together show where savings go.",
+    "source": "Federal Reserve Board via FRED",
+    "url": "https://fred.stlouisfed.org/series/BOGZ1LM654090000Q"
+   },
+   "CUUR0000SEGB": {
+    "label": "Shop prices of personal care products",
+    "value": "index 186.0",
+    "period": "Nov 2026",
+    "change": "+2.9%",
+    "late": false,
+    "history": [
+     178.6,
+     176.6,
+     177.5,
+     179.3,
+     179.7,
+     179.3,
+     178.8,
+     178.7,
+     179.1,
+     178.5,
+     179.2,
+     179.6,
+     179.4,
+     177.5,
+     178.3,
+     179.8,
+     179.7,
+     180.0,
+     179.7,
+     179.8,
+     179.8,
+     180.5,
+     181.8,
+     null,
+     180.8,
+     180.2,
+     181.6,
+     183.0,
+     183.8,
+     184.9,
+     184.4,
+     184.7,
+     185.4,
+     185.7,
+     185.6,
+     186.2,
+     186.0
+    ],
+    "why": "What US shoppers pay for items such as shampoo and toothpaste. It shows how fast the category raises prices.",
+    "source": "US Bureau of Labor Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/CUUR0000SEGB"
+   },
+   "WPU0911": {
+    "label": "Wood pulp, producer price",
+    "value": "index 225.5",
+    "period": "Nov 2026",
+    "change": "+7.8%",
+    "late": false,
+    "history": [
+     199.5,
+     205.8,
+     209.3,
+     210.6,
+     215.9,
+     227.3,
+     232.1,
+     233.3,
+     236.5,
+     239.3,
+     235.7,
+     234.9,
+     233.9,
+     229.0,
+     221.9,
+     219.7,
+     216.7,
+     220.1,
+     222.2,
+     223.5,
+     224.8,
+     226.2,
+     222.4,
+     215.8,
+     209.2,
+     205.0,
+     202.2,
+     199.5,
+     200.5,
+     202.1,
+     204.7,
+     208.1,
+     216.5,
+     220.7,
+     224.4,
+     228.6,
+     225.5
+    ],
+    "why": "A main raw material of tissue, paper towels and diapers.",
+    "source": "US Bureau of Labor Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/WPU0911"
+   },
+   "WPU0662": {
+    "label": "Plastic resin, producer price",
+    "value": "index 290.4",
+    "period": "Nov 2026",
+    "change": "+12.5%",
+    "late": false,
+    "history": [
+     269.0,
+     267.8,
+     264.6,
+     270.6,
+     268.5,
+     270.0,
+     269.8,
+     268.8,
+     273.5,
+     273.5,
+     266.4,
+     269.2,
+     267.2,
+     265.6,
+     263.8,
+     272.9,
+     275.4,
+     273.5,
+     270.1,
+     266.3,
+     266.4,
+     263.9,
+     260.7,
+     260.4,
+     258.0,
+     253.7,
+     254.2,
+     260.7,
+     266.7,
+     281.9,
+     317.3,
+     304.2,
+     284.1,
+     283.0,
+     281.2,
+     285.2,
+     290.4
+    ],
+    "why": "A main raw material of bottles, caps and packs.",
+    "source": "US Bureau of Labor Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/WPU0662"
+   },
+   "MRTSSM4441USS": {
+    "label": "Sales of building supply dealers",
+    "value": "$38.7B",
+    "period": "Oct 2026",
+    "change": "+6.2%",
+    "late": false,
+    "history": [
+     37.33,
+     37.34,
+     37.82,
+     36.07,
+     37.51,
+     36.99,
+     36.85,
+     37.26,
+     37.31,
+     38.06,
+     37.96,
+     38.27,
+     38.59,
+     38.36,
+     37.36,
+     35.95,
+     36.4,
+     37.19,
+     37.41,
+     36.51,
+     36.81,
+     36.38,
+     36.55,
+     36.72,
+     36.45,
+     36.92,
+     37.3,
+     37.58,
+     37.63,
+     38.06,
+     38.37,
+     38.11,
+     38.67,
+     38.6,
+     38.67,
+     38.31,
+     38.71
+    ],
+    "why": "Monthly US sales of home centers, hardware stores and similar shops: the industry itself.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/MRTSSM4441USS"
+   },
+   "HPIPONM226S": {
+    "label": "US house prices",
+    "value": "index 441.9",
+    "period": "Oct 2026",
+    "change": "+1.5%",
+    "late": false,
+    "history": [
+     408.2,
+     409.1,
+     410.2,
+     410.9,
+     414.7,
+     415.7,
+     417.9,
+     418.3,
+     419.4,
+     420.7,
+     422.2,
+     424.8,
+     426.8,
+     428.3,
+     430.0,
+     431.6,
+     431.5,
+     432.2,
+     431.4,
+     431.4,
+     431.7,
+     431.7,
+     433.6,
+     433.2,
+     435.2,
+     437.8,
+     439.2,
+     440.4,
+     440.0,
+     441.0,
+     440.3,
+     442.0,
+     441.9,
+     443.0,
+     444.1,
+     444.6,
+     441.9
+    ],
+    "why": "Home equity pays for many renovations, so home improvement retailers follow it.",
+    "source": "US Federal Housing Finance Agency via FRED",
+    "url": "https://fred.stlouisfed.org/series/HPIPONM226S"
+   },
+   "HOUST": {
+    "label": "Homes started",
+    "value": "1.19M homes, annual rate",
+    "period": "Nov 2026",
+    "change": "-9.7%",
+    "late": false,
+    "history": [
+     1.522,
+     1.504,
+     1.378,
+     1.555,
+     1.297,
+     1.379,
+     1.329,
+     1.318,
+     1.269,
+     1.394,
+     1.357,
+     1.37,
+     1.3,
+     1.494,
+     1.353,
+     1.491,
+     1.346,
+     1.4,
+     1.289,
+     1.379,
+     1.432,
+     1.291,
+     1.319,
+     1.273,
+     1.319,
+     1.378,
+     1.385,
+     1.346,
+     1.522,
+     1.414,
+     1.182,
+     1.439,
+     1.369,
+     1.28,
+     1.197,
+     1.282,
+     1.191
+    ],
+    "why": "New homes need building materials.",
+    "source": "US Census Bureau and HUD via FRED",
+    "url": "https://fred.stlouisfed.org/series/HOUST"
+   },
+   "A33CNO": {
+    "label": "New orders, construction machinery",
+    "value": "$4.77B",
+    "period": "Oct 2026",
+    "change": "+3.1%",
+    "late": false,
+    "history": [
+     3.749,
+     3.757,
+     3.934,
+     3.73,
+     3.624,
+     3.675,
+     4.084,
+     3.677,
+     3.963,
+     3.569,
+     3.353,
+     3.435,
+     3.408,
+     3.531,
+     3.636,
+     3.776,
+     3.801,
+     4.066,
+     3.94,
+     4.057,
+     4.012,
+     4.375,
+     4.937,
+     4.697,
+     4.624,
+     4.545,
+     4.295,
+     4.099,
+     4.572,
+     4.74,
+     4.734,
+     5.013,
+     5.119,
+     4.678,
+     4.99,
+     4.722,
+     4.769
+    ],
+    "why": "Orders at US makers of excavators, loaders and similar machines. Orders come before sales.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/A33CNO"
+   },
+   "TLNRESCONS": {
+    "label": "Nonresidential construction",
+    "value": "$1.34T annual rate",
+    "period": "Oct 2026",
+    "change": "+2.4%",
+    "late": false,
+    "history": [
+     1.246,
+     1.265,
+     1.271,
+     1.265,
+     1.278,
+     1.277,
+     1.276,
+     1.28,
+     1.286,
+     1.295,
+     1.307,
+     1.309,
+     1.316,
+     1.326,
+     1.318,
+     1.322,
+     1.325,
+     1.323,
+     1.338,
+     1.318,
+     1.304,
+     1.303,
+     1.302,
+     1.302,
+     1.306,
+     1.292,
+     1.274,
+     1.271,
+     1.27,
+     1.269,
+     1.274,
+     1.281,
+     1.293,
+     1.305,
+     1.319,
+     1.328,
+     1.338
+    ],
+    "why": "US spending on roads, plants, offices and the like, the work heavy machines are bought for.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/TLNRESCONS"
+   },
+   "RSNSR": {
+    "label": "Sales of nonstore retailers",
+    "value": "$128.9B",
+    "period": "Nov 2026",
+    "change": "+11.7%",
+    "late": false,
+    "history": [
+     104.3,
+     106.6,
+     104.2,
+     103.2,
+     106.1,
+     104.2,
+     105.3,
+     107.8,
+     106.5,
+     106.2,
+     108.0,
+     108.8,
+     109.2,
+     111.0,
+     109.8,
+     110.9,
+     110.7,
+     111.7,
+     111.7,
+     112.2,
+     113.9,
+     115.0,
+     114.7,
+     115.0,
+     115.4,
+     116.2,
+     117.1,
+     119.0,
+     119.8,
+     120.8,
+     122.3,
+     123.2,
+     121.5,
+     125.3,
+     126.7,
+     127.8,
+     128.9
+    ],
+    "why": "Monthly US sales of sellers without shops, most of them online. The newest month is an early estimate.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/RSNSR"
+   },
+   "ECOMPCTSA": {
+    "label": "Online share of retail sales",
+    "value": "17.9%",
+    "period": "Q3 2026",
+    "change": "+0.80 pts",
+    "late": false,
+    "history": [
+     15.6,
+     15.9,
+     16.4,
+     16.6,
+     16.8,
+     16.9,
+     16.8,
+     16.9,
+     17.1,
+     17.3,
+     17.7,
+     17.8,
+     17.9
+    ],
+    "why": "Shows whether US shopping is still moving online.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/ECOMPCTSA"
+   },
+   "ANAPUO": {
+    "label": "Order backlog, civil aircraft and parts",
+    "value": "$746.0B",
+    "period": "Nov 2026",
+    "change": "+9.6%",
+    "late": false,
+    "history": [
+     549.4,
+     570.4,
+     569.0,
+     570.2,
+     575.3,
+     575.8,
+     576.9,
+     568.5,
+     569.2,
+     568.3,
+     568.4,
+     571.4,
+     572.9,
+     572.8,
+     572.7,
+     571.7,
+     594.9,
+     595.8,
+     638.9,
+     651.1,
+     651.7,
+     656.6,
+     661.5,
+     661.1,
+     680.5,
+     691.0,
+     699.7,
+     700.5,
+     697.7,
+     717.5,
+     717.7,
+     717.6,
+     719.5,
+     723.0,
+     732.1,
+     741.2,
+     746.0
+    ],
+    "why": "Orders US factories have booked and not yet delivered. It shows how much work is waiting.",
+    "source": "US Census Bureau via FRED",
+    "url": "https://fred.stlouisfed.org/series/ANAPUO"
+   },
+   "AIRRPMTSID11": {
+    "label": "Air travel on US airlines",
+    "value": "92.9B passenger miles",
+    "period": "Aug 2026",
+    "change": "-3.2%",
+    "late": false,
+    "history": [
+     91.34,
+     93.15,
+     93.02,
+     92.62,
+     92.32,
+     92.61,
+     93.8,
+     93.87,
+     93.9,
+     94.66,
+     95.77,
+     94.72,
+     94.6,
+     94.35,
+     93.78,
+     95.27,
+     95.2,
+     94.5,
+     93.6,
+     94.48,
+     94.84,
+     94.59,
+     95.05,
+     95.75,
+     96.02,
+     95.05,
+     95.92,
+     94.29,
+     96.17,
+     95.27,
+     96.15,
+     96.48,
+     95.18,
+     95.06,
+     94.65,
+     93.8,
+     92.92
+    ],
+    "why": "Miles flown by paying passengers in the month. Engines are serviced by use, and service is a large part of engine makers' sales.",
+    "source": "US Bureau of Transportation Statistics via FRED",
+    "url": "https://fred.stlouisfed.org/series/AIRRPMTSID11"
    }
   }
  },
@@ -28222,7 +29702,7 @@
  "comps": {
   "AAPL": {
    "sector": "Technology",
-   "fwd_pe": 32.51,
+   "fwd_pe": 32.46,
    "ev_ebitda": 29.35,
    "ev_sales": 10.51,
    "peg": 2.63,
@@ -28236,7 +29716,7 @@
   },
   "AMZN": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 25.07,
+   "fwd_pe": 25.01,
    "ev_ebitda": 17.17,
    "ev_sales": 3.95,
    "peg": null,
@@ -28250,7 +29730,7 @@
   },
   "BAC": {
    "sector": "Financial Services",
-   "fwd_pe": 9.17,
+   "fwd_pe": 9.16,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 0.56,
@@ -28264,10 +29744,10 @@
   },
   "BLK": {
    "sector": "Financial Services",
-   "fwd_pe": 17.77,
+   "fwd_pe": 17.67,
    "ev_ebitda": 15.39,
    "ev_sales": 6.47,
-   "peg": 1.51,
+   "peg": 1.5,
    "fcf_yield": 2.71,
    "growth": 10.75,
    "margin": 24.22,
@@ -28278,7 +29758,7 @@
   },
   "CAT": {
    "sector": "Industrials",
-   "fwd_pe": 18.21,
+   "fwd_pe": 18.19,
    "ev_ebitda": 18.08,
    "ev_sales": 3.94,
    "peg": 0.96,
@@ -28292,7 +29772,7 @@
   },
   "CVX": {
    "sector": "Energy",
-   "fwd_pe": 13.12,
+   "fwd_pe": 13.24,
    "ev_ebitda": 7.62,
    "ev_sales": 1.95,
    "peg": null,
@@ -28306,10 +29786,10 @@
   },
   "GE": {
    "sector": "Industrials",
-   "fwd_pe": 38.44,
+   "fwd_pe": 37.83,
    "ev_ebitda": 32.91,
    "ev_sales": 7.27,
-   "peg": 2.58,
+   "peg": 2.54,
    "fcf_yield": 2.16,
    "growth": 11.68,
    "margin": 17.31,
@@ -28320,12 +29800,12 @@
   },
   "GOOGL": {
    "sector": "Communication Services",
-   "fwd_pe": 18.76,
+   "fwd_pe": 18.47,
    "ev_ebitda": 18.71,
    "ev_sales": 7.37,
    "peg": null,
    "fcf_yield": 0.55,
-   "growth": 27.89,
+   "growth": 28.05,
    "margin": 50.03,
    "roe": 44.29,
    "net_debt_ebitda": -0.62,
@@ -28334,10 +29814,10 @@
   },
   "GS": {
    "sector": "Financial Services",
-   "fwd_pe": 11.02,
+   "fwd_pe": 10.99,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 2.48,
+   "peg": 2.47,
    "fcf_yield": null,
    "growth": 0.83,
    "margin": 31.21,
@@ -28348,10 +29828,10 @@
   },
   "HD": {
    "sector": "Consumer Cyclical",
-   "fwd_pe": 21.17,
+   "fwd_pe": 21.0,
    "ev_ebitda": 15.78,
    "ev_sales": 2.28,
-   "peg": 4.67,
+   "peg": 4.64,
    "fcf_yield": 4.57,
    "growth": 2.98,
    "margin": 8.38,
@@ -28362,12 +29842,12 @@
   },
   "JEF": {
    "sector": "Financial Services",
-   "fwd_pe": 9.34,
+   "fwd_pe": 9.17,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 0.48,
    "fcf_yield": null,
-   "growth": 4.43,
+   "growth": 4.57,
    "margin": 11.0,
    "roe": 8.59,
    "net_debt_ebitda": null,
@@ -28376,7 +29856,7 @@
   },
   "JPM": {
    "sector": "Financial Services",
-   "fwd_pe": 12.16,
+   "fwd_pe": 12.15,
    "ev_ebitda": null,
    "ev_sales": null,
    "peg": 1.67,
@@ -28390,10 +29870,10 @@
   },
   "LAZ": {
    "sector": "Financial Services",
-   "fwd_pe": 11.21,
+   "fwd_pe": 11.1,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 0.07,
+   "peg": 0.06,
    "fcf_yield": null,
    "growth": 19.38,
    "margin": 5.66,
@@ -28404,10 +29884,10 @@
   },
   "META": {
    "sector": "Communication Services",
-   "fwd_pe": 20.5,
+   "fwd_pe": 20.3,
    "ev_ebitda": 16.32,
    "ev_sales": 7.85,
-   "peg": 1.27,
+   "peg": 1.26,
    "fcf_yield": 1.54,
    "growth": 22.02,
    "margin": 31.14,
@@ -28418,10 +29898,10 @@
   },
   "MS": {
    "sector": "Financial Services",
-   "fwd_pe": 12.36,
+   "fwd_pe": 12.28,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 2.09,
+   "peg": 2.08,
    "fcf_yield": null,
    "growth": 4.96,
    "margin": 25.63,
@@ -28432,7 +29912,7 @@
   },
   "MSFT": {
    "sector": "Technology",
-   "fwd_pe": 19.1,
+   "fwd_pe": 19.02,
    "ev_ebitda": 17.08,
    "ev_sales": 10.14,
    "peg": 0.91,
@@ -28446,7 +29926,7 @@
   },
   "NVDA": {
    "sector": "Technology",
-   "fwd_pe": 8.52,
+   "fwd_pe": 8.4,
    "ev_ebitda": 13.84,
    "ev_sales": 9.3,
    "peg": 0.12,
@@ -28460,10 +29940,10 @@
   },
   "PG": {
    "sector": "Consumer Defensive",
-   "fwd_pe": 23.57,
+   "fwd_pe": 23.53,
    "ev_ebitda": 17.18,
    "ev_sales": 4.9,
-   "peg": 3.72,
+   "peg": 3.71,
    "fcf_yield": 3.77,
    "growth": 3.2,
    "margin": 18.23,
@@ -28474,10 +29954,10 @@
   },
   "PJT": {
    "sector": "Financial Services",
-   "fwd_pe": 15.28,
+   "fwd_pe": 15.09,
    "ev_ebitda": null,
    "ev_sales": null,
-   "peg": 1.03,
+   "peg": 1.02,
    "fcf_yield": null,
    "growth": 14.51,
    "margin": 10.5,
@@ -28488,10 +29968,10 @@
   },
   "UNH": {
    "sector": "Healthcare",
-   "fwd_pe": 15.03,
+   "fwd_pe": 14.98,
    "ev_ebitda": 12.85,
    "ev_sales": 0.83,
-   "peg": 1.07,
+   "peg": 1.06,
    "fcf_yield": 7.17,
    "growth": 2.2,
    "margin": 3.53,
@@ -28502,7 +29982,7 @@
   },
   "XOM": {
    "sector": "Energy",
-   "fwd_pe": 13.25,
+   "fwd_pe": 13.4,
    "ev_ebitda": 8.81,
    "ev_sales": 1.77,
    "peg": null,
@@ -28516,8 +29996,8 @@
   }
  },
  "pe_growth_fit": {
-  "slope": -0.046,
-  "intercept": 17.98,
+  "slope": -0.05,
+  "intercept": 17.91,
   "r2": 0.01,
   "n": 21
  },
@@ -28640,8 +30120,8 @@
   "tickers": [
    "NVDA",
    "XOM",
-   "JPM",
    "GOOGL",
+   "JPM",
    "BAC",
    "UNH",
    "GS",
@@ -28664,8 +30144,8 @@
    [
     1.0,
     -0.01,
-    0.43,
     0.49,
+    0.43,
     0.45,
     0.01,
     0.62,
@@ -28687,8 +30167,8 @@
    [
     -0.01,
     1.0,
-    0.1,
     -0.01,
+    0.1,
     -0.06,
     0.26,
     -0.09,
@@ -28708,33 +30188,10 @@
     -0.21
    ],
    [
-    0.43,
-    0.1,
-    1.0,
-    0.3,
-    0.75,
-    0.37,
-    0.77,
-    0.77,
-    0.67,
-    0.52,
-    0.15,
-    0.84,
-    0.39,
-    0.43,
-    0.57,
-    0.4,
-    0.61,
-    0.39,
-    0.65,
-    0.53,
-    0.54
-   ],
-   [
     0.49,
     -0.01,
-    0.3,
     1.0,
+    0.3,
     0.36,
     0.07,
     0.48,
@@ -28754,10 +30211,33 @@
     0.04
    ],
    [
+    0.43,
+    0.1,
+    0.3,
+    1.0,
+    0.75,
+    0.37,
+    0.77,
+    0.77,
+    0.67,
+    0.52,
+    0.15,
+    0.84,
+    0.39,
+    0.43,
+    0.57,
+    0.4,
+    0.61,
+    0.39,
+    0.65,
+    0.53,
+    0.54
+   ],
+   [
     0.45,
     -0.06,
-    0.75,
     0.36,
+    0.75,
     1.0,
     0.2,
     0.75,
@@ -28779,8 +30259,8 @@
    [
     0.01,
     0.26,
-    0.37,
     0.07,
+    0.37,
     0.2,
     1.0,
     0.19,
@@ -28802,8 +30282,8 @@
    [
     0.62,
     -0.09,
-    0.77,
     0.48,
+    0.77,
     0.75,
     0.19,
     1.0,
@@ -28825,8 +30305,8 @@
    [
     0.63,
     -0.08,
-    0.77,
     0.49,
+    0.77,
     0.78,
     0.22,
     0.95,
@@ -28848,8 +30328,8 @@
    [
     0.44,
     -0.22,
-    0.67,
     0.28,
+    0.67,
     0.65,
     0.21,
     0.73,
@@ -28871,8 +30351,8 @@
    [
     0.33,
     0.0,
-    0.52,
     0.39,
+    0.52,
     0.66,
     0.24,
     0.51,
@@ -28894,8 +30374,8 @@
    [
     -0.01,
     0.94,
-    0.15,
     -0.08,
+    0.15,
     -0.03,
     0.29,
     -0.1,
@@ -28917,8 +30397,8 @@
    [
     0.46,
     -0.07,
-    0.84,
     0.34,
+    0.84,
     0.72,
     0.34,
     0.82,
@@ -28940,8 +30420,8 @@
    [
     -0.21,
     0.02,
-    0.39,
     -0.16,
+    0.39,
     0.21,
     0.43,
     0.05,
@@ -28963,8 +30443,8 @@
    [
     0.49,
     -0.1,
-    0.43,
     0.33,
+    0.43,
     0.57,
     0.05,
     0.55,
@@ -28986,8 +30466,8 @@
    [
     0.01,
     -0.15,
-    0.57,
     -0.11,
+    0.57,
     0.41,
     0.26,
     0.29,
@@ -29009,8 +30489,8 @@
    [
     0.6,
     0.09,
-    0.4,
     0.63,
+    0.4,
     0.44,
     0.13,
     0.66,
@@ -29032,8 +30512,8 @@
    [
     0.23,
     0.1,
-    0.61,
     0.21,
+    0.61,
     0.59,
     0.15,
     0.45,
@@ -29055,8 +30535,8 @@
    [
     0.42,
     -0.27,
-    0.39,
     0.7,
+    0.39,
     0.47,
     -0.0,
     0.6,
@@ -29078,8 +30558,8 @@
    [
     0.47,
     -0.15,
-    0.65,
     0.27,
+    0.65,
     0.52,
     0.1,
     0.68,
@@ -29101,8 +30581,8 @@
    [
     0.34,
     -0.12,
-    0.53,
     0.2,
+    0.53,
     0.62,
     0.16,
     0.65,
@@ -29124,8 +30604,8 @@
    [
     0.1,
     -0.21,
-    0.54,
     0.04,
+    0.54,
     0.57,
     0.17,
     0.47,
