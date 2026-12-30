@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 # goes into every house row: raise it when a change to the valuation or the rating rule moves the calls
-MODEL_VERSION = "1"
+MODEL_VERSION = "2"
 OVERWEIGHT, EQUAL_WEIGHT, UNDERWEIGHT, NOT_RATED = "Overweight", "Equal weight", "Underweight", "Not rated"
 COLUMNS = ["price_date", "ticker", "source", "recorded_at", "model_version", "price", "value", "bear", "bull",
            "expected_return_pct", "rank", "rating", "cost_of_equity_pct", "wacc_pct", "growth_pct", "ebit_usd_b",

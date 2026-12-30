@@ -23,7 +23,7 @@ import pandas as pd
 
 from trg_workbench.analytics.screening import RETURN_WINDOWS, build_research_dataset
 from trg_workbench.analytics.summaries import build_catalyst_calendar
-from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, GROWTH_CAP, REINVESTMENT_CAP,
+from trg_workbench.analytics.valuation import (ADVISORY_FIRMS, BALANCE_SHEET_INDUSTRIES, EQUITY_PREMIUM, GROWTH_CAP, REINVESTMENT_CAP,
                                                 build_comps_table, football_field, nopat_dcf, peer_prices, residual_income_value,
                                                 reverse_dcf)
 from trg_workbench.calls import (NOT_RATED, append_calls, call_rows, expected_return, house_calls_complete, house_row,
@@ -316,7 +316,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
     prev = float(px.iloc[-2]) if len(px) > 1 else price
     target = num(row.get("target_mean"))
 
-    dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "rf", "ebit_b", "ebit_basis", "ebit_through",
+    dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "debt_weight", "terminal_growth", "rf", "ebit_b", "ebit_basis", "ebit_through",
                             "reinvestment", "growth", "terminal_share", "fades"]), "fade_values": [], "grid": []}
     rdcf = {"implied_cagr": None, "own_cagr": None, "consensus_growth": None, "profit_base_rate": None, "sensitivity": []}
     if val:
@@ -324,7 +324,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
         cases = {k: val["scenarios"][f"{k.title()} Case"] for k in ("bear", "base", "bull")}
         dcf = {
             **{k: num(c["intrinsic_value_per_share"]) for k, c in cases.items()},
-            "wacc": num(inputs["wacc"], 100, 1),
+            "wacc": num(inputs["wacc"], 100, 1), "debt_weight": num(inputs["debt_weight"], 100, 1),
             "terminal_growth": num(cases["base"]["tgr_used"], 100, 1),
             "rf": num(inputs["risk_free_rate"], 100),
             "ebit_b": num(inputs["ebit"], 1e-9, 3), "ebit_basis": inputs["ebit_basis"], "ebit_through": inputs["ebit_through"],
@@ -538,7 +538,8 @@ def build_dashboard(as_of: str, calls_path: Path | str = CALLS_PATH) -> dict:
         "macro_chg": macro_chg,
         "macro_as_of": macro_as_of,
         "rates": {"dcf_rf": num(dcf_rf, 100), "dcf_rf_source": "UST 10Y" if macro["ust_10y"] is not None else "default",
-                  "cash_rf": num(cash_rf, 100), "cash_rf_source": "UST 3M bill" if macro["tbill_3m"] is not None else "default"},
+                  "cash_rf": num(cash_rf, 100), "cash_rf_source": "UST 3M bill" if macro["tbill_3m"] is not None else "default",
+                  "equity_premium": {**EQUITY_PREMIUM, "value": num(EQUITY_PREMIUM["value"], 100)}},
         # "SEC", or the Yahoo fallback when SEC refuses the request: the page header shows which one was used
         "fundamentals_source": ", ".join(sorted(fundamentals["source"].dropna().unique())) if "source" in fundamentals else None,
         "tickers": blocks,

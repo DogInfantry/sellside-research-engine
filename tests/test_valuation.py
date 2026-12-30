@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from trg_workbench.analytics.valuation import (base_rate, build_comps_table, capm_cost_of_equity, derive_dcf_inputs,
+from trg_workbench.analytics.valuation import (EQUITY_PREMIUM, base_rate, build_comps_table, capm_cost_of_equity, derive_dcf_inputs,
                                                estimate_wacc, football_field, nopat_dcf, residual_income_value, reverse_dcf,
                                                scenario_analysis)
 
@@ -86,7 +86,7 @@ def test_derive_dcf_inputs_reads_snake_case_security_master():
 
     assert inputs["net_debt"] == 50.0
     assert inputs["market_cap"] == 500.0
-    assert inputs["wacc"] == estimate_wacc(beta=0.67 * 1.4 + 0.33)  # Blume adjusted
+    assert inputs["wacc"] == estimate_wacc(80 / 580, beta=0.67 * 1.4 + 0.33)  # Blume adjusted, own debt weight
     assert inputs["nopat"] == pytest.approx(79.0)  # 21% tax
     assert inputs["reinvestment"] == pytest.approx(40 / 79)
     assert (inputs["ebit_basis"], inputs["ebit_through"]) == ("SEC operating income", "2026-09-30")
@@ -143,12 +143,30 @@ def test_build_comps_table_multiples_and_balance_sheet_names():
 
 
 def test_live_risk_free_rate_flows_into_wacc_and_cost_of_equity():
-    sm_row = {"net_income_to_common": 50.0, "shares_outstanding": 10.0, "beta": 1.0}
+    sm_row = {"net_income_to_common": 50.0, "shares_outstanding": 10.0, "beta": 1.0, "total_debt": 0.0, "market_cap": 500.0}
     live = derive_dcf_inputs(sm_row, {}, risk_free_rate=0.045)
 
     assert live["cost_of_equity"] == pytest.approx(capm_cost_of_equity(1.0, 0.045))  # Blume beta of 1 is 1
-    assert live["wacc"] == estimate_wacc(beta=1.0, risk_free_rate=0.045)
+    assert live["wacc"] == estimate_wacc(0.0, beta=1.0, risk_free_rate=0.045) == round(live["cost_of_equity"], 3)  # no debt
     assert live["wacc"] < derive_dcf_inputs(sm_row, {})["wacc"]  # 4.5% Rf vs the old 5.3% default
+
+
+@pytest.mark.parametrize("debt, weight, wacc", [
+    (1.0, 0.01, 0.096),   # 0.99 x (5% + 4.62%) + 0.01 x 4.74% = 9.571%
+    (60.0, 0.377, 0.078),  # 0.6226 x 9.62% + 0.3774 x 4.74% = 7.778%
+])
+def test_wacc_uses_the_companys_own_debt_weight(debt, weight, wacc):
+    assert (EQUITY_PREMIUM["value"], EQUITY_PREMIUM["date"]) == (0.0462, "2026-12-01")  # the sums above rest on it
+    got = derive_dcf_inputs({"beta": 1.0, "total_debt": debt, "market_cap": 99.0}, {}, risk_free_rate=0.05)
+    assert got["debt_weight"] == pytest.approx(weight, abs=5e-4) and got["wacc"] == wacc
+
+
+@pytest.mark.parametrize("missing", ["total_debt", "market_cap"])
+def test_missing_debt_or_market_value_is_no_wacc_never_a_zero_debt_weight(missing):
+    row = {"beta": 1.0, "total_debt": 60.0, "market_cap": 99.0, missing: float("nan")}
+    got = derive_dcf_inputs(row, {}, risk_free_rate=0.05)
+    assert got["debt_weight"] is None and got["wacc"] is None
+    assert got["cost_of_equity"] == pytest.approx(0.0962)  # all a bank needs
 
 
 def test_residual_income_is_book_times_justified_pb():

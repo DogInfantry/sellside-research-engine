@@ -13,7 +13,8 @@ from trg_workbench.sources import market
 
 
 def dcf_name(price=100.0, growth=0.083, rate=0.045, beta=1.2):
-    sm = pd.DataFrame([{"ticker": "AAA", "shares_outstanding": 1e8, "beta": beta, "revenue_growth_next_year": growth}])
+    sm = pd.DataFrame([{"ticker": "AAA", "shares_outstanding": 1e8, "beta": beta, "revenue_growth_next_year": growth,
+                        "total_debt": 2e9, "market_cap": 1e10}])
     sec = pd.DataFrame([{"ticker": "AAA", "ebit_ttm": 1e9, "da_ttm": 1e8, "capex_ttm": 2e8, "ebit_basis": "SEC operating income"}])
     return value_ticker("AAA", sm, sec, pd.DataFrame({"AAA": [price, price]}), risk_free_rate=rate)
 

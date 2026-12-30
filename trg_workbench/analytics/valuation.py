@@ -13,6 +13,11 @@ from scipy.optimize import brentq
 
 
 TAX_RATE = 0.21
+COST_OF_DEBT = 0.06
+# Published once a month as "Implied ERP" (trailing 12 month, adjusted payout), on top of the 10Y Treasury. Update value
+# and date together, and raise MODEL_VERSION in calls.py
+EQUITY_PREMIUM = {"value": 0.0462, "date": "2026-12-01", "source": "Damodaran",
+                  "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm"}
 FORECAST_YEARS = 10
 BASE_TERMINAL_GROWTH = 0.025
 BASE_FADE = 0.80  # share of the gap between this year's growth and terminal growth that is left a year later
@@ -31,29 +36,17 @@ INFLATION = 0.02  # the Fed's target, to turn our nominal growth into the book's
 
 # ─── WACC estimation ──────────────────────────────────────────────────────────
 
-def capm_cost_of_equity(beta: float, risk_free_rate: float = 0.053, equity_risk_premium: float = 0.055) -> float:
+def capm_cost_of_equity(beta: float, risk_free_rate: float = 0.053) -> float:
     """CAPM: Re = Rf + beta x ERP."""
-    return risk_free_rate + beta * equity_risk_premium
+    return risk_free_rate + beta * EQUITY_PREMIUM["value"]
 
 
-def estimate_wacc(
-    beta: float = 1.0,
-    risk_free_rate: float = 0.053,
-    equity_risk_premium: float = 0.055,
-    tax_rate: float = TAX_RATE,
-    debt_to_equity: float = 0.30,
-    cost_of_debt: float = 0.06,
-) -> float:
+def estimate_wacc(debt_weight: float, beta: float = 1.0, risk_free_rate: float = 0.053) -> float:
     """
     CAPM-based WACC.
-    WACC = (E/V) * Re + (D/V) * Rd * (1 - Tc)
+    WACC = (E/V) * Re + (D/V) * Rd * (1 - Tc), with debt_weight = D/V
     """
-    cost_of_equity = capm_cost_of_equity(beta, risk_free_rate, equity_risk_premium)
-    # D/E given → D/V = (D/E) / (1 + D/E), E/V = 1 / (1 + D/E)
-    de = debt_to_equity
-    e_weight = 1 / (1 + de)
-    d_weight = de / (1 + de)
-    wacc = e_weight * cost_of_equity + d_weight * cost_of_debt * (1 - tax_rate)
+    wacc = (1 - debt_weight) * capm_cost_of_equity(beta, risk_free_rate) + debt_weight * COST_OF_DEBT * (1 - TAX_RATE)
     return round(wacc, 3)  # 0.1pp: the precision it is shown at, so grid labels and the base case agree
 
 
@@ -319,6 +312,7 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     Derive DCF inputs from available data.
     `operating` is TTM ebit, da, capex (positive), through and basis. Without it nopat stays None: no proxy.
     EBIT is after stock compensation and before interest, so neither needs an adjustment.
+    Without total debt or market value the debt weight and the WACC stay None too; the cost of equity needs neither.
     """
     def pick(d: Dict, *keys, default=None):
         # security master is snake_case; camelCase kept for raw yfinance info. Skips None/NaN.
@@ -330,7 +324,7 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     # security master shares first: it holds all share classes (GOOGL, META); SEC dei counts one class
     shares = pick(ticker_meta, "shares_outstanding", "sharesOutstanding") or pick(sec_data, "shares_outstanding", default=1)
     market_cap = pick(ticker_meta, "market_cap", "marketCap", default=0)
-    total_debt = pick(ticker_meta, "total_debt", "totalDebt", default=0)
+    total_debt = pick(ticker_meta, "total_debt", "totalDebt")  # None is unknown, not debt free
     total_cash = pick(ticker_meta, "total_cash", "totalCash", default=0)
     # ponytail: Blume adjusted beta (Bloomberg ADJ BETA), shrinks raw beta toward 1; industry betas are the upgrade
     beta_val = 0.67 * (pick(ticker_meta, "beta", default=1.0) or 1.0) + 0.33
@@ -343,7 +337,7 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
     # ponytail: bank debt/cash is operating balance sheet (JEF cash > 6x mcap), so no bridge for financials; also zeroes BLK/LAZ small corporate net debt
     if ticker_meta.get("sector") == "Financial Services":
         net_debt = 0
-    wacc = estimate_wacc(beta=beta_val, risk_free_rate=risk_free_rate)
+    debt_weight = total_debt / (total_debt + market_cap) if total_debt is not None and market_cap > 0 else None
 
     return {
         "nopat": nopat,
@@ -352,10 +346,12 @@ def derive_dcf_inputs(ticker_meta: Dict, sec_data: Dict, risk_free_rate: float =
         "ebit_basis": op.get("basis"), "ebit_through": op.get("through"),
         "base_growth": min(max(float(revenue_growth or 0.05), -0.20), GROWTH_CAP),
         "consensus_growth": consensus_growth,
-        "wacc": wacc,
+        "debt_weight": debt_weight,
+        "wacc": None if debt_weight is None else estimate_wacc(debt_weight, beta_val, risk_free_rate),
         "net_debt": net_debt,
         "shares_outstanding": max(float(shares or 1), 1),
         "market_cap": market_cap,
         "risk_free_rate": risk_free_rate,
+        "equity_premium": EQUITY_PREMIUM,
         "cost_of_equity": capm_cost_of_equity(beta_val, risk_free_rate),
     }

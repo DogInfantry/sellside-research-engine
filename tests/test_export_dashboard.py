@@ -11,7 +11,7 @@ from trg_workbench.pipeline_v2 import value_bank, value_ticker
 
 
 def test_ticker_block_has_real_dcf_and_strict_json():
-    security_master = pd.DataFrame([{"ticker": "AAA"}])
+    security_master = pd.DataFrame([{"ticker": "AAA", "total_debt": 1e9, "market_cap": 9e9}])
     fundamentals = pd.DataFrame(
         [{"ticker": "AAA", "revenue_growth": 0.05, "shares_outstanding": 1e8, "ebit_ttm": 1e9, "da_ttm": 1e8,
           "capex_ttm": 2e8, "operating_through": "2026-06-30", "ebit_basis": "SEC operating income"}]
@@ -36,7 +36,10 @@ def test_ticker_block_has_real_dcf_and_strict_json():
     assert block["dcf"]["wacc"] in {s["wacc"] for s in block["reverse_dcf"]["sensitivity"]}  # grid centered on own WACC
     assert block["factors"]["valuation"] is None  # NaN becomes null, not a fake number
     assert block["rating"] == "BUY"
+    assert block["dcf"]["debt_weight"] == 10.0
     json.dumps(block, allow_nan=False)  # raises if any NaN/inf leaks into the JSON
+    # unknown debt: no value at all, not a value without debt
+    assert value_ticker("AAA", security_master.assign(total_debt=float("nan")), fundamentals, px.to_frame("AAA")) is None
 
 
 def test_value_ticker_skips_banks():
@@ -110,7 +113,7 @@ def test_pe_growth_fit_recovers_a_line():
 
 def test_value_ticker_grid_centers_on_own_wacc():
     sm = pd.DataFrame([{"ticker": "AAA", "net_income_to_common": 1e9, "shares_outstanding": 1e8, "beta": 1.2,
-                        "target_low": 90.0, "target_mean": 110.0, "target_high": 130.0,
+                        "total_debt": 2e9, "market_cap": 1e10, "target_low": 90.0, "target_mean": 110.0, "target_high": 130.0,
                         "fifty_two_week_low": 78.5, "fifty_two_week_high": 101.2}])
     px = pd.DataFrame({"AAA": np.linspace(80, 100, 300)}, index=pd.bdate_range("2025-06-02", periods=300))
     sec = pd.DataFrame([{"ticker": "AAA", "ebit_ttm": 1e9, "da_ttm": 1e8, "capex_ttm": 2e8, "ebit_basis": "SEC operating income"}])
@@ -133,6 +136,7 @@ def test_value_bank_residual_income():
     bank = value_bank("BNK", sm, px, risk_free_rate=0.045)
 
     r = bank["cost_of_equity"]
+    assert r == pytest.approx(0.045 + 0.0462)  # the published premium; the row has no debt and the bank needs none
     assert bank["justified_pb"] == pytest.approx((0.15 - 0.025) / (r - 0.025))
     assert bank["actual_pb"] == pytest.approx(1.6)
     lo, mid, hi = bank["football_field"]["methods"]["Residual Income"]
@@ -243,7 +247,8 @@ def test_sentiment_block_revisions_surprises_positioning():
 
 def _yahoo_case(sec=None, **over):
     """value_ticker on Yahoo's trailing statement: 2bn operating income, 0.4bn D&A, 0.8bn capex unless overridden."""
-    sm = pd.DataFrame([{"ticker": "AAA", "shares_outstanding": 1e8, "market_cap": 1e10, "revenue_growth_next_year": 0.08}])
+    sm = pd.DataFrame([{"ticker": "AAA", "shares_outstanding": 1e8, "market_cap": 1e10, "total_debt": 1e9,
+                        "revenue_growth_next_year": 0.08}])
     q = pd.DataFrame([{"ticker": "AAA", "period_end": pd.Timestamp("2026-06-30"), "ttm_ebit": 2e9, "ttm_da": 0.4e9,
                        "ttm_capex": -0.8e9, "ttm_ocf": 0.4e9, "ttm_through": "2026-06-30"} | over])
     px = pd.DataFrame({"AAA": np.linspace(80, 100, 300)}, index=pd.bdate_range("2025-06-02", periods=300))

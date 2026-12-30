@@ -613,6 +613,8 @@
     <div class="s-desc">WACC: {{ ticker_dcf.scenarios["Bull Case"].wacc_used | pct }} | TGR: {{ ticker_dcf.scenarios["Bull Case"].tgr_used | pct }} | Fade: {{ "%.0f%%"|format(ticker_dcf.scenarios["Bull Case"].fade_used * 100) }}</div>
   </div>
 </div>
+{% set i = ticker_dcf.inputs %}
+<div style="font-size: 7.5pt; color: var(--gs-grey); margin: 5px 0 10px;">Base case WACC: 10Y Treasury {{ i.risk_free_rate | pct(2) }}, Blume beta, equity premium {{ i.equity_premium.value | pct(2) }} (<a href="{{ i.equity_premium.url }}">{{ i.equity_premium.source }}</a>, {{ i.equity_premium.date }}), debt weight {{ i.debt_weight | pct }} (the company's own total debt against debt plus market value).</div>
 {% endif %}
 
 {% if ticker_dcf.reverse_dcf %}
