@@ -1049,7 +1049,7 @@ function buildStreet() {
   document.getElementById('streetTitle').innerHTML = `<span class="st">The Street's target</span> is above the price for ${S.filter(r=>r.st>0).length} of ${S.length} stocks, <span class="us">our value</span> for ${U.filter(r=>r.us>0).length} of ${U.length}`;
   if(!R.some(r=>ok(r.us)||ok(r.st))) { put('streetSub',''); put('streetNote',''); return naBox('streetWrap','no values and no targets in this data export'); }
   const me = R.find(r=>r.t===active);
-  put('streetSub', `${active}: ${ok(me.us) ? `our value is ${vsPrice(me.us)}` : 'no value of our own'}, ${ok(me.st) ? `the Street's mean target ${vsPrice(me.st)}` : 'no Street target'}. Our value is for today, the target is for 12 months from now, so it naturally sits higher.`);
+  put('streetSub', `${active}: ${ok(me.us) ? `our value is ${vsPrice(me.us)}` : 'no value of our own'}, ${ok(me.st) ? `the Street's mean target ${vsPrice(me.st)}` : 'no Street target'}.${ok(me.st) ? ` ${ok(me.us)?'Our value is for today, the':'The'} target is for 12 months from now${ok(me.us)&&Math.round(me.st)>0&&me.st>me.us ? ', so it naturally sits higher' : ''}.` : ''}`);  // only said where the target is the higher one
   put('streetNote', `In our rank order, highest first. Gold: our value today. Blue: the mean 12 month target. Log scale. ${R.filter(r=>!ok(r.us)).map(r=>r.t).join(', ')||'None'} not rated or without a value. The rank also counts the cost of equity, so it can differ a little from the size of the gap. Trust the order more than the size, which rests on our settings.`);
   const L = v => Math.log(1+v/100), V = R.flatMap(r=>[r.us,r.st]).filter(ok).map(L), lo = Math.min(0,...V), hi = Math.max(0,...V), P = [];
   const TICKS = (small ? [-90,-70,-50,-30,0,50,100,300] : [-90,-80,-70,-60,-50,-40,-30,-20,0,25,50,100,200,300,500]).filter(t=>L(t)>=lo-0.02&&L(t)<=hi+0.02);
@@ -1133,13 +1133,13 @@ function buildMap() {
   put('mapTitle','Market map'); put('mapNote','');
   if(!big.length) return naBox('mapWrap','no rated stock with a market value');
   const low = rated.filter(q=>q.h.rating==='Underweight');
-  if(low.length) put('mapTitle', `The ${low.length} stocks we rank lowest hold ${f(low.reduce((a,q)=>a+q.v,0)/all*100,0)}% of the market value we rate`);
+  if(low.length) put('mapTitle', `The ${low.length} stocks we rate Underweight hold ${f(low.reduce((a,q)=>a+q.v,0)/all*100,0)}% of the market value we rate`);
   const P = split(big,0,0,W,H).map(q=>{ const [bg,ink] = shade(q.h.rank,q.h.of), x = q.x+1, y = q.y+1, w = q.w-2, h = q.h1-2, on = q.t===active, full = w>150&&h>110, flat = h<36, size = Math.max(12,Math.min(w/4.2,h/3.4,26));
     const ln = (dy,t,z,o='') => `<text x="${f(x+w/2,1)}" y="${f(y+h/2+dy,1)}" text-anchor="middle" class="m" style="font-size:${f(z,1)}px;fill:${ink};${o}">${t}</text>`;
     return `<g data-go="${q.t}" data-tip="${q.d.name??q.t}: ${cap(q.v)}, rank ${q.h.rank} of ${q.h.of}, ${q.h.rating}, our value ${vsPrice(q.h.gap)}"><rect x="${f(x,1)}" y="${f(y,1)}" width="${f(w,1)}" height="${f(h,1)}" fill="${bg}"/>${on?`<rect x="${f(x+1.5,1)}" y="${f(y+1.5,1)}" width="${f(w-3,1)}" height="${f(h-3,1)}" fill="none" stroke="${IVORY}" stroke-width="3"/>`:''}${
       flat ? ln(4,w<66?q.t:`${q.t} ${p0(q.h.gap)}`,12,'font-weight:600') : ln(full?-10:-2,q.t,size,'font-weight:600')+ln(full?size*0.95-6:Math.max(size*0.95,13),p0(q.h.gap),Math.max(12,size*0.8))}${full?ln(size*0.95+16,`rank ${q.h.rank}, ${cap(q.v)}`,13,'font-family:var(--sans)'):''}</g>`; });
   svg('mapWrap',H,big.map(q=>`${q.t} ${cap(q.v)}, rank ${q.h.rank}, ${p0(q.h.gap)}`).join('; '),P);
-  put('mapNote', rest.length ? `Not drawn: ${rest.map(q=>`${q.t} (${cap(q.v)}, ${ok(q.h?.rank) ? `rank ${q.h.rank}, ${p0(q.h.gap)}, too small to draw` : q.h ? 'not rated' : 'n/a'})`).join(', ')}.` : '');
+  put('mapNote', rest.length ? `Not drawn: ${rest.map(q=>`${q.t} (${q.v>0?cap(q.v):'market value n/a'}, ${ok(q.h?.rank) ? `rank ${q.h.rank}, ${p0(q.h.gap)}${q.v>0?', too small to draw':''}` : q.h ? 'not rated' : 'n/a'})`).join(', ')}.` : '');
 }
 
 // ─── PEERS: bubbles sized by market value, every one named. This stock gold, its sector peers pink, the rest grey ─
@@ -1479,7 +1479,7 @@ function buildScore(id, S, whose) {
   const X = S.series.dates, line = (k,name,color,dash='solid',width=2) => ({k,x:X,y:S.series[k],name,type:'scatter',mode:'lines',line:{color,width,dash},hovertemplate:`${name}: %{y:+.2f}%<extra></extra>`});
   const T = [...S.baskets.filter(b=>b.days).map(b=>line(b.name,rated(b.name),LINES[b.name][0],'solid',2.5)), line('all','All rated','#7f8996','solid',1.5), ...(S.series.market ? [line('market','S&P 500',IVORY,'solid',1.5)] : [])];
   // each line named at its end
-  const flat = T.flatMap(t=>t.y).filter(ok), pad = (Math.max(...flat)-Math.min(...flat))*0.05, lo = Math.min(...flat)-pad, hi = Math.max(...flat)+pad, IH = 240-8-28, ends = spread(T.map(t=>(hi-t.y.findLast(ok))/(hi-lo)*IH),IH,17);
+  const flat = T.flatMap(t=>t.y).filter(ok), pad = (Math.max(...flat)-Math.min(...flat))*0.05||1, lo = Math.min(...flat)-pad, hi = Math.max(...flat)+pad, IH = 240-8-28, ends = spread(T.map(t=>(hi-t.y.findLast(ok))/(hi-lo)*IH),IH,17);
   plot(id+'Chart',T,{...PLOT_BASE,margin:{t:8,r:104,b:28,l:44},hovermode:'x unified',
      xaxis:{showgrid:false,tickfont:{...PLOT_FONT,family:SANS},tickformat:'%b %d',nticks:5,tickangle:0,zeroline:false},yaxis:{gridcolor:'#161b21',tickfont:PLOT_FONT,ticksuffix:'%',nticks:5,range:[lo,hi],zerolinecolor:'#5c6470'},
      annotations:T.map((t,i)=>({xref:'paper',x:1,xanchor:'left',xshift:8,yref:'paper',y:1-ends[i]/IH,yanchor:'middle',text:t.name,showarrow:false,font:{family:SANS,size:13,color:t.line.color}}))});

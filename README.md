@@ -81,7 +81,7 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 ### Peers and sector
 
-<img src="docs/img/peers.png" alt="Forward P/E against expected sales growth and risk against return with every stock named and sized by market value, and the stocks that move most and least with the open one"/>
+<img src="docs/img/peers.png" alt="Comparable company analysis vs the sector peer median, forward P/E vs revenue growth with a fitted line, and a risk vs return scatter"/>
 
 - Forward P/E against expected sales growth and risk against return, every stock named and sized by market value
 - Which stocks move most and least with the open one
