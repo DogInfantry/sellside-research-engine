@@ -276,10 +276,9 @@ def case_lines(b: dict) -> dict:
         if need is not None and abs(need - own) >= 1:
             say(need < own, f"The price needs a return on equity of {need:.1f}% for good. The last 12 months had {own:.1f}%.")
     rate = rd["base_rate"]
-    if rate and rate["share"] < 5:
-        share = f"{rate['share']:.1f}%" if rate["share"] else "none"
-        say(False, f"Growing {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation, which is rare: of 10 year periods that began with sales above $50B, "
-                   f"{share} had sales growing more than {rate['threshold']:.0f}% a year after inflation.")
+    if rate and rate["profit_share"] < 25:  # fewer than 1 in 4 is worth a line, fewer than 1 in 20 is rare
+        say(False, f"Profit growth of {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation{', which is rare' if rate['profit_share'] < 5 else ''}. "
+                   f"Of 10 year periods that began with sales above $50B, {rate['profit_share']:.1f}% had profit growing more than {rate['threshold']:.0f}% a year after inflation.")
 
     pe, peers, n = (b["vs_sector"][k] for k in ("fwd_pe", "fwd_pe_median", "peers"))
     if pe and peers and abs(pe / peers - 1) >= 0.15:
@@ -423,6 +422,13 @@ def macro_block(as_of: str) -> tuple[dict, dict, dict]:
     if len(fx) > 1:
         changes["eurusd"] = f"{fx['value'].iloc[-1] - fx['value'].iloc[-2]:+.4f}"
     return macro, changes, dates
+
+
+def stale_close(data: dict) -> tuple[str, str] | None:
+    """(newest stock close, newest S&P 500 close) when the stocks are behind: Yahoo can leave out a day for every stock."""
+    stocks = max(b["price_history"][-1]["date"] for b in data["tickers"].values())
+    market = max((p["date"] for p in data["benchmarks"].get("SPX", [])), default="")
+    return (stocks, market) if stocks < market else None
 
 
 def scorecard_block(log: list[dict], as_of: str, blocks: dict, spx: pd.Series | None) -> dict:
@@ -571,6 +577,8 @@ def main() -> int:
         print(f"[OK] {args.calls}: {append_calls(args.calls, call_rows(data))} new rows")
         if not house_calls_complete(data):
             print("::warning::No house calls logged: too few names have a value, or the live 10Y rate is missing.")
+    if stale := stale_close(data):
+        print(f"::warning::Stock prices are stale: the newest close is {stale[0]}, the S&P 500 has {stale[1]}. Run the refresh again later.")
     if data["fundamentals_source"] != "SEC":  # ::warning:: shows on the GitHub Actions run page
         print(f"::warning::Fundamentals came from {data['fundamentals_source']}, not SEC. Check SEC_USER_AGENT (SEC needs a contact).")
     print(f"[OK] {args.output}: {len(data['tickers'])} tickers as of {args.as_of}")

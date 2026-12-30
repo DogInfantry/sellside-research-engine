@@ -122,6 +122,10 @@ button.plain:disabled{visibility:hidden}
 .case h3{font-size:16px;font-weight:600;margin-bottom:8px}
 .case ul{list-style:none}
 .case li,.case p{text-wrap:pretty}
+.case .wide{grid-column:span 2}
+.case .wide ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;margin-bottom:16px}
+.case .wide ul.one{display:block}
+.case .wide li{margin:0}
 .case li+li,.case p+p,.case p+details,.case details+p{margin-top:10px}
 .case .num{font-size:.95em}
 .facts{display:grid;grid-auto-flow:column;justify-content:space-between;gap:0 24px;padding:16px var(--gut);border-top:1px solid var(--line)}
@@ -262,6 +266,7 @@ tr.active-row td{background:#14130e}
   .rowrel,.rowpair,.fold-pair,.risk-row,.case,.belief,.belief.two{grid-template-columns:1fr}
   .rowrel>*+*,.rowpair>*+*,.case>div+div,.belief>*+*{border-left:0}
   .rowrel>*+*,.rowpair>*+*,.rowrel>.card+.card,.rowpair>.card+.card,.case>div+div{border-top:1px solid var(--line)}
+  .case .wide{grid-column:auto}.case .wide ul{grid-template-columns:1fr}
   .belief>*{padding-bottom:0}.belief>:last-child{padding-bottom:20px}
   .facts{grid-template-columns:1fr 1fr}
   .bar{flex-wrap:wrap}.brand{padding-top:10px}.status{flex-basis:100%;order:2;text-align:left}
@@ -313,7 +318,7 @@ tr.active-row td{background:#14130e}
 <div class="fullrow">
   <div class="card">
     <h3 class="card-title" id="footballTitle"></h3>
-    <p class="card-sub">One mark per run, target, peer and daily close. The peer rows are context and never feed our value or rating.</p>
+    <p class="card-sub">One mark per run, target, peer and daily close. <span id="footballBand">The gold band runs from our bear to our bull case. </span>The peer rows are context and never feed our value or rating.</p>
     <div style="position:relative" id="footballWrap"></div>
     <div class="caption" id="footballNote"></div>
   </div>
@@ -607,9 +612,11 @@ function buildVerdict() {
       ${h.growth_capped ? `<p class="quiet"><b>Capped input.</b> ${h.assumption}</p>` : ''}${warn ? `<p class="quiet">${warn}</p>` : ''}`
     : h ? `<p class="v-rating" style="color:var(--t1)">Not rated</p><p>${active} has no value of our own: ${whyUnrated(d)}.</p>` : '<p class="v-rating" style="color:var(--t1)">Rating n/a</p><p>It is not in this data export.</p>');
 
-  const side = (title,rows) => `<div><h3>${title}</h3>${!d.case ? '<p class="quiet">n/a: not in this data export</p>'
-    : rows.length ? `<ul>${rows.map(l=>`<li>${l}</li>`).join('')}</ul>` : '<p class="quiet">No rule triggers on this side today.</p>'}</div>`;
-  put('caseContent', side('For',d.case?.for) + side('Against',d.case?.watch) + `<div><h3>About the rating</h3>
+  // two even columns, or one wide cell when only one side has something to say
+  const sides = [['For',d.case?.for||[]],['Against',d.case?.watch||[]]], full = sides.filter(s=>s[1].length), none = sides.filter(s=>!s[1].length).map(s=>s[0]);
+  const list = ([title,rows]) => `<h3>${title}</h3><ul class="${rows.length>1?'':'one'}">${rows.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+  put('caseContent', (full.length===2 ? full.map(s=>`<div>${list(s)}</div>`).join('') : `<div class="wide">${full.map(list).join('')}
+      <p class="quiet"><b>${none.join(' and ')}</b>: ${d.case ? 'no rule triggers today' : 'n/a, not in this data export'}.</p></div>`) + `<div><h3>About the rating</h3>
     ${rated ? `${h.growth_capped ? '' : `<p>${h.assumption}</p>`}<p>If the price reached our value in 12 months, ${active} would return ${n(pct(h.expected_return))}. That number sets the rank.</p>
       <details class="quiet"><summary>How the ranking works</summary>The return is our value of ${n(dollar(h.value))} grown at a ${n(pc(h.cost_of_equity,1))} cost of equity against today's price, dividends included. The top third is Overweight, the bottom third Underweight, and a rating changes only when the rank is more than one place past the cutoff.</details>`
       : `<p>Without a value there is no rank, and ${active} does not count in our track record.</p>`}
@@ -686,8 +693,8 @@ function buildOutlook() {
   const marks = (d.track?.marks||[]).filter(k=>k.date>=P[0].date&&k.date<=t0);
   const edge = (t,y,anchor) => ({xref:'paper',x:(1+split)/2,yref:'paper',y,yanchor:anchor,yshift:anchor==='bottom'?6:-6,text:t,showarrow:false,font:{family:SANS,size:small?12:13,color:'#929ba8'}});
   plot('outlookWrap',[
-    fan(runs.filter(r=>r.v<now),'rgba(232,101,92,0.3)'), fan(runs.filter(r=>r.v>=now),'rgba(201,168,76,0.3)'),
-    ...cases.filter(c=>c[0]!=='Base').map(c=>ray(c[1],{color:'#C9A84C',width:1.5})), ...(ok(h.value) ? [ray(h.value,{color:'#C9A84C',width:3.5})] : []),
+    fan(runs,'rgba(201,168,76,0.2)'),
+    ...cases.filter(c=>c[0]!=='Base').map(c=>ray(c[1],{color:'#C9A84C',width:1.5})), ...(ok(h.value) ? [ray(h.value,{color:'#C9A84C',width:4.5})] : []),
     ...(ok(yours) ? [ray(yours,{color:'#ebe8e0',width:2,dash:'dash'})] : []),
     {x:P.map(p=>p.date),y:P.map(p=>p.price),type:'scatter',mode:'lines',line:{color:'#ebe8e0',width:2},hovertemplate:'%{x|%b %d}: $%{y:.2f}<extra></extra>'},
     {x:marks.map(k=>k.date),y:marks.map(k=>k.price),text:marks.map(k=>`${MARK[k.change]}: ${k.rating}${ok(k.value)?', value $'+f(k.value,0):''}`),type:'scatter',mode:'markers',cliponaxis:false,
@@ -706,7 +713,7 @@ function buildOutlook() {
        ...(under.length&&!small ? [edge(`${under.length} run${under.length>1?'s':''} beyond, down to ${mono(far(under,Math.min))}`,0,'top')] : [])]});
   wrap.setAttribute('role','img');
   wrap.setAttribute('aria-label',`${active}: price over 6 months to ${dollar(now)}. ${cases.map(([k,v])=>`${k} case ${usd(v)}`).join(', ')||'No cases of our own'}. ${S?`Street targets ${usd(S.low)} to ${usd(S.high)}, mean ${usd(S.mid)}.`:'No Street targets.'}`);
-  note.textContent = (runs.length ? `Each thin line is one run of our model with other inputs, drawn a year out: gold ends above the price, red below. These are what if runs, not probabilities. ${small&&over.length+under.length ? `${over.length+under.length} end beyond this chart, between ${far(runs,Math.min)} and ${far(runs,Math.max)}. ` : ''}` : cases.length ? '' : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `)
+  note.textContent = (runs.length ? `Each thin line is one run of our model with other inputs, drawn a year out. The dashed line is today's price. These are what if runs, not probabilities. ${small&&over.length+under.length ? `${over.length+under.length} end beyond this chart, between ${far(runs,Math.min)} and ${far(runs,Math.max)}. ` : ''}` : cases.length ? '' : `n/a: our cases, ${d.house ? `${active} is not rated` : 'not in this data export'}. `)
     + (S ? 'Blue: lowest to highest 12 month target.' : 'n/a: Street targets.')
     + (marks.length ? ` Diamond: our first call or a new rating.${marks.some(k=>k.change==='value') ? ' Circle: our value moved 5% or more.' : ''}` : '');
 }
@@ -764,6 +771,7 @@ function buildFootball() {
     ...(d.peer_prices||[]).map(m=>({name:`At ${m.method==='Peer P/E'?'peer forward P/E':'peer EV/EBITDA'}`, short:m.method.slice(5), sub:`${m.peers.length} sector peer${m.peers.length>1?'s, median at right':''}`, color:'#d9558f', peers:m.peers, gap:m.gap})),
     ...(Y ? [{name:'Daily closes', short:'Closes', sub:'6 months; line: 52 weeks', color:'#ebe8e0', closes, line:Y, tags:[[Y.low,'Low'],[Y.high,'High']]}] : [])].reverse();
   const methods = rows.filter(r=>!r.closes).length;
+  document.getElementById('footballBand').hidden = !ok(h.value);
   document.getElementById('footballTitle').textContent = methods ? `${COUNT[methods]} way${methods===1?'':'s'} to price ${active}, next to the ${usd(now)} the market pays` : `Ways to price ${active}`;
   if(!rows.length) el.style.height = '';
   if(!rows.length) return naBox('footballWrap', d.football ? 'no valuation ranges for this ticker' : 'not in this data export');
@@ -776,13 +784,14 @@ function buildFootball() {
   const T = [], A = [], shapes = [], put = (x,y,text,o={}) => A.push({x,y,xref:'x',yref:'y',text,showarrow:false,font:{family:SANS,size:small?12:13,color:'#ebe8e0'},...o});
   const mark = (v,i,o) => T.push({x:v,y:v.map(()=>i),type:'scatter',mode:'markers',...o});
   const tick = (size,color,width) => ({marker:{symbol:'line-ns',size,line:{color,width}}});
-  const span = (r,i,w,c) => shapes.push({type:'rect',xref:'x',yref:'y',x0:r.low,x1:r.high,y0:-w/2,y1:w/2,ysizemode:'pixel',yanchor:i,line:{width:0},fillcolor:c});
+  const span = (r,i,w,c,layer='above') => shapes.push({type:'rect',layer,xref:'x',yref:'y',x0:r.low,x1:r.high,y0:-w/2,y1:w/2,ysizemode:'pixel',yanchor:i,line:{width:0},fillcolor:c});
   rows.forEach((r,i)=>{
     if(i) shapes.push({type:'line',xref:'paper',x0:-m.l/PW,x1:1+m.r/PW,yref:'y',y0:i-0.5,y1:i-0.5,line:{color:'#181d23',width:1}});
     put(0,i,small ? r.short : `<b>${r.name}</b><br><span style="color:#929ba8">${r.sub}</span>`,{xref:'paper',xanchor:'left',xshift:-m.l,align:'left',font:{family:SANS,size:small?12:14,color:'#ebe8e0'}});
     if(ok(r.gap)) put(1,i,mono(p0(r.gap)),{xref:'paper',xanchor:'right',xshift:m.r,font:{family:SANS,size:small?13:16,color:'#ebe8e0'}});
     if(r.bar) { span(r.bar,i,8,'#3d8bd8'); mark([r.bar.low,r.bar.mid,r.bar.high],i,{...tick([14,18,14],'#3d8bd8',[2,4,2]),hovertemplate:'Street: $%{x:.0f}<extra></extra>'}); }
-    if(r.runs) { mark(r.runs.map(q=>q.v),i,{...tick(18,'rgba(201,168,76,0.55)',1.5),text:r.runs.map(q=>q.at),hovertemplate:'$%{x:.0f} with %{text}<extra></extra>'});
+    if(r.runs) { if(ok(h.bear)&&ok(h.bull)) span({low:h.bear,high:h.bull},i,26,'rgba(201,168,76,0.26)','below');
+      mark(r.runs.map(q=>q.v),i,{...tick(18,'rgba(201,168,76,0.55)',1.5),text:r.runs.map(q=>q.at),hovertemplate:'$%{x:.0f} with %{text}<extra></extra>'});
       mark(r.tags.map(t=>t[0]),i,{...tick(r.tags.map(t=>t[2]?23:18),G,r.tags.map(t=>t[2]?5:2.5)),text:r.tags.map(t=>t[1]),hovertemplate:'Our %{text} case: $%{x:.2f}<extra></extra>'}); }
     if(r.closes) { span(r.line,i,1,'#5c6470'); mark(r.closes.map(p=>p.price),i,{...tick(11,'rgba(235,232,224,0.28)',1.5),text:r.closes.map(p=>day(p.date)),hovertemplate:'%{text}: $%{x:.2f}<extra></extra>'}); }
     if(r.peers) mark(r.peers.map(p=>p.price),i,{marker:{size:12,color:'#d9558f',line:{color:'#0a0c0f',width:2}},text:r.peers.map(p=>`${p.ticker} at ${f(p.multiple,1)}×`),hovertemplate:'%{text}: $%{x:.0f}<extra></extra>'});
@@ -913,7 +922,7 @@ function buildRDCF() {
     : `our limit (next year's revenue consensus is ${pc(consensus_growth,1)})`;
   let html=`<div style="font-size:13px;color:var(--t2);margin-bottom:10px">
     Today's price needs profit to grow ${b(implied_cagr)} a year for 10 years. Our model has ${b(own_cagr)}: growth starts at <span class="num">${pc(d.dcf.growth,1)}</span>, ${start}, and fades.
-    ${br ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${br.share ? pc(br.share,1) : 'none'} had sales growing more than ${f(br.threshold,0)}% a year.</div>` : ''}
+    ${ok(br?.profit_share) ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${pc(br.profit_share,1)} had profit growing more than ${f(br.threshold,0)}% a year after inflation.</div>` : ''}
   </div>`;
   html+=`
   <table style="width:100%;border-collapse:separate;border-spacing:2px;font-size:12px">
@@ -927,7 +936,7 @@ function buildRDCF() {
     });
     html+=`</tr>`;
   });
-  html+=`</table><div style="margin-top:8px;font-size:13px;color:var(--t2)">Cells: 10 year growth needed, % a year, per WACC and terminal growth.${br ? ' Reality check: The Base Rate Book (Mauboussin, 2016), 1950 to 2015, sales in 2015 dollars, 2% inflation assumed.' : ''}</div>`;
+  html+=`</table><div style="margin-top:8px;font-size:13px;color:var(--t2)">Cells: 10 year growth needed, % a year, per WACC and terminal growth.${ok(br?.profit_share) ? ' Reality check: The Base Rate Book (Mauboussin, 2016), net income, 1950 to 2015, sales in 2015 dollars, 2% inflation assumed.' : ''}</div>`;
   document.getElementById('rdcfContent').innerHTML=html;
 }
 
