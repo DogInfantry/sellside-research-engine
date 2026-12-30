@@ -393,7 +393,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
     <h3 class="card-title" id="dupontTitle"></h3>
     <p class="card-sub" id="dupontSub"></p>
     <div id="dupontWrap"></div>
-    <div class="caption" id="dupontNote"></div>
+    <div class="caption" style="max-width:none" id="dupontNote"></div>
   </div>
 </div>
 
@@ -884,7 +884,7 @@ function buildQuarters() {
   el.setAttribute('role','img');
   el.setAttribute('aria-label',`${active} by quarter. `+keys.map((k,i)=>`${x[i]}: sales ${ok(rev[i])?'$'+rev[i]+'B':'n/a'}, operating margin ${pc(om[i],1)}, EPS surprise ${pct(E[k]?.surprise_pct)}`).join('. '));
   note.textContent = `Labeled by the month each quarter ended.${na(rev).length||(dom.margin&&na(om).length) ? ' n/a: Yahoo has no figure for that quarter.' : ''}` + (S.length ? ` Yahoo gives surprises for the last ${S.length} quarters. A very large one can come from a one off gain or charge.` : ' n/a: EPS against the estimate, none from Yahoo.')
-    + (dom.margin ? '' : ' n/a: operating margin, not comparable for banks, brokers and insurers or not reported.');
+    + (dom.margin ? '' : d.cash===null ? ' There is no margin line: operating margin does not compare for banks, brokers and insurers.' : ' There is no margin line: Yahoo reports no operating profit here.');
 }
 
 // ─── SALES TO FREE CASH FLOW: ribbons over 12 months. A step can also go up (other income, depreciation added back) ─
@@ -909,6 +909,8 @@ function buildFlow() {
   sub.textContent = `12 months to ${monthOf(C.through)}, the last 4 complete quarters added up. Red leaves the stream, green joins it.`;
   const W = el.clientWidth, small = W<700, max = Math.max(...N.map(n=>n.v)), P = [], T = [], text = (x,y,t,c='',a='start') => T.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}">${t}</text>`);
   const shape = (path,fill,t) => P.push(`<path d="${path}" fill="${fill}" data-tip="${t}"/>`), G = '#C9A84C', step = i => { const a = N[i], b = N[i+1], up = b.v>a.v, by = Math.abs(b.v-a.v); return {a,b,up,by,why:up?b.more:b.less,t:`${up?'+':'-'}${bn(by)}`}; };
+  // about 6.6px a letter: long labels take a second line on narrow screens
+  const wrap = (x,y,t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
   // the two ratios the ribbons imply
   const Qy = d.quality || {}, RATIOS = [['Operating cash flow per $1 of net profit',ok(Qy.cfo_ni)?'$'+f(Qy.cfo_ni,2):'n/a'],['Capital spending, share of sales',pc(Qy.capex_pct_revenue,1)]];
   let h;
@@ -920,16 +922,16 @@ function buildFlow() {
         shape(`M${lo} ${yy+10}h${w}v8h${-w}z`,s.up?'#48bd7c':'#e8655c',`${s.why}: ${s.t}`); text(0,yy+36,s.why,'q'); text(W,yy+36,s.t,'q m','end'); } });
     h = 4*(ROW+GAP)+80; RATIOS.forEach(([t,v],i)=>{ text(0,h+i*26,t,'q'); text(W,h+i*26,v,'m','end'); }); h += 32;
   } else {
-    const R = 150, NODE = 10, X = i => i*(W-R)/4, gapW = (W-R)/4-NODE, Y0 = 78, k = 210/max, DROP = 44; let low = Y0; h = Y0;
+    const R = 150, NODE = 10, X = i => i*(W-R)/4, gapW = (W-R)/4-NODE, Y0 = 78, k = (Math.max(...N.slice(1).map(n=>n.v))<max*0.35?160:210)/max; let low = Y0; h = Y0;
     N.forEach((n,i)=>{ const x = X(i), t = n.v*k; text(x,16,n.name); text(x,42,bn(n.v),'big'); if(i) text(x,62,`${share(n.v)} of sales`,'q');
-      if(i<4) { const s = step(i), x0 = x+NODE, x1 = X(i+1), keep = Math.min(s.a.v,s.b.v)*k, w = Math.max(s.by*k,1.5), y = Y0+keep, e = s.up ? x1-gapW*0.6 : x0+gapW*0.6, from = s.up?x1:x0, mid = (from+e)/2;
+      if(i<4) { const s = step(i), x0 = x+NODE, x1 = X(i+1), keep = Math.min(s.a.v,s.b.v)*k, w = Math.max(s.by*k,1.5), y = Y0+keep, beside = !i&&w>50, DROP = beside?14:40, e = s.up ? x1-gapW*0.6 : x0+gapW*0.6, from = s.up?x1:x0, mid = (from+e)/2;
         shape(`M${x0} ${Y0}H${x1}v${keep}H${x0}z`,'url(#kept)',`${n.name} to ${s.b.name.toLowerCase()}: ${bn(Math.min(s.a.v,s.b.v))}`);
         shape(`M${from} ${y}C${mid} ${y} ${mid} ${y+DROP} ${e} ${y+DROP}v${w}C${mid} ${y+DROP+w} ${mid} ${y+w} ${from} ${y+w}z`,s.up?'url(#join)':'url(#leave)',`${s.why}: ${s.t}`);
-        const beside = !i&&w>50, ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36; text(lx,ly,s.why,'q'); text(lx,ly+20,s.t,'m'); h = Math.max(h,y+DROP+w,ly+26); low = i ? Math.max(low,ly+26) : low; }
+        const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36; ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
       else shape(`M${x+NODE} ${Y0}H${W}v${t}H${x+NODE}z`,'url(#left)',`${n.name}: ${bn(n.v)}`);
       shape(`M${x} ${Y0}h${NODE}v${t}h${-NODE}z`,G,`${n.name}: ${bn(n.v)}${i?`, ${share(n.v)} of sales`:''}`); h = Math.max(h,Y0+t); });
-    h = Math.max(h,low+66);  // in the room below the thin end
-    RATIOS.forEach(([t,v],i)=>{ text(X(2+i),h-26,t,'q'); text(X(2+i),h-2,v,'big'); });
+    const two = X(1)<270 ? 18 : 0; h = Math.max(h,low+54+two);  // in the room below the thin end
+    RATIOS.forEach(([t,v],i)=>{ wrap(X(2+i),h-26-two,t,X(1)-16); text(X(2+i),h-2,v,'big'); });
   }
   const fade = (id,c,a,b) => `<linearGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="${b}"/></linearGradient>`;
   el.innerHTML = `<svg height="${f(h,0)}" viewBox="0 0 ${W} ${f(h,0)}" role="img" aria-label="${active}, 12 months to ${monthOf(C.through)}. ${N.map(n=>`${n.name} ${bn(n.v)}`).join(', ')}."><defs>${fade('leave','#e8655c',.75,.3)}${fade('join','#48bd7c',.3,.85)}${fade('left',G,.9,.25)}${fade('kept',G,.62,.36)}</defs>${P.join('')}${T.join('')}</svg>`;
@@ -942,36 +944,44 @@ function buildDupont() {
   const D = DATA.tickers[active].dupont, el = document.getElementById('dupontWrap'), put = (id,t) => { document.getElementById(id).textContent = t; }, all = Object.entries(DATA.tickers).filter(([,d])=>d.dupont);
   put('dupontTitle','Return on equity and its three parts'); put('dupontSub',''); put('dupontNote','');
   if(!D) return naBox('dupontWrap','not in this data export');
-  const me = DATA.tickers[active].sector, W = el.clientWidth, small = W<700, L = small?0:250, R = small?0:130, PW = W-L-R-(small?16:0), OFF = L+(small?8:0), ROW = small?134:104, out = [];
+  const me = DATA.tickers[active].sector, W = el.clientWidth, small = W<700, L = small?0:250, R = small?0:150, PAD = small?9:12, PW = W-L-R-2*PAD, OFF = L+PAD, out = [];
+  const size = small?[8,6.5,4.5]:[8,6.5,5], peersOf = all.filter(([t,d])=>t!==active&&me&&d.sector===me);
   if(ok(D.roe)) put('dupontTitle',`${pc(D.roe,1)} return on equity: ${pc(D.net_margin,1)} margin × ${f(D.asset_turnover,2)} turnover × ${f(D.equity_multiplier,2)} leverage`);
   const text = (x,y,t,c='',a='start',o='') => out.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}" ${o}>${t}</text>`);
+  let top = 0;
   PARTS.forEach(([name,k,what,fmt,op],r)=>{
-    const y = r*ROW+(small?78:48), log = k==='equity_multiplier', pts = all.filter(([,d])=>ok(d.dupont[k])&&(!log||d.dupont[k]>0)).map(([t,d])=>({t,v:d.dupont[k],g:t===active?0:me&&d.sector===me?1:2}));
-    if(r) out.push(`<path d="M0 ${r*ROW}H${W}" stroke="#181d23"/>`);
-    text(0,small?r*ROW+24:y-3,`${op?`<tspan class="q m">${op} </tspan>`:''}${name}`,'','start','style="font-size:15px;font-weight:600"'); text(small?W:0,small?r*ROW+24:y+17,what,'q',small?'end':'start');
-    if(pts.length<2) return text(OFF,y,'n/a: too few names with this figure','q');
+    const log = k==='equity_multiplier', has = d => ok(d.dupont[k])&&(!log||d.dupont[k]>0), pts = all.filter(([,d])=>has(d)).map(([t,d])=>({t,v:d.dupont[k],g:t===active?0:me&&d.sector===me?1:2}));
+    const mine = pts.find(p=>p.g===0), gone = peersOf.filter(([,d])=>!has(d)).map(([t])=>t), few = pts.length<2;
     const vs = pts.map(p=>p.v), lo = Math.min(...vs,log?1:0), hi = Math.max(...vs), S = v => log ? lg(v/lo)/lg(hi/lo) : (v-lo)/(hi-lo), X = v => OFF+S(v)*PW;
+    // a dot that would cover another one steps up or down: this stock first, then peers, then the rest. The band grows to fit
+    const set = [], clear = (x,dy,rad) => set.every(q=>Math.hypot(q.x-x,q.dy-dy)>=q.rad+rad+1);
+    if(!few) pts.sort((a,b)=>a.g-b.g||a.v-b.v).forEach(p=>{ const x = X(p.v), rad = size[p.g]; let i = 0; const dy = () => (i%2?1:-1)*Math.ceil(i/2); while(!clear(x,dy(),rad)) i++; set.push({...p,x,dy:dy(),rad}); });
+    const BAND = Math.max(24,...set.map(p=>2*(Math.abs(p.dy)+p.rad)+4)), y = top+(small?46:7)+BAND/2, ty = small?top+20:top+17;
+    if(r) out.push(`<path d="M0 ${top}H${W}" stroke="#181d23"/>`);
+    text(0,ty,`${op?`<tspan class="q m">${op} </tspan>`:''}${name}`,'','start','style="font-size:15px;font-weight:600"');
+    text(0,ty+17,what+(gone.length&&small?`. n/a: ${gone.join(', ')}`:''),'q'); if(gone.length&&!small) text(0,ty+33,`n/a: ${gone.join(', ')}`,'q');
+    text(W,small?ty:y+5,mine ? `<tspan style="font-size:15px;font-weight:600">${fmt(mine.v)}</tspan><tspan class="q" dx="10">${pts.filter(p=>p.v>mine.v).length+1} of ${pts.length}</tspan>` : `${active} n/a`,mine?'m':'q','end');
+    if(few) { text(OFF,small?y:y+5,'n/a: too few names with this figure','q'); top = y+BAND/2+20; return; }
     const p10 = 10**Math.floor(lg((hi-lo)/4)), st = [1,2,2.5,5,10].map(s=>s*p10).find(s=>(hi-lo)/s<=5), ticks = log ? [1,2,5,10,20].filter(t=>t<=hi) : Array.from({length:7},(_,i)=>Math.ceil(lo/st)*st+i*st).filter(t=>t<=hi);
-    out.push(`<path d="M${OFF} ${y}H${OFF+PW}" stroke="#14191f" stroke-width="26"/>`);
-    for(const t of ticks) out.push(`<path d="M${f(X(t),1)} ${y-13}v26" stroke="#39424d"/>`);
-    pts.sort((a,b)=>b.g-a.g).forEach(p=>out.push(`<circle cx="${f(X(p.v),1)}" cy="${y}" r="${(small?[9,7,5.5]:[10.5,8.5,7])[p.g]}" fill="${['#C9A84C','#d9558f','#7f8996'][p.g]}" stroke="#0a0c0f" stroke-width="2" data-tip="${p.t}: ${name.toLowerCase()} ${fmt(p.v)}"/>`));
-    const mine = pts.find(p=>p.g===0), clampX = (x,w) => Math.min(W-R-w,Math.max(L+w,x));
-    if(mine) { const s = `${active} ${fmt(mine.v)}`; text(clampX(X(mine.v),s.length*4.9),y-20,s,'m','middle','style="font-size:15px;font-weight:600"');
-      if(!small) text(W,y+5,`${pts.filter(p=>p.v>mine.v).length+1} of ${pts.length}`,'m','end'); }
-    else text(small?W:W,small?y-20:y+5,`${active} n/a`,'q','end');
-    // peer names under their dots, on a second line when two would touch, else left to the hover
-    const rows = [[],[]];
-    for(const p of pts.filter(p=>p.g===1).sort((a,b)=>a.v-b.v)) { const w = p.t.length*4+4, x = clampX(X(p.v),w), n = rows.findIndex(q=>q.every(([a,b])=>x-w>=b||x+w<=a)); if(n>=0) { rows[n].push([x-w,x+w]); text(x,y+28+n*15,p.t,'m','middle','style="font-size:13px"'); } }
-    for(const t of ticks) { const s = k==='net_margin'||k==='roe' ? t+'%' : t+'×', w = s.length*4+4, x = clampX(X(t),w); if(rows[0].every(([a,b])=>x-w>=b||x+w<=a)) { rows[0].push([x-w,x+w]); text(x,y+28,s,'q m','middle'); } }
+    out.push(`<path d="M${OFF-PAD} ${y}H${OFF+PW+PAD}" stroke="#14191f" stroke-width="${BAND}"/>`);
+    for(const t of ticks) out.push(`<path d="M${f(X(t),1)} ${y-BAND/2}v${BAND}" stroke="#39424d"/>`);
+    set.forEach(p=>out.push(`<circle cx="${f(p.x,1)}" cy="${y+p.dy}" r="${p.rad}" fill="${['#C9A84C','#d9558f','#7f8996'][p.g]}" data-tip="${p.t}: ${name.toLowerCase()} ${fmt(p.v)}"/>`));
+    // this stock and every peer named under the band, on as many lines as it takes; scale numbers where the first line has room
+    const rows = [], line = y+BAND/2+15, name1 = (x,s,c,css) => { const w = s.length*4+3, fit = d => Math.min(W-R-w,Math.max(L+w,x+d)); let at = fit(0), n = -1;
+      for(let i=0;i<=rows.length&&n<0;i++) for(const d of [0,-6,6,-12,12,-20,20,-28,28]) if((rows[i]||[]).every(([a,b])=>fit(d)-w>=b||fit(d)+w<=a)) { n = i; at = fit(d); break; }
+      (rows[n] ??= []); rows[n].push([at-w,at+w]); text(at,line+n*13,s,c,'middle',css); };
+    for(const p of set.filter(p=>p.g<2)) name1(p.x,p.t,'m',`style="font-size:13px${p.g?'':';font-weight:600;fill:var(--gold)'}"`);
+    if(!rows.length) rows.push([]);
+    for(const t of ticks) { const s = k==='net_margin'||k==='roe' ? t+'%' : t+'×', w = s.length*4+4, x = Math.min(W-R-w,Math.max(L+w,X(t))); if(rows[0].every(([a,b])=>x-w>=b||x+w<=a)) { rows[0].push([x-w,x+w]); text(x,line,s,'q m','middle'); } }
+    top = Math.max(line+(rows.length-1)*13,small?0:ty+(gone.length?33:17))+(small?14:7);
   });
-  if(!small) text(W,8,'Rank, high to low','q','end');
-  const ends = all.map(([,d])=>d.dupont.through).filter(Boolean).sort(), first = monthOf(ends[0]), final = monthOf(ends.at(-1)), peers = all.filter(([t,d])=>t!==active&&me&&d.sector===me).length;
-  put('dupontSub',`Gold is ${active}, ${peers ? `pink its ${peers} sector peer${peers===1?'':'s'}` : 'which has no sector peer here'}, grey the other names we cover.${D.through ? ` 12 months to ${monthOf(D.through)}, equity and assets at the end of that month.` : ''}`);
+  const ends = all.map(([,d])=>d.dupont.through).filter(Boolean).sort(), first = monthOf(ends[0]), final = monthOf(ends.at(-1)), peers = peersOf.length, short = all.filter(([,d])=>!d.dupont.through).map(([t])=>t);
+  put('dupontSub',`Gold is ${active}, ${peers ? `pink its ${peers} sector peer${peers===1?'':'s'}` : 'which has no sector peer here'}, grey the other names we cover.${D.through ? ` 12 months to ${monthOf(D.through)}, equity and assets at the end of that month.` : ''} At right: its figure and rank, highest first.`);
   const F = DATA.tickers[active], y12 = DATA.comps?.[active]?.roe;
-  put('dupontNote',(D.through ? '' : `n/a: ${active}'s 12 months, Yahoo has no 4 back to back complete quarters. `)+`Each name uses its last 4 complete quarters, which end between ${first} and ${final}.`
+  put('dupontNote',(short.length ? `${short.join(', ')} show${short.length>1?'':'s'} leverage only: Yahoo has no 4 complete quarters in a row for ${short.length>1?'them':'it'}. ` : '')+`${first===final ? `All 12 months end in ${final}.` : `The 12 months end between ${first} and ${final}, depending on the name.`}`
     + (ok(D.roe)&&ok(y12)&&Math.abs(y12-D.roe)>=0.5 ? ` Peers and sector tables show ${pc(y12,1)}: Yahoo's own figure, which divides by average equity.` : '')
     + (ok(D.net_margin)&&ok(F.financials.net_margin)&&Math.abs(F.financials.net_margin-D.net_margin)>=0.1 ? ` Yahoo's own net margin is ${pc(F.financials.net_margin,1)}${F.financials.through&&F.financials.through!==D.through ? `, for the 12 months to ${monthOf(F.financials.through)}` : ', from another definition of sales or profit'}.` : ''));
-  el.innerHTML = `<svg height="${ROW*4}" viewBox="0 0 ${W} ${ROW*4}" role="img" aria-label="${active}: ${PARTS.map(([n,k,,fmt])=>`${n.toLowerCase()} ${fmt(D[k])}`).join(', ')}, against ${all.length-1} other names.">${out.join('')}</svg>`;
+  el.innerHTML = `<svg height="${f(top,0)}" viewBox="0 0 ${W} ${f(top,0)}" role="img" aria-label="${active}: ${PARTS.map(([n,k,,fmt])=>`${n.toLowerCase()} ${fmt(D[k])}`).join(', ')}, against ${all.length-1} other names.">${out.join('')}</svg>`;
 }
 
 // ─── VALUE GRID (DCF) OR RESIDUAL INCOME (banks) ─────────────────────────────
@@ -1423,8 +1433,8 @@ function buildRevisions() {
     <tr><td>Analysts who raised / cut it, 30 days</td><td>${n(S.up_30d)} / ${n(S.down_30d)}</td></tr></table>`;
 }
 
-// ─── ANALYST RATINGS: counts now and in the 3 months before, blue is the Street, brighter is keener ─
-const VOTES = [['strongBuy','Strong buy','#8fc0f0','#000'],['buy','Buy','#3d8bd8','#000'],['hold','Hold','#4b5663','#fff'],['sell','Sell','#2b4a6b','#fff'],['strongSell','Strong sell','#1d3047','#fff']];
+// ─── ANALYST RATINGS: counts now and in the 3 months before, buy side blue like the Street, sell side orange, brighter is stronger ─
+const VOTES = [['strongBuy','Strong buy','#8fc0f0','#000'],['buy','Buy','#3d8bd8','#000'],['hold','Hold','#4b5663','#fff'],['sell','Sell','#c96a2b','#000'],['strongSell','Strong sell','#f2a566','#000']];
 function buildRatings() {
   const S = DATA.tickers[active].sentiment, title = document.getElementById('ratingTitle'), sum = r => VOTES.reduce((a,[k])=>a+(r[k]||0),0);
   title.textContent = 'Analyst ratings';
