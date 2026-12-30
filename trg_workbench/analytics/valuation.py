@@ -20,9 +20,11 @@ GROWTH_CAP = 0.50  # highest year 1 growth: consensus above it says little about
 REINVESTMENT_CAP = 0.90
 MIN_RONIC = 0.10  # return on new capital after year 10, or WACC when that is higher
 
-# Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), exhibit 4, 1950 to 2015: share of 1,099
-# ten year periods, starting with sales above $50bn, in which sales grew faster than this a year after inflation
-BASE_RATES_10Y = {0.20: 0.0, 0.15: 0.009, 0.10: 0.039, 0.05: 0.211, 0.0: 0.589}
+# Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), earnings growth chapter, exhibit 4, 1950 to
+# 2015: share of 940 ten year periods, starting with sales above $50bn, in which net income grew faster than this a year
+# after inflation. Net income, not the book's sales table: the reverse DCF asks for profit growth, and profit is far more
+# spread out than sales (22.4% against 3.9% above 10% a year)
+BASE_RATES_10Y = {0.40: 0.003, 0.30: 0.022, 0.20: 0.083, 0.10: 0.224, 0.0: 0.641}
 BASE_RATE_MIN_SALES = 70e9  # the book's $50bn is in 2015 dollars, about $70bn today (CPI up about 40%)
 INFLATION = 0.02  # the Fed's target, to turn our nominal growth into the book's real growth
 
@@ -150,13 +152,15 @@ def reverse_dcf(current_price: float, wacc: float, terminal_growth: float, **fir
 
 
 def base_rate(nominal_cagr: float, sales: Optional[float]) -> Optional[Dict]:
-    """How often the largest companies grew at least this fast for 10 years. None for smaller companies (the book has
+    """How often the largest companies grew net income at least this fast for 10 years. None for smaller companies (the book has
     other tables for them) and when growth is below inflation."""
     if sales is None or pd.isna(sales) or sales < BASE_RATE_MIN_SALES:
         return None
     real = (1 + nominal_cagr) / (1 + INFLATION) - 1
     threshold = next((t for t in BASE_RATES_10Y if real > t), None)
-    return None if threshold is None else {"real_cagr": real, "threshold": threshold, "share": BASE_RATES_10Y[threshold]}
+    above = min((t for t in BASE_RATES_10Y if t >= real), default=None)  # the steps are 10 points wide: 9% is near 10%
+    return None if threshold is None else {"real_cagr": real, "threshold": threshold, "share": BASE_RATES_10Y[threshold],
+                                           "next_threshold": above, "next_share": BASE_RATES_10Y.get(above)}
 
 
 # ─── comps / peer table ───────────────────────────────────────────────────────
