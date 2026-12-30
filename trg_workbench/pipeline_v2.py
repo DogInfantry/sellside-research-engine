@@ -268,8 +268,8 @@ def value_ticker(
     quarterly_df: Optional[pd.DataFrame] = None,
 ) -> Optional[Dict[str, Any]]:
     """DCF scenarios, sensitivity, football field and reverse DCF for one ticker, from TTM operating profit.
-    Returns None when that profit is missing or not positive: n/a rather than a made up base. Shared by the report
-    and the dashboard export."""
+    Returns None when that profit is missing or not positive, or when total debt or market value is missing (no WACC):
+    n/a rather than a made up input. Shared by the report and the dashboard export."""
     from trg_workbench.analytics.valuation import (
         ADVISORY_FIRMS,
         BALANCE_SHEET_INDUSTRIES,
@@ -290,7 +290,7 @@ def value_ticker(
 
     q = quarterly_df[quarterly_df["ticker"] == ticker] if quarterly_df is not None and len(quarterly_df) else pd.DataFrame()
     inputs = derive_dcf_inputs(sm_row, sec_row, risk_free_rate, operating=operating_ttm(sec_row, q))
-    if not (inputs["nopat"] or 0) > 0:
+    if not (inputs["nopat"] or 0) > 0 or inputs["wacc"] is None:
         return None
 
     firm = {k: inputs[k] for k in ("nopat", "reinvestment", "net_debt", "shares_outstanding")}

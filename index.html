@@ -624,7 +624,7 @@ function markStrip() {
 const day = (s,o={month:'short',day:'numeric'}) => new Date(s+'T12:00').toLocaleDateString('en-US',o);
 const monthOf = s => day(s,{month:'short',year:'numeric'});
 const vsPrice = g => Math.round(g) ? `${f(Math.abs(g),0)}% ${g<0?'below':'above'} the price` : 'at the price';
-const whyUnrated = d => d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit or book value to value it on';
+const whyUnrated = d => d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit, total debt or book value to value it on';
 function buildVerdict() {
   const d = DATA.tickers[active], h = d.house, F = d.financials, ri = d.residual_income, R = DATA.rates || {}, n = v => `<span class="num">${v}</span>`;
   const rated = ok(h?.rank), next = (DATA.catalysts||[]).find(c=>c.ticker===active), put = (id,html) => { document.getElementById(id).innerHTML = html; };
@@ -985,6 +985,9 @@ function buildDupont() {
 }
 
 // ─── VALUE GRID (DCF) OR RESIDUAL INCOME (banks) ─────────────────────────────
+// a file from before model version 2 has no premium and no debt weight: then the sentence goes without the numbers
+const premiumText = () => { const E = DATA.rates?.equity_premium;
+  return E ? `a ${pc(E.value,2)} equity premium (<a href="${E.url}">${E.source}</a>, ${day(E.date,{month:'short',day:'numeric',year:'numeric'})})` : 'an equity premium'; };
 function buildValueGrid() {
   const d = DATA.tickers[active], ri = d.residual_income, box = document.getElementById('valueGrid');
   const title = document.getElementById('valueGridTitle');
@@ -997,12 +1000,12 @@ function buildValueGrid() {
          ['Long run growth',pc(ri.growth,1)],['Justified P/B, (ROE less g) / (r less g)',x2(ri.justified_pb)],['Actual P/B',x2(ri.actual_pb)],
          ['Residual income value',`${dollar(ri.value)} <span class="${sign(gapPct)}">(${pct(gapPct)} vs price)</span>`]]
         .map(([l,v])=>`<tr><td>${l}</td><td>${v}</td></tr>`).join('')}</table>
-      <div class="caption">Single stage residual income (CFA L2): value = book value × justified P/B. The cost of equity uses Rf ${pc((DATA.rates||{}).dcf_rf,2)} ${(DATA.rates||{}).dcf_rf_source==='UST 10Y'?'(live 10Y)':'(5.3% default)'}, a Blume beta and a 5.5% equity premium; the football field moves it 1pp each way.</div>`;
+      <div class="caption">Single stage residual income (CFA L2): value = book value × justified P/B. The cost of equity uses Rf ${pc((DATA.rates||{}).dcf_rf,2)} ${(DATA.rates||{}).dcf_rf_source==='UST 10Y'?'(live 10Y)':'(5.3% default)'}, a Blume beta and ${premiumText()}; the football field moves it 1pp each way.</div>`;
     return;
   }
   title.textContent = 'DCF value per share: WACC × terminal growth';
   const G = d.dcf.grid || [];
-  if(!G.length) return naBox('valueGrid', d.not_rated ? 'not rated, a DCF or book value model does not fit an advisory firm' : d.dcf.grid ? 'no DCF, operating profit is not positive or not available' : 'not in this data export');
+  if(!G.length) return naBox('valueGrid', d.not_rated ? 'not rated, a DCF or book value model does not fit an advisory firm' : d.dcf.grid ? 'no DCF, operating profit is not positive, or it or total debt is not available' : 'not in this data export');
   const waccs = [...new Set(G.map(c=>c.wacc))], tgs = [...new Set(G.map(c=>c.tg))];
   const tint = v => { if(!ok(v)) return ['rgba(255,255,255,0.03)','#929ba8']; const u = (v/d.price-1)*100;
     return u>=20 ? ['rgba(72,189,124,0.30)','#81c784'] : u>=0 ? ['rgba(72,189,124,0.15)','#81c784']
@@ -1012,7 +1015,7 @@ function buildValueGrid() {
       // the grid is centred on the ticker's own WACC: the base case is the middle column at 2.5%
       const v = G.find(c=>c.wacc===w&&c.tg===t)?.value, [bg,col] = tint(v), base = i===Math.floor(waccs.length/2)&&t===2.5;
       return `<td class="num" style="background:${bg};color:${col};${base?'outline:1px solid #ebe8e0;outline-offset:-1px;':''}">${ok(v)?'$'+Math.round(v):'n/a'}</td>`;}).join('')}</tr>`).join('')}</table>
-    <div class="caption">Value per share against today's $${f(d.price,0)}: green above, red below, strong at 20% or more. Outlined: the base case at its own WACC and 2.5% terminal growth. WACC uses Rf ${pc(d.dcf.rf,2)}.</div>${dcfNote(d.dcf)}`;
+    <div class="caption">Value per share against today's $${f(d.price,0)}: green above, red below, strong at 20% or more. Outlined: the base case at its own WACC and 2.5% terminal growth. WACC uses Rf ${pc(d.dcf.rf,2)}, a Blume beta and ${premiumText()}.${ok(d.dcf.debt_weight) ? ` Debt weighs ${pc(d.dcf.debt_weight,1)}: ${active}'s own total debt against debt plus market value.` : ''}</div>${dcfNote(d.dcf)}`;
 }
 // the inputs behind the base case; a file from before the operating profit model has none of them
 function dcfNote(D) {

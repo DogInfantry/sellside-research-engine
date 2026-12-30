@@ -241,7 +241,9 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 - **Fade (0.80) is the most sensitive input for fast growers** and barely matters when growth is near 2.5%. The page shows the base value at 0.70, 0.80 and 0.85
 - Free cash flow = NOPAT × (1 less reinvestment rate). The rate moves in equal steps from today's (capex less D&A) / NOPAT, kept between 0% and 90%, to terminal growth / RONIC in year 10. RONIC, the return on new capital, is WACC or 10%, whichever is higher
 - Terminal value = year 11 NOPAT × (1 less g / RONIC) / (WACC less g), with mid-year discounting
-- WACC = E/V × (Rf + Blume adjusted β × 5.5%) + D/V × 6% × (1 less 21% tax), with D/E fixed at 0.30, rounded to 0.1pp. Rf is the live 10Y Treasury; 5.3% only if the macro fetch fails. Blume beta = 0.67 × Yahoo beta + 0.33 (Yahoo beta 1.0 when missing)
+- WACC = E/V × (Rf + Blume adjusted β × equity premium) + D/V × 6% × (1 less 21% tax), rounded to 0.1pp. Rf is the live 10Y Treasury; 5.3% only if the macro fetch fails. Blume beta = 0.67 × Yahoo beta + 0.33 (Yahoo beta 1.0 when missing)
+- **Equity premium: 4.62%**, the implied premium [Damodaran](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm) publishes for 2026-12-01 (trailing 12 month, adjusted payout), on top of the 10Y Treasury. It is a constant with its date (`EQUITY_PREMIUM`), updated by hand, and applies to every name, banks included
+- D/V is each company's own total debt / (total debt + market value), both from Yahoo. When either is missing there is no WACC and the value is n/a, never a debt weight of zero
 - Scenarios: Bear (g0 30% worse, fade 0.70, terminal growth 1%, WACC +1pp, capped at 15%), Base, Bull (g0 30% better, fade 0.85, terminal growth 3.5%, WACC -0.5pp, floored at 6%). When growth is below the terminal rate the two fades swap, because a slow recovery is then the bad case
 - Shares from the security master (`impliedSharesOutstanding`, all share classes)
 - Dashboard only: a value grid of the ticker's own WACC ±2pp × terminal growth 1.5% to 3.5%, the sliders and the price at each peer's multiple
@@ -252,7 +254,7 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 
 **FCF yield**: real TTM operating cash flow less capex over market cap, from Yahoo's trailing statement. It can be negative and is n/a for banks, brokers and insurers.
 
-**Residual income**: banks, capital markets firms and insurers get no DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity. In the current universe that covers BAC, JPM, GS, JEF and MS. The note skips these names. LAZ and PJT are **not rated**: advisory firms earn fees from people, not a return on book equity, so neither model fits.
+**Residual income**: banks, capital markets firms and insurers get no DCF (their debt is operating). On the dashboard they get a single stage residual income value and justified P/B = (ROE less g) / (r less g) vs actual P/B, with g = 2.5% and a CAPM cost of equity (same Rf, beta and equity premium as above, no debt weight). In the current universe that covers BAC, JPM, GS, JEF and MS. The note skips these names. LAZ and PJT are **not rated**: advisory firms earn fees from people, not a return on book equity, so neither model fits.
 
 </details>
 
@@ -415,7 +417,7 @@ Parses SEC 8-K earnings exhibits from a local cache (`data/cache/transcripts/TIC
 
 - **Universe**: edit `DEFAULT_US_TICKERS` in `trg_workbench/config.py`
 - **Factor weights**: change the `.mean(axis=1)` in `build_research_dataset` (`trg_workbench/analytics/screening.py`)
-- **DCF assumptions**: `BASE_FADE`, `MIN_RONIC`, the `estimate_wacc` defaults and the scenario shifts in `trg_workbench/analytics/valuation.py`
+- **DCF assumptions**: `BASE_FADE`, `MIN_RONIC`, `EQUITY_PREMIUM`, `COST_OF_DEBT` and the scenario shifts in `trg_workbench/analytics/valuation.py`
 - **Analyst views** (v1 `main.py` reports only): copy `data/analyst_views_template.csv` to `data/analyst_views.csv`
 
 | Column | Example | Description |
@@ -517,6 +519,7 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **fix**: The discount rate takes its inputs from sources: Damodaran's published equity premium (4.62% on 2026-12-01) instead of 5.5%, and each company's own debt weight instead of 23% for everyone. Model version 2
 - **fix**: The reverse DCF's reality check compares the profit growth a price needs with the history of profit growth. It used sales growth, which made that growth look rarer than it was (3.9% instead of 22.4% of large companies above 10% a year)
 - **feat**: New look and first screen: a rank strip instead of the price tape, one headline for us, the Street and the market, price history that opens into every model run, and a valuation chart with peer prices
 - **feat**: Industry card: 1 to 4 official outside figures per industry with date, change vs a year ago, 3 year trend and source, for context only. The research note lists the same figures ([#73](https://github.com/DogInfantry/sellside-research-engine/pull/73))
