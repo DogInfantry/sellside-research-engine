@@ -37,12 +37,13 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 | `trg_workbench/reporting/` | Charts, HTML/PDF/Markdown renderers, Jinja templates |
 | `trg_workbench/sources/` | Market (yfinance; also writes debt, cash, beta and short interest to the security master; `fetch_quarterly` for reported quarters and Yahoo's trailing 12 months, `fetch_sentiment` for EPS revisions, surprises, recommendations and insider activity), SEC, ECB, US macro (Yahoo, plus FRED for the 2Y) |
 | `export_dashboard_data.py` | Builds `dashboard_data.json` for all 21 names in house rank order: `ticker_block`, `house_block`, `sector_context` (comps vs peer median), `sector_block`, `pe_growth_fit`, `quarterly_block`, `sentiment_block`, `macro_block`, `scorecard_block`, and the first screen: `what_if` (slider grid, also the runs in both charts), `peer_prices`, `case_lines` (For and Against rules) |
-| `calls.csv` | Permanent log of house and Street calls; columns are documented in the README |
-| `index.html` | Dashboard (single file, JSON loaded at runtime). Its `<head>` carries the SEO tags (description, canonical, Open Graph, JSON-LD) and the footer has a static summary for crawlers that skip JS |
+| `calls.csv` | Permanent log of house and Street calls; columns are documented in `docs/methodology.md` |
+| `index.html` | Dashboard (single file, JSON loaded at runtime). Its `<head>` carries the SEO tags (description, canonical, Open Graph, JSON-LD) and the About section (`#about`, outside `#app`) is static text that reads without JavaScript |
 | `vercel.json` | Static build of `index.html`, `dashboard_data.json`, `robots.txt`, `sitemap.xml`, `llms.txt` and `docs/img/og.png`, filesystem first, then SPA fallback |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler and LLM discovery files served from the site root |
+| `docs/methodology.md`, `docs/running.md`, `docs/changelog.md` | Formulas, rules and limits; options, deployment, customizing and file map; release history and backlog. The README only links to them |
 | `docs/img/` | README screenshots and GIF from the live dashboard; `og.png` (1280x640) is also the site's og:image |
-| `CITATION.cff` | GitHub "Cite this repository" metadata |
+| `CITATION.cff` | GitHub "Cite this repository" metadata. Its version must match the page footer (`tests/test_site.py`) |
 | `tests/` | pytest suite (`pytest -q`), incl. `test_export_dashboard.py` |
 
 ## Gotchas
@@ -83,7 +84,7 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 - Return on equity rows (`buildDupont`): dots that would overlap step up or down and the band grows to fit, so none hides. Every peer is named or listed as n/a in its row: check JPM (7 peers) and LAZ (not enough quarters). Analyst ratings: buys blue, hold grey, sells orange, brighter is stronger.
 - 12 month figures differ on purpose, so name their period: `cash` and `dupont` use the last 4 complete quarters, `financials.net_margin` and the FCF yield are Yahoo's own and end at `financials.through`, which can be a quarter later (NVDA). ROE in the comps is Yahoo's own and its method is not confirmed (average equity fits most names, not PJT, LAZ or AMZN), so the page only says it differs; `dupont.roe` divides by equity at the end of the period.
 - Plotly on the page: always draw through `plot()`, which reuses one graph per box. Purging or replacing a graph while Plotly still fits its margins throws `_redrawFromAutoMarginCount` in the console. Charts inside `<details>` are drawn by `FOLDS` when opened, since a closed one has no width.
-- `#MSFT` opens a name, `#company`, `#disagree`, `#peers`, `#sector` (the folded tables) and `#scorecard` are places on the page, so a ticker must never equal one of these ids.
+- `#MSFT` opens a name, `#company`, `#disagree`, `#peers`, `#sector` (the folded tables), `#scorecard` and `#about` are places on the page, so a ticker must never equal one of these ids.
 - Where we disagree (`#disagree`): plain SVG through `svg()` and `txt()`, `data-go` opens a stock. The main chart (`buildStreet`) puts our value today beside the Street's target for 12 months from now, so the page says which date each has ("naturally sits higher" only where the target is above both) and never prints a distance between the two. Log scale, one column per stock, on a phone one row. Lead with the ranking: the size of a gap depends on our settings.
 - What the price needs (`buildNeeds`): `reverse_dcf` for DCF names, for banks the middle stop of `what_if.needs`, never worked out on the page. The history line covers only names with a `profit_base_rate` (sales above `BASE_RATE_MIN_SALES`), so BLK and GE are not counted in it.
 - Market map (`buildMap`): area is market value, gold shade is our rank (`shade`, shared with the rank strip). Names too small to draw or not rated are listed below it, each stock exactly once.
@@ -94,6 +95,7 @@ python main_v2.py build-report --as-of D  -> outputs/research_note_D.html (gitig
 - Rates: the DCF WACC uses the live 10Y (`ust_10y`, `^TNX`) and Sharpe/Sortino use the 3M bill (`tbill_3m`, `^IRX`); both fall back to 5.3% if the macro fetch fails. `ust_2y` is the real 2Y from FRED `DGS2` (it used to be `^IRX`), and FRED can lag Yahoo by a day.
 - Quarters: Yahoo keeps 4 to 7 quarters, and its balance sheet reaches further back than its income statement. `quarterly_block` lists only income statement quarters and builds TTM from 4 back to back quarters that have revenue and net income.
 - CI timing: the 22:00 UTC cron usually starts 2 to 4 hours late, so `AS_OF=$(date -u +%F)` labels the data with the next UTC day (the Thursday run writes Friday's date).
-- README screenshots: capture with the viewport set before the page loads (resizing after load leaves Plotly charts at 700px) and crop the 6px scrollbar. Re-shoot them when the dashboard layout changes.
+- Static texts (About section, meta tags, JSON-LD, README, `llms.txt`) hold no daily values, and never name SEC as the source of the live figures: say what the pipeline can read and point to the page header. The questions carry FAQ microdata in place, so there is no second copy to keep in step.
+- README screenshots: capture with the viewport set before the page loads (resizing after load leaves Plotly charts at 700px) and crop the 6px scrollbar. Re-shoot them when the dashboard layout changes, and update the numbers in the README's alt texts with them.
 - JS: `new Date('YYYY-MM-DD')` is UTC midnight; `index.html` appends `T12:00` so dates do not shift a day in US timezones.
 - Open a PR for every change and check its Vercel preview before merging, including changes made by bots or AI agents.
