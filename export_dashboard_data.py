@@ -125,8 +125,9 @@ def pe_growth_fit(comps: pd.DataFrame) -> dict | None:
 
 def quarterly_block(q: pd.DataFrame, bank: bool) -> dict:
     """Reported quarters (Yahoo keeps 4 to 7; up to 8 shown), plus TTM DuPont ROE and earnings quality from the
-    last 4 quarters and the latest balance sheet. Under 4 quarters there is no TTM. Earnings quality is n/a for
-    banks, brokers and insurers: their operating cash flow is funding, not earnings."""
+    last 4 quarters and the latest balance sheet. Under 4 quarters there is no TTM. Earnings quality and the dollar
+    totals from sales to free cash flow (`cash`) are n/a for banks, brokers and insurers: their operating cash flow
+    is funding, not earnings."""
     cols = ["revenue", "eps", "net_income", "operating_income", "ocf", "capex", "total_assets", "equity"]
     q = q.reindex(columns=["period_end", *cols]).dropna(subset=["period_end"]).sort_values("period_end").copy()
     q[cols] = q[cols].apply(pd.to_numeric, errors="coerce")
@@ -136,10 +137,11 @@ def quarterly_block(q: pd.DataFrame, bank: bool) -> dict:
     q = q.dropna(subset=["revenue", "eps", "net_income"], how="all").tail(8)
     full = ttm_quarters(q)
     ttm_ok = full is not None
-    t = full[["revenue", "net_income", "ocf", "capex"]].sum(min_count=4) if ttm_ok else {}
-    rev, ni, ocf, capex = (t.get(k, float("nan")) for k in ["revenue", "net_income", "ocf", "capex"])
+    t = full[["revenue", "operating_income", "net_income", "ocf", "capex"]].sum(min_count=4) if ttm_ok else {}
+    rev, op, ni, ocf, capex = (t.get(k, float("nan")) for k in ["revenue", "operating_income", "net_income", "ocf", "capex"])
     if ttm_ok:
         bs = bs[bs["period_end"] <= full["period_end"].iloc[-1]]
+    through = full["period_end"].iloc[-1].strftime("%Y-%m-%d") if ttm_ok else None
     assets, equity = (bs["total_assets"].iloc[-1], bs["equity"].iloc[-1]) if len(bs) else (float("nan"),) * 2
     return {
         "quarters": [{"period": r.period_end.strftime("%Y-%m-%d"), "revenue_b": num(r.revenue, 1e-9), "eps": num(r.eps),
@@ -147,7 +149,9 @@ def quarterly_block(q: pd.DataFrame, bank: bool) -> dict:
                       "op_margin": None if bank else ratio(r.operating_income, r.revenue, 100, 1)} for r in q.itertuples()],
         "dupont": {"net_margin": ratio(ni, rev, 100, 1), "asset_turnover": ratio(rev, assets, nd=3),
                    "equity_multiplier": ratio(assets, equity), "roe": ratio(ni, equity, 100, 1),
-                   "through": full["period_end"].iloc[-1].strftime("%Y-%m-%d") if ttm_ok else None},
+                   "through": through},
+        "cash": None if bank else {"sales_b": num(rev, 1e-9), "operating_profit_b": num(op, 1e-9), "net_profit_b": num(ni, 1e-9),
+                                   "operating_cash_b": num(ocf, 1e-9), "free_cash_b": num(ocf + capex, 1e-9), "through": through},
         "quality": {"cfo_ni": ratio(ocf, ni) if not bank and ni > 0 else None,
                     "capex_pct_revenue": None if bank else ratio(-capex, rev, 100, 1),
                     "fcf_margin": None if bank else ratio(ocf + capex, rev, 100, 1)},
@@ -503,7 +507,11 @@ def build_dashboard(as_of: str, calls_path: Path | str = CALLS_PATH) -> dict:
              "peers": [{"ticker": p["ticker"], "multiple": num(p["multiple"], nd=1), "price": num(p["price"])} for p in m["peers"]]}
             for m in peer_prices(comps, t, close[t])]
         blocks[t]["sentiment"] = sentiment_block(sentiment.get(t), sm_rows.loc[t].to_dict() if t in sm_rows.index else {})
-        blocks[t].update(quarterly_block(quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly, t in banks))
+        own = quarterly[quarterly["ticker"] == t] if len(quarterly) else quarterly
+        blocks[t].update(quarterly_block(own, t in banks))
+        # the end of Yahoo's own trailing 12 months (net margin, FCF yield): can be a quarter ahead of ours (NVDA)
+        through = own["ttm_through"].dropna() if "ttm_through" in own else []
+        blocks[t]["financials"]["through"] = str(through.iloc[0])[:10] if len(through) else None
         blocks[t]["what_if"] = what_if(close[t], vals[t], bank)
         blocks[t]["case"] = case_lines(blocks[t])
         blocks[t]["track"] = {"marks": rating_marks(log, t, wide[t]), "street_change": last_street_change(log, street_row(t, blocks[t], generated_at)),
