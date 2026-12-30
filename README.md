@@ -66,9 +66,9 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 - **Main chart**: 6 months of price opening into every saved run of our model, with bear, base and bull next to the Street's range. What if runs, not probabilities
 - **What you must believe**: sliders for growth, WACC and fade (return on equity and cost of equity for banks) show the value they lead to and the growth today's price needs
 - **Every method on one axis**: each model run, the Street's targets, the price at each sector peer's forward P/E and EV/EBITDA, and the daily closes
-- Relative performance vs the sector ETF and the S&P 500, reported quarters, estimate revisions and surprises, risk with drawdown
+- Relative performance vs the sector ETF and the S&P 500, reported quarters with margin and earnings surprises, analyst ratings and estimate revisions, sales to free cash flow, return on equity and its parts against every other name, risk with drawdown
 - **Industry**: the outside figures a specialist looks at first, each with its period, change vs a year ago, source and why it matters ([list and method](#methodology))
-- Folded away until opened: valuation tables, DuPont and earnings quality, analyst ratings and positioning
+- Folded away until opened: valuation tables, short interest and insider trades
 - **What changed** since our last call: rating, rank, value, price and inputs. A new data source or model version is named first. New ratings and value moves of 5% or more are marked on the price chart, at the close they count from
 
 <img src="docs/img/industry.png" alt="The Industry card for the bank JPM, the oil company XOM, and AAPL, where no free industry figure is good enough to show"/>

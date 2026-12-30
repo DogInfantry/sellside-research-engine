@@ -874,7 +874,8 @@
     "revenue_growth_yoy": 103.2,
     "net_margin": 62.5,
     "pe_ttm": 14.9,
-    "eps_next_yr": 16.64
+    "eps_next_yr": 16.64,
+    "through": "2026-10-31"
    },
    "not_rated": false,
    "house": {
@@ -1304,6 +1305,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 302.97,
+    "operating_profit_b": 197.58,
+    "net_profit_b": 192.88,
+    "operating_cash_b": 134.36,
+    "free_cash_b": 127.01,
+    "through": "2026-07-31"
    }
   },
   "XOM": {
@@ -2134,7 +2143,8 @@
     "revenue_growth_yoy": 32.6,
     "net_margin": 10.5,
     "pe_ttm": 16.4,
-    "eps_next_yr": 12.18
+    "eps_next_yr": 12.18,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -2544,6 +2554,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 388.23,
+    "operating_profit_b": 48.28,
+    "net_profit_b": 40.62,
+    "operating_cash_b": 70.59,
+    "free_cash_b": 42.96,
+    "through": "2026-09-30"
    }
   },
   "GOOGL": {
@@ -3380,7 +3398,8 @@
     "revenue_growth_yoy": 24.7,
     "net_margin": 50.0,
     "pe_ttm": 14.9,
-    "eps_next_yr": 14.92
+    "eps_next_yr": 14.92,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -3791,6 +3810,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 471.1,
+    "operating_profit_b": 156.98,
+    "net_profit_b": 235.69,
+    "operating_cash_b": 179.55,
+    "free_cash_b": 19.75,
+    "through": "2026-09-30"
    }
   },
   "JPM": {
@@ -4385,7 +4412,8 @@
     "revenue_growth_yoy": 10.2,
     "net_margin": 34.6,
     "pe_ttm": 12.8,
-    "eps_next_yr": 25.6
+    "eps_next_yr": 25.6,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -4708,7 +4736,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "BAC": {
    "name": "Bank of America Corporation",
@@ -5302,7 +5331,8 @@
     "revenue_growth_yoy": 3.4,
     "net_margin": 28.1,
     "pe_ttm": 10.6,
-    "eps_next_yr": 5.06
+    "eps_next_yr": 5.06,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -5631,7 +5661,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "UNH": {
    "name": "UnitedHealth Group Incorporated",
@@ -6467,7 +6498,8 @@
     "revenue_growth_yoy": -0.4,
     "net_margin": 3.5,
     "pe_ttm": 20.0,
-    "eps_next_yr": 23.63
+    "eps_next_yr": 23.63,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -6854,6 +6886,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 449.66,
+    "operating_profit_b": 23.92,
+    "net_profit_b": 15.88,
+    "operating_cash_b": 26.2,
+    "free_cash_b": 22.83,
+    "through": "2026-09-30"
    }
   },
   "GS": {
@@ -7448,7 +7488,8 @@
     "revenue_growth_yoy": 23.3,
     "net_margin": 31.2,
     "pe_ttm": 11.0,
-    "eps_next_yr": 74.42
+    "eps_next_yr": 74.42,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -7768,7 +7809,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "MS": {
    "name": "Morgan Stanley",
@@ -8362,7 +8404,8 @@
     "revenue_growth_yoy": 10.8,
     "net_margin": 25.6,
     "pe_ttm": 13.1,
-    "eps_next_yr": 13.6
+    "eps_next_yr": 13.6,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -8682,7 +8725,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "JEF": {
    "name": "Jefferies Financial Group Inc.",
@@ -9276,7 +9320,8 @@
     "revenue_growth_yoy": 8.5,
     "net_margin": 11.0,
     "pe_ttm": 10.9,
-    "eps_next_yr": 4.41
+    "eps_next_yr": 4.41,
+    "through": "2026-08-31"
    },
    "not_rated": false,
    "house": {
@@ -9598,7 +9643,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "MSFT": {
    "name": "Microsoft Corporation",
@@ -10434,7 +10480,8 @@
     "revenue_growth_yoy": 18.8,
     "net_margin": 41.2,
     "pe_ttm": 24.0,
-    "eps_next_yr": 24.27
+    "eps_next_yr": 24.27,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -10860,6 +10907,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 346.44,
+    "operating_profit_b": 163.19,
+    "net_profit_b": 142.63,
+    "operating_cash_b": 195.88,
+    "free_cash_b": 59.96,
+    "through": "2026-09-30"
    }
   },
   "BLK": {
@@ -11690,7 +11745,8 @@
     "revenue_growth_yoy": 19.1,
     "net_margin": 24.2,
     "pe_ttm": 25.4,
-    "eps_next_yr": 64.25
+    "eps_next_yr": 64.25,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -12119,6 +12175,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 28.54,
+    "operating_profit_b": 9.85,
+    "net_profit_b": 6.91,
+    "operating_cash_b": 5.23,
+    "free_cash_b": 4.78,
+    "through": "2026-09-30"
    }
   },
   "CVX": {
@@ -12955,7 +13019,8 @@
     "revenue_growth_yoy": 34.8,
     "net_margin": 11.9,
     "pe_ttm": 15.6,
-    "eps_next_yr": 16.25
+    "eps_next_yr": 16.25,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -13371,6 +13436,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 225.78,
+    "operating_profit_b": 32.91,
+    "net_profit_b": 26.98,
+    "operating_cash_b": 51.95,
+    "free_cash_b": 34.07,
+    "through": "2026-09-30"
    }
   },
   "PG": {
@@ -14207,7 +14280,8 @@
     "revenue_growth_yoy": 4.0,
     "net_margin": 18.2,
     "pe_ttm": 25.8,
-    "eps_next_yr": 7.44
+    "eps_next_yr": 7.44,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -14593,6 +14667,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 87.92,
+    "operating_profit_b": 19.83,
+    "net_profit_b": 16.03,
+    "operating_cash_b": 19.92,
+    "free_cash_b": 15.34,
+    "through": "2026-09-30"
    }
   },
   "META": {
@@ -15429,7 +15511,8 @@
     "revenue_growth_yoy": 26.1,
     "net_margin": 31.1,
     "pe_ttm": 24.5,
-    "eps_next_yr": 33.69
+    "eps_next_yr": 33.69,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -15844,6 +15927,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 241.61,
+    "operating_profit_b": 79.38,
+    "net_profit_b": 75.25,
+    "operating_cash_b": 133.09,
+    "free_cash_b": 28.65,
+    "through": "2026-09-30"
    }
   },
   "HD": {
@@ -16680,7 +16771,8 @@
     "revenue_growth_yoy": 4.9,
     "net_margin": 8.4,
     "pe_ttm": 23.0,
-    "eps_next_yr": 15.65
+    "eps_next_yr": 15.65,
+    "through": "2026-10-31"
    },
    "not_rated": false,
    "house": {
@@ -17097,6 +17189,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 171.22,
+    "operating_profit_b": 21.15,
+    "net_profit_b": 14.34,
+    "operating_cash_b": 18.84,
+    "free_cash_b": 15.11,
+    "through": "2026-10-31"
    }
   },
   "CAT": {
@@ -17933,7 +18033,8 @@
     "revenue_growth_yoy": 17.3,
     "net_margin": 15.2,
     "pe_ttm": 22.6,
-    "eps_next_yr": 32.19
+    "eps_next_yr": 32.19,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -18346,6 +18447,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 77.77,
+    "operating_profit_b": 14.25,
+    "net_profit_b": 11.83,
+    "operating_cash_b": 14.18,
+    "free_cash_b": 9.62,
+    "through": "2026-09-30"
    }
   },
   "AAPL": {
@@ -19182,7 +19291,8 @@
     "revenue_growth_yoy": 11.7,
     "net_margin": 27.6,
     "pe_ttm": 37.8,
-    "eps_next_yr": 10.6
+    "eps_next_yr": 10.6,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -19603,6 +19713,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 478.83,
+    "operating_profit_b": 158.06,
+    "net_profit_b": 132.18,
+    "operating_cash_b": 145.1,
+    "free_cash_b": 136.06,
+    "through": "2026-09-30"
    }
   },
   "AMZN": {
@@ -20439,7 +20557,8 @@
     "revenue_growth_yoy": 12.1,
     "net_margin": 16.9,
     "pe_ttm": 22.0,
-    "eps_next_yr": 10.7
+    "eps_next_yr": 10.7,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -20855,6 +20974,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": null,
+    "operating_profit_b": null,
+    "net_profit_b": null,
+    "operating_cash_b": null,
+    "free_cash_b": null,
+    "through": null
    }
   },
   "GE": {
@@ -21685,7 +21812,8 @@
     "revenue_growth_yoy": 15.9,
     "net_margin": 17.3,
     "pe_ttm": 39.8,
-    "eps_next_yr": 9.89
+    "eps_next_yr": 9.89,
+    "through": "2026-09-30"
    },
    "not_rated": false,
    "house": {
@@ -22099,6 +22227,14 @@
       }
      }
     }
+   },
+   "cash": {
+    "sales_b": 52.58,
+    "operating_profit_b": 9.58,
+    "net_profit_b": 9.1,
+    "operating_cash_b": 9.45,
+    "free_cash_b": 8.02,
+    "through": "2026-09-30"
    }
   },
   "LAZ": {
@@ -22679,7 +22815,8 @@
     "revenue_growth_yoy": 9.1,
     "net_margin": 5.7,
     "pe_ttm": 20.9,
-    "eps_next_yr": 3.08
+    "eps_next_yr": 3.08,
+    "through": "2026-09-30"
    },
    "not_rated": true,
    "house": {
@@ -22927,7 +23064,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   },
   "PJT": {
    "name": "PJT Partners Inc.",
@@ -23507,7 +23645,8 @@
     "revenue_growth_yoy": -13.9,
     "net_margin": 10.5,
     "pe_ttm": 26.5,
-    "eps_next_yr": 8.44
+    "eps_next_yr": 8.44,
+    "through": "2026-09-30"
    },
    "not_rated": true,
    "house": {
@@ -23754,7 +23893,8 @@
       }
      }
     }
-   }
+   },
+   "cash": null
   }
  },
  "industry": {

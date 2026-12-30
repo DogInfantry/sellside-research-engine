@@ -177,6 +177,29 @@ def test_quarterly_block_ttm_dupont_and_quality():
     json.dumps(b, allow_nan=False)
 
 
+def test_cash_totals_from_sales_to_free_cash_flow():
+    q = pd.DataFrame({
+        "period_end": pd.to_datetime(["2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30"]),
+        "revenue": [90e9, 10e9, 11e9, 12e9, 13e9], "eps": [1.0] * 5, "net_income": [9e9, 1e9, 1e9, 1e9, 1.5e9],
+        "operating_income": [9e9, 2e9, 2e9, 2e9, 2.25e9], "ocf": [9e9, 3e9, 3e9, 3e9, 3e9], "capex": [-9e9, -1e9, -1e9, -1e9, -1e9],
+        "total_assets": [80e9] * 5, "equity": [40e9] * 5,
+    })
+    # the last four quarters only, the older fifth stays out; cash above profit is a step up, kept as it is
+    assert quarterly_block(q, bank=False)["cash"] == {
+        "sales_b": 46.0, "operating_profit_b": 8.25, "net_profit_b": 4.5, "operating_cash_b": 12.0, "free_cash_b": 8.0, "through": "2026-06-30"}
+    assert quarterly_block(q.assign(capex=-4e9), bank=False)["cash"]["free_cash_b"] == -4.0  # negative stays negative
+    assert quarterly_block(q, bank=True)["cash"] is None  # a bank's operating cash flow is funding
+
+    hole = q.copy()
+    hole.loc[3, "operating_income"] = None  # one quarter without a figure: no 12 month total, never a sum of three
+    cash = quarterly_block(hole, bank=False)["cash"]
+    assert cash["operating_profit_b"] is None and cash["sales_b"] == 46.0 and cash["through"] == "2026-06-30"
+    no_capex = quarterly_block(q.assign(capex=None), bank=False)["cash"]
+    assert no_capex["free_cash_b"] is None and no_capex["operating_cash_b"] == 12.0
+    gap = quarterly_block(q.drop(index=2), bank=False)["cash"]  # a missing quarter in the middle (AMZN)
+    assert set(gap.values()) == {None}
+
+
 def test_spread_on_shared_dates():
     d = pd.to_datetime(["2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23"])
     ten = pd.Series([4.90, 4.96, None, 5.11], index=d)  # Yahoo skipped 09-22

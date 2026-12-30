@@ -135,7 +135,7 @@ button.plain:disabled{visibility:hidden}
 
 /* ROWS AND CELLS: one surface, hairlines between, columns share one vertical line */
 .rowrel,.rowpair,.fullrow{border-top:1px solid var(--line)}
-.rowrel{display:grid;grid-template-columns:1.8fr 1fr}
+.rowrel{display:grid;grid-template-columns:1.8fr 1fr}.rowrel.flip{grid-template-columns:1fr 1.8fr}
 .rowpair{display:grid;grid-template-columns:1fr 1fr}
 .rowrel>*,.rowpair>*{min-width:0}
 .rowrel>*+*,.rowpair>*+*{border-left:1px solid var(--line)}
@@ -167,10 +167,9 @@ details[open]>summary::before{transform:rotate(45deg)}
 .sub>summary{color:var(--t2)}
 .sub>summary:hover{color:var(--t1)}
 .sub>:not(summary){margin-top:12px}
-.fold-pair,.risk-row{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
-.risk-row{grid-template-columns:1fr 1.6fr}
-.fold-pair>*,.risk-row>*{min-width:0}
-#dupontContent,#macroContent{max-width:640px}
+.fold-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.fold-pair>*{min-width:0}
+#positionContent,#macroContent{max-width:640px}
 #catalystContent{columns:360px;column-gap:48px}
 .cat-row{break-inside:avoid}
 
@@ -215,8 +214,24 @@ tr.active-row td{background:#14130e}
 /* LOADING */
 #loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:999;color:var(--t2)}
 
+/* COMPANY CHARTS: plain SVG drawn at the width of its box, one tooltip for every [data-tip] */
+#flowWrap svg,#dupontWrap svg{display:block;width:100%;overflow:visible}
+#flowWrap text,#dupontWrap text{font-family:var(--sans);font-size:14px;fill:var(--t1)}
+#flowWrap .m,#dupontWrap .m{font-family:var(--mono)}
+#flowWrap .q,#dupontWrap .q{fill:var(--t2);font-size:13px}
+#flowWrap .big,#dupontWrap .big{font-family:var(--mono);font-size:20px;font-weight:500}
+[data-tip]{cursor:default}
+svg [data-tip]:hover{filter:brightness(1.25)}
+#tip{position:fixed;z-index:20;max-width:300px;padding:6px 10px;background:#181d23;border:1px solid #39424d;font-size:13px;pointer-events:none}
+.votes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 12px}
+.votes>div{display:flex;gap:2px;height:34px}
+.votes i{display:flex;align-items:center;justify-content:center;min-width:3px;font:500 13px var(--mono)}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:12px;font-size:13px;color:var(--t2)}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px}
+
 /* RISK */
-.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:start}
+#riskGrid .risk-cell{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+#riskGrid small{display:block;font-size:13px;color:var(--t2)}
 .risk-cell{padding:10px 0;border-bottom:1px solid var(--line2)}
 /* first column stays put while a wide table scrolls */
 #screenerTable td:first-child,#screenerTable th:first-child,#corrContent td:first-child,#corrContent th:first-child{position:sticky;left:0;background:var(--bg)}
@@ -263,7 +278,7 @@ tr.active-row td{background:#14130e}
 /* NARROW: one column, tables scroll inside their cell */
 @media (max-width:900px){
   :root{--gut:16px}
-  .rowrel,.rowpair,.fold-pair,.risk-row,.case,.belief,.belief.two{grid-template-columns:1fr}
+  .rowrel,.rowrel.flip,.rowpair,.fold-pair,.case,.belief,.belief.two{grid-template-columns:1fr}
   .rowrel>*+*,.rowpair>*+*,.case>div+div,.belief>*+*{border-left:0}
   .rowrel>*+*,.rowpair>*+*,.rowrel>.card+.card,.rowpair>.card+.card,.case>div+div{border-top:1px solid var(--line)}
   .case .wide{grid-column:auto}.case .wide ul{grid-template-columns:1fr}
@@ -350,18 +365,35 @@ tr.active-row td{background:#14130e}
   </div>
 </div>
 
-<!-- REPORTED QUARTERS, ESTIMATES -->
-<div class="rowpair">
+<!-- REPORTED QUARTERS: margin, sales and EPS against the estimate over one row of dates. Then what analysts expect -->
+<div class="rowrel">
   <div class="card">
-    <div class="card-title">Quarterly revenue and operating margin</div>
-    <div style="position:relative;height:300px" id="quarterWrap"></div>
+    <h3 class="card-title" id="quarterTitle"></h3>
+    <div style="position:relative" id="quarterWrap"></div>
     <div class="caption" id="quarterNote"></div>
   </div>
   <div class="card">
-    <div class="card-title">Estimate revisions and earnings surprises</div>
+    <h3 class="card-title" id="ratingTitle"></h3>
+    <div id="ratingContent"></div>
+    <h3 class="card-title" style="margin-top:36px">Changes to next fiscal year's EPS estimate</h3>
     <div id="revisionContent"></div>
-    <div style="position:relative;height:170px;margin-top:10px" id="surpriseWrap"></div>
-    <div class="caption" id="surpriseNote"></div>
+  </div>
+</div>
+
+<!-- SALES TO FREE CASH FLOW, then the three parts of return on equity against every other name -->
+<div class="fullrow">
+  <div class="card">
+    <h3 class="card-title" id="flowTitle"></h3>
+    <p class="card-sub" id="flowSub"></p>
+    <div id="flowWrap"></div>
+  </div>
+</div>
+<div class="fullrow">
+  <div class="card">
+    <h3 class="card-title" id="dupontTitle"></h3>
+    <p class="card-sub" id="dupontSub"></p>
+    <div id="dupontWrap"></div>
+    <div class="caption" style="max-width:none" id="dupontNote"></div>
   </div>
 </div>
 
@@ -373,24 +405,20 @@ tr.active-row td{background:#14130e}
   </div>
 </div>
 
-<div class="fullrow">
+<div class="rowrel flip">
   <div class="card">
-    <div class="card-title">Risk</div>
-    <div class="risk-row">
-      <div class="risk-grid" id="riskGrid"></div>
-      <div>
-        <div style="position:relative;height:260px" id="drawdownWrap"></div>
-        <div class="caption">6 months. Top: % below the running high. Bottom: 21 session realized volatility, annualized.</div>
-      </div>
-    </div>
+    <h3 class="card-title">Risk in numbers</h3>
+    <div id="riskGrid"></div>
+  </div>
+  <div class="card">
+    <h3 class="card-title" id="drawdownTitle"></h3>
+    <div style="position:relative;height:330px" id="drawdownWrap"></div>
   </div>
 </div>
 
 <div class="fullrow">
-  <details class="card fold" id="foldDupont"><summary><span class="card-title">DuPont ROE and earnings quality, 12 months</span><span class="teaser" id="dupontTeaser"></span></summary>
-    <div id="dupontContent"></div></details>
-  <details class="card fold" id="foldPositioning"><summary><span class="card-title">Analyst ratings and positioning</span><span class="teaser" id="positionTeaser"></span></summary>
-    <div class="fold-pair"><div style="position:relative;height:220px" id="ratingWrap"></div><div id="positionContent"></div></div></details>
+  <details class="card fold" id="foldPositioning"><summary><span class="card-title">Short interest and insider trades</span><span class="teaser" id="positionTeaser"></span></summary>
+    <div id="positionContent"></div></details>
 </div>
 
 </section>
@@ -554,7 +582,7 @@ const vsGap = (a,b) => pp(gap(a,b));
 const vsTurns = (a,b) => ok(gap(a,b)) ? (a>=b?'+':'')+f(a-b,1)+'×' : 'n/a';
 const COMPS = [['Fwd P/E','fwd_pe',times,vsRatio],['EV/EBITDA','ev_ebitda',times,vsRatio],['EV/Sales','ev_sales',times,vsRatio],
   ['PEG','peg',n=>f(n,2),vsRatio],['FCF yield','fcf_yield',n=>pc(n,1),vsGap],['Rev growth +1y','growth',n=>pc(n,1),vsGap],
-  ['Net margin','margin',n=>pc(n,1),vsGap],['ROE','roe',n=>pc(n,1),vsGap],['Net debt/EBITDA','net_debt_ebitda',times,vsTurns]];
+  ['Net margin 12M','margin',n=>pc(n,1),vsGap],['ROE 12M','roe',n=>pc(n,1),vsGap],['Net debt/EBITDA','net_debt_ebitda',times,vsTurns]];
 
 // one font setup for every chart
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
@@ -594,6 +622,7 @@ function markStrip() {
 
 // ─── HEADLINE AND VERDICT: fixed rules, the same for every stock ─────────────
 const day = (s,o={month:'short',day:'numeric'}) => new Date(s+'T12:00').toLocaleDateString('en-US',o);
+const monthOf = s => day(s,{month:'short',year:'numeric'});
 const vsPrice = g => Math.round(g) ? `${f(Math.abs(g),0)}% ${g<0?'below':'above'} the price` : 'at the price';
 const whyUnrated = d => d.not_rated ? 'it is an advisory firm that earns fees, so neither a DCF nor a book value model fits' : 'no usable operating profit or book value to value it on';
 function buildVerdict() {
@@ -622,12 +651,12 @@ function buildVerdict() {
       : `<p>Without a value there is no rank, and ${active} does not count in our track record.</p>`}
     <p><a href="#scorecard">How our calls did</a>: ${trackLine(DATA.scorecard?.house)}</p></div>`);
 
-  const to = ok(Date.parse(d.dcf.ebit_through)) ? 'to '+day(d.dcf.ebit_through,{month:'short',year:'numeric'}) : '';
+  const to = ok(Date.parse(d.dcf.ebit_through)) ? 'to '+monthOf(d.dcf.ebit_through) : '', year = F.through ? '12 months to '+monthOf(F.through) : '12 months';
   const facts = [...(rated&&ok(h.bear)&&ok(h.bull) ? [['Bear to bull case', `${p0((h.bear/d.price-1)*100)}<span style="font-family:var(--sans)"> to </span>${p0((h.bull/d.price-1)*100)}`, 'from the price']] : []),
     ['Next earnings', next ? day(next.date) : 'n/a', next ? (/EPS est (\$[\d.-]+)/.exec(next.event)?.[1] ?? '').replace(/^(?=.)/,'EPS est. ') : ''],
     ['Market cap', !ok(d.market_cap_b) ? 'n/a' : d.market_cap_b>=1000 ? `$${f(d.market_cap_b/1000,2)}T` : `$${d.market_cap_b}B`], ['P/E', times(F.pe_ttm), '12 months'],
-    ['EPS next year', dollar(F.eps_next_yr), 'consensus'], ['Net margin', pc(F.net_margin,1), '12 months'], ['Revenue growth', pct(F.revenue_growth_yoy), 'on a year ago'],
-    ['FCF yield', pc(d.dcf.fcf_yield,1), '12 months'],
+    ['EPS next year', dollar(F.eps_next_yr), 'consensus'], ['Net margin', pc(F.net_margin,1), year], ['Revenue growth', pct(F.revenue_growth_yoy), 'last quarter, on a year ago'],
+    ['FCF yield', pc(d.dcf.fcf_yield,1), year],
     ri ? ['Cost of equity', pc(ri.cost_of_equity,1), 'CAPM'] : ['WACC', pc(d.dcf.wacc,1), 'discount rate'],
     ['Risk free rate', pc(R.dcf_rf,2), ok(R.dcf_rf) ? R.dcf_rf_source==='UST 10Y'?'10Y Treasury':'our default' : ''],
     ...(ri ? [['Return on equity', pc(ri.roe,1), '12 months']] : [['Operating profit', ok(d.dcf.ebit_b) ? `$${f(d.dcf.ebit_b,1)}B` : 'n/a', ok(d.dcf.ebit_b) ? `${/^SEC/.test(d.dcf.ebit_basis)?'SEC':'Yahoo'}, 12 months ${to}` : '']])];
@@ -814,39 +843,145 @@ function buildFootball() {
     + (!('peer_prices' in d) ? 'n/a: peer prices, not in this data export.' : d.peer_prices.length ? `Peer rows: the price ${active} would have at each sector peer's multiple${d.peer_prices.length>1?', its own net debt taken off for EV/EBITDA':''}.` : `n/a: peer prices, no sector peer with a usable multiple.`);
 }
 
-// ─── QUARTERLY TREND: reported quarters, revenue bars and operating margin ───
+// ─── QUARTERS: margin, sales and EPS against the estimate, three bands over one row of dates, never two scales in one ─
 function buildQuarters() {
-  const Q = DATA.tickers[active].quarters || [], note = document.getElementById('quarterNote');
-  if(!Q.length){naBox('quarterWrap', DATA.tickers[active].quarters ? 'no reported quarters from Yahoo' : 'not in this data export');note.textContent='';return;}
-  const x = Q.map(q=>new Date(q.period+'T12:00').toLocaleDateString('en-US',{month:'short',year:'2-digit'}));
-  const hasMargin = Q.some(q=>ok(q.op_margin));  // n/a for banks and brokers: no line, no empty axis
-  plot('quarterWrap',[
-    {x, y:Q.map(q=>q.revenue_b), type:'bar', name:'Revenue, $B', marker:{color:'rgba(255,255,255,0.22)'},
-     customdata:Q.map(q=>ok(q.eps)?'$'+f(q.eps):'n/a'), hovertemplate:'%{x}: revenue $%{y:.1f}B, diluted EPS %{customdata}<extra></extra>'},
-    ...(hasMargin ? [{x, y:Q.map(q=>q.op_margin), type:'scatter', mode:'lines+markers', name:'Operating margin, %', yaxis:'y2',
-     line:{color:'#ebe8e0',width:1.5}, marker:{size:6}, hovertemplate:'%{x}: operating margin %{y:.1f}%<extra></extra>'}] : [])],
-    {...PLOT_BASE, showlegend:true, legend:{font:PLOT_FONT,bgcolor:'transparent',orientation:'h',y:-0.18},
-     margin:{t:8,r:8,b:8,l:8}, xaxis:{...AXIS(''),type:'category'}, yaxis:AXIS('Revenue, $B'),
-     ...(hasMargin ? {yaxis2:{...AXIS('Op margin, %'),overlaying:'y',side:'right',showgrid:false}} : {})});
-  // a quarter with EPS but no revenue has no bar to hover, so its EPS is listed here
-  const miss = Q.filter(q=>!ok(q.revenue_b)).map((q,i)=>`${x[Q.indexOf(q)]}${ok(q.eps)?` (EPS $${f(q.eps)})`:''}`);
-  note.textContent = `The ${Q.length} quarters Yahoo reports, labeled by quarter end. Hover for diluted EPS.`
-    + (miss.length ? ` n/a: revenue for ${miss.join(', ')}.` : '')
-    + (hasMargin ? '' : ' n/a: operating margin, not comparable for banks, brokers and insurers or not reported.');
+  const d = DATA.tickers[active], S = (d.sentiment?.surprises||[]).filter(q=>ok(q.surprise_pct)), el = document.getElementById('quarterWrap');
+  const title = document.getElementById('quarterTitle'), note = document.getElementById('quarterNote'), by = (L,k) => Object.fromEntries((L||[]).map(q=>[q[k].slice(0,7),q]));
+  const Q = by(d.quarters,'period'), E = by(S,'quarter'), keys = [...new Set([...Object.keys(Q),...Object.keys(E)])].sort(), small = el.clientWidth<700;
+  title.textContent = 'Quarterly sales, margin and earnings surprises'; note.textContent = ''; el.style.height = '';
+  if(!Object.keys(Q).length) return naBox('quarterWrap', d.quarters ? 'no reported quarters from Yahoo' : 'not in this data export');
+  const x = keys.map(k=>day(k+'-15',{month:'short',year:'2-digit'}).replace(' '," '")), rev = keys.map(k=>Q[k]?.revenue_b), om = keys.map(k=>Q[k]?.op_margin);
+  // bands from the top down; a band without data is left out and its room closed
+  const H = [...(om.some(ok) ? [['margin',90]] : []), ['sales',small?150:176], ...(S.length ? [['eps',52]] : [])], GAP = 36, m = {t:26,r:0,b:30,l:0};
+  const inner = H.reduce((a,h)=>a+h[1],0)+GAP*(H.length-1), dom = {}; let y = 0;
+  for(const [k,h] of H) { dom[k] = [1-(y+h)/inner,1-y/inner]; y += h+GAP; }
+  el.style.height = inner+m.t+m.b+'px';
+  const last = keys.findLastIndex((k,i)=>ok(rev[i])), ago = keys.findIndex(k=>k===`${+keys[last]?.slice(0,4)-1}${keys[last]?.slice(4)}`), yoy = ok(rev[ago])&&rev[ago]>0 ? (rev[last]/rev[ago]-1)*100 : null;
+  if(last>=0) title.textContent = `Sales of $${f(rev[last],rev[last]<10?2:1)}B in the quarter to ${monthOf(keys[last]+'-15')}${ok(yoy) ? `, ${f(Math.abs(yoy),0)}% ${yoy<0?'below':'above'} a year ago` : ''}`;
+  const lab = (i,v,t,axis,o={}) => ({x:i,y:v,xref:'x',yref:axis,text:t,showarrow:false,yanchor:'bottom',yshift:4,font:{family:MONO,size:small?12:13,color:'#ebe8e0'},...o});
+  const name = (k,t) => ({xref:'paper',x:0,xanchor:'left',xshift:-2,yref:'paper',y:dom[k][1],yanchor:'bottom',yshift:6,text:t,showarrow:false,font:{family:SANS,size:13,color:'#929ba8'}});
+  const na = v => v.map((q,i)=>ok(q)?null:i).filter(i=>i!==null), mr = om.filter(ok), pad = Math.max((Math.max(...mr)-Math.min(...mr))*0.35,1), top = Math.max(...rev.filter(ok));
+  const T = [{x:keys.map((_,i)=>i),y:rev,type:'bar',marker:{color:keys.map((_,i)=>i===last?'#C9A84C':'#4b5663')},
+      customdata:keys.map((k,i)=>[x[i],dollar(Q[k]?.eps)]),hovertemplate:'%{customdata[0]}: sales $%{y:.1f}B, diluted EPS %{customdata[1]}<extra></extra>'}];
+  const A = [name('sales','Sales, $B'), ...keys.flatMap((k,i)=>ok(rev[i])?[lab(i,rev[i],f(rev[i],top<10?2:1),'y')]:[]), ...na(rev).map(i=>lab(i,0,'n/a','y',{font:{family:SANS,size:13,color:'#929ba8'}}))];
+  if(dom.margin) {
+    T.push({x:keys.map((_,i)=>i),y:om,yaxis:'y2',type:'scatter',mode:'lines+markers',cliponaxis:false,line:{color:'#C9A84C',width:2.5},marker:{size:9,color:'#C9A84C',line:{color:'#0a0c0f',width:2}},
+      customdata:x,hovertemplate:'%{customdata}: operating margin %{y:.1f}%<extra></extra>'});
+    A.push(name('margin','Operating margin, %'), ...keys.flatMap((k,i)=>ok(om[i])?[lab(i,om[i],f(om[i],1),'y2',{yshift:7})]:[]), ...na(om).map(i=>lab(i,Math.min(...mr),'n/a','y2',{font:{family:SANS,size:13,color:'#929ba8'}})));
+  }
+  if(dom.eps) {
+    // one mark size: a 215% surprise from a one off gain would flatten every bar beside it
+    const at = keys.map((k,i)=>E[k]?i:null).filter(i=>i!==null), e = at.map(i=>E[keys[i]]);
+    T.push({x:at,y:at.map(()=>0.78),yaxis:'y3',type:'scatter',mode:'markers',cliponaxis:false,marker:{size:14,symbol:e.map(q=>q.surprise_pct<0?'triangle-down':'triangle-up'),color:e.map(q=>q.surprise_pct<0?'#e8655c':'#48bd7c')},
+      customdata:e.map((q,n)=>[x[at[n]],dollar(q.actual),dollar(q.estimate)]),hovertemplate:'%{customdata[0]}: EPS %{customdata[1]}, %{customdata[2]} expected<extra></extra>'});
+    A.push(name('eps','EPS against the estimate'), ...at.map((i,n)=>lab(i,0.5,pct(e[n].surprise_pct),'y3',{yanchor:'top',yshift:0})));
+  }
+  plot('quarterWrap',T,{...PLOT_BASE,height:inner+m.t+m.b,margin:m,hovermode:'closest',bargap:0.28,annotations:A,
+    xaxis:{range:[-0.5,keys.length-0.5],tickvals:keys.map((_,i)=>i),ticktext:x,tickfont:{...PLOT_FONT,family:SANS,size:13},showgrid:false,zeroline:false,anchor:'free',position:0,fixedrange:true},
+    yaxis:{visible:false,domain:dom.sales,range:[0,top*1.14],fixedrange:true},
+    ...(dom.margin ? {yaxis2:{visible:false,domain:dom.margin,range:[Math.min(...mr)-pad*0.5,Math.max(...mr)+pad],fixedrange:true}} : {}),
+    ...(dom.eps ? {yaxis3:{visible:false,domain:dom.eps,range:[0,1],fixedrange:true}} : {})});
+  el.setAttribute('role','img');
+  el.setAttribute('aria-label',`${active} by quarter. `+keys.map((k,i)=>`${x[i]}: sales ${ok(rev[i])?'$'+rev[i]+'B':'n/a'}, operating margin ${pc(om[i],1)}, EPS surprise ${pct(E[k]?.surprise_pct)}`).join('. '));
+  note.textContent = `Labeled by the month each quarter ended.${na(rev).length||(dom.margin&&na(om).length) ? ' n/a: Yahoo has no figure for that quarter.' : ''}` + (S.length ? ` Yahoo gives surprises for the last ${S.length} quarters. A very large one can come from a one off gain or charge.` : ' n/a: EPS against the estimate, none from Yahoo.')
+    + (dom.margin ? '' : d.cash===null ? ' There is no margin line: operating margin does not compare for banks, brokers and insurers.' : ' There is no margin line: Yahoo reports no operating profit here.');
 }
 
-// ─── DUPONT AND EARNINGS QUALITY (TTM) ───────────────────────────────────────
+// ─── SALES TO FREE CASH FLOW: ribbons over 12 months. A step can also go up (other income, depreciation added back) ─
+const tip = document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip',hidden:true}));
+for(const e of ['pointermove','pointerdown']) document.addEventListener(e, e=>{
+  const t = e.target.closest?.('[data-tip]'); tip.hidden = !t; if(!t) return;
+  tip.textContent = t.dataset.tip; tip.style.left = Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px'; tip.style.top = (e.clientY+tip.offsetHeight+24>innerHeight ? e.clientY-tip.offsetHeight-12 : e.clientY+18)+'px';
+});
+const bn = n => ok(n) ? `${n<0?'-':''}$${f(Math.abs(n),Math.abs(n)<10?2:1)}B` : 'n/a';
+const FLOW = [['Sales','sales_b'],['Operating profit','operating_profit_b','Costs of running the business'],['Net profit','net_profit_b','Interest, tax and other items','Other income above tax and interest'],
+  ['Operating cash flow','operating_cash_b','Working capital and non cash items','Non cash costs and working capital'],['Free cash flow','free_cash_b','Capital spending']];
+function buildFlow() {
+  const d = DATA.tickers[active], C = d.cash, el = document.getElementById('flowWrap'), title = document.getElementById('flowTitle'), sub = document.getElementById('flowSub');
+  title.textContent = 'From sales to free cash flow'; sub.textContent = '';
+  if(C===undefined) return naBox('flowWrap','not in this data export');
+  if(!C) return naBox('flowWrap','for banks, brokers and insurers operating cash flow is deposits and funding, not what the business earned');
+  if(!C.through) return naBox('flowWrap','Yahoo has no 4 back to back complete quarters to add up');
+  const N = FLOW.map(([name,k,less,more])=>({name,v:C[k],less,more})), gone = N.filter(n=>!ok(n.v)), neg = N.filter(n=>n.v<=0);
+  if(gone.length||neg.length) return naBox('flowWrap', gone.length ? `${gone.map(n=>n.name.toLowerCase()).join(', ')} not reported for all 4 quarters` : `${neg.map(n=>`${n.name.toLowerCase()} is ${bn(n.v)}`).join(', ')}, and a ribbon cannot show a negative amount`);
+  const s0 = N[0].v, share = v => `${f(v/s0*100,v/s0<0.1?1:0)}%`;
+  title.textContent = `Of ${bn(s0)} in sales, ${bn(N[4].v)} was left as free cash flow`;
+  sub.textContent = `12 months to ${monthOf(C.through)}, the last 4 complete quarters added up. Red leaves the stream, green joins it.`;
+  const W = el.clientWidth, small = W<700, max = Math.max(...N.map(n=>n.v)), P = [], T = [], text = (x,y,t,c='',a='start') => T.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}">${t}</text>`);
+  const shape = (path,fill,t) => P.push(`<path d="${path}" fill="${fill}" data-tip="${t}"/>`), G = '#C9A84C', step = i => { const a = N[i], b = N[i+1], up = b.v>a.v, by = Math.abs(b.v-a.v); return {a,b,up,by,why:up?b.more:b.less,t:`${up?'+':'-'}${bn(by)}`}; };
+  // about 6.6px a letter: long labels take a second line on narrow screens
+  const wrap = (x,y,t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
+  // the two ratios the ribbons imply
+  const Qy = d.quality || {}, RATIOS = [['Operating cash flow per $1 of net profit',ok(Qy.cfo_ni)?'$'+f(Qy.cfo_ni,2):'n/a'],['Capital spending, share of sales',pc(Qy.capex_pct_revenue,1)]];
+  let h;
+  if(small) {
+    // phone: the stream runs down, one bar per stage and the change between two stages as its own bar
+    const k = W/max, ROW = 58, GAP = 50;
+    N.forEach((n,i)=>{ const y = i*(ROW+GAP); text(0,y+14,n.name); text(W,y+14,`${bn(n.v)}${i?`  <tspan class="q">${share(n.v)}</tspan>`:''}`,'m','end'); shape(`M0 ${y+24}h${n.v*k}v22h${-n.v*k}z`,G,`${n.name}: ${bn(n.v)}, ${share(n.v)} of sales`);
+      if(i<4) { const s = step(i), lo = Math.min(s.a.v,s.b.v)*k, w = Math.max(s.by*k,2), yy = y+46; shape(`M0 ${yy}h${lo}v${ROW+GAP-22}h${-lo}z`,'rgba(201,168,76,.13)',`${n.name} kept`);
+        shape(`M${lo} ${yy+10}h${w}v8h${-w}z`,s.up?'#48bd7c':'#e8655c',`${s.why}: ${s.t}`); text(0,yy+36,s.why,'q'); text(W,yy+36,s.t,'q m','end'); } });
+    h = 4*(ROW+GAP)+80; RATIOS.forEach(([t,v],i)=>{ text(0,h+i*26,t,'q'); text(W,h+i*26,v,'m','end'); }); h += 32;
+  } else {
+    const R = 150, NODE = 10, X = i => i*(W-R)/4, gapW = (W-R)/4-NODE, Y0 = 78, k = (Math.max(...N.slice(1).map(n=>n.v))<max*0.35?160:210)/max; let low = Y0; h = Y0;
+    N.forEach((n,i)=>{ const x = X(i), t = n.v*k; text(x,16,n.name); text(x,42,bn(n.v),'big'); if(i) text(x,62,`${share(n.v)} of sales`,'q');
+      if(i<4) { const s = step(i), x0 = x+NODE, x1 = X(i+1), keep = Math.min(s.a.v,s.b.v)*k, w = Math.max(s.by*k,1.5), y = Y0+keep, beside = !i&&w>50, DROP = beside?14:40, e = s.up ? x1-gapW*0.6 : x0+gapW*0.6, from = s.up?x1:x0, mid = (from+e)/2;
+        shape(`M${x0} ${Y0}H${x1}v${keep}H${x0}z`,'url(#kept)',`${n.name} to ${s.b.name.toLowerCase()}: ${bn(Math.min(s.a.v,s.b.v))}`);
+        shape(`M${from} ${y}C${mid} ${y} ${mid} ${y+DROP} ${e} ${y+DROP}v${w}C${mid} ${y+DROP+w} ${mid} ${y+w} ${from} ${y+w}z`,s.up?'url(#join)':'url(#leave)',`${s.why}: ${s.t}`);
+        const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36, ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
+      else shape(`M${x+NODE} ${Y0}H${W}v${t}H${x+NODE}z`,'url(#left)',`${n.name}: ${bn(n.v)}`);
+      shape(`M${x} ${Y0}h${NODE}v${t}h${-NODE}z`,G,`${n.name}: ${bn(n.v)}${i?`, ${share(n.v)} of sales`:''}`); h = Math.max(h,Y0+t); });
+    const two = X(1)<270 ? 18 : 0; h = Math.max(h,low+54+two);  // in the room below the thin end
+    RATIOS.forEach(([t,v],i)=>{ wrap(X(2+i),h-26-two,t,X(1)-16); text(X(2+i),h-2,v,'big'); });
+  }
+  const fade = (id,c,a,b) => `<linearGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="${b}"/></linearGradient>`;
+  el.innerHTML = `<svg height="${f(h,0)}" viewBox="0 0 ${W} ${f(h,0)}" role="img" aria-label="${active}, 12 months to ${monthOf(C.through)}. ${N.map(n=>`${n.name} ${bn(n.v)}`).join(', ')}."><defs>${fade('leave','#e8655c',.75,.3)}${fade('join','#48bd7c',.3,.85)}${fade('left',G,.9,.25)}${fade('kept',G,.62,.36)}</defs>${P.join('')}${T.join('')}</svg>`;
+}
+
+// ─── RETURN ON EQUITY: margin × turnover × leverage, one row of dots each over every name with data ─
+const PARTS = [['Net margin','net_margin','net profit per $100 of sales',n=>pc(n,1)],['Asset turnover','asset_turnover','sales per $1 of assets',n=>ok(n)?f(n,2)+'×':'n/a','×'],
+  ['Leverage','equity_multiplier','assets per $1 of equity, log scale',n=>ok(n)?f(n,2)+'×':'n/a','×'],['Return on equity','roe','the three multiplied',n=>pc(n,1),'=']];
 function buildDupont() {
-  const d = DATA.tickers[active], D = d.dupont || {}, Qy = d.quality || {}, x2 = n => ok(n) ? f(n,2)+'×' : 'n/a';
-  if(!d.dupont) return naBox('dupontContent','not in this data export');
-  const row = ([label,val]) => `<tr><td>${label}</td><td>${val}</td></tr>`;
-  document.getElementById('dupontContent').innerHTML = `<table class="vs-table">
-      ${[['Net margin',pc(D.net_margin,1)],['× Asset turnover',ok(D.asset_turnover)?f(D.asset_turnover,3)+'×':'n/a'],['× Equity multiplier',x2(D.equity_multiplier)],
-         ['= ROE',pc(D.roe,1)]].map(row).join('')}</table>
-    <table class="vs-table" style="margin-top:12px">
-      ${[['CFO / net income',x2(Qy.cfo_ni)],['Capex / revenue',pc(Qy.capex_pct_revenue,1)],
-         ['FCF margin (CFO less capex)',pc(Qy.fcf_margin,1)]].map(row).join('')}</table>
-    <div class="caption">${D.through ? `TTM to ${new Date(D.through+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'})}, the last 4 back to back quarters with revenue and net income` : 'n/a: TTM, Yahoo has no 4 back to back complete quarters'}; assets and equity from the balance sheet at that date, so ROE here can differ from Yahoo's. Earnings quality is n/a for banks, brokers and insurers (their cash flow is funding) and when net income is not positive.</div>`;
+  const D = DATA.tickers[active].dupont, el = document.getElementById('dupontWrap'), put = (id,t) => { document.getElementById(id).textContent = t; }, all = Object.entries(DATA.tickers).filter(([,d])=>d.dupont);
+  put('dupontTitle','Return on equity and its three parts'); put('dupontSub',''); put('dupontNote','');
+  if(!D) return naBox('dupontWrap','not in this data export');
+  const me = DATA.tickers[active].sector, W = el.clientWidth, small = W<700, L = small?0:250, R = small?0:150, PAD = small?9:12, PW = W-L-R-2*PAD, OFF = L+PAD, out = [];
+  const size = small?[8,6.5,4.5]:[8,6.5,5], peersOf = all.filter(([t,d])=>t!==active&&me&&d.sector===me);
+  if(ok(D.roe)) put('dupontTitle',`${pc(D.roe,1)} return on equity: ${pc(D.net_margin,1)} margin × ${f(D.asset_turnover,2)} turnover × ${f(D.equity_multiplier,2)} leverage`);
+  const text = (x,y,t,c='',a='start',o='') => out.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}" ${o}>${t}</text>`);
+  let top = 0;
+  PARTS.forEach(([name,k,what,fmt,op],r)=>{
+    const log = k==='equity_multiplier', has = d => ok(d.dupont[k])&&(!log||d.dupont[k]>0), pts = all.filter(([,d])=>has(d)).map(([t,d])=>({t,v:d.dupont[k],g:t===active?0:me&&d.sector===me?1:2}));
+    const mine = pts.find(p=>p.g===0), gone = peersOf.filter(([,d])=>!has(d)).map(([t])=>t), few = pts.length<2;
+    const vs = pts.map(p=>p.v), lo = Math.min(...vs,log?1:0), hi = Math.max(...vs), S = v => log ? lg(v/lo)/lg(hi/lo) : (v-lo)/(hi-lo), X = v => OFF+S(v)*PW;
+    // a dot that would cover another one steps up or down: this stock first, then peers, then the rest. The band grows to fit
+    const set = [], clear = (x,dy,rad) => set.every(q=>Math.hypot(q.x-x,q.dy-dy)>=q.rad+rad+1);
+    if(!few) pts.sort((a,b)=>a.g-b.g||a.v-b.v).forEach(p=>{ const x = X(p.v), rad = size[p.g]; let i = 0; const dy = () => (i%2?1:-1)*Math.ceil(i/2); while(!clear(x,dy(),rad)) i++; set.push({...p,x,dy:dy(),rad}); });
+    const BAND = Math.max(24,...set.map(p=>2*(Math.abs(p.dy)+p.rad)+4)), y = top+(small?46:7)+BAND/2, ty = small?top+20:top+17;
+    if(r) out.push(`<path d="M0 ${top}H${W}" stroke="#181d23"/>`);
+    text(0,ty,`${op?`<tspan class="q m">${op} </tspan>`:''}${name}`,'','start','style="font-size:15px;font-weight:600"');
+    text(0,ty+17,what+(gone.length&&small?`. n/a: ${gone.join(', ')}`:''),'q'); if(gone.length&&!small) text(0,ty+33,`n/a: ${gone.join(', ')}`,'q');
+    text(W,small?ty:y+5,mine ? `<tspan style="font-size:15px;font-weight:600">${fmt(mine.v)}</tspan><tspan class="q" dx="10">${pts.filter(p=>p.v>mine.v).length+1} of ${pts.length}</tspan>` : `${active} n/a`,mine?'m':'q','end');
+    if(few) { text(OFF,small?y:y+5,'n/a: too few names with this figure','q'); top = y+BAND/2+20; return; }
+    const p10 = 10**Math.floor(lg((hi-lo)/4)), st = [1,2,2.5,5,10].map(s=>s*p10).find(s=>(hi-lo)/s<=5), ticks = log ? [1,2,5,10,20].filter(t=>t<=hi) : Array.from({length:7},(_,i)=>Math.ceil(lo/st)*st+i*st).filter(t=>t<=hi);
+    out.push(`<path d="M${OFF-PAD} ${y}H${OFF+PW+PAD}" stroke="#14191f" stroke-width="${BAND}"/>`);
+    for(const t of ticks) out.push(`<path d="M${f(X(t),1)} ${y-BAND/2}v${BAND}" stroke="#39424d"/>`);
+    set.forEach(p=>out.push(`<circle cx="${f(p.x,1)}" cy="${y+p.dy}" r="${p.rad}" fill="${['#C9A84C','#d9558f','#7f8996'][p.g]}" data-tip="${p.t}: ${name.toLowerCase()} ${fmt(p.v)}"/>`));
+    // this stock and every peer named under the band, on as many lines as it takes; scale numbers where the first line has room
+    const rows = [], line = y+BAND/2+15, name1 = (x,s,c,css) => { const w = s.length*4+3, fit = d => Math.min(W-R-w,Math.max(L+w,x+d)); let at = fit(0), n = -1;
+      for(let i=0;i<=rows.length&&n<0;i++) for(const d of [0,-6,6,-12,12,-20,20,-28,28]) if((rows[i]||[]).every(([a,b])=>fit(d)-w>=b||fit(d)+w<=a)) { n = i; at = fit(d); break; }
+      (rows[n] ??= []); rows[n].push([at-w,at+w]); text(at,line+n*13,s,c,'middle',css); };
+    for(const p of set.filter(p=>p.g<2)) name1(p.x,p.t,'m',`style="font-size:13px${p.g?'':';font-weight:600;fill:var(--gold)'}"`);
+    if(!rows.length) rows.push([]);
+    for(const t of ticks) { const s = k==='net_margin'||k==='roe' ? t+'%' : t+'×', w = s.length*4+4, x = Math.min(W-R-w,Math.max(L+w,X(t))); if(rows[0].every(([a,b])=>x-w>=b||x+w<=a)) { rows[0].push([x-w,x+w]); text(x,line,s,'q m','middle'); } }
+    top = Math.max(line+(rows.length-1)*13,small?0:ty+(gone.length?33:17))+(small?14:7);
+  });
+  const ends = all.map(([,d])=>d.dupont.through).filter(Boolean).sort(), first = monthOf(ends[0]), final = monthOf(ends.at(-1)), peers = peersOf.length, short = all.filter(([,d])=>!d.dupont.through).map(([t])=>t);
+  put('dupontSub',`Gold is ${active}, ${peers ? `pink its ${peers} sector peer${peers===1?'':'s'}` : 'which has no sector peer here'}, grey the other names we cover.${D.through ? ` 12 months to ${monthOf(D.through)}, equity and assets at the end of that month.` : ''} At right: its figure and rank, highest first.`);
+  const F = DATA.tickers[active], y12 = DATA.comps?.[active]?.roe;
+  put('dupontNote',(short.length ? `${short.join(', ')} show${short.length>1?'':'s'} leverage only: Yahoo has no 4 complete quarters in a row for ${short.length>1?'them':'it'}. ` : '')+`${first===final ? `All 12 months end in ${final}.` : `The 12 months end between ${first} and ${final}, depending on the name.`}`
+    + (ok(D.roe)&&ok(y12)&&Math.abs(y12-D.roe)>=0.5 ? ` Peers and sector tables show ${pc(y12,1)}: Yahoo's own figure, worked out differently.` : '')
+    + (ok(D.net_margin)&&ok(F.financials.net_margin)&&Math.abs(F.financials.net_margin-D.net_margin)>=0.1 ? ` Yahoo's own net margin is ${pc(F.financials.net_margin,1)}${F.financials.through&&F.financials.through!==D.through ? `, for the 12 months to ${monthOf(F.financials.through)}` : ', from another definition of sales or profit'}.` : ''));
+  el.innerHTML = `<svg height="${f(top,0)}" viewBox="0 0 ${W} ${f(top,0)}" role="img" aria-label="${active}: ${PARTS.map(([n,k,,fmt])=>`${n.toLowerCase()} ${fmt(D[k])}`).join(', ')}, against ${all.length-1} other names.">${out.join('')}</svg>`;
 }
 
 // ─── VALUE GRID (DCF) OR RESIDUAL INCOME (banks) ─────────────────────────────
@@ -891,6 +1026,7 @@ function dcfNote(D) {
 // ─── DRAWDOWN AND ROLLING VOL (from the 6 month price history) ───────────────
 function buildDrawdown() {
   const P = (DATA.tickers[active].price_history||[]).filter(p=>ok(p.price));
+  const title = document.getElementById('drawdownTitle'); title.textContent = 'Distance from the highest close in 6 months';
   if(P.length<23) return naBox('drawdownWrap','not enough price history');
   const x = P.map(p=>p.date), px = P.map(p=>p.price);
   let peak = -Infinity; const dd = px.map(v=>(peak=Math.max(peak,v), (v/peak-1)*100));
@@ -898,13 +1034,18 @@ function buildDrawdown() {
   // 21 log returns, sample std, annualized: the same as vol_21d in the risk table
   const vol = px.map((_,i)=>{ if(i<21) return null; const w = lr.slice(i-20,i+1), m = w.reduce((a,v)=>a+v,0)/21;
     return Math.sqrt(w.reduce((a,v)=>a+(v-m)**2,0)/20*252)*100; });
+  const now = dd.at(-1), name = (y,text) => ({xref:'paper',x:0,xanchor:'left',xshift:-46,yref:'paper',y,yanchor:'bottom',yshift:6,text,showarrow:false,font:{family:SANS,size:13,color:'#929ba8'}});
+  title.textContent = now>-0.5 ? `${active} is at its highest close in 6 months` : `${active} is ${f(-now,0)}% below its highest close in 6 months`;
   plot('drawdownWrap',[
-    {x, y:dd, type:'scatter', mode:'lines', fill:'tozeroy', line:{color:'#e8655c',width:1}, fillcolor:'rgba(232,101,92,0.18)',
+    {x, y:dd, type:'scatter', mode:'lines', fill:'tozeroy', line:{color:'#e8655c',width:2}, fillcolor:'rgba(232,101,92,0.12)',
      hovertemplate:'%{x|%b %d}: %{y:.1f}% from the high<extra></extra>'},
-    {x, y:vol, type:'scatter', mode:'lines', yaxis:'y2', line:{color:'#ebe8e0',width:1.5},
-     hovertemplate:'%{x|%b %d}: 21D vol %{y:.1f}%<extra></extra>'}],
-    {...PLOT_BASE, margin:{t:8,r:8,b:8,l:8}, xaxis:{...AXIS(''),tickformat:'%b %d',nticks:5,anchor:'y2'},
-     yaxis:{...AXIS('Drawdown, %'),domain:[0.56,1]}, yaxis2:{...AXIS('21D vol, %'),domain:[0,0.42]}});
+    {x, y:vol, type:'scatter', mode:'lines', yaxis:'y2', line:{color:'#ebe8e0',width:2},
+     hovertemplate:'%{x|%b %d}: volatility %{y:.0f}% a year<extra></extra>'}],
+    {...PLOT_BASE, margin:{t:26,r:0,b:32,l:46}, hovermode:'closest', annotations:[name(1,'Distance from the running high'),name(0.4,'Volatility over 21 sessions, a year')],
+     xaxis:{...AXIS(''),automargin:false,showgrid:false,tickfont:{...PLOT_FONT,family:SANS},tickformat:'%b %d',tickangle:0,nticks:7,anchor:'y2',ticks:'outside',ticklen:8,tickcolor:'transparent'},
+     yaxis:{...AXIS(''),automargin:false,domain:[0.54,1],ticksuffix:'%',nticks:4,range:[Math.min(...dd)*1.06,0],zeroline:false}, yaxis2:{...AXIS(''),automargin:false,domain:[0,0.4],ticksuffix:'%',nticks:4,rangemode:'tozero',zeroline:false}});
+  const el = document.getElementById('drawdownWrap'); el.setAttribute('role','img');
+  el.setAttribute('aria-label',`${active}, 6 months: ${f(-now,1)}% below the high now, ${f(-Math.min(...dd),1)}% at the worst, volatility ${f(vol.at(-1),0)}% a year.`);
 }
 
 // ─── REVERSE DCF HEATMAP ─────────────────────────────────────────────────────
@@ -1011,26 +1152,13 @@ function buildIndustry() {
     + `<div class="${me.series.length?'caption':'signal-box'}" ${me.series.length?'':'style="margin:0"'}>${me.note}${me.series.length ? ' Lines show about 3 years. For context only: none of this feeds our value or rating.' : ''}</div>`;
 }
 
-// ─── RISK PANEL ───────────────────────────────────────────────────────────────
+// ─── RISK PANEL: five numbers, each with its own window ──────────────────────
 function buildRisk() {
-  const r = DATA.tickers[active].risk;
-  const riskColor=(k,v)=>{
-    if(!ok(v))return'var(--t2)';
-    if(['var_95','cvar','max_drawdown'].includes(k))return'#e8655c';
-    if(k==='beta')return v>1.2?'#e8655c':v>1.0?'#ebe8e0':'#48bd7c';
-    if(['sharpe','sortino'].includes(k))return v>1.5?'#48bd7c':v>1.0?'#ebe8e0':'#e8655c';
-    return'#ebe8e0';
-  };
-  const ratio = r.vol_21d/r.vol_63d, trend = !ok(ratio) ? '' : ratio>1.05 ? ', rising' : ratio<0.95 ? ', falling' : ', stable';  // 21D against 63D
-  const metrics=[
-    ['var_95','VaR 95% (1D)',`${pc(r.var_95)}`],['cvar','CVaR (ES)',`${pc(r.cvar)}`],
-    ['beta','Beta 63D vs S&P',f(r.beta)],['sharpe','Sharpe Ratio',f(r.sharpe)],
-    ['sortino','Sortino Ratio',f(r.sortino)],['max_drawdown','Max Drawdown',`${pc(r.max_drawdown)}`],
-    ['vol_21d',`Volatility 21D${trend}`,`${pc(r.vol_21d)}`],['vol_63d','Volatility 63D',`${pc(r.vol_63d)}`]
-  ];
-  document.getElementById('riskGrid').innerHTML = metrics.map(([k,label,val])=>`
-    <div class="risk-cell"><div class="risk-label">${label}</div>
-    <div class="risk-val" style="color:${riskColor(k,parseFloat(val))}">${val}</div></div>`).join('');
+  const r = DATA.tickers[active].risk, loss = n => ok(n) ? f(Math.abs(n),1)+'%' : 'n/a';
+  document.getElementById('riskGrid').innerHTML = [
+    ['Bad day','1 day in 20 lost at least this, last 12 months',loss(r.var_95)], ['Worst fall','from a high, last 13 months',loss(r.max_drawdown)],
+    ['Volatility','a year, last 3 months',pc(r.vol_63d,0)], ['Beta','against the S&P 500, last 3 months',f(r.beta)], ['Sharpe ratio','return for the risk, last 13 months',f(r.sharpe)]]
+    .map(([k,when,v])=>`<div class="risk-cell"><div>${k}<small>${when}</small></div><div class="risk-val">${v}</div></div>`).join('');
 }
 
 // ─── WHAT CHANGED since our last call for another price date ─────────────────
@@ -1195,7 +1323,7 @@ function buildHeads() {
 
 // ─── COMPS TABLE: stock, sector peers, peer median and the gap ───────────────
 function buildComps() {
-  const C = DATA.comps, v = DATA.tickers[active].vs_sector || {}, box = document.getElementById('compsContent');
+  const C = DATA.comps, d = DATA.tickers[active], v = d.vs_sector || {}, box = document.getElementById('compsContent');
   const sector = C?.[active]?.sector;
   document.getElementById('compsLabel').textContent = `Comps: ${sector??'n/a'}`;
   if(!C||!C[active]){box.innerHTML='<div class="signal-box" style="margin:12px">n/a: no comps for this ticker in this data file</div>';return;}
@@ -1209,7 +1337,7 @@ function buildComps() {
       + tr('agg',`${active} vs median`,COMPS.map(([,k,,vs])=>vs(v[k],v[k+'_median']))) : ''}
     </tbody></table>
     ${peers.length ? '' : `<div class="signal-box" style="margin:12px">n/a: no other ${sector??''} names in the universe, so no peer median</div>`}
-    <div class="caption" style="padding:0 var(--gut) 24px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. FCF yield is TTM operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
+    <div class="caption" style="padding:0 var(--gut) 24px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. Net margin and ROE are Yahoo's own 12 month figures${d.financials.through ? `, the margin of ${active} to ${monthOf(d.financials.through)}` : ''}. This ROE can differ from the return on equity chart above, which divides by equity at the end of the period. FCF yield is 12 month operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
 }
 
 // ─── UNIVERSE SCATTERS: gold = selected, white = sector peers (labeled), grey = the rest ─
@@ -1293,43 +1421,37 @@ function buildExcess() {
     {...PLOT_BASE,margin:{t:4,r:12,b:8,l:8},xaxis:AXIS('pp'),yaxis:{...AXIS(''),tickfont:{...PLOT_FONT,color:'#ebe8e0'}}});
 }
 
-// ─── SENTIMENT: next FY EPS revisions and the last 4 earnings surprises ───────
+// ─── ESTIMATES: next fiscal year EPS and how it moved ─────────────────────────
 function buildRevisions() {
-  const S = DATA.tickers[active].sentiment, note = document.getElementById('surpriseNote');
-  if(!S){ naBox('revisionContent','not in this data export'); naBox('surpriseWrap','not in this data export'); note.textContent=''; return; }
+  const S = DATA.tickers[active].sentiment;
+  if(!S) return naBox('revisionContent','not in this data export');
   const n = v => ok(v) ? v : 'n/a', sg = v => ok(v)&&Math.abs(v)>=0.05 ? sign(v) : '';  // a flat 0.0% is not a signal
   document.getElementById('revisionContent').innerHTML = `<table class="vs-table">
-    <tr><td>Next fiscal year EPS, consensus</td><td>${dollar(S.eps_next_fy)}</td></tr>
+    <tr><td>Average estimate now</td><td>${dollar(S.eps_next_fy)}</td></tr>
     <tr><td>Change over 30 days</td><td class="${sg(S.rev_30d)}">${pct(S.rev_30d)}</td></tr>
     <tr><td>Change over 90 days</td><td class="${sg(S.rev_90d)}">${pct(S.rev_90d)}</td></tr>
-    <tr><td>Analysts revising up / down, 30 days</td><td>${n(S.up_30d)} / ${n(S.down_30d)}</td></tr></table>`;
-  const Q = (S.surprises||[]).filter(q=>ok(q.surprise_pct));
-  if(!Q.length){ naBox('surpriseWrap','no earnings surprises from Yahoo'); note.textContent=''; return; }
-  const x = Q.map(q=>new Date(q.quarter+'T12:00').toLocaleDateString('en-US',{month:'short',year:'2-digit'}));
-  // pad the range so labels outside the bars never sit on the date labels
-  const ys = Q.map(q=>q.surprise_pct), lo = Math.min(0,...ys), hi = Math.max(0,...ys), pad = (hi-lo)*0.2 || 1;
-  plot('surpriseWrap',[{type:'bar', x, y:Q.map(q=>q.surprise_pct), text:Q.map(q=>pct(q.surprise_pct)), textposition:'outside',
-    cliponaxis:false, textfont:PLOT_FONT, marker:{color:Q.map(q=>q.surprise_pct>=0?'rgba(72,189,124,0.7)':'rgba(232,101,92,0.7)')},
-    customdata:Q.map(q=>[dollar(q.actual),dollar(q.estimate)]),
-    hovertemplate:'%{x}: EPS %{customdata[0]} vs %{customdata[1]} expected<extra></extra>'}],
-    {...PLOT_BASE, margin:{t:18,r:8,b:8,l:8}, xaxis:{...AXIS(''),type:'category'}, yaxis:{...AXIS('Surprise, %'),range:[lo-pad,hi+pad]}});
-  note.textContent = 'Actual EPS as Yahoo reports it against the consensus estimate, labeled by quarter end; one off gains or charges can make a surprise very large. Revisions track the next fiscal year consensus; n/a when the older estimate is not positive.';
+    <tr><td>Analysts who raised / cut it, 30 days</td><td>${n(S.up_30d)} / ${n(S.down_30d)}</td></tr></table>`;
 }
 
-// ─── POSITIONING: recommendation trend, short interest, insider activity ─────
+// ─── ANALYST RATINGS: counts now and in the 3 months before, buy side blue like the Street, sell side orange, brighter is stronger ─
+const VOTES = [['strongBuy','Strong buy','#8fc0f0','#000'],['buy','Buy','#3d8bd8','#000'],['hold','Hold','#4b5663','#fff'],['sell','Sell','#c96a2b','#000'],['strongSell','Strong sell','#f2a566','#000']];
+function buildRatings() {
+  const S = DATA.tickers[active].sentiment, title = document.getElementById('ratingTitle'), sum = r => VOTES.reduce((a,[k])=>a+(r[k]||0),0);
+  title.textContent = 'Analyst ratings';
+  if(!S) return naBox('ratingContent','not in this data export');
+  const R = (S.recommendations||[]).filter(sum).sort((a,b)=>parseInt(b.period)-parseInt(a.period)), max = Math.max(...R.map(sum));  // 0m, -1m ... -3m
+  if(!R.length) return naBox('ratingContent','no recommendation counts from Yahoo');
+  if(R[0].period==='0m') title.textContent = `${(R[0].strongBuy||0)+(R[0].buy||0)} of ${sum(R[0])} analysts say buy`;
+  const when = p => p==='0m' ? 'Now' : `${-parseInt(p)} month${p==='-1m'?'':'s'} ago`, used = VOTES.filter(([k])=>R.some(r=>r[k]));
+  document.getElementById('ratingContent').innerHTML = `<div class="votes">${R.map(r=>`<span>${when(r.period)}</span>
+    <div role="img" aria-label="${when(r.period)}: ${VOTES.map(([k,n])=>`${r[k]||0} ${n.toLowerCase()}`).join(', ')}">${used.map(([k,n,bg,ink])=>r[k] ? `<i style="flex:${r[k]};background:${bg};color:${ink}" data-tip="${when(r.period)}: ${r[k]} ${n.toLowerCase()}">${r[k]/max>0.04?r[k]:''}</i>` : '').join('')}${max>sum(r) ? `<i style="flex:${max-sum(r)}"></i>` : ''}</div>
+    <span class="num quiet">${sum(r)}</span>`).join('')}</div><div class="key">${used.map(([,n,bg])=>`<span><i style="background:${bg}"></i>${n}</span>`).join('')}</div>`;
+}
+
+// ─── POSITIONING: short interest and insider activity ───────────────────────
 function buildPositioning() {
   const S = DATA.tickers[active].sentiment;
-  if(!S){ naBox('ratingWrap','not in this data export'); naBox('positionContent','not in this data export'); return; }
-  const R = [...(S.recommendations||[])].sort((a,b)=>parseInt(a.period)-parseInt(b.period));  // -3m ... 0m
-  if(R.length){
-    const K = [['strongBuy','Strong buy','#48bd7c'],['buy','Buy','rgba(72,189,124,0.5)'],['hold','Hold','rgba(255,255,255,0.28)'],
-               ['sell','Sell','rgba(232,101,92,0.55)'],['strongSell','Strong sell','#e8655c']];
-    const x = R.map(r=>r.period==='0m' ? 'Now' : `${-parseInt(r.period)}M ago`);
-    plot('ratingWrap', K.map(([k,name,color])=>({type:'bar', name, x, y:R.map(r=>r[k]), marker:{color},
-      hovertemplate:`%{x}: %{y} ${name.toLowerCase()}<extra></extra>`})),
-      {...PLOT_BASE, barmode:'stack', showlegend:true, legend:{font:PLOT_FONT,bgcolor:'transparent',orientation:'h',y:-0.22,traceorder:'normal'},
-       margin:{t:8,r:8,b:8,l:8}, xaxis:{...AXIS(''),type:'category'}, yaxis:AXIS('Analysts')});
-  } else naBox('ratingWrap','no recommendation counts from Yahoo');
+  if(!S) return naBox('positionContent','not in this data export');
   const sh = S.short || {}, ins = S.insider || {}, cnt = v => ok(v) ? Number(v).toLocaleString('en-US') : 'n/a';
   document.getElementById('positionContent').innerHTML = `<table class="vs-table">
     ${[['Short interest, % of float',pc(sh.pct_float,2)],['Days to cover',ok(sh.days_to_cover)?f(sh.days_to_cover,1):'n/a'],
@@ -1339,7 +1461,7 @@ function buildPositioning() {
 }
 
 // ─── FOLDS: drawn when opened, a chart in a closed <details> would get the wrong size ─
-const FOLDS = {foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldDupont:buildDupont, foldPositioning:buildPositioning,
+const FOLDS = {foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldPositioning:buildPositioning,
   foldChanged:buildChanged, foldCorr:buildCorr, foldMacro:buildMacro};
 document.addEventListener('toggle', e=>{ if(e.target.open) FOLDS[e.target.id]?.(); }, true);  // toggle does not bubble
 function buildTeasers() {
@@ -1348,7 +1470,6 @@ function buildTeasers() {
   const C = d.track?.changed;
   set('changedTeaser', !C || d.not_rated ? noChange(d) : [...changeNotes(C), `Since ${day(C.since)}: ${C.rows.rating.from===C.rows.rating.to ? `still ${C.rows.rating.to}` : `${C.rows.rating.from} to ${C.rows.rating.to}`}, value ${
     ok(C.rows.value.from)?'$'+f(C.rows.value.from,0):'n/a'} to ${ok(C.rows.value.to)?'$'+f(C.rows.value.to,0):'n/a'}`].join('. '));
-  set('dupontTeaser', `ROE ${pc(d.dupont?.roe,1)}, operating cash flow ${ok(d.quality?.cfo_ni) ? f(d.quality.cfo_ni,2)+'×' : 'n/a'} net income`);
   set('positionTeaser', `Short interest ${pc(d.sentiment?.short?.pct_float,1)} of float`);
   set('macroTeaser', `10Y ${pc(m.ust_10y)}, VIX ${f(m.vix,1)}, WTI ${dollar(m.wti)}`);
 }
@@ -1364,7 +1485,10 @@ function renderAll() {
   buildFootball();
   buildRelative();
   buildQuarters();
+  buildRatings();
   buildRevisions();
+  buildFlow();
+  buildDupont();
   buildIndustry();
   buildRisk();
   buildDrawdown();
@@ -1384,10 +1508,10 @@ function setActive(t) {
   history.replaceState(null,'','#'+t);
   cancelAnimationFrame(frame); frame = requestAnimationFrame(renderAll);  // held arrow key: one render per frame
 }
-// these two place labels and margins by their width. Their own frame id: a resize must never cancel a waiting
+// these place labels and margins by their width. Their own frame id: a resize must never cancel a waiting
 // renderAll, and it leaves the sliders where the reader put them
 let width = innerWidth, resized = 0;
-window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); }); });
+window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); buildQuarters(); buildFlow(); buildDupont(); }); });
 const hashTicker = () => { const t = location.hash.slice(1).toUpperCase(); return DATA.tickers[t] ? t : null; };
 window.addEventListener('hashchange',()=>{ const t = DATA && hashTicker(); if(t && t!==active) setActive(t); });
 document.addEventListener('keydown',e=>{
