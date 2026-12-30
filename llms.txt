@@ -27,4 +27,4 @@ Stocks: AAPL, AMZN, BAC, BLK, CAT, CVX, GE, GOOGL, GS, HD, JEF, JPM, LAZ, META, 
 
 ## How to cite
 
-DogInfantry, Sellside Research Engine, version 2.0.0, 2026, https://github.com/DogInfantry/sellside-research-engine. For a value or rating, add its price date and link the dashboard.
+DogInfantry, Sellside Research Engine, version 1.5.0, 2026, https://github.com/DogInfantry/sellside-research-engine. For a value or rating, add its price date and link the dashboard.

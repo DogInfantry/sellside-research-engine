@@ -2,7 +2,7 @@
 
 Back to the [README](../README.md).
 
-## v2.0.0, December 31, 2026
+## v1.5.0, December 31, 2026
 
 The model, the house rating, the public call log and the whole page are new since v1.4.0.
 
@@ -23,6 +23,7 @@ The model, the house rating, the public call log and the whole page are new sinc
 - **feat**: Each stock vs its sector ETF and the S&P 500 ([#59](https://github.com/DogInfantry/sellside-research-engine/pull/59)); legibility pass ([#58](https://github.com/DogInfantry/sellside-research-engine/pull/58)); screen bars by ticker ([#57](https://github.com/DogInfantry/sellside-research-engine/pull/57))
 - **fix**: DCF inputs: all share classes, consensus +1y growth, Blume beta, no FCF DCF for banks ([#55](https://github.com/DogInfantry/sellside-research-engine/pull/55)); snake_case security master columns ([#52](https://github.com/DogInfantry/sellside-research-engine/pull/52)); note heatmap and radar ([#56](https://github.com/DogInfantry/sellside-research-engine/pull/56)); dates no longer shift a day in US timezones ([#51](https://github.com/DogInfantry/sellside-research-engine/pull/51))
 - **feat**: Dashboard on live pipeline data plus the weekday refresh workflow ([#50](https://github.com/DogInfantry/sellside-research-engine/pull/50))
+- **fix**: `LICENSE` is now the official Apache License 2.0 text. The old file had shortened and reworded clauses, so GitHub did not recognize it
 - **docs**: CLAUDE.md project notes (#53, #54, #63). README rewritten, with the methodology and this changelog in `docs/`, and an About section on the page that reads without JavaScript
 
 ## v1.4.0, June 1, 2026

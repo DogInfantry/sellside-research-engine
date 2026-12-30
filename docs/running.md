@@ -20,7 +20,7 @@ Use a venv (`python -m venv .venv`, then `source .venv/bin/activate` or `.venv\S
 2. Import the fork in Vercel. `vercel.json` makes it a static site with no build step.
 3. Enable Actions in the fork so `refresh-data.yml` commits fresh data every weekday (an optional `SEC_USER_AGENT` secret is used when set).
 
-Forks and redistributions must keep the [NOTICE](../NOTICE) file and credit the original repository.
+Copies must keep the [license](../LICENSE) and the [NOTICE](../NOTICE) file. `NOTICE` also asks for credit to the original repository.
 
 ## Outputs
 

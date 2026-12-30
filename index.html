@@ -669,7 +669,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 </section>
 
 <div class="footer">
-  <span>Sellside Research Engine v2.0.0, by DogInfantry · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a>. For research and education, not investment advice.</span>
+  <span>Sellside Research Engine v1.5.0, by DogInfantry · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a>. For research and education, not investment advice.</span>
   <span id="genAt"></span>
 </div>
 </div><!-- #base -->
@@ -1030,7 +1030,8 @@ function buildFlow() {
   const W = el.clientWidth, small = W<700, max = Math.max(...N.map(n=>n.v)), P = [], T = [], text = (x,y,t,c='',a='start') => T.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}">${t}</text>`);
   const shape = (path,fill,t) => P.push(`<path d="${path}" fill="${fill}" data-tip="${t}"/>`), G = '#C9A84C', step = i => { const a = N[i], b = N[i+1], up = b.v>a.v, by = Math.abs(b.v-a.v); return {a,b,up,by,why:up?b.more:b.less,t:`${up?'+':'-'}${bn(by)}`}; };
   // about 6.6px a letter: long labels take a second line on narrow screens
-  const wrap = (x,y,t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
+  const lines = (t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } return L; };
+  const wrap = (x,y,t,w) => { const L = lines(t,w); L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
   // the two ratios the ribbons imply
   const Qy = d.quality || {}, RATIOS = [['Operating cash flow per $1 of net profit',ok(Qy.cfo_ni)?'$'+f(Qy.cfo_ni,2):'n/a'],['Capital spending, share of sales',pc(Qy.capex_pct_revenue,1)]];
   let h;
@@ -1050,7 +1051,7 @@ function buildFlow() {
         const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36, ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
       else shape(`M${x+NODE} ${Y0}H${W}v${t}H${x+NODE}z`,'url(#left)',`${n.name}: ${bn(n.v)}`);
       shape(`M${x} ${Y0}h${NODE}v${t}h${-NODE}z`,G,`${n.name}: ${bn(n.v)}${i?`, ${share(n.v)} of sales`:''}`); h = Math.max(h,Y0+t); });
-    const two = X(1)<270 ? 18 : 0; h = Math.max(h,low+54+two);  // in the room below the thin end
+    const two = 18*(Math.max(...RATIOS.map(([t])=>lines(t,X(1)-16).length))-1); h = Math.max(h,low+54+two);  // in the room below the thin end
     RATIOS.forEach(([t,v],i)=>{ wrap(X(2+i),h-26-two,t,X(1)-16); text(X(2+i),h-2,v,'big'); });
   }
   const fade = (id,c,a,b) => `<linearGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="${b}"/></linearGradient>`;

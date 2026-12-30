@@ -17,7 +17,7 @@
   <a href="https://sellside-research-engine.vercel.app/#MSFT"><img src="docs/img/hero.png" width="100%" alt="First screen for Microsoft at the December 29, 2026 close. The headline reads: We say $326. The Street says $635. The market pays $462. Below it, six months of price open into every run of the model, with the bear, base and bull case beside the range of analyst targets."/></a>
 </p>
 
-**Open source equity research in Python.** Analysts publish a target. The market sets a price. This project adds a third number: what a plain, open model says the stock is worth, for most of them a discounted cash flow (DCF) model. Every weekday it values 19 US stocks, shows the gap to the other two numbers, and writes each rating to a log that is never edited.
+Sellside Research Engine is open source equity research and stock valuation in Python. Analysts publish a target. The market sets a price. This project adds a third number: what an open model, for most stocks a discounted cash flow (DCF), says the stock is worth. Every weekday it values 19 US stocks, shows the gap to the other two numbers, and writes each rating to a log that is never edited.
 
 - **Open.** Every value comes from code in this repository. Move the sliders on the page and see what you would have to believe.
 - **Takes a side.** Our value stands next to the Street's target and the price, for every stock, even where that looks odd.
@@ -135,4 +135,4 @@ Bug reports, questions and ideas go in [Issues](https://github.com/DogInfantry/s
 
 ## License and citation
 
-Apache 2.0, see [LICENSE](LICENSE). Forks and copies must keep the [NOTICE](NOTICE) file and credit the original repository. To cite the project, use "Cite this repository" in the sidebar, which reads [CITATION.cff](CITATION.cff).
+The code is under the Apache License 2.0, see [LICENSE](LICENSE). Copies must keep the license and the [NOTICE](NOTICE) file. `NOTICE` also asks for credit to the original repository. To cite the project, use "Cite this repository" in the sidebar, which reads [CITATION.cff](CITATION.cff).
