@@ -65,11 +65,15 @@ def test_scenarios_are_ordered_bear_base_bull(growth, reinvestment, wacc):
 
 
 def test_base_rate_uses_real_growth_and_only_the_largest_companies():
-    # 13% nominal is about 10.8% real: above the 10% line that 3.9% of 10 year periods passed
+    # 13% nominal is about 10.8% real: above the 10% a year that net income passed in 22.4% of 10 year periods
     hit = base_rate(0.13, sales=200e9)
-    assert (hit["threshold"], hit["share"]) == (0.10, 0.039) and hit["real_cagr"] == pytest.approx(1.13 / 1.02 - 1)
-    assert base_rate(0.115, sales=200e9)["threshold"] == 0.05  # 9.3% real, not above 10%
-    assert base_rate(0.18, sales=200e9)["share"] == 0.009
+    assert (hit["threshold"], hit["share"]) == (0.10, 0.224) and hit["real_cagr"] == pytest.approx(1.13 / 1.02 - 1)
+    assert base_rate(0.115, sales=200e9)["threshold"] == 0.0  # 9.3% real, not above 10%
+    # the book counts in 10 point steps, so the next line up comes along: 9.3% is close to it
+    near = base_rate(0.115, sales=200e9)
+    assert (near["share"], near["next_threshold"], near["next_share"]) == (0.641, 0.10, 0.224)
+    assert base_rate(0.50, sales=200e9)["next_share"] is None  # above the last line
+    assert base_rate(0.24, sales=200e9)["share"] == 0.083
     assert base_rate(0.13, sales=52e9) is None  # $50bn in 2015 dollars is about $70bn today
     assert base_rate(0.13, sales=None) is None and base_rate(0.0, sales=200e9) is None
 

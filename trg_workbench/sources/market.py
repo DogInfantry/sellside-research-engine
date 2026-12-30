@@ -27,6 +27,12 @@ TTM_ROWS = {"Operating Income": "ttm_ebit", "Depreciation Amortization Depletion
             "Capital Expenditure": "ttm_capex", "Operating Cash Flow": "ttm_ocf"}
 
 
+def stocks_behind_index(close: pd.DataFrame) -> bool:
+    """True when no US stock has a close on the newest day of the S&P 500."""
+    newest = lambda names: close.reindex(columns=names).dropna(how="all").index.max()
+    return newest(DEFAULT_US_TICKERS) < newest([SP500_TOTAL_RETURN])  # False when either side is empty (NaT)
+
+
 class MarketDataClient:
     def __init__(self, cache_dir: Path | None = None) -> None:
         self.cache_dir = cache_dir or CACHE_DIR / "market"
@@ -50,14 +56,15 @@ class MarketDataClient:
         start_date = min(as_of_date - timedelta(days=PRICE_DAYS), date.fromisoformat(first or "9999-12-31"))
         end_date = as_of_date + timedelta(days=1)
         tickers = sorted({*self._all_tickers(), *logged, SP500_TOTAL_RETURN})
-        raw = yf.download(
-            tickers=tickers,
-            start=start_date.isoformat(),
-            end=end_date.isoformat(),
-            auto_adjust=True,
-            progress=False,
-            threads=True,
-        )
+        def download() -> pd.DataFrame:
+            return yf.download(tickers=tickers, start=start_date.isoformat(), end=end_date.isoformat(),
+                               auto_adjust=True, progress=False, threads=True)
+
+        raw = download()
+        # Yahoo can leave out the newest day for every stock while the index has it (2026-12-30): one more try
+        if not raw.empty and stocks_behind_index(raw["Close"]):
+            time.sleep(60)
+            raw = download()
         if raw.empty:
             raise RuntimeError("Yahoo Finance returned no price history.")
 
