@@ -275,11 +275,10 @@ def case_lines(b: dict) -> dict:
         need, own = wi["needs"][len(wi["needs"]) // 2], ri["roe"]
         if need is not None and abs(need - own) >= 1:
             say(need < own, f"The price needs a return on equity of {need:.1f}% for good. The last 12 months had {own:.1f}%.")
-    rate = rd["base_rate"]
+    rate = rd["profit_base_rate"]
     if rate and rate["share"] < 5:
-        share = f"{rate['share']:.1f}%" if rate["share"] else "none"
         say(False, f"Growing {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation, which is rare: of 10 year periods that began with sales above $50B, "
-                   f"{share} had sales growing more than {rate['threshold']:.0f}% a year after inflation.")
+                   f"{rate['share']:.1f}% had net income growing more than {rate['threshold']:.0f}% a year after inflation.")
 
     pe, peers, n = (b["vs_sector"][k] for k in ("fwd_pe", "fwd_pe_median", "peers"))
     if pe and peers and abs(pe / peers - 1) >= 0.15:
@@ -315,7 +314,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
 
     dcf = {**dict.fromkeys(["bear", "base", "bull", "wacc", "terminal_growth", "rf", "ebit_b", "ebit_basis", "ebit_through",
                             "reinvestment", "growth", "terminal_share", "fades"]), "fade_values": [], "grid": []}
-    rdcf = {"implied_cagr": None, "own_cagr": None, "consensus_growth": None, "base_rate": None, "sensitivity": []}
+    rdcf = {"implied_cagr": None, "own_cagr": None, "consensus_growth": None, "profit_base_rate": None, "sensitivity": []}
     if val:
         inputs = val["inputs"]
         cases = {k: val["scenarios"][f"{k.title()} Case"] for k in ("bear", "base", "bull")}
@@ -339,7 +338,7 @@ def ticker_block(row: pd.Series, px: pd.Series, val: dict | None, risk: pd.Serie
         if val["reverse_dcf"]:
             rev, rate = val["reverse_dcf"], val["reverse_dcf"]["base_rate"]
             rdcf.update(implied_cagr=num(rev["implied_cagr"], 100, 1), own_cagr=num(rev["own_cagr"], 100, 1),
-                        base_rate=rate and {k: num(v, 100, 1) for k, v in rate.items()})
+                        profit_base_rate=rate and {k: num(v, 100, 1) for k, v in rate.items()})
         waccs = [round(dcf["wacc"] + s, 1) for s in WACC_STEPS]
         rdcf["sensitivity"] = [
             {"wacc": w, "tg": tg, "implied": num(implied_cagr(price, val["firm"], w / 100, tg / 100), 100, 1)}
