@@ -89,7 +89,7 @@ Each module is intentionally self-contained. A contribution to `valuation.py` sh
    ```bash
    pytest
    ```
-5. **Update the README** if you add a new CLI flag, data source, or output format
+5. **Update the README or the pages in `docs/`** if you add a new CLI flag, data source, or output format
 6. **PR description** should include:
    - What changed and why
    - How to test it manually (ticker + date + command)

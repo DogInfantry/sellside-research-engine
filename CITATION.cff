@@ -1,9 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Sellside Research Engine"
+abstract: "An open model that values 19 US stocks, shows where it disagrees with Wall Street analysts and the market price, and logs and scores every rating in public."
 type: software
 authors:
   - alias: DogInfantry
+version: 1.5.0
+date-released: 2026-12-31
 repository-code: "https://github.com/DogInfantry/sellside-research-engine"
 url: "https://sellside-research-engine.vercel.app"
 license: Apache-2.0
+keywords:
+  - equity research
+  - stock valuation
+  - discounted cash flow
+  - reverse DCF

@@ -1,19 +1,30 @@
 # Sellside Research Engine
 
-> Open source equity research dashboard and Python pipeline. It screens 21 US stocks on valuation, growth, quality and momentum, values them with a bear/base/bull DCF, a reverse DCF (the growth the price implies) or, for banks and brokers, residual income (two advisory firms are not rated), ranks them into a relative house rating (Overweight, Equal weight, Underweight) next to the Street's, logs every daily call in calls.csv, scores those calls in public with no hindsight, and adds peer comps, risk metrics, sentiment, sector rotation and a few official industry figures (context only, never part of a value or rating). Data comes from SEC EDGAR XBRL, Yahoo Finance, FRED, the FDIC and the ECB, and is refreshed every weekday at 22:00 UTC by GitHub Actions. Missing values are null in the JSON and n/a on the page; the few model defaults (5% growth, 5.3% risk free fallback, beta 1.0) are documented in the README. Research and education tool, not investment advice.
+> An open stock model that says where it disagrees with Wall Street and the market, then keeps score in public. It covers 21 US stocks and puts its own value on 19 of them, next to the average analyst target and the price. Every rating is written to an append only log and scored from the first close after it was recorded. For research and education, not investment advice.
 
-## Live
+What to know before quoting it:
 
-- [Dashboard](https://sellside-research-engine.vercel.app/): Company, Where we disagree, Peers and Scorecard views for all 21 names, in house rank order
-- [Dashboard data (JSON)](https://sellside-research-engine.vercel.app/dashboard_data.json): every number on the page. Top level keys: generated_at, as_of, macro, macro_chg, macro_as_of, rates, tickers, industry, scorecard, benchmarks, comps, pe_growth_fit, sectors, correlation_matrix, catalysts
-- [Call log (CSV)](https://github.com/DogInfantry/sellside-research-engine/blob/main/calls.csv): one house and one Street call per name and price date, append only. Count a call from the first New York close after recorded_at, not from its price date
+- Ratings are relative. Overweight, Equal weight and Underweight are the top, middle and bottom third of the 19 rated stocks by the return their value implies. An Overweight can be worth less than its price.
+- "Street" ratings (BUY, HOLD, SELL) are this project's label for the average analyst target: above +10% of the price, below -10%, or in between. They are not the analysts' own ratings.
+- The track record is too short to judge. The first house calls were logged on 2026-12-28, and nothing is judged before 12 windows of 21 sessions, about a year.
+- Values change on weekdays. Give the date (`as_of`, or the last date in a stock's `price_history`) with any number.
+- Company figures on the live site come from Yahoo Finance. The code can also read SEC filings. The key `fundamentals_source` says which source was used.
+- LAZ and PJT are covered but not rated. No language model is used for values or ratings.
 
-## Source
+Stocks: AAPL, AMZN, BAC, BLK, CAT, CVX, GE, GOOGL, GS, HD, JEF, JPM, LAZ, META, MS, MSFT, NVDA, PG, PJT, UNH, XOM
 
-- [Repository](https://github.com/DogInfantry/sellside-research-engine): Apache 2.0 licensed code
-- [README](https://github.com/DogInfantry/sellside-research-engine/blob/main/README.md): features, quick start, methodology and FAQ
-- [License](https://github.com/DogInfantry/sellside-research-engine/blob/main/LICENSE)
+## Data
 
-## Optional
+- [dashboard_data.json](https://sellside-research-engine.vercel.app/dashboard_data.json): every number on the page. `tickers.MSFT.house` holds our value, bear and bull case, rank and rating; `tickers.MSFT.price` and `price_target` the price and the average analyst target; `scorecard` the results so far
+- [calls.csv](https://raw.githubusercontent.com/DogInfantry/sellside-research-engine/main/calls.csv): one house row and one Street row per stock and price date. Count a call from the first New York close after `recorded_at`, never from its price date
 
-- [Contributing guide](https://github.com/DogInfantry/sellside-research-engine/blob/main/CONTRIBUTING.md)
+## Pages
+
+- [Dashboard](https://sellside-research-engine.vercel.app/): the live page. Add a ticker to open a stock, for example `#MSFT`
+- [Repository](https://github.com/DogInfantry/sellside-research-engine): code and README
+- [Methodology](https://raw.githubusercontent.com/DogInfantry/sellside-research-engine/main/docs/methodology.md): every formula, rule and known limit
+- [How to run it](https://raw.githubusercontent.com/DogInfantry/sellside-research-engine/main/docs/running.md): options, research note, own deployment
+
+## How to cite
+
+DogInfantry, Sellside Research Engine, version 1.5.0, 2026, https://github.com/DogInfantry/sellside-research-engine. For a value or rating, add its price date and link the dashboard.

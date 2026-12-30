@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sellside Research Engine: Open Source Equity Research Dashboard</title>
-<meta name="description" content="Open source equity research dashboard: DCF, reverse DCF, peer comps, factor screening and risk from live SEC EDGAR, Yahoo Finance and FRED data, refreshed weekdays."/>
+<title>Sellside Research Engine: Open Source Equity Research</title>
+<meta name="description" content="Open model on 21 US stocks: values 19 of them, shows where it disagrees with Wall Street and the price, and scores every call in public. DCF and reverse DCF."/>
 <link rel="canonical" href="https://sellside-research-engine.vercel.app/"/>
 <meta name="theme-color" content="#0a0c0f"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0e11'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' fill='%23C9A84C' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Sellside Research Engine"/>
-<meta property="og:title" content="Sellside Research Engine: Open Source Equity Research Dashboard"/>
-<meta property="og:description" content="Covers 21 US stocks with its own DCF or residual income value and a relative rating, plus peer comps and risk, from live SEC EDGAR, Yahoo Finance and FRED data, refreshed every weekday."/>
+<meta property="og:title" content="Sellside Research Engine: Open Source Equity Research"/>
+<meta property="og:description" content="We say, the Street says, the market pays. An open model puts its own value on 19 of 21 US stocks every weekday and logs every rating in public."/>
 <meta property="og:url" content="https://sellside-research-engine.vercel.app/"/>
 <meta property="og:image" content="https://sellside-research-engine.vercel.app/docs/img/og.png"/>
 <meta property="og:image:width" content="1280"/>
 <meta property="og:image:height" content="640"/>
-<meta property="og:image:alt" content="Sellside Research Engine dashboard: house rating and value for one stock, a price chart that fans out to bear, base and bull cases, and sliders for growth, WACC and fade"/>
+<meta property="og:image:alt" content="First screen of the dashboard for Microsoft: our value, the Street's target and the market price in one sentence, above a price chart that opens into every run of the model"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Sellside Research Engine","url":"https://sellside-research-engine.vercel.app/","description":"Open source equity research dashboard: DCF, reverse DCF, residual income, peer comps, relative ratings, factor screening and risk analytics for 21 US stocks, built from SEC EDGAR, Yahoo Finance, FRED and ECB data and refreshed every weekday.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}},
-{"@type":"SoftwareSourceCode","name":"sellside-research-engine","codeRepository":"https://github.com/DogInfantry/sellside-research-engine","programmingLanguage":["Python","JavaScript"],"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}}
+{"@type":"WebApplication","name":"Sellside Research Engine","url":"https://sellside-research-engine.vercel.app/","description":"Open model on 21 US stocks: values 19 of them, shows where it disagrees with Wall Street and the price, and scores every call in public. DCF and reverse DCF.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}},
+{"@type":"SoftwareSourceCode","name":"sellside-research-engine","description":"Python pipeline and static dashboard behind Sellside Research Engine.","codeRepository":"https://github.com/DogInfantry/sellside-research-engine","programmingLanguage":["Python","JavaScript"],"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"}},
+{"@type":"Dataset","name":"Sellside Research Engine: daily stock values, ratings and call log","description":"Model value, bear and bull case, rank and relative rating for 19 US stocks and the mean analyst target for 21, updated on weekdays, plus an append only log of every daily call.","url":"https://sellside-research-engine.vercel.app/#about","isAccessibleForFree":true,"creator":{"@type":"Person","name":"DogInfantry","url":"https://github.com/DogInfantry"},"distribution":[{"@type":"DataDownload","name":"Every number on the page","encodingFormat":"application/json","contentUrl":"https://sellside-research-engine.vercel.app/dashboard_data.json"},{"@type":"DataDownload","name":"Call log","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/DogInfantry/sellside-research-engine/main/calls.csv"}]}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -43,7 +44,7 @@
 }
 html{overflow-y:scroll;scrollbar-color:#39424d var(--bg)}  /* always there, so charts are measured at their final width */
 body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
-#app{max-width:1760px;margin:0 auto}
+#app,#base{max-width:1760px;margin:0 auto}
 /* numbers and tickers read in mono, labels and prose in sans */
 td,.risk-val,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 ::selection{background:rgba(201,168,76,.35)}
@@ -208,7 +209,6 @@ tr.active-row td{background:#14130e}
 
 /* FOOTER */
 .footer{border-top:1px solid var(--line);padding:24px var(--gut);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:13px;color:var(--t2)}
-.footer-about{flex-basis:100%;max-width:900px}
 .footer a{color:var(--t1)}
 
 /* LOADING */
@@ -273,9 +273,13 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 .prose{color:var(--t2);line-height:1.6}
 .prose ul{padding-left:16px}
 .prose li{margin-bottom:8px;text-wrap:pretty}
+.prose .lede{font-size:18px;color:var(--t1);text-wrap:pretty}
+.qa h3{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:4px}
 .prose b{color:var(--t1);font-weight:600}
 .prose a,.case a,.caption a{color:var(--t1)}
 
+/* "not rated" is wider than its box here: two lines */
+@media (max-width:1399px){.tick-btn.none span{white-space:normal;line-height:1.05;width:min-content;margin:0 auto}}
 /* MEDIUM: the verdict leaves the chart, the strip takes two rows */
 @media (max-width:1199px){
   .strip{grid-template-columns:1fr}
@@ -295,10 +299,10 @@ svg [data-tip]:hover{filter:brightness(1.25)}
   .belief>*{padding-bottom:0}.belief>:last-child{padding-bottom:20px}
   .facts{grid-template-columns:1fr 1fr}
   .bar{flex-wrap:wrap}.brand{padding-top:10px}.status{flex-basis:100%;order:2;text-align:left}
-  .secnav{flex-basis:100%;order:3;margin-left:-6px;gap:2px}.secnav a{padding:10px 6px;white-space:nowrap}
+  .secnav{flex-basis:100%;order:3;margin-left:-5px;gap:0}.secnav a{padding:10px 5px;white-space:nowrap}
   #navSym{display:none}
   #tickerStrip{grid-template-columns:repeat(7,1fr)}
-  .tick-btn{height:46px;margin-bottom:6px}.tick-btn.none span{white-space:normal;line-height:1.05;width:min-content;margin:0 auto}
+  .tick-btn{height:46px;margin-bottom:6px}
   .headline{padding-top:16px}
   .say{font-size:28px}.say span{display:block}
   .sec-head{padding-top:48px}
@@ -308,8 +312,14 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 #rdcfContent,#sectorHeat,#valueGrid{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
+
+<noscript>
+  <div class="bar"><b class="brand" style="padding:12px 0">Sellside Research Engine</b></div>
+  <p style="padding:24px var(--gut)">The charts on this page need JavaScript. What the project does and where its data files are is written below.</p>
+</noscript>
 
 <div id="loader">
   <div class="brand" style="color:var(--t1)">Sellside Research Engine</div>
@@ -321,7 +331,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 <header class="bar">
   <h1 class="brand">Sellside Research Engine</h1>
   <nav class="secnav" aria-label="Sections">
-    <span id="navSym"></span><a href="#company">Company</a><a href="#disagree">Where we disagree</a><a href="#peers">Peers</a><a href="#scorecard">Scorecard</a>
+    <span id="navSym"></span><a href="#company">Company</a><a href="#disagree">Where we disagree</a><a href="#peers">Peers</a><a href="#scorecard">Scorecard</a><a href="#about">About</a>
   </nav>
   <div class="status"><span id="asof"></span></div>
 </header>
@@ -585,7 +595,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
       </ul>
       <ul>
         <li><b>Main risks to a value.</b> Growth that fades faster than assumed, higher interest rates, lower margins, wrong or late source data.</li>
-        <li><b>Data.</b> <span id="discData"></span></li>
+        <li><b>Data.</b> <span id="discData">Prices, estimates, targets and company figures: Yahoo Finance. Company figures come from SEC filings only on days when SEC answers. Rates: Yahoo Finance and FRED. Industry figures: FRED, FDIC and the Federal Reserve Board. Euro rate: ECB.</span></li>
         <li><b>Who we are not.</b> This is an open source project. It does no investment banking business and is not a member of FINRA. This block borrows its topics from <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2241">FINRA Rule 2241</a> and does not claim to meet that rule.</li>
         <li><b>Not investment advice.</b> For research and education. Do your own work before any decision.</li>
       </ul>
@@ -594,13 +604,75 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 </div>
 </section>
 
-<div class="footer">
-  <p class="footer-about">Open source equity research dashboard: DCF, reverse DCF, relative ratings, peer comps, factor screening and risk for 21 US stocks, from SEC EDGAR, Yahoo Finance, FRED, FDIC and ECB data, refreshed weekdays at 22:00 UTC. Missing data shows n/a. Not investment advice.</p>
-  <span>Sellside Research Engine v1.4.0, by DogInfantry · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a></span>
-  <span id="genAt"></span>
+</div><!-- #app -->
+
+<!-- ABOUT: outside #app, so it is readable before the data loads and without JavaScript (search engines, AI assistants) -->
+<div id="base">
+<section id="about">
+<div class="sec-head"><h2>About</h2><span>What this is, how it works and where the data files are</span></div>
+
+<div class="rowrel">
+  <div class="card prose">
+    <h3 class="card-title">What this is</h3>
+    <p class="lede">Sellside Research Engine is an open stock model. It covers 21 US stocks, puts its own value on 19 of them, and sets that value next to what Wall Street analysts expect and what the market pays. Every rating goes into a public log, so anyone can check later how it did.</p>
+  </div>
+  <div class="card prose">
+    <h3 class="card-title">Use the data</h3>
+    <ul>
+      <li><a href="dashboard_data.json">dashboard_data.json</a>: every number on this page</li>
+      <li><a href="https://github.com/DogInfantry/sellside-research-engine/blob/main/calls.csv">calls.csv</a>: every rating, ours and the Street's, day by day</li>
+      <li><a href="https://github.com/DogInfantry/sellside-research-engine/blob/main/docs/methodology.md">Methodology</a>: every formula, rule and known limit</li>
+      <li><a href="https://github.com/DogInfantry/sellside-research-engine">Source code</a> on GitHub</li>
+    </ul>
+  </div>
 </div>
 
-</div><!-- #app -->
+<div class="fullrow">
+  <div class="card prose">
+    <h3 class="card-title">How it works</h3>
+    <div class="fold-pair">
+      <ul>
+        <li><b>Fetch.</b> On weekdays, after the New York close, a scheduled job downloads prices, company figures, analyst estimates and interest rates.</li>
+        <li><b>Value.</b> A discounted cash flow model (DCF) values operating profit after tax and reinvestment, 10 years out and beyond. Banks and brokers are valued on their return on equity.</li>
+      </ul>
+      <ul>
+        <li><b>Rank.</b> The stocks are ordered by the return their value implies. The top third is Overweight, the middle Equal weight, the bottom Underweight.</li>
+        <li><b>Log and score.</b> Each call is added to the log and never edited. The scorecard counts what it earned from the first close after it was recorded.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="fullrow">
+  <div class="card prose">
+    <h3 class="card-title">Questions</h3>
+    <div class="fold-pair qa" itemscope itemtype="https://schema.org/FAQPage">
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">What does Overweight mean here?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">The stock ranks in the top third of the ones we rate, by the return our value implies. It is a comparison between these stocks. An Overweight can still be worth less than its price, and the page says so when it is.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Why is our value so often below the price?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">The model starts from one year of profit and lets growth fade toward 2.5% a year. Prices often assume faster growth for longer. So trust the order of the stocks more than the size of a gap, and check the growth each price needs.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">What is a reverse DCF?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">The same model run backwards. A DCF asks what a stock is worth. A reverse DCF starts from today's price and asks how fast profit has to grow for that price to be right.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">How good are the calls?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Too early to say. Our first calls were logged on December 28, 2026. We judge nothing before 12 windows of 21 trading days, about a year, and the scorecard shows the raw figures until then.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Where do the numbers come from?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Prices, analyst estimates and company figures come from Yahoo Finance, interest rates from Yahoo Finance and FRED, industry figures from FRED, the FDIC and the Federal Reserve Board. The code can also read SEC filings, but SEC refuses requests that carry no contact address, and then Yahoo Finance is used for every stock. The top of the page says so on those days.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Which stocks does it cover?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Alphabet, Amazon, Apple, Bank of America, BlackRock, Caterpillar, Chevron, ExxonMobil, GE Aerospace, Goldman Sachs, Home Depot, Jefferies, JPMorgan Chase, Meta, Microsoft, Morgan Stanley, Nvidia, Procter &amp; Gamble and UnitedHealth. Lazard and PJT Partners are shown but not rated: they earn advisory fees, and neither model fits that.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Does an AI write the ratings?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">No. The pipeline uses no language model. Every value and rating comes from fixed rules in the code.</p></div></div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Can I run it myself?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Yes. The code is open under the Apache 2.0 license, needs no API keys and starts with four commands. They are in the <a href="https://github.com/DogInfantry/sellside-research-engine#quick-start">README</a>.</p></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="footer">
+  <span>Sellside Research Engine v1.5.0, by DogInfantry · <a href="https://github.com/DogInfantry/sellside-research-engine">github.com/DogInfantry/sellside-research-engine</a>. For research and education, not investment advice.</span>
+  <span id="genAt"></span>
+</div>
+</div><!-- #base -->
 
 <script>
 // ─── DATA: dashboard_data.json, written by export_dashboard_data.py ──────────
@@ -958,7 +1030,8 @@ function buildFlow() {
   const W = el.clientWidth, small = W<700, max = Math.max(...N.map(n=>n.v)), P = [], T = [], text = (x,y,t,c='',a='start') => T.push(`<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}">${t}</text>`);
   const shape = (path,fill,t) => P.push(`<path d="${path}" fill="${fill}" data-tip="${t}"/>`), G = '#C9A84C', step = i => { const a = N[i], b = N[i+1], up = b.v>a.v, by = Math.abs(b.v-a.v); return {a,b,up,by,why:up?b.more:b.less,t:`${up?'+':'-'}${bn(by)}`}; };
   // about 6.6px a letter: long labels take a second line on narrow screens
-  const wrap = (x,y,t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
+  const lines = (t,w) => { const L = ['']; for(const q of t.split(' ')) { if(L.at(-1)&&(L.at(-1).length+q.length+1)*6.6>w) L.push(q); else L.push([L.pop(),q].join(' ').trim()); } return L; };
+  const wrap = (x,y,t,w) => { const L = lines(t,w); L.forEach((q,n)=>text(x,y+n*18,q,'q')); return L.length; };
   // the two ratios the ribbons imply
   const Qy = d.quality || {}, RATIOS = [['Operating cash flow per $1 of net profit',ok(Qy.cfo_ni)?'$'+f(Qy.cfo_ni,2):'n/a'],['Capital spending, share of sales',pc(Qy.capex_pct_revenue,1)]];
   let h;
@@ -978,7 +1051,7 @@ function buildFlow() {
         const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36, ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
       else shape(`M${x+NODE} ${Y0}H${W}v${t}H${x+NODE}z`,'url(#left)',`${n.name}: ${bn(n.v)}`);
       shape(`M${x} ${Y0}h${NODE}v${t}h${-NODE}z`,G,`${n.name}: ${bn(n.v)}${i?`, ${share(n.v)} of sales`:''}`); h = Math.max(h,Y0+t); });
-    const two = X(1)<270 ? 18 : 0; h = Math.max(h,low+54+two);  // in the room below the thin end
+    const two = 18*(Math.max(...RATIOS.map(([t])=>lines(t,X(1)-16).length))-1); h = Math.max(h,low+54+two);  // in the room below the thin end
     RATIOS.forEach(([t,v],i)=>{ wrap(X(2+i),h-26-two,t,X(1)-16); text(X(2+i),h-2,v,'big'); });
   }
   const fade = (id,c,a,b) => `<linearGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="${b}"/></linearGradient>`;
@@ -1766,7 +1839,7 @@ window.addEventListener('load',async()=>{
   buildCatalysts();
   buildScorecard();
   renderAll();
-  document.querySelector((/^#(disagree|peers|sector|scorecard)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
+  document.querySelector((/^#(disagree|peers|sector|scorecard|about)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
 });
 </script>
 </body>
