@@ -41,14 +41,14 @@
   --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
 }
-html{scrollbar-color:#39424d var(--bg)}
+html{overflow-y:scroll;scrollbar-color:#39424d var(--bg)}  /* always there, so charts are measured at their final width */
 body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
 #app{max-width:1760px;margin:0 auto}
 /* numbers and tickers read in mono, labels and prose in sans */
-td,.risk-val,.corr-cell,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td,.risk-val,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 ::selection{background:rgba(201,168,76,.35)}
 a{text-underline-offset:3px;text-decoration-thickness:1px}
-.table-scroll,#corrContent,#rdcfContent,#sectorHeat,#valueGrid{scrollbar-width:thin}
+.table-scroll,#rdcfContent,#sectorHeat,#valueGrid{scrollbar-width:thin}
 :is(a,button,input,summary,[tabindex="0"]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* BAR: brand, sections, date. One row, stays on top */
@@ -177,7 +177,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .warn{color:var(--t1);font-weight:600}
 
 /* SECTIONS */
-section{scroll-margin-top:48px}
+section,#sector{scroll-margin-top:48px}
 .sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:64px var(--gut) 16px;border-top:1px solid var(--line)}
 .sec-head h2{font-size:26px;font-weight:600;line-height:1.2}
 .sec-head span{font-size:15px;color:var(--t2)}
@@ -215,12 +215,19 @@ tr.active-row td{background:#14130e}
 #loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:999;color:var(--t2)}
 
 /* COMPANY CHARTS: plain SVG drawn at the width of its box, one tooltip for every [data-tip] */
-#flowWrap svg,#dupontWrap svg{display:block;width:100%;overflow:visible}
-#flowWrap text,#dupontWrap text{font-family:var(--sans);font-size:14px;fill:var(--t1)}
-#flowWrap .m,#dupontWrap .m{font-family:var(--mono)}
-#flowWrap .q,#dupontWrap .q{fill:var(--t2);font-size:13px}
-#flowWrap .big,#dupontWrap .big{font-family:var(--mono);font-size:20px;font-weight:500}
+.draw svg{display:block;width:100%;overflow:visible}
+.draw text{font-family:var(--sans);font-size:14px;fill:var(--t1)}
+.draw .m{font-family:var(--mono)}
+.draw .q{fill:var(--t2);font-size:13px}
+.draw .big{font-family:var(--mono);font-size:20px;font-weight:500}
+.draw text:not([data-tip]){pointer-events:none}
 [data-tip]{cursor:default}
+[data-go]{cursor:pointer}
+/* WHERE WE DISAGREE: the lead chart carries a bigger title than the rest */
+.lead{font-size:22px;font-weight:600;line-height:1.25;text-wrap:balance}
+.lead+.card-sub{margin:4px 0 16px}
+.history{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:baseline}
+.history .num{font-size:26px;line-height:1.25}
 svg [data-tip]:hover{filter:brightness(1.25)}
 #tip{position:fixed;z-index:20;max-width:300px;padding:6px 10px;background:#181d23;border:1px solid #39424d;font-size:13px;pointer-events:none}
 .votes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 12px}
@@ -234,7 +241,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 #riskGrid small{display:block;font-size:13px;color:var(--t2)}
 .risk-cell{padding:10px 0;border-bottom:1px solid var(--line2)}
 /* first column stays put while a wide table scrolls */
-#screenerTable td:first-child,#screenerTable th:first-child,#corrContent td:first-child,#corrContent th:first-child{position:sticky;left:0;background:var(--bg)}
+#screenerTable td:first-child,#screenerTable th:first-child td:first-child th:first-child{position:sticky;left:0;background:var(--bg)}
 .risk-label{font-size:13px;color:var(--t2)}
 .risk-val{font-size:18px}
 
@@ -244,7 +251,6 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 .ind-now{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .ind-now svg{flex:0 0 96px;height:32px;overflow:visible}
 
-.corr-cell{padding:4px 5px;text-align:center;font-size:12px}
 .macro-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
 
 /* CATALYST */
@@ -260,6 +266,10 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 /* SCORECARD */
 .score-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:15px;margin-bottom:4px}
 .score-now .num{font-size:26px;line-height:1.25}
+/* one box per window that has to be over before we judge */
+.windows{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 16px}
+.windows>div{display:flex;gap:4px;height:26px}
+.windows i{flex:1;box-shadow:inset 0 0 0 1px #39424d}
 .prose{color:var(--t2);line-height:1.6}
 .prose ul{padding-left:16px}
 .prose li{margin-bottom:8px;text-wrap:pretty}
@@ -285,7 +295,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
   .belief>*{padding-bottom:0}.belief>:last-child{padding-bottom:20px}
   .facts{grid-template-columns:1fr 1fr}
   .bar{flex-wrap:wrap}.brand{padding-top:10px}.status{flex-basis:100%;order:2;text-align:left}
-  .secnav{flex-basis:100%;order:3;margin-left:-8px}.secnav a{padding:10px 8px}
+  .secnav{flex-basis:100%;order:3;margin-left:-6px;gap:2px}.secnav a{padding:10px 6px;white-space:nowrap}
   #navSym{display:none}
   #tickerStrip{grid-template-columns:repeat(7,1fr)}
   .tick-btn{height:46px;margin-bottom:6px}.tick-btn.none span{white-space:normal;line-height:1.05;width:min-content;margin:0 auto}
@@ -295,7 +305,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
   #outlookWrap{height:360px}
 }
 /* wide grids scroll inside their cell at any width instead of spilling into the next one */
-#corrContent,#rdcfContent,#sectorHeat,#valueGrid{overflow-x:auto}
+#rdcfContent,#sectorHeat,#valueGrid{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -311,7 +321,7 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 <header class="bar">
   <h1 class="brand">Sellside Research Engine</h1>
   <nav class="secnav" aria-label="Sections">
-    <span id="navSym"></span><a href="#company">Company</a><a href="#peers">Peers</a><a href="#sector">Sector</a><a href="#scorecard">Scorecard</a>
+    <span id="navSym"></span><a href="#company">Company</a><a href="#disagree">Where we disagree</a><a href="#peers">Peers</a><a href="#scorecard">Scorecard</a>
   </nav>
   <div class="status"><span id="asof"></span></div>
 </header>
@@ -385,14 +395,14 @@ svg [data-tip]:hover{filter:brightness(1.25)}
   <div class="card">
     <h3 class="card-title" id="flowTitle"></h3>
     <p class="card-sub" id="flowSub"></p>
-    <div id="flowWrap"></div>
+    <div class="draw" id="flowWrap"></div>
   </div>
 </div>
 <div class="fullrow">
   <div class="card">
     <h3 class="card-title" id="dupontTitle"></h3>
     <p class="card-sub" id="dupontSub"></p>
-    <div id="dupontWrap"></div>
+    <div class="draw" id="dupontWrap"></div>
     <div class="caption" style="max-width:none" id="dupontNote"></div>
   </div>
 </div>
@@ -423,32 +433,79 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 
 </section>
 
-<section id="peers">
-<div class="sec-head"><h2>Peers</h2><span id="peersHead"></span></div>
+<!-- WHERE WE DISAGREE: us, the Street and the price for every stock. Click a stock to open it -->
+<section id="disagree">
+<div class="sec-head"><h2>Where we disagree</h2><span>Our value, the Street's target and the price, for every stock we cover</span></div>
 
-<!-- COMPS: the stock, its sector peers in the universe, peer median and the gap -->
 <div class="fullrow">
-  <div class="sec-label" id="compsLabel">Comps</div>
-  <div class="card table-scroll" id="compsContent" tabindex="0" role="region" aria-label="Comps table"></div>
+  <div class="card">
+    <h3 class="lead" id="streetTitle"></h3>
+    <p class="card-sub" id="streetSub"></p>
+    <div class="draw" id="streetWrap"></div>
+    <div class="caption" id="streetNote"></div>
+  </div>
 </div>
+
+<div class="rowrel">
+  <div class="card">
+    <h3 class="card-title" id="needTitle"></h3>
+    <p class="card-sub" id="needSub"></p>
+    <div class="draw" id="needWrap"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3 class="card-title" id="bankTitle"></h3>
+      <p class="card-sub" id="bankSub"></p>
+      <div class="draw" id="bankWrap"></div>
+    </div>
+    <div class="card" id="historyContent"></div>
+  </div>
+</div>
+
+<div class="fullrow">
+  <div class="card">
+    <h3 class="card-title" id="mapTitle"></h3>
+    <p class="card-sub">Area is market value. Brighter gold is a higher rank in our order. The number is our value against the price.</p>
+    <div class="draw" id="mapWrap"></div>
+    <div class="caption" id="mapNote"></div>
+  </div>
+</div>
+</section>
+
+<section id="peers">
+<div class="sec-head"><h2>Peers and sector</h2><span id="peersHead"></span></div>
 
 <div class="rowpair">
   <div class="card">
-    <div class="card-title">Forward P/E against consensus revenue growth</div>
-    <div style="position:relative;height:300px" id="peGrowthWrap"></div>
-    <div class="caption" id="peGrowthNote"></div>
+    <h3 class="card-title" id="peTitle"></h3>
+    <p class="card-sub" id="peSub"></p>
+    <div class="draw" id="peWrap"></div>
+    <div class="caption" id="peNote"></div>
   </div>
   <div class="card">
-    <div class="card-title">Risk and return, last 3 months</div>
-    <div style="position:relative;height:300px" id="riskReturnWrap"></div>
-    <div class="caption" id="riskReturnNote"></div>
+    <h3 class="card-title" id="riskTitle"></h3>
+    <p class="card-sub">Bubble area is market value, colors as on the left.</p>
+    <div class="draw" id="riskWrap"></div>
+    <div class="caption" id="riskNote"></div>
   </div>
 </div>
 
-<!-- SCREENER TABLE -->
 <div class="fullrow">
-  <div class="sec-label">Screener, by our rank</div>
-  <div class="card table-scroll" tabindex="0" role="region" aria-label="Screener table">
+  <div class="card">
+    <h3 class="card-title" id="moveTitle"></h3>
+    <p class="card-sub">Correlation of daily returns, last 63 sessions. 1 is in step, 0 no link, below 0 opposite.</p>
+    <div class="draw" id="moveWrap"></div>
+  </div>
+</div>
+
+<!-- the standard tables, folded -->
+<div class="fullrow" id="sector">
+  <details class="card fold" id="foldCorr"><summary><span class="card-title">Correlation of every pair</span><span class="teaser">Which stocks move together, similar ones side by side</span></summary>
+    <div><p class="card-sub" style="margin-top:0" id="corrSub"></p><div class="draw" id="corrWrap"></div></div></details>
+  <details class="card fold" id="foldComps"><summary><span class="card-title" id="compsLabel">Comps</span><span class="teaser" id="compsTeaser"></span></summary>
+    <div class="table-scroll" id="compsContent" tabindex="0" role="region" aria-label="Comps table"></div></details>
+  <details class="card fold" id="foldScreener"><summary><span class="card-title">Screener</span><span class="teaser">Five factor scores, values, targets and ratings, by our rank</span></summary>
+    <div><div class="table-scroll" tabindex="0" role="region" aria-label="Screener table">
     <table id="screenerTable">
       <thead><tr>
         <th>Ticker</th><th>Our rating</th><th>Rank</th><th>Our value</th><th>Vs price</th><th>Composite</th><th>Value</th><th>Growth</th><th>Quality</th>
@@ -456,38 +513,17 @@ svg [data-tip]:hover{filter:brightness(1.25)}
         <th>P/E</th><th>Revenue growth</th><th>Street rating</th>
       </tr></thead>
       <tbody id="screenerBody"></tbody>
-    </table>
-  </div>
-  <div class="caption">Composite and the five factors: 0 to 100 from percentile ranks within the universe, averaged where a factor has several inputs. Green 60 and up, red below 40.</div>
-</div>
-
-</section>
-
-<section id="sector">
-<div class="sec-head"><h2>Sector</h2><span id="sectorHead"></span></div>
-
-<div class="rowpair">
-  <div class="card">
-    <div class="card-title">Sector ETF returns</div>
-    <div id="sectorHeat"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Sector rotation against the S&amp;P 500</div>
-    <div style="position:relative;height:360px" id="rotationWrap"></div>
-    <div class="caption">Right of zero: the ETF beat the S&amp;P from 3 months to 1 month ago. Above zero: it beat the S&amp;P over the last month. ETFs include dividends, the S&amp;P 500 is the price index.</div>
-  </div>
-</div>
-
-<div class="fullrow">
-  <div class="card">
-    <div class="card-title">Catalyst calendar</div>
-    <div id="catalystContent"></div>
-  </div>
-</div>
-
-<div class="fullrow">
-  <details class="card fold" id="foldCorr"><summary><span class="card-title">Correlation matrix</span><span class="teaser">63 day daily returns</span></summary>
-    <div id="corrContent" tabindex="0" role="region" aria-label="Correlation matrix"></div></details>
+    </table></div>
+    <div class="caption">Composite and the five factors: 0 to 100 from percentile ranks within the universe, averaged where a factor has several inputs. Green 60 and up, red below 40.</div></div></details>
+  <details class="card fold" id="foldSector"><summary><span class="card-title">Sector ETFs</span><span class="teaser" id="sectorHead"></span></summary>
+    <div class="fold-pair">
+      <div id="sectorHeat"></div>
+      <div><div class="sec-label">Sector rotation against the S&amp;P 500</div>
+        <div style="position:relative;height:360px" id="rotationWrap"></div>
+        <div class="caption">Right of zero: the ETF beat the S&amp;P from 3 months to 1 month ago. Above zero: it beat the S&amp;P over the last month. ETFs include dividends, the S&amp;P 500 is the price index.</div></div>
+    </div></details>
+  <details class="card fold" id="foldCatalysts"><summary><span class="card-title">Next earnings dates</span><span class="teaser" id="catalystTeaser"></span></summary>
+    <div id="catalystContent"></div></details>
   <details class="card fold" id="foldMacro"><summary><span class="card-title">Macro snapshot</span><span class="teaser" id="macroTeaser"></span></summary>
     <div id="macroContent"></div></details>
 </div>
@@ -496,19 +532,27 @@ svg [data-tip]:hover{filter:brightness(1.25)}
 <section id="scorecard">
 <div class="sec-head"><h2>Scorecard</h2><span>What our logged calls earned, misses included, next to the Street's</span></div>
 
+<div class="fullrow">
+  <div class="card">
+    <h3 class="lead" id="scoreTitle"></h3>
+    <p class="card-sub" id="scoreSub"></p>
+    <div class="windows" id="scoreWindows"></div>
+  </div>
+</div>
+
 <div class="rowpair">
   <div>
     <div class="card">
-      <div class="card-title">Our ratings</div>
+      <h3 class="card-title">Our ratings</h3>
       <div id="houseScore"></div>
     </div>
     <div class="card">
-      <div class="card-title">How many of each rating today</div>
+      <h3 class="card-title">How many of each rating today</h3>
       <div id="ratingSplit"></div>
     </div>
   </div>
   <div class="card">
-    <div class="card-title">The Street's ratings</div>
+    <h3 class="card-title">The Street's ratings</h3>
     <div id="streetScore"></div>
   </div>
 </div>
@@ -604,14 +648,18 @@ function plot(id, traces, layout) {
 // ─── RANK STRIP ──────────────────────────────────────────────────────────────
 const p0 = n => { if(!ok(n)) return 'n/a'; const r = Math.sign(n)*Math.round(Math.abs(n))||0; return (r>0?'+':'')+r+'%'; };  // ||0: never "-0%"
 const usd = n => ok(n) ? '$'+Math.round(n).toLocaleString('en-US') : 'n/a';
+// our rank as a gold, with the ink that reads on it: the strip and the market map
+function shade(r, of) {
+  const u = ok(r) ? 1-(r-1)/Math.max(of-1,1) : 0, c = [[30,25,18],[196,163,72]].reduce((lo,hi)=>lo.map((v,i)=>v+(hi[i]-v)*u));
+  return [`rgb(${c.map(Math.round)})`, c.reduce((n,v,i)=>n+[0.2126,0.7152,0.0722][i]*(v/255)**2.2,0)>0.18 ? '#000' : '#fff'];
+}
 function buildStrip() {
   const T = Object.entries(DATA.tickers), of = T.find(([,d])=>ok(d.house?.rank))?.[1].house.of;
   document.getElementById('stripNote').innerHTML = of ? `<b>Ranked 1 to ${of}</b> Our value vs price` : '<b>Stocks we cover</b> Our ranking: n/a';
   document.getElementById('tickerStrip').innerHTML = T.map(([t,d]) => {
-    const h = d.house, r = h?.rank, u = ok(r) ? 1-(r-1)/Math.max(of-1,1) : 0;
-    const c = [[30,25,18],[196,163,72]].reduce((lo,hi)=>lo.map((v,i)=>v+(hi[i]-v)*u)), lum = c.reduce((n,v,i)=>n+[0.2126,0.7152,0.0722][i]*(v/255)**2.2,0);
+    const h = d.house, r = h?.rank, [bg,ink] = shade(r,of);
     const label = ok(r) ? `${t}, rank ${r} of ${of}, ${h.rating}, ${vsPrice(h.gap)}` : `${t}, ${h ? 'not rated' : 'rating n/a'}`;
-    return `<button class="tick-btn ${ok(r)?'':'none'}" ${ok(r)?`style="background:rgb(${c.map(Math.round)});color:${lum>0.18?'#000':'#fff'}"`:''} data-t="${t}" title="${label}" aria-label="${label}" onclick="setActive('${t}')"><b>${t}</b><span>${ok(r) ? p0(h.gap) : h ? 'not rated' : 'n/a'}</span></button>`; }).join('');
+    return `<button class="tick-btn ${ok(r)?'':'none'}" ${ok(r)?`style="background:${bg};color:${ink}"`:''} data-t="${t}" title="${label}" aria-label="${label}" onclick="setActive('${t}')"><b>${t}</b><span>${ok(r) ? p0(h.gap) : h ? 'not rated' : 'n/a'}</span></button>`; }).join('');
   // the fallback is Yahoo for everything: never credit SEC when it refused the request
   document.getElementById('asof').textContent = `${day(T[0][1].price_history.at(-1).date,{month:'short',day:'numeric',year:'numeric'})} close${DATA.fundamentals_source==null || DATA.fundamentals_source==='SEC' ? '' : '. Yahoo data, SEC unavailable'}`;
   document.getElementById('genAt').textContent = 'Generated '+new Date(DATA.generated_at).toUTCString();
@@ -984,6 +1032,209 @@ function buildDupont() {
   el.innerHTML = `<svg height="${f(top,0)}" viewBox="0 0 ${W} ${f(top,0)}" role="img" aria-label="${active}: ${PARTS.map(([n,k,,fmt])=>`${n.toLowerCase()} ${fmt(D[k])}`).join(', ')}, against ${all.length-1} other names.">${out.join('')}</svg>`;
 }
 
+// ─── WHERE WE DISAGREE: plain SVG over every stock. [data-go] opens a stock ───
+document.addEventListener('click', e=>{ const t = e.target.closest?.('[data-go]')?.dataset.go; if(t && t!==active) setActive(t); });
+const put = (id,t) => { document.getElementById(id).textContent = t; };
+const txt = (x,y,t,c='',a='start',o='') => `<text x="${f(x,1)}" y="${f(y,1)}" class="${c}" text-anchor="${a}" ${o}>${t}</text>`;
+const svg = (id,h,label,parts) => { const el = document.getElementById(id), W = el.clientWidth; el.innerHTML = `<svg height="${f(h,0)}" viewBox="0 0 ${W} ${f(h,0)}" role="img" aria-label="${label}">${parts.join('')}</svg>`; };
+const grad = (id,c,a,b,o='') => `<linearGradient id="${id}" ${o}><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="${b}"/></linearGradient>`;
+const GOLD = '#C9A84C', BLUE = '#3d8bd8', PINK = '#d9558f', IVORY = '#ebe8e0';
+const upside = d => ok(d.price_target)&&d.price>0 ? (d.price_target/d.price-1)*100 : null;
+
+// one column per stock in our rank order: the price is the line through all, our value gold, the Street's mean target blue.
+// Log scale, so half the price and twice the price are equally far from the line. On a phone the chart lies on its side
+function buildStreet() {
+  const el = document.getElementById('streetWrap'), W = el.clientWidth, small = W<700;
+  const R = Object.entries(DATA.tickers).map(([t,d])=>({t,d,us:d.house?.gap,st:upside(d)})), U = R.filter(r=>ok(r.us)), S = R.filter(r=>ok(r.st));
+  document.getElementById('streetTitle').innerHTML = `<span class="st">The Street's target</span> is above the price for ${S.filter(r=>r.st>0).length} of ${S.length} stocks, <span class="us">our value</span> for ${U.filter(r=>r.us>0).length} of ${U.length}`;
+  if(!R.some(r=>ok(r.us)||ok(r.st))) { put('streetSub',''); put('streetNote',''); return naBox('streetWrap','no values and no targets in this data export'); }
+  const me = R.find(r=>r.t===active);
+  put('streetSub', `${active}: ${ok(me.us) ? `our value is ${vsPrice(me.us)}` : 'no value of our own'}, ${ok(me.st) ? `the Street's mean target ${vsPrice(me.st)}` : 'no Street target'}.${ok(me.st) ? ` ${ok(me.us)?'Our value is for today, the':'The'} target is for 12 months from now${ok(me.us)&&Math.round(me.st)>0&&me.st>me.us ? ', so it naturally sits higher' : ''}.` : ''}`);  // only said where the target is the higher one
+  put('streetNote', `In our rank order, highest first. Gold: our value today. Blue: the mean 12 month target. Log scale. ${R.filter(r=>!ok(r.us)).map(r=>r.t).join(', ')||'None'} not rated or without a value. The rank also counts the cost of equity, so it can differ a little from the size of the gap. Trust the order more than the size, which rests on our settings.`);
+  const L = v => Math.log(1+v/100), V = R.flatMap(r=>[r.us,r.st]).filter(ok).map(L), lo = Math.min(0,...V), hi = Math.max(0,...V), P = [];
+  const TICKS = (small ? [-90,-70,-50,-30,0,50,100,300] : [-90,-80,-70,-60,-50,-40,-30,-20,0,25,50,100,200,300,500]).filter(t=>L(t)>=lo-0.02&&L(t)<=hi+0.02);
+  const n = R.length;
+  P.push(`<defs>${[['gd',GOLD,.18,.95,0],['gu',GOLD,.18,.95,1],['su',BLUE,.18,.95,1],['sd',BLUE,.18,.95,0]].map(([id,c,a,b,rev])=>small ? grad(id,c,a,b,id==='gd'||id==='sd'?'x1="1" x2="0"':'') : grad(id,c,a,b,rev?'x1="0" x2="0" y1="1" y2="0"':'x1="0" x2="0" y1="0" y2="1"')).join('')}</defs>`);
+  let H;
+  if(small) {
+    const ROW = 30, X0 = 56, PW = W-X0-8, top = 26, X = v => X0+(L(v)-lo)/(hi-lo)*PW; H = top+n*ROW+4;
+    for(const t of TICKS) { P.push(`<path d="M${f(X(t),1)} ${top-6}V${H}" stroke="${t?'#1a2027':'#ebe8e0'}" stroke-width="${t?1:1.5}"/>`); P.push(txt(X(t),12,t?p0(t):'Price','q m','middle')); }
+    R.forEach((r,i)=>{ const y = top+i*ROW, tipText = streetTip(r);
+      P.push(`<g data-go="${r.t}" data-tip="${tipText}"><rect x="0" y="${y}" width="${W}" height="${ROW}" fill="${r.t===active?'rgba(201,168,76,.13)':'transparent'}"/>`);
+      P.push(txt(4,y+19,r.t,'m','start',`style="font-size:13px;${r.t===active?'font-weight:600;fill:var(--gold)':''}"`));
+      for(const [v,id,c,dy] of [[r.us,'g',GOLD,4],[r.st,'s',BLUE,16]]) if(ok(v)) { const a = Math.min(X(v),X(0)), w = Math.max(Math.abs(X(v)-X(0)),1); P.push(`<rect x="${f(a,1)}" y="${y+dy}" width="${f(w,1)}" height="10" fill="url(#${id}${v<0?'d':'u'})"/><rect x="${f(X(v)-(v<0?0:3),1)}" y="${y+dy}" width="3" height="10" fill="${c}"/>`); }
+      if(!ok(r.us)) P.push(txt(X(0)-6,y+14,r.d.house?'not rated':'n/a','q','end','style="font-size:12px"'));
+      P.push('</g>'); });
+  } else {
+    const X0 = 52, CW = (W-X0)/n, top = 30, PH = 440, Y = v => top+(hi-L(v))/(hi-lo)*PH, bw = Math.min(24,CW*0.36); H = top+PH+66;
+    P.push(R.map((r,i)=>r.t===active ? `<rect x="${f(X0+i*CW,1)}" y="0" width="${f(CW,1)}" height="${H}" fill="rgba(201,168,76,.12)"/>` : '').join(''));
+    for(const t of TICKS) if(t) P.push(`<path d="M${X0} ${f(Y(t),1)}H${W}" stroke="#1a2027"/>`, txt(X0-10,Y(t)+4,p0(t),'q m','end'));
+    R.forEach((r,i)=>{ const x = X0+(i+0.5)*CW, on = r.t===active;
+      P.push(`<g data-go="${r.t}" data-tip="${streetTip(r)}"><rect x="${f(X0+i*CW,1)}" y="0" width="${f(CW,1)}" height="${H}" fill="transparent"/>`);
+      for(const [v,id,c,x0] of [[r.us,'g',GOLD,x-bw-1],[r.st,'s',BLUE,x+1]]) if(ok(v)) { const a = Math.min(Y(v),Y(0)), h = Math.max(Math.abs(Y(v)-Y(0)),1);
+        P.push(`<rect x="${f(x0,1)}" y="${f(a,1)}" width="${f(bw,1)}" height="${f(h,1)}" fill="url(#${id}${v<0?'d':'u'})"/><rect x="${f(x0,1)}" y="${f(v<0?Y(v)-4:Y(v),1)}" width="${f(bw,1)}" height="4" fill="${c}"/>`);
+        const o = id==='g'?r.st:r.us, same = ok(o)&&o*v>0&&Math.abs(v)<=Math.abs(o);  // beside a longer bar the label keeps to its own half
+        P.push(txt(same?(id==='g'?x-1:x+1):Math.min(x0+bw/2,W-15),v<0?Y(v)+15:Y(v)-7,p0(v),'m',same?(id==='g'?'end':'start'):'middle',`style="font-size:12px;${on?'font-weight:600':'fill:var(--t2)'}"`)); }
+      if(!ok(r.us)) P.push(txt(x-bw/2-1,Y(0)+18,r.d.house?'not':'n/a','q','middle','style="font-size:12px"'), r.d.house?txt(x-bw/2-1,Y(0)+32,'rated','q','middle','style="font-size:12px"'):'');
+      P.push(txt(x,H-22,r.t,'m','middle',`style="font-size:${CW<50?12:14}px;font-weight:600;${on?'fill:var(--gold)':''}"`), ok(r.d.house?.rank)?txt(x,H-6,r.d.house.rank,'q m','middle','style="font-size:12px"'):'', '</g>'); });
+    P.push(`<path d="M${X0} ${f(Y(0),1)}H${W}" stroke="${IVORY}" stroke-width="2"/>`, txt(X0-10,Y(0)+5,'Price','','end'), txt(X0-10,H-6,'Rank','q','end','style="font-size:12px"'));
+  }
+  svg('streetWrap',H,R.map(r=>`${r.t}: us ${p0(r.us)}, Street ${p0(r.st)}`).join('; '),P);
+}
+const streetTip = r => `${r.t}${ok(r.d.house?.rank) ? `, rank ${r.d.house.rank}, ${r.d.house.rating}` : ''}: price ${usd(r.d.price)}, our value ${ok(r.d.house?.value) ? `${usd(r.d.house.value)} (${p0(r.us)})` : 'n/a'}, Street mean ${usd(r.d.price_target)} (${p0(r.st)})`;
+
+// what the price needs (ivory) against what we model (gold), one row per stock, the widest shortfall last
+function dumbbells(id, rows, fmt, what) {
+  const W = document.getElementById(id).clientWidth, small = W<500, L = 60, GAP = 74, PAD = 10, PW = W-L-GAP-2*PAD, ROW = 31, top = 26, P = [], r0 = small?5.5:7;
+  const v = rows.flatMap(r=>[r.need,r.own]), b = Math.max(...v), st = [1,2,5,10].find(s=>(b-Math.min(...v))/s<=(small?4:7)), a = Math.min(...v)<0 ? Math.min(...v) : Math.floor(Math.min(...v)/st)*st, X = x => L+PAD+(x-a)/(b-a)*PW, H = top+rows.length*ROW+4;
+  for(let t=Math.ceil(a/st)*st;t<=b;t+=st) P.push(`<path d="M${f(X(t),1)} ${top-4}V${H}" stroke="${t?'#1a2027':'#39424d'}"/>`, txt(X(t),12,t+'%','q m','middle'));
+  P.push(txt(W,12,'Gap, pts','q','end'));
+  rows.forEach((r,i)=>{ const y = top+(i+0.5)*ROW, on = r.t===active, n = X(r.need), o = X(r.own), dy = Math.abs(n-o)<2*r0+1 ? r0+0.5 : 0;  // two dots that would touch step apart
+    P.push(`<g data-go="${r.t}" data-tip="${r.t}: the price needs ${fmt(r.need)}, ${what} ${fmt(r.own)}"><rect x="0" y="${y-ROW/2}" width="${W}" height="${ROW}" fill="${on?'rgba(201,168,76,.12)':'transparent'}"/>`,
+      txt(6,y+5,r.t,'m','start',`style="font-size:14px;${on?'font-weight:600;fill:var(--gold)':''}"`),
+      `<rect x="${f(Math.min(n,o),1)}" y="${y-3}" width="${f(Math.abs(n-o),1)}" height="6" fill="#39424d"/>`,
+      `<circle cx="${f(o,1)}" cy="${y+dy}" r="${r0}" fill="${GOLD}"/><circle cx="${f(n,1)}" cy="${y-dy}" r="${r0}" fill="${IVORY}"/>`,
+      txt(W-6,y+5,`${r.need-r.own>=0?'+':'-'}${f(Math.abs(r.need-r.own),1)}`,'m','end',on?'style="font-weight:600"':''), '</g>'); });
+  svg(id,H,rows.map(r=>`${r.t}: price needs ${fmt(r.need)}, ${what} ${fmt(r.own)}`).join('; '),P);
+}
+const middle = a => a?.[(a.length-1)/2];
+function buildNeeds() {
+  const T = Object.entries(DATA.tickers), by = (a,b) => (a.need-a.own)-(b.need-b.own), pc1 = n => pc(n,1);
+  const G = T.filter(([,d])=>ok(d.reverse_dcf?.implied_cagr)&&ok(d.reverse_dcf.own_cagr)).map(([t,d])=>({t,need:d.reverse_dcf.implied_cagr,own:d.reverse_dcf.own_cagr,br:d.reverse_dcf.profit_base_rate})).sort(by);
+  // a bank's need is the middle stop of the exported grid: the return on equity at our own cost of equity
+  const B = T.filter(([,d])=>d.residual_income&&ok(middle(d.what_if?.needs))&&ok(d.residual_income.roe)).map(([t,d])=>({t,need:middle(d.what_if.needs),own:d.residual_income.roe})).sort(by);
+  const more = R => R.filter(r=>r.need>r.own).length, key = us => `Ivory: what the price needs. Gold: ${us}.`;
+  put('needTitle', G.length ? `For ${more(G)} of ${G.length} stocks the price needs more profit growth than we model` : 'Profit growth the price needs');
+  put('needSub', G.length ? `Growth a year for 10 years, smallest gap first. ${key('our base case')}` : '');
+  if(G.length) dumbbells('needWrap',G,pc1,'we model'); else naBox('needWrap','no reverse DCF in this data export');
+  put('bankTitle', B.length ? `Banks and brokers: ${more(B)} of ${B.length} prices need a higher return on equity` : 'Banks and brokers: return on equity the price needs');
+  put('bankSub', B.length ? `Return on equity, for good. ${key('the last 12 months, which our model keeps')}` : '');
+  if(B.length) dumbbells('bankWrap',B,pc1,'we keep'); else naBox('bankWrap','no residual income values in this data export');
+  // history covers the largest companies only (BASE_RATE_MIN_SALES), the export leaves the others without a base rate
+  const share = G.map(r=>r.br).filter(Boolean).map(b=>b.threshold===10?b.share:b.next_threshold===10?b.next_share:null).find(ok), far = G.filter(r=>r.br?.real_cagr>10).map(r=>r.t);
+  const box = document.getElementById('historyContent'); box.hidden = !ok(share);
+  if(ok(share)) box.innerHTML = `<h3 class="card-title">How often did large companies grow that fast?</h3><div class="history"><span class="num">${pc1(share)}</span><span>of 10 year periods saw profit grow more than 10% a year after inflation</span>
+    <span class="num">${far.length}</span><span>of our stocks this large have a price that needs it${far.length?`: ${far.join(', ')}`:''}</span></div>
+    <div class="caption">Net income, 1950 to 2015, periods that began with sales above $50B in 2015 dollars, about $70B today, and neither began nor ended with a loss. The Base Rate Book (Mauboussin, 2016). 2% inflation assumed.</div>`;
+}
+
+// market map: split the list in two halves of about equal value, along the longer side, until one stock is left
+function split(items, x, y, w, h, out=[]) {
+  if(items.length===1) { out.push({...items[0],x,y,w,h1:h}); return out; }
+  const all = items.reduce((a,i)=>a+i.v,0); let k = 1, sum = items[0].v;
+  while(k<items.length-1 && Math.abs(sum+items[k].v-all/2)<Math.abs(sum-all/2)) sum += items[k++].v;
+  const u = sum/all, [A,B] = [items.slice(0,k),items.slice(k)];
+  return w>=h ? (split(A,x,y,w*u,h,out), split(B,x+w*u,y,w*(1-u),h,out)) : (split(A,x,y,w,h*u,out), split(B,x,y+h*u,w,h*(1-u),out));
+}
+const cap = b => !ok(b) ? 'n/a' : b>=1000 ? `$${f(b/1000,2)}T` : `$${f(b,0)}B`;
+function buildMap() {
+  const el = document.getElementById('mapWrap'), W = el.clientWidth, small = W<700, H = small?600:460, T = Object.entries(DATA.tickers).map(([t,d])=>({t,d,h:d.house,v:d.market_cap_b}));
+  const rated = T.filter(q=>ok(q.h?.rank)&&q.v>0).sort((a,b)=>b.v-a.v), all = rated.reduce((a,q)=>a+q.v,0), big = rated.filter(q=>q.v/all*W*H>1100), rest = T.filter(q=>!big.includes(q));
+  put('mapTitle','Market map'); put('mapNote','');
+  if(!big.length) return naBox('mapWrap','no rated stock with a market value');
+  const low = rated.filter(q=>q.h.rating==='Underweight');
+  if(low.length) put('mapTitle', `The ${low.length} stocks we rate Underweight hold ${f(low.reduce((a,q)=>a+q.v,0)/all*100,0)}% of the market value we rate`);
+  const P = split(big,0,0,W,H).map(q=>{ const [bg,ink] = shade(q.h.rank,q.h.of), x = q.x+1, y = q.y+1, w = q.w-2, h = q.h1-2, on = q.t===active, full = w>150&&h>110, flat = h<36, size = Math.max(12,Math.min(w/4.2,h/3.4,26));
+    const ln = (dy,t,z,o='') => `<text x="${f(x+w/2,1)}" y="${f(y+h/2+dy,1)}" text-anchor="middle" class="m" style="font-size:${f(z,1)}px;fill:${ink};${o}">${t}</text>`;
+    return `<g data-go="${q.t}" data-tip="${q.d.name??q.t}: ${cap(q.v)}, rank ${q.h.rank} of ${q.h.of}, ${q.h.rating}, our value ${vsPrice(q.h.gap)}"><rect x="${f(x,1)}" y="${f(y,1)}" width="${f(w,1)}" height="${f(h,1)}" fill="${bg}"/>${on?`<rect x="${f(x+1.5,1)}" y="${f(y+1.5,1)}" width="${f(w-3,1)}" height="${f(h-3,1)}" fill="none" stroke="${IVORY}" stroke-width="3"/>`:''}${
+      flat ? ln(4,w<66?q.t:`${q.t} ${p0(q.h.gap)}`,12,'font-weight:600') : ln(full?-10:-2,q.t,size,'font-weight:600')+ln(full?size*0.95-6:Math.max(size*0.95,13),p0(q.h.gap),Math.max(12,size*0.8))}${full?ln(size*0.95+16,`rank ${q.h.rank}, ${cap(q.v)}`,13,'font-family:var(--sans)'):''}</g>`; });
+  svg('mapWrap',H,big.map(q=>`${q.t} ${cap(q.v)}, rank ${q.h.rank}, ${p0(q.h.gap)}`).join('; '),P);
+  put('mapNote', rest.length ? `Not drawn: ${rest.map(q=>`${q.t} (${q.v>0?cap(q.v):'market value n/a'}, ${ok(q.h?.rank) ? `rank ${q.h.rank}, ${p0(q.h.gap)}${q.v>0?', too small to draw':''}` : q.h ? 'not rated' : 'n/a'})`).join(', ')}.` : '');
+}
+
+// ─── PEERS: bubbles sized by market value, every one named. This stock gold, its sector peers pink, the rest grey ─
+function bubbles(id, xk, yk, o) {
+  const C = DATA.comps || {}, sector = C[active]?.sector, W = document.getElementById(id).clientWidth, small = W<500, H = small?600:440, m = {t:30,r:18,b:42,l:46};
+  const pts = Object.entries(C).filter(([,c])=>ok(c[xk])&&ok(c[yk])&&(!o.log||c[yk]>0)).map(([t,c])=>({t,x:c[xk],y:c[yk],v:DATA.tickers[t]?.market_cap_b||0,g:t===active?0:sector&&c.sector===sector?1:2})).sort((a,b)=>b.v-a.v);
+  if(pts.length<3) { naBox(id,'too few names with both values'); return pts; }
+  // one far value sits at the edge with its number instead of crushing the rest
+  const xs = pts.map(p=>p.x).sort((a,b)=>a-b), last = xs.at(-1), second = xs.at(-2), pin = last-second>1.2*(second-xs[0]), S = o.log?lg:v=>v, x0 = xs[0], x1 = pin?second:last;
+  const ys = pts.map(p=>S(p.y)), y0 = Math.min(...ys), y1 = Math.max(...ys), big = Math.max(...pts.map(p=>p.v)), RM = small?22:32, PW = W-m.l-m.r-2*RM-(pin?60:0), PH = H-m.t-m.b-2*RM;
+  const X = v => m.l+RM+(v-x0)/(x1-x0)*PW, Y = v => m.t+RM+(y1-S(v))/(y1-y0)*PH, P = [], nice = r => { const p = 10**Math.floor(lg(r)); return [1,2,5,10].find(k=>k*p>=r)*p; };
+  const ticks = (a,b,s) => { const out = []; for(let t=Math.ceil(a/s)*s;t<=b+1e-9;t+=s) out.push(t); return out; }, sx = nice((x1-x0)/(small?4:6)), rx = RM/PW*(x1-x0), ry = RM/PH*(y1-y0);
+  for(const t of o.log ? [5,7,10,15,20,30,40,60].filter(t=>lg(t)>=y0-ry&&lg(t)<=y1+ry) : ticks(y0-ry,y1+ry,nice((y1-y0)/5))) P.push(`<path d="M${m.l} ${f(Y(t),1)}H${W}" stroke="${t===0?'#5c6470':'#1a2027'}"/>`, txt(m.l-8,Y(t)+4,o.fy(t),'q m','end'));
+  for(const t of ticks(x0-rx,x1+rx*0.5,sx)) P.push(txt(X(t),H-m.b+18,o.fx(t),'q m','middle'));
+  P.push(txt(0,14,o.yt,'q'), txt(W,H-4,o.xt,'q','end'));
+  const D = pts.map(p=>{ const far = pin&&p.x===last; return {...p,far,cx:far?W-m.r-RM:X(p.x),cy:Y(p.y),r:Math.max(5,Math.sqrt(p.v/big)*RM)}; });
+  // big ones first, see through with a solid rim, so a small bubble inside a large one stays visible
+  for(const p of D) { const c = [GOLD,PINK,'#7f8996'][p.g]; P.push(`<circle cx="${f(p.cx,1)}" cy="${f(p.cy,1)}" r="${f(p.r,1)}" fill="${c}" fill-opacity="${p.g<2?.55:.2}" stroke="${c}" stroke-width="1.5" data-go="${p.t}" data-tip="${p.t}: ${o.tip(p)}, market value ${cap(p.v)}"/>`); }
+  // names: this stock, then peers, then by size. Inside when the bubble holds it, else the nearest free spot, with a thin line when it had to move away
+  const used = [], hit = (a,b) => a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  for(const p of [...D].sort((a,b)=>a.g-b.g||b.v-a.v)) {
+    const label = p.far?`${p.t} ${o.fx(Math.round(p.x))}`:p.t, w = label.length*7.8+4, h = 15, cand = p.r*2>w+4 ? [[p.cx,p.cy,0]] : [];
+    for(const d of [4,14,26,40,56,74]) for(const [ax,ay] of [[0,-1],[0,1],[1,0],[-1,0],[.8,-.7],[-.8,-.7],[.8,.7],[-.8,.7]]) cand.push([p.cx+ax*(p.r+d+w/2),p.cy+ay*(p.r+d+h/2),d]);
+    let best = null, low = 1e9;
+    for(const [x,y,d] of cand) { const b = [x-w/2,y-h/2,x+w/2,y+h/2]; if(b[0]<m.l||b[2]>W||b[1]<m.t-10||b[3]>H-m.b+4) continue;
+      const over = D.filter(q=>q!==p&&Math.hypot(Math.max(b[0]-q.cx,0,q.cx-b[2]),Math.max(b[1]-q.cy,0,q.cy-b[3]))<q.r).length, cost = d+used.filter(u=>hit(b,u)).length*1000+over*45; if(cost<low) { low = cost; best = {x,y,b,d}; } }
+    if(!best) continue; used.push(best.b);
+    if(best.d>4) { const a = Math.atan2(best.y-p.cy,best.x-p.cx), ex = Math.max(best.b[0],Math.min(p.cx,best.b[2])), ey = Math.max(best.b[1],Math.min(p.cy,best.b[3])); P.push(`<path d="M${f(p.cx+Math.cos(a)*p.r,1)} ${f(p.cy+Math.sin(a)*p.r,1)}L${f(ex,1)} ${f(ey,1)}" stroke="#5c6470"/>`); }
+    P.push(txt(best.x,best.y+4.5,label,'m','middle',`style="font-size:13px;${['font-weight:600','','fill:#b4bbc4'][p.g]}"`)); }
+  svg(id,H,pts.map(p=>`${p.t}: ${o.tip(p)}`).join('; '),P);
+  return Object.assign(pts,{pin:D.find(p=>p.far)});
+}
+function buildPeerCharts() {
+  const c = DATA.comps?.[active] || {}, fit = DATA.pe_growth_fit, peers = Object.entries(DATA.comps||{}).filter(([t,q])=>t!==active&&c.sector&&q.sector===c.sector).length;
+  put('peSub', `Bubble area is market value. Gold is ${active}, ${peers ? `pink its ${peers} sector peer${peers>1?'s':''}` : 'which has no sector peer here'}, grey the rest.`);
+  const pe = bubbles('peWrap','growth','fwd_pe',{log:true,fx:t=>t+'%',fy:t=>t+'×',yt:"Price for each $1 of next year's earnings, log scale",xt:'Expected sales growth, next year',tip:p=>`${times(p.y)} next year's earnings, ${pct(p.x)} expected sales growth`});
+  put('peTitle', ok(c.fwd_pe)&&c.fwd_pe>0 ? `${active} costs ${times(c.fwd_pe)} next year's earnings, number ${pe.filter(p=>p.y<c.fwd_pe).length+1} of ${pe.length}, lowest first` : `${active}: P/E on next year's earnings n/a`);
+  put('peNote', `${pe.pin ? `${pe.pin.t} stands at the right edge: its ${pc(pe.pin.x,0)} would push the others together. ` : ''}${fit ? `Growth explains ${f(fit.r2*100,0)}% of the differences in P/E here, so there is no trend line.` : ''}`);
+  const rr = bubbles('riskWrap','vol_63d','ret_3m',{fx:t=>t+'%',fy:t=>p0(t),yt:'Return, 63 sessions',xt:'Volatility, a year',tip:p=>`${pct(p.y)} over 63 sessions, volatility ${pc(p.x,0)} a year`});
+  put('riskTitle', ok(c.ret_3m)&&ok(c.vol_63d) ? `${active} ${Math.abs(c.ret_3m)<0.05 ? 'was unchanged' : `${c.ret_3m<0?'fell':'rose'} ${pc(Math.abs(c.ret_3m),1)}`} in 3 months, with ${pc(c.vol_63d,0)} volatility a year` : `${active}: 3 month risk and return n/a`);
+  put('riskNote', `Both over the last 63 sessions.${rr.pin ? ` ${rr.pin.t} stands at the right edge, its volatility is ${pc(rr.pin.x,0)}.` : ''}`);
+}
+
+// ─── CORRELATION: similar stocks side by side, brighter is closer. Groups by average linkage, boxed at 0.6 and up ─
+const TOGETHER = 0.6;
+function corrOrder({tickers,values}) {
+  const v = (i,j) => values[i][j]??0, avg = (A,B) => A.reduce((a,i)=>a+B.reduce((b,j)=>b+v(i,j),0),0)/A.length/B.length;
+  let G = tickers.map((_,i)=>[i]), groups = null;
+  while(G.length>1) { let best = [-2,0,1]; for(let a=0;a<G.length;a++) for(let b=a+1;b<G.length;b++) { const c = avg(G[a],G[b]); if(c>best[0]) best = [c,a,b]; }
+    if(best[0]<TOGETHER) groups ??= G.filter(g=>g.length>1);
+    const [,a,b] = best, A = G[a], B = G[b], rev = L => [...L].reverse();  // turn both so their closest ends meet
+    const turn = [[A,B],[A,rev(B)],[rev(A),B],[rev(A),rev(B)]].sort((p,q)=>v(q[0].at(-1),q[1][0])-v(p[0].at(-1),p[1][0]))[0];
+    G = [...G.filter((_,i)=>i!==a&&i!==b),turn.flat()]; }
+  return {order:G[0], groups:groups??[G[0]]};
+}
+function buildCorr() {
+  const M = DATA.correlation_matrix; put('corrSub','');
+  if(!M?.tickers?.length) return naBox('corrWrap','no correlations in this data export');
+  const {order,groups} = corrOrder(M), T = M.tickers, n = T.length, W = document.getElementById('corrWrap').clientWidth, small = W<600, L = 54, CW = (W-L)/n, turned = CW<38, top = turned?46:24, CH = small?CW:24, H = top+n*CH, P = [], me = order.indexOf(T.indexOf(active));
+  put('corrSub', `Neighbors move alike, and brighter is closer. Boxed: groups that average ${f(TOGETHER,1)} or more.`);
+  order.forEach((i,k)=>{ const on = k===me, st = `style="font-size:${small?12:13}px;${on?'font-weight:600;fill:var(--gold)':'fill:var(--t2)'}"`;
+    P.push(txt(L-8,top+k*CH+CH/2+4.5,T[i],'m','end',st), turned ? `<text class="m" ${st} transform="translate(${f(L+(k+.5)*CW+4,1)} ${top-6}) rotate(-90)">${T[i]}</text>` : txt(L+(k+.5)*CW,top-8,T[i],'m','middle',st));
+    order.forEach((j,q)=>{ const v = M.values[i][j], a = i!==j&&ok(v) ? Math.max(0,v)**1.6*0.95+0.03 : 0;
+      P.push(`<rect x="${f(L+q*CW+.75,1)}" y="${f(top+k*CH+.75,1)}" width="${f(CW-1.5,1)}" height="${f(CH-1.5,1)}" fill="rgba(235,232,224,${f(a,3)})" ${i===j?'':`data-go="${i===T.indexOf(active)?T[j]:T[i]}" data-tip="${T[i]} and ${T[j]}: ${f(v)}"`}/>`); }); });
+  const frameAt = (x,y,w,h,c) => P.push(`<rect x="${f(x,1)}" y="${f(y,1)}" width="${f(w,1)}" height="${f(h,1)}" fill="none" stroke="${c}" stroke-width="1.5" pointer-events="none"/>`);
+  for(const g of groups) { const at = g.map(i=>order.indexOf(i)), a = Math.min(...at), z = Math.max(...at)+1; frameAt(L+a*CW,top+a*CH,(z-a)*CW,(z-a)*CH,'#b4bbc4'); }
+  if(me>=0) frameAt(L,top+me*CH,n*CW,CH,GOLD);
+  svg('corrWrap',H,`Correlation of ${n} stocks. Groups: ${groups.map(g=>g.map(i=>T[i]).join(', ')).join('; ')}`,P);
+}
+// every other stock by how closely it moves with this one. The three at each end stand apart, bright
+function buildMoves() {
+  const M = DATA.correlation_matrix, row = M?.values?.[M.tickers.indexOf(active)], R = row ? M.tickers.map((t,i)=>({t,v:row[i]})).filter(r=>r.t!==active&&ok(r.v)).sort((a,b)=>b.v-a.v) : [], n = R.length;
+  put('moveTitle','Which stocks move with '+active);
+  if(n<6) return naBox('moveWrap',`no correlations for ${active}`);
+  put('moveTitle', `${active} moves most with ${R.slice(0,3).map(r=>r.t).join(', ')} and least with ${R.slice(-3).reverse().map(r=>r.t).join(', ')}`);
+  const W = document.getElementById('moveWrap').clientWidth, small = W<700, lo = Math.min(0,R.at(-1).v), hi = Math.max(0,R[0].v), P = [], ends = i => i<3||i>=n-3, GAP = 0.7, at = i => i+(i>=3?GAP:0)+(i>=n-3?GAP:0), all = n+2*GAP;
+  const words = i => `style="font-size:${!ends(i)||W/all<56&&!small?13:small?14:16}px;${ends(i)?'font-weight:600':'fill:var(--t2)'}"`, hint = r => `data-go="${r.t}" data-tip="${active} and ${r.t}: ${f(r.v)}"`;
+  let H;
+  if(small) {
+    const RH = 25, X = v => 58+(v-lo)/((hi-lo)||1)*(W-58-48); H = all*RH;
+    R.forEach((r,i)=>{ const y = at(i)*RH; P.push(`<g ${hint(r)}><rect x="0" y="${f(y,1)}" width="${W}" height="${RH}" fill="transparent"/>`, txt(0,y+17,r.t,'m','start',words(i)),
+      `<rect x="${f(Math.min(X(r.v),X(0)),1)}" y="${f(y+6,1)}" width="${f(Math.max(Math.abs(X(r.v)-X(0)),1.5),1)}" height="13" fill="${ends(i)?IVORY:'#4b5663'}"/>`, txt(W,y+17,f(r.v),'m','end',words(i)), '</g>'); });
+    P.push(`<path d="M${f(X(0),1)} 0V${f(H,1)}" stroke="#5c6470"/>`);
+  } else {
+    const CW = W/all, top = 52, PH = 170, Y = v => top+(hi-v)/((hi-lo)||1)*PH, bw = Math.min(40,CW*0.62); H = top+PH+54;
+    P.push(txt(0,14,'Moves most with','q'), txt(W,14,'Moves least with','q','end'));
+    R.forEach((r,i)=>{ const x = (at(i)+0.5)*CW; P.push(`<g ${hint(r)}><rect x="${f(x-CW/2,1)}" y="24" width="${f(CW,1)}" height="${H-24}" fill="transparent"/>`,
+      `<rect x="${f(x-bw/2,1)}" y="${f(Math.min(Y(r.v),Y(0)),1)}" width="${f(bw,1)}" height="${f(Math.max(Math.abs(Y(r.v)-Y(0)),1.5),1)}" fill="${ends(i)?IVORY:'#4b5663'}"/>`,
+      txt(x,r.v<0?Y(r.v)+18:Y(r.v)-8,f(r.v),'m','middle',words(i)), txt(x,H-6,r.t,'m','middle',words(i)), '</g>'); });
+    P.push(`<path d="M0 ${f(Y(0),1)}H${W}" stroke="#5c6470"/>`);
+  }
+  svg('moveWrap',H,R.map(r=>`${r.t} ${f(r.v)}`).join(', '),P);
+}
+function buildUniverse() { buildStreet(); buildNeeds(); buildMap(); buildPeerCharts(); buildMoves(); }
+
 // ─── VALUE GRID (DCF) OR RESIDUAL INCOME (banks) ─────────────────────────────
 // a file from before model version 2 has no premium and no debt weight: then the sentence goes without the numbers
 const premiumText = () => { const E = DATA.rates?.equity_premium;
@@ -1190,41 +1441,65 @@ const nyTime = s => new Date(s).toLocaleString('en-US',{timeZone:'America/New_Yo
 const early = S => S.windows<S.windows_needed;
 const trackLine = S => !S ? 'n/a, not in this data export' : early(S) ? `too early to judge, ${S.windows} of ${S.windows_needed} windows`
   : `${S.top} beat ${S.bottom} in ${S.wins} of ${S.windows} windows`;
-const LINES = {Overweight:'#48bd7c','Equal weight':'#ebe8e0',Underweight:'#e8655c',BUY:'#48bd7c',HOLD:'#ebe8e0',SELL:'#e8655c'};
+// a rating is a shade of its own voice, brighter is more positive: green and red stay for up and down
+const LINES = {Overweight:['#e3c566','#000'],'Equal weight':['#a0843a','#000'],Underweight:['#5f4f26','#fff'],BUY:['#8fc0f0','#000'],HOLD:['#3d8bd8','#000'],SELL:['#2c5c8c','#fff'],'Not rated':['#2a313a','#fff']};
+const RATED = {BUY:'Buy',HOLD:'Hold',SELL:'Sell'}, rated = n => RATED[n]??n;
+// return per rating as bars from zero, on one scale with the average of all rated names and the market
+function returnBars(id, S) {
+  const el = document.getElementById(id), W = el.clientWidth, small = W<500, L = small?112:190, R = small?70:170, PW = W-L-R, ROW = 32, top = 24, P = [];
+  const rows = [...S.baskets.filter(b=>b.days).map(b=>({n:rated(b.name),k:`${b.names} name${b.names===1?'':'s'}${b.days<S.sessions?`, ${b.days} of ${S.sessions} sessions`:''}`,v:b.ret,vs:b.vs_all,c:LINES[b.name][0]})),
+    {n:'All rated',k:`${S.baskets.reduce((n,b)=>n+b.names,0)} names`,v:S.all,c:'#7f8996'},{n:'S&amp;P 500',k:'with dividends',v:S.market,vs:gap(S.market,S.all),c:IVORY}].filter(r=>ok(r.v));
+  const lo = Math.min(0,...rows.map(r=>r.v)), hi = Math.max(0,...rows.map(r=>r.v)), X = v => L+(v-lo)/((hi-lo)||1)*PW, H = top+rows.length*ROW;
+  P.push(txt(small?W:W-94,12,'Return','q','end')); if(!small) P.push(txt(W,12,'vs all rated','q','end'));
+  rows.forEach((r,i)=>{ const y = top+i*ROW; P.push(`<path d="M0 ${y}H${W}" stroke="#181d23"/>`, txt(0,y+21,r.n), small?'':txt(98,y+21,r.k,'q'), `<rect x="${f(Math.min(X(r.v),X(0)),1)}" y="${y+9}" width="${f(Math.max(Math.abs(X(r.v)-X(0)),1.5),1)}" height="14" fill="${r.c}" data-tip="${r.n}, ${r.k}: ${pc2(r.v)}"/>`,
+    txt(small?W:W-94,y+21,pc2(r.v),'m','end'), small?'':txt(W,y+21,ok(r.vs)?pp2(r.vs):'','m','end','style="fill:var(--t2)"')); });
+  P.push(`<path d="M${f(X(0),1)} ${top}V${H}" stroke="#929ba8"/>`);
+  svg(id,H,rows.map(r=>`${r.n} ${pc2(r.v)}`).join(', '),P);
+}
+const LINE_FROM = 5;  // sessions before the returns are worth a line
 function buildScore(id, S, whose) {
-  const box = document.getElementById(id), market = DATA.scorecard?.market_name;
+  const box = document.getElementById(id);
   if(!S) return naBox(id, DATA.scorecard ? 'no rated calls in the log yet' : 'not in this data export');
   const verdict = early(S) ? `<b>Too early to judge</b>: ${S.windows} of ${S.windows_needed} windows of ${S.window_sessions} sessions.`
-    : `${S.top} beat ${S.bottom} in <b>${S.wins} of ${S.windows}</b> windows of ${S.window_sessions} sessions (${f(S.wins/S.windows*100,0)}%). A coin would give about half. This does not prove skill.`;
+    : `${rated(S.top)} beat ${rated(S.bottom)} in <b>${S.wins} of ${S.windows}</b> windows of ${S.window_sessions} sessions (${f(S.wins/S.windows*100,0)}%). A coin would give about half. This does not prove skill.`;
   if(!S.sessions) {
     box.innerHTML = `<p style="font-size:14px;margin-bottom:8px">${verdict}</p><div class="signal-box">No counted return yet. ${S.start
       ? `Our calls count from the ${day(S.start)} close, so the first return comes with the next session.`
       : `The first calls were recorded on ${nyTime(S.first_call)} and count from the first close after that.`}</div>`;
     return;
   }
-  const row = (l,names,r,vs=pp2(gap(r,S.all))) => `<tr><td>${l}</td><td>${names}</td><td>${pc2(r)}</td><td>${vs}</td></tr>`;
-  box.innerHTML = `<div class="score-now"><span class="num">${pp2(S.spread)}</span><span>${S.top} less ${S.bottom}${early(S)?', so far':''}</span></div>
-    <p style="margin-bottom:10px">${verdict}</p>
-    <div style="position:relative;height:230px" id="${id}Chart"></div>
-    <div class="table-scroll"><table class="vs-table" style="margin-top:8px"><tr><th></th><th>Names</th><th>Return</th><th>vs all rated</th></tr>
-      ${S.baskets.filter(b=>b.days).map(b=>row(b.name+(b.days<S.sessions?` (${b.days} of ${S.sessions} sessions)`:''),b.names,b.ret,pp2(b.vs_all))).join('')}
-      ${row('All rated names',S.baskets.reduce((n,b)=>n+b.names,0),S.all,'')}${row(market,'',S.market)}</table></div>
-    <div class="caption">${S.sessions} session${S.sessions>1?'s':''} since the ${day(S.start,{month:'short',day:'numeric',year:'numeric'})} close, through ${day(S.series.dates[S.sessions])}. ${whose}${
+  const what = `${rated(S.top)} less ${rated(S.bottom)}`, after = `after ${S.sessions} session${S.sessions>1?'s':''}`;
+  box.innerHTML = `${S.windows ? `<div class="score-now"><span class="num">${pp2(S.spread)}</span><span>${what}, ${after}</span></div>` : `<p class="quiet" style="margin-bottom:8px">${what}: <span class="num">${pp2(S.spread)}</span> ${after}</p>`}
+    ${early(S)?'':`<p style="margin-bottom:12px">${verdict}</p>`}<div class="draw" id="${id}Bars"></div>
+    ${S.sessions<LINE_FROM ? '' : `<div style="position:relative;height:240px;margin-top:20px" id="${id}Chart"></div>`}
+    <div class="caption">${S.sessions} session${S.sessions>1?'s':''} since the ${day(S.start,{month:'short',day:'numeric',year:'numeric'})} close, through ${day(S.series.dates[S.sessions])}.${S.sessions<LINE_FROM ? ` The line chart starts after ${LINE_FROM} sessions.` : ''} ${whose}${
       S.cut_short ? ' Older calls exist, but the price history does not reach back to them.' : ''}${S.left_out ? ` Left out for a missing close: ${S.left_out} (one name, one day each).` : ''}</div>`;
-  const line = (y,name,color,dash='solid',width=2) => ({x:S.series.dates,y,name,type:'scatter',mode:S.sessions<3?'lines+markers':'lines',line:{color,width,dash},hovertemplate:`${name}: %{y:+.2f}%<extra></extra>`});
-  plot(id+'Chart',[...S.baskets.filter(b=>b.days).map(b=>line(S.series[b.name],b.name,LINES[b.name])),
-      line(S.series.all,'All rated','#ebe8e0','dot',1.5), ...(S.series.market ? [line(S.series.market,'S&P 500','#7f8996','dash',1.5)] : [])],
-    {...PLOT_BASE,showlegend:true,legend:{font:PLOT_FONT,bgcolor:'transparent',orientation:'h',y:-0.2},margin:{t:8,r:8,b:8,l:8},hovermode:'x unified',
-     xaxis:{...AXIS(''),showgrid:false,tickformat:'%b %d',...(S.sessions<8?{tickvals:[S.start,S.series.dates[S.sessions]],tickangle:0}:{nticks:5})},yaxis:{...AXIS('Return, %'),nticks:5}});
+  returnBars(id+'Bars',S);
+  if(S.sessions<LINE_FROM) return;
+  const X = S.series.dates, line = (k,name,color,dash='solid',width=2) => ({k,x:X,y:S.series[k],name,type:'scatter',mode:'lines',line:{color,width,dash},hovertemplate:`${name}: %{y:+.2f}%<extra></extra>`});
+  const T = [...S.baskets.filter(b=>b.days).map(b=>line(b.name,rated(b.name),LINES[b.name][0],'solid',2.5)), line('all','All rated','#7f8996','solid',1.5), ...(S.series.market ? [line('market','S&P 500',IVORY,'solid',1.5)] : [])];
+  // each line named at its end
+  const flat = T.flatMap(t=>t.y).filter(ok), pad = (Math.max(...flat)-Math.min(...flat))*0.05||1, lo = Math.min(...flat)-pad, hi = Math.max(...flat)+pad, IH = 240-8-28, ends = spread(T.map(t=>(hi-t.y.findLast(ok))/(hi-lo)*IH),IH,17);
+  plot(id+'Chart',T,{...PLOT_BASE,margin:{t:8,r:104,b:28,l:44},hovermode:'x unified',
+     xaxis:{showgrid:false,tickfont:{...PLOT_FONT,family:SANS},tickformat:'%b %d',nticks:5,tickangle:0,zeroline:false},yaxis:{gridcolor:'#161b21',tickfont:PLOT_FONT,ticksuffix:'%',nticks:5,range:[lo,hi],zerolinecolor:'#5c6470'},
+     annotations:T.map((t,i)=>({xref:'paper',x:1,xanchor:'left',xshift:8,yref:'paper',y:1-ends[i]/IH,yanchor:'middle',text:t.name,showarrow:false,font:{family:SANS,size:13,color:t.line.color}}))});
 }
 function buildScorecard() {
+  // how much counts so far, before any return: one box per window we need
+  const K = [['Our ratings',DATA.scorecard?.house,GOLD],['The Street',DATA.scorecard?.street,BLUE]].filter(k=>k[1]), H0 = DATA.scorecard?.house;
+  put('scoreTitle', !K.length ? 'n/a: no scorecard in this data export' : K.every(([,S])=>early(S)) ? `Too early to judge: ${K.map(([n,S],i)=>`${S.windows} of ${S.windows_needed} windows for ${i?"the Street's":H0?'our ratings':"the Street's"}`).join(', ')}`
+    : K.map(([n,S])=>`${n}: ${trackLine(S)}`).join('. '));
+  put('scoreSub', K.length ? `One box is ${K[0][1].window_sessions} sessions in a row. ${H0 ? H0.sessions ? `${H0.baskets.reduce((a,b)=>a+b.names,0)} of our calls count so far, over ${H0.sessions} session${H0.sessions>1?'s':''} since the ${day(H0.start)} close.` : 'None of our calls has a counted return yet.' : ''}` : '');
+  document.getElementById('scoreWindows').innerHTML = K.map(([n,S,c])=>`<span>${n}</span><div role="img" aria-label="${n}: ${S.windows} of ${S.windows_needed} windows are over">${Array.from({length:S.windows_needed},(_,i)=>{ const in_ = i<S.windows ? S.window_sessions : i===S.windows ? S.sessions%S.window_sessions : 0; return `<i style="background:linear-gradient(90deg,${c} ${f(in_/S.window_sessions*100,1)}%,transparent 0)" data-tip="${n}, window ${i+1}: ${in_} of ${S.window_sessions} sessions"></i>`; }).join('')}</div><span class="num">${S.windows} of ${S.windows_needed}</span>`).join('');
   const C = DATA.scorecard, D = C?.distribution;
   buildScore('houseScore', C?.house, 'Every name with a value is rated.');
-  buildScore('streetScore', C?.street, "Not analysts' own ratings: our label for the mean target, BUY above +10%, SELL below -10%. Until Dec 28, 2026 only about 10 screened names a day were logged, so do not read this side by side with ours.");
+  buildScore('streetScore', C?.street, "Not analysts' own ratings: our label for the mean target, buy above +10%, sell below -10%. Until Dec 28, 2026 only about 10 screened names a day were logged, so do not read this side by side with ours.");
   if(!D) naBox('ratingSplit','not in this data export');
-  else document.getElementById('ratingSplit').innerHTML = `<div class="fold-pair">${[['Ours',D.house],['The Street',D.street]].map(([who,R])=>`<table class="vs-table" style="align-self:start">
-      <tr><th>${who}</th><th>Names</th><th>Share</th></tr>${R.map(r=>`<tr><td>${r.rating}</td><td>${r.count}</td><td>${pc(r.share,0)}</td></tr>`).join('')}</table>`).join('')}</div>
-    <div class="caption">Our split is fixed by the rule, thirds by rank, so it says nothing about how cheap the market is. The Street rarely says SELL. Shares are rounded.</div>`;
+  else document.getElementById('ratingSplit').innerHTML = `<div class="votes">${[['Ours',D.house],['The Street',D.street]].map(([who,R])=>`<span>${who}</span>
+      <div role="img" aria-label="${who}: ${R.map(r=>`${r.count} ${rated(r.rating)}`).join(', ')}">${R.filter(r=>r.count).map(r=>`<i style="flex:${r.count};background:${LINES[r.rating][0]};color:${LINES[r.rating][1]}" data-tip="${who}, ${rated(r.rating)}: ${r.count} names, ${pc(r.share,0)}">${r.count}</i>`).join('')}</div>
+      <span class="num quiet">${R.reduce((n,r)=>n+r.count,0)}</span>`).join('')}</div>
+    ${[['Ours',D.house],['The Street',D.street]].map(([who,R])=>`<div class="key">${R.filter(r=>r.count||r.rating!=='Not rated').map(r=>`<span><i style="background:${LINES[r.rating][0]}"></i>${rated(r.rating)} ${r.count}</span>`).join('')}</div>`).join('')}
+    <div class="caption">Our split is fixed by the rule, thirds by rank, so it says nothing about how cheap the market is. The Street rarely says sell.</div>`;
   const src = DATA.fundamentals_source;
   document.getElementById('discData').textContent = `Company figures: ${src==null ? 'n/a' : src==='SEC' ? 'SEC filings and Yahoo Finance' : 'Yahoo Finance, SEC was unavailable'}. Prices, estimates and targets: Yahoo Finance. Rates: Yahoo Finance and FRED. Industry figures: FRED, FDIC and the Federal Reserve Board. Euro rate: ECB. Prices to ${
     day(Object.values(DATA.tickers)[0].price_history.at(-1).date,{month:'short',day:'numeric',year:'numeric'})}, page built ${day(DATA.generated_at.slice(0,10),{month:'short',day:'numeric',year:'numeric'})}.`;
@@ -1254,31 +1529,6 @@ function buildScreener() {
       <td class="${r.financials.revenue_growth_yoy>=10?'pos':''}">${pct(r.financials.revenue_growth_yoy,1)}</td>
       <td class="rate">${{BUY:'Buy',HOLD:'Hold',SELL:'Sell'}[r.rating]??r.rating}</td>
     </tr>`).join('');
-}
-
-// ─── CORRELATION MATRIX ───────────────────────────────────────────────────────
-function buildCorr() {
-  const {tickers,values} = DATA.correlation_matrix;
-  const cellStyle=v=>{
-    if(v===1.0)return{bg:'rgba(255,255,255,0.10)',col:'#929ba8'};
-    if(v>=0.8)return{bg:'rgba(232,101,92,0.35)',col:'#ffcdd2'};
-    if(v>=0.65)return{bg:'rgba(232,101,92,0.18)',col:'#ef9a9a'};
-    if(v>=0.5)return{bg:'rgba(255,179,0,0.12)',col:'#ebe8e0'};
-    return{bg:'rgba(72,189,124,0.15)',col:'#81c784'};
-  };
-  let html=`<table style="width:100%;border-collapse:separate;border-spacing:2px;font-size:12px">
-    <tr><th style="padding:3px 4px"></th>${tickers.map(t=>`<th class="num" style="padding:3px 4px;text-align:center">${t}</th>`).join('')}</tr>`;
-  tickers.forEach((rt,i)=>{
-    html+=`<tr><td style="padding:3px 4px;color:${rt===active?'#C9A84C':'var(--t2)'};border:0">${rt}</td>`;
-    values[i].forEach((v,j)=>{const s=cellStyle(v);html+=`<td class="corr-cell" style="background:${s.bg};color:${s.col};border:0;font-weight:${v===1.0?600:400}">${f(v)}</td>`;});
-    html+=`</tr>`;
-  });
-  html+=`</table><div style="margin-top:8px;display:flex;gap:6px 12px;flex-wrap:wrap">
-    ${[['rgba(232,101,92,0.35)','#e8655c','0.80 and up'],['rgba(232,101,92,0.18)','#ef9a9a','0.65 to 0.80'],['rgba(255,179,0,0.12)','#ebe8e0','0.50 to 0.65'],['rgba(72,189,124,0.15)','#81c784','below 0.50']].map(([bg,col,label])=>
-    `<span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--t2)"><span style="width:10px;height:10px;border-radius:2px;background:${bg};border:1px solid ${col};display:inline-block"></span>${label}</span>`).join('')}
-    <span style="font-size:13px;color:var(--t2)">63 day daily returns</span>
-  </div>`;
-  document.getElementById('corrContent').innerHTML=html;
 }
 
 // ─── MACRO ────────────────────────────────────────────────────────────────────
@@ -1320,7 +1570,7 @@ function buildHeads() {
     : `${active} is the only ${sector??'n/a sector'} name in the ${u} stock universe`;
   const S = DATA.sectors;
   document.getElementById('sectorHead').textContent = S&&S.as_of
-    ? `Sector ETFs against the S&P 500, returns through ${new Date(S.as_of+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}`
+    ? `Returns and rotation against the S&P 500, through ${new Date(S.as_of+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}`
     : 'n/a: no sector returns in this data file';
 }
 
@@ -1328,7 +1578,7 @@ function buildHeads() {
 function buildComps() {
   const C = DATA.comps, d = DATA.tickers[active], v = d.vs_sector || {}, box = document.getElementById('compsContent');
   const sector = C?.[active]?.sector;
-  document.getElementById('compsLabel').textContent = `Comps: ${sector??'n/a'}`;
+  
   if(!C||!C[active]){box.innerHTML='<div class="signal-box" style="margin:12px">n/a: no comps for this ticker in this data file</div>';return;}
   const peers = Object.keys(C).filter(t=>t!==active&&sector&&C[t].sector===sector).sort();
   const tr = (cls,label,cells) => `<tr class="${cls}"><td>${label}</td>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
@@ -1340,37 +1590,7 @@ function buildComps() {
       + tr('agg',`${active} vs median`,COMPS.map(([,k,,vs])=>vs(v[k],v[k+'_median']))) : ''}
     </tbody></table>
     ${peers.length ? '' : `<div class="signal-box" style="margin:12px">n/a: no other ${sector??''} names in the universe, so no peer median</div>`}
-    <div class="caption" style="padding:0 var(--gut) 24px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. Net margin and ROE are Yahoo's own 12 month figures${d.financials.through ? `, the margin of ${active} to ${monthOf(d.financials.through)}` : ''}. This ROE can differ from the return on equity chart above, which divides by equity at the end of the period. FCF yield is 12 month operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
-}
-
-// ─── UNIVERSE SCATTERS: gold = selected, white = sector peers (labeled), grey = the rest ─
-function peerScatter(id, xk, yk, xt, yt, fit) {
-  const C = DATA.comps || {}, sector = C[active]?.sector;
-  const pts = Object.entries(C).filter(([,c])=>ok(c[xk])&&ok(c[yk])&&(yk!=='fwd_pe'||c[yk]>0));
-  if(pts.length<3) return naBox(id,'too few names with both values');
-  const grp = t => t===active ? 0 : sector&&C[t].sector===sector ? 1 : 2;
-  const style = [['#C9A84C',11],['#ebe8e0',8],['#7f8996',7]];
-  const traces = [2,1,0].map(g=>{const q=pts.filter(([t])=>grp(t)===g); return {
-    x:q.map(([,c])=>c[xk]), y:q.map(([,c])=>c[yk]), text:q.map(([t])=>t), type:'scatter', cliponaxis:false,
-    mode:g<2?'markers+text':'markers', textposition:'top center', textfont:{...PLOT_FONT,color:style[g][0]},
-    marker:{color:style[g][0],size:style[g][1]}, hovertemplate:`%{text}<br>${xt}: %{x:.1f}<br>${yt}: %{y:.1f}<extra></extra>`};});
-  if(fit){const xs=pts.map(([,c])=>c[xk]), lo=Math.min(...xs), hi=Math.max(...xs);
-    traces.unshift({x:[lo,hi],y:[fit.intercept+fit.slope*lo,fit.intercept+fit.slope*hi],type:'scatter',mode:'lines',
-      line:{color:'rgba(255,255,255,0.45)',width:1,dash:'dash'},hoverinfo:'skip'});}
-  plot(id, traces, {...PLOT_BASE,margin:{t:18,r:12,b:8,l:8},xaxis:AXIS(xt),yaxis:AXIS(yt)});
-  return pts.some(([t])=>t===active);
-}
-
-function buildPeerCharts() {
-  const fit = DATA.pe_growth_fit, missing = shown => shown===false ? `n/a: no point for ${active} here. ` : '';
-  const pe = peerScatter('peGrowthWrap','growth','fwd_pe','Consensus revenue growth +1y, %','Forward P/E, ×',fit);
-  document.getElementById('peGrowthNote').textContent = missing(pe) + 'Gold: selected stock. White, labeled: its sector peers. Grey: the rest of the universe. '
-    + (fit ? `Dashed: least squares line over ${fit.n} names, P/E = ${f(fit.intercept,1)} + ${f(fit.slope,2)} × growth, R² ${f(fit.r2,2)}.`
-      + (fit.r2<0.1 ? ' Growth explains almost none of the P/E spread across these names.' : '')
-    : 'n/a: too few names for a fitted line.');
-  const rr = peerScatter('riskReturnWrap','vol_63d','ret_3m','Volatility 63D, annualized %','Return 3M, %');
-  document.getElementById('riskReturnNote').textContent = missing(rr)
-    + 'Volatility over 63 sessions, annualized; return over the same 63 sessions. Colors as in the P/E chart.';
+    <div class="caption" style="max-width:1040px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. Net margin and ROE are Yahoo's own 12 month figures${d.financials.through ? `, the margin of ${active} to ${monthOf(d.financials.through)}` : ''}. This ROE can differ from the return on equity chart above, which divides by equity at the end of the period. FCF yield is 12 month operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
 }
 
 // ─── SECTOR HEATMAP: ETF and S&P returns on shared trading days ───────────────
@@ -1464,8 +1684,9 @@ function buildPositioning() {
 }
 
 // ─── FOLDS: drawn when opened, a chart in a closed <details> would get the wrong size ─
-const FOLDS = {foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldPositioning:buildPositioning,
-  foldChanged:buildChanged, foldCorr:buildCorr, foldMacro:buildMacro};
+const FOLDS = {foldCorr:buildCorr, foldTables:()=>{buildValueGrid();buildRDCF();}, foldExcess:buildExcess, foldPositioning:buildPositioning,
+  foldChanged:buildChanged, foldComps:buildComps, foldScreener:buildScreener,
+  foldSector:()=>{buildSectorHeat();buildRotation();}, foldMacro:buildMacro};
 document.addEventListener('toggle', e=>{ if(e.target.open) FOLDS[e.target.id]?.(); }, true);  // toggle does not bubble
 function buildTeasers() {
   const d = DATA.tickers[active], m = DATA.macro, set = (id,t) => { document.getElementById(id).textContent = t; };
@@ -1474,6 +1695,9 @@ function buildTeasers() {
   set('changedTeaser', !C || d.not_rated ? noChange(d) : [...changeNotes(C), `Since ${day(C.since)}: ${C.rows.rating.from===C.rows.rating.to ? `still ${C.rows.rating.to}` : `${C.rows.rating.from} to ${C.rows.rating.to}`}, value ${
     ok(C.rows.value.from)?'$'+f(C.rows.value.from,0):'n/a'} to ${ok(C.rows.value.to)?'$'+f(C.rows.value.to,0):'n/a'}`].join('. '));
   set('positionTeaser', `Short interest ${pc(d.sentiment?.short?.pct_float,1)} of float`);
+  const sector = DATA.comps?.[active]?.sector ?? d.sector, next = DATA.catalysts[0];
+  set('compsLabel', `Comps: ${sector??'n/a'}`); set('compsTeaser', 'Multiples, margins and leverage against the peer median');
+  set('catalystTeaser', next ? `First: ${next.ticker} on ${day(next.date)}` : 'n/a: no upcoming earnings dates');
   set('macroTeaser', `10Y ${pc(m.ust_10y)}, VIX ${f(m.vix,1)}, WTI ${dollar(m.wti)}`);
 }
 
@@ -1495,11 +1719,7 @@ function renderAll() {
   buildIndustry();
   buildRisk();
   buildDrawdown();
-  buildComps();
-  buildPeerCharts();
-  buildScreener();
-  buildSectorHeat();
-  buildRotation();
+  buildUniverse();
   buildTeasers();
   for(const [id,draw] of Object.entries(FOLDS)) if(document.getElementById(id).open) draw();
 }
@@ -1514,7 +1734,7 @@ function setActive(t) {
 // these place labels and margins by their width. Their own frame id: a resize must never cancel a waiting
 // renderAll, and it leaves the sliders where the reader put them
 let width = innerWidth, resized = 0;
-window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); buildQuarters(); buildFlow(); buildDupont(); }); });
+window.addEventListener('resize',()=>{ if(!DATA || innerWidth===width || innerWidth<200) return; width = innerWidth; cancelAnimationFrame(resized); resized = requestAnimationFrame(()=>{ buildOutlook(); buildFootball(); buildQuarters(); buildFlow(); buildDupont(); buildUniverse(); buildScorecard(); if(document.getElementById('foldCorr').open) buildCorr(); }); });
 const hashTicker = () => { const t = location.hash.slice(1).toUpperCase(); return DATA.tickers[t] ? t : null; };
 window.addEventListener('hashchange',()=>{ const t = DATA && hashTicker(); if(t && t!==active) setActive(t); });
 document.addEventListener('keydown',e=>{
@@ -1546,7 +1766,7 @@ window.addEventListener('load',async()=>{
   buildCatalysts();
   buildScorecard();
   renderAll();
-  document.querySelector('section'+(/^#(peers|sector|scorecard)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
+  document.querySelector((/^#(disagree|peers|sector|scorecard)$/.test(location.hash)?location.hash:'#none'))?.scrollIntoView();  // the browser looked before the page was drawn
 });
 </script>
 </body>

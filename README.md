@@ -73,26 +73,25 @@ Screenshots of the [live dashboard](https://sellside-research-engine.vercel.app)
 
 <img src="docs/img/industry.png" alt="The Industry card for the bank JPM, the oil company XOM, and AAPL, where no free industry figure is good enough to show"/>
 
-### Peers
+### Where we disagree
+
+- **Us, the Street and the price**: every stock in our rank order, our value today and the Street's 12 month target on either side of the price
+- **What the price needs**: 10 years of profit growth against what we model, return on equity for banks and brokers, and how often large companies grew that fast
+- **Market map**: area is market value, brighter gold is a higher rank, the number is our value against the price
+
+### Peers and sector
 
 <img src="docs/img/peers.png" alt="Comparable company analysis vs the sector peer median, forward P/E vs revenue growth with a fitted line, and a risk vs return scatter"/>
 
-- Comps table: forward P/E, EV/EBITDA, EV/Sales, PEG, FCF yield, growth, margin, ROE and net debt/EBITDA vs the sector peer median
-- Forward P/E vs consensus revenue growth with a least squares line, and risk vs return for the whole universe
-- Screener by house rank, with the five factor scores as a heatmap
-
-### Sector
-
-<img src="docs/img/sector.png" alt="Sector view: SPDR sector ETF returns vs the S&P 500, a rotation scatter and the earnings calendar"/>
-
-- Sector ETF returns from 1D to YTD next to the S&P 500, a rotation view and upcoming earnings dates
-- Folded: correlation matrix and a macro snapshot with live rates
+- Forward P/E against expected sales growth and risk against return, every stock named and sized by market value
+- Which stocks move most and least with the open one
+- Folded: correlation of every pair, comps against the sector peer median, the screener with its five factor scores, sector ETF returns and rotation, earnings dates and a macro snapshot
 
 ### Scorecard
 
 <img src="docs/img/scorecard.png" alt="Scorecard: our ratings with no counted return yet and too early to judge, the Street's BUY and HOLD baskets so far, today's ratings distribution, how the counting works and the disclosure"/>
 
-- What the logged calls earned: our Overweight, Equal weight and Underweight baskets against all rated names and the S&P 500, and the Street's BUY and HOLD beside them
+- What the logged calls earned: our Overweight, Equal weight and Underweight baskets against all rated names and the S&P 500, and the Street's Buy and Hold beside them
 - "Too early to judge" until there are 12 windows of 21 sessions, about a year. No hit rate is computed or exported before that (rules under Methodology)
 - Ratings distribution, a plain disclosure, and links to the call log and its history
 
@@ -519,6 +518,8 @@ Contributions are welcome from equity researchers, quants, data engineers and Py
 <br/>
 
 **Since v1.4.0**
+- **feat**: Where we disagree: every stock by our value, the Street's target and the price, the growth each price needs against what we model, and a market map by our rank. Peers show every stock by name and size, standard tables fold away, and the scorecard shows how much counts so far
+- **feat**: Company charts: sales to free cash flow, return on equity and its parts, quarters and analyst ratings ([#77](https://github.com/DogInfantry/sellside-research-engine/pull/77))
 - **fix**: The discount rate takes its inputs from sources: Damodaran's published equity premium (4.62% on 2026-12-01) instead of 5.5%, and each company's own debt weight instead of 23% for everyone. Model version 2
 - **fix**: The reverse DCF's reality check compares the profit growth a price needs with the history of profit growth. It used sales growth, which made that growth look rarer than it was (3.9% instead of 22.4% of large companies above 10% a year)
 - **feat**: New look and first screen: a rank strip instead of the price tape, one headline for us, the Street and the market, price history that opens into every model run, and a valuation chart with peer prices
