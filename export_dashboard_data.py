@@ -276,9 +276,10 @@ def case_lines(b: dict) -> dict:
         if need is not None and abs(need - own) >= 1:
             say(need < own, f"The price needs a return on equity of {need:.1f}% for good. The last 12 months had {own:.1f}%.")
     rate = rd["base_rate"]
-    if rate and rate["profit_share"] < 25:  # fewer than 1 in 4 is worth a line, fewer than 1 in 20 is rare
-        say(False, f"Profit growth of {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation{', which is rare' if rate['profit_share'] < 5 else ''}. "
-                   f"Of 10 year periods that began with sales above $50B, {rate['profit_share']:.1f}% had profit growing more than {rate['threshold']:.0f}% a year after inflation.")
+    if rate and rate["share"] < 5:
+        share = f"{rate['share']:.1f}%" if rate["share"] else "none"
+        say(False, f"Growing {need:.1f}% a year is {rate['real_cagr']:.1f}% after inflation, which is rare: of 10 year periods that began with sales above $50B, "
+                   f"{share} had sales growing more than {rate['threshold']:.0f}% a year after inflation.")
 
     pe, peers, n = (b["vs_sector"][k] for k in ("fwd_pe", "fwd_pe_median", "peers"))
     if pe and peers and abs(pe / peers - 1) >= 0.15:

@@ -20,11 +20,9 @@ GROWTH_CAP = 0.50  # highest year 1 growth: consensus above it says little about
 REINVESTMENT_CAP = 0.90
 MIN_RONIC = 0.10  # return on new capital after year 10, or WACC when that is higher
 
-# Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), Earnings Growth chapter, exhibit 4, table
-# "Sales: >$50,000 Mn Net Income CAGR", page 73, 1950 to 2015: share of 940 ten year periods, starting with sales above
-# $50bn, in which net income grew faster than this a year after inflation. The table has steps of 10 points; its rows are
-# added from the top and match the counts on page 81 (above 10%: 211 of 940)
-BASE_RATES_10Y = {0.50: 0.001, 0.40: 0.003, 0.30: 0.022, 0.20: 0.083, 0.10: 0.224, 0.0: 0.641}
+# Mauboussin, Callahan and Majd, The Base Rate Book (Credit Suisse, 2016), exhibit 4, 1950 to 2015: share of 1,099
+# ten year periods, starting with sales above $50bn, in which sales grew faster than this a year after inflation
+BASE_RATES_10Y = {0.20: 0.0, 0.15: 0.009, 0.10: 0.039, 0.05: 0.211, 0.0: 0.589}
 BASE_RATE_MIN_SALES = 70e9  # the book's $50bn is in 2015 dollars, about $70bn today (CPI up about 40%)
 INFLATION = 0.02  # the Fed's target, to turn our nominal growth into the book's real growth
 
@@ -152,13 +150,13 @@ def reverse_dcf(current_price: float, wacc: float, terminal_growth: float, **fir
 
 
 def base_rate(nominal_cagr: float, sales: Optional[float]) -> Optional[Dict]:
-    """How often the profit of the largest companies grew this fast for 10 years. None for smaller companies (the book has
+    """How often the largest companies grew at least this fast for 10 years. None for smaller companies (the book has
     other tables for them) and when growth is below inflation."""
     if sales is None or pd.isna(sales) or sales < BASE_RATE_MIN_SALES:
         return None
     real = (1 + nominal_cagr) / (1 + INFLATION) - 1
     threshold = next((t for t in BASE_RATES_10Y if real > t), None)
-    return None if threshold is None else {"real_cagr": real, "threshold": threshold, "profit_share": BASE_RATES_10Y[threshold]}
+    return None if threshold is None else {"real_cagr": real, "threshold": threshold, "share": BASE_RATES_10Y[threshold]}
 
 
 # ─── comps / peer table ───────────────────────────────────────────────────────

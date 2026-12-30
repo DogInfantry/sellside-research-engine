@@ -248,7 +248,7 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 - Sliders: 7 growth × 5 WACC (own ±2pp) × 3 fade stops per name, all computed by the same Python function and only looked up by the page. The middle stop is the published value. The growth step is 1 to 10 points, wide enough to reach the growth today's price needs where 3 steps of 10 points can. Terminal growth stays at 2.5%
 - Known limits: one year of profit is the base, so a cyclical peak (oil) or a one off charge carries through; acquisitions and working capital are not in reinvestment; heavy capex lowers value without raising growth, so names above the 90% cap (AMZN, GOOGL, META) depend on how fast their spending normalizes; a flat 21% tax rate
 
-**Reverse DCF**: the same model run backwards. It solves for g0 at which value equals the price and reports the 10 year profit growth that path adds up to, next to our own 10 year growth. The note shows it at WACC ±100bps, the dashboard over a WACC × terminal growth grid. For companies with sales above about $70bn it adds a reality check from [The Base Rate Book](https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf) (Mauboussin, Callahan and Majd, Credit Suisse, 2016, net income growth, page 73): of 940 ten year periods from 1950 to 2015 that began with sales above $50bn in 2015 dollars, 22.4% had net income growing more than 10% a year after inflation and 8.3% more than 20%. Our nominal growth is turned into real growth with 2% inflation.
+**Reverse DCF**: the same model run backwards. It solves for g0 at which value equals the price and reports the 10 year profit growth that path adds up to, next to our own 10 year growth. The note shows it at WACC ±100bps, the dashboard over a WACC × terminal growth grid. For companies with sales above about $70bn it adds a reality check from [The Base Rate Book](https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf) (Mauboussin, Callahan and Majd, Credit Suisse, 2016, exhibit 4): of 1,099 ten year periods from 1950 to 2015 that began with sales above $50bn in 2015 dollars, 3.9% had sales growing more than 10% a year after inflation and 0.9% more than 15%. Our nominal growth is turned into real growth with 2% inflation.
 
 **FCF yield**: real TTM operating cash flow less capex over market cap, from Yahoo's trailing statement. It can be negative and is n/a for banks, brokers and insurers.
 
@@ -268,7 +268,7 @@ The composite is the equal weighted mean of the four factors. A forward view sco
 | Rule | For | Against |
 |---|---|---|
 | 10 year profit growth the price needs vs our model (banks: return on equity needed vs the last 12 months) | 1 point or more below ours | 1 point or more above ours |
-| Base rate for that profit growth, companies with sales above about $70bn | | Under 25% of the periods grew that fast (called rare under 5%) |
+| Base rate for that growth, companies with sales above about $70bn | | Under 5% of the periods grew that fast |
 | Forward P/E vs the sector peer median | 15% or more below | 15% or more above |
 | Next fiscal year EPS estimate over 90 days. No line when more analysts moved the other way in the last 30 days | Up 2% or more | Down 2% or more |
 | Operating cash flow / net income, TTM (not banks) | 1.2× or more | Under 0.8× |

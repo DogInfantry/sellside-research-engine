@@ -922,7 +922,7 @@ function buildRDCF() {
     : `our limit (next year's revenue consensus is ${pc(consensus_growth,1)})`;
   let html=`<div style="font-size:13px;color:var(--t2);margin-bottom:10px">
     Today's price needs profit to grow ${b(implied_cagr)} a year for 10 years. Our model has ${b(own_cagr)}: growth starts at <span class="num">${pc(d.dcf.growth,1)}</span>, ${start}, and fades.
-    ${ok(br?.profit_share) ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${pc(br.profit_share,1)} had profit growing more than ${f(br.threshold,0)}% a year after inflation.</div>` : ''}
+    ${br ? `<div style="margin-top:6px">Reality check: ${pc(implied_cagr,1)} is about ${pc(br.real_cagr,1)} after inflation. Of 10 year periods that began with sales above $50B, ${br.share ? pc(br.share,1) : 'none'} had sales growing more than ${f(br.threshold,0)}% a year.</div>` : ''}
   </div>`;
   html+=`
   <table style="width:100%;border-collapse:separate;border-spacing:2px;font-size:12px">
@@ -936,7 +936,7 @@ function buildRDCF() {
     });
     html+=`</tr>`;
   });
-  html+=`</table><div style="margin-top:8px;font-size:13px;color:var(--t2)">Cells: 10 year growth needed, % a year, per WACC and terminal growth.${ok(br?.profit_share) ? ' Reality check: The Base Rate Book (Mauboussin, 2016), net income, 1950 to 2015, sales in 2015 dollars, 2% inflation assumed.' : ''}</div>`;
+  html+=`</table><div style="margin-top:8px;font-size:13px;color:var(--t2)">Cells: 10 year growth needed, % a year, per WACC and terminal growth.${br ? ' Reality check: The Base Rate Book (Mauboussin, 2016), 1950 to 2015, sales in 2015 dollars, 2% inflation assumed.' : ''}</div>`;
   document.getElementById('rdcfContent').innerHTML=html;
 }
 
