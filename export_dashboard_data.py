@@ -425,6 +425,13 @@ def macro_block(as_of: str) -> tuple[dict, dict, dict]:
     return macro, changes, dates
 
 
+def stale_close(data: dict) -> tuple[str, str] | None:
+    """(newest stock close, newest S&P 500 close) when the stocks are behind: Yahoo can leave out a day for every stock."""
+    stocks = max(b["price_history"][-1]["date"] for b in data["tickers"].values())
+    market = max((p["date"] for p in data["benchmarks"].get("SPX", [])), default="")
+    return (stocks, market) if stocks < market else None
+
+
 def scorecard_block(log: list[dict], as_of: str, blocks: dict, spx: pd.Series | None) -> dict:
     """House and Street track record from the call log, and today's spread of ratings."""
     full = _prices_wide(_load_prices(as_of, full=True))
@@ -571,6 +578,8 @@ def main() -> int:
         print(f"[OK] {args.calls}: {append_calls(args.calls, call_rows(data))} new rows")
         if not house_calls_complete(data):
             print("::warning::No house calls logged: too few names have a value, or the live 10Y rate is missing.")
+    if stale := stale_close(data):
+        print(f"::warning::Stock prices are stale: the newest close is {stale[0]}, the S&P 500 has {stale[1]}. Run the refresh again later.")
     if data["fundamentals_source"] != "SEC":  # ::warning:: shows on the GitHub Actions run page
         print(f"::warning::Fundamentals came from {data['fundamentals_source']}, not SEC. Check SEC_USER_AGENT (SEC needs a contact).")
     print(f"[OK] {args.output}: {len(data['tickers'])} tickers as of {args.as_of}")

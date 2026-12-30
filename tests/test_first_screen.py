@@ -6,9 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from export_dashboard_data import case_lines, what_if
+from export_dashboard_data import case_lines, stale_close, what_if
 from trg_workbench.analytics.valuation import nopat_dcf, peer_prices
 from trg_workbench.pipeline_v2 import value_bank, value_ticker
+from trg_workbench.sources import market
 
 
 def dcf_name(price=100.0, growth=0.083, rate=0.045, beta=1.2):
@@ -185,3 +186,30 @@ def test_peer_prices_leave_out_a_method_instead_of_inventing_one():
     assert peer_prices(comps, "ONE", 50.0) == []   # no sector peer
     assert peer_prices(comps, "GONE", 50.0) == []  # not in the comps
     assert [m["method"] for m in peer_prices(comps, "BBB", 50.0)] == ["Peer P/E"]  # its own EV multiple is missing
+
+
+# ─── stale prices ────────────────────────────────────────────────────────────
+
+def test_stale_close_compares_the_newest_stock_with_the_market():
+    def data(stock, market):
+        return {"tickers": {"AAA": {"price_history": [{"date": "2026-12-24"}]}, "BBB": {"price_history": [{"date": stock}]}},
+                "benchmarks": {"SPX": [{"date": "2026-12-24"}, {"date": market}]} if market else {}}
+    assert stale_close(data("2026-12-28", "2026-12-29")) == ("2026-12-28", "2026-12-29")
+    assert stale_close(data("2026-12-29", "2026-12-29")) is None  # one stock without a close is not a stale run
+    assert stale_close(data("2026-12-29", None)) is None
+
+
+@pytest.mark.parametrize("late,calls", [(True, 2), (False, 1)])
+def test_price_fetch_tries_once_more_when_yahoo_leaves_out_the_stocks(tmp_path, monkeypatch, late, calls):
+    days = pd.DatetimeIndex(["2026-12-28", "2026-12-29"], name="Date")
+    def answer(aapl):
+        return pd.concat({k: pd.DataFrame({"AAPL": aapl, market.SP500_TOTAL_RETURN: [9.0, 9.1]}, index=days) for k in ("Close", "Volume")}, axis=1)
+    asked, waits = [], []
+    def download(**kw):
+        asked.append(kw)
+        return answer([1.0, np.nan] if late and len(asked) == 1 else [1.0, 2.0])
+    monkeypatch.setattr(market.yf, "download", download)
+    monkeypatch.setattr(market.time, "sleep", waits.append)
+    got = market.MarketDataClient(cache_dir=tmp_path).fetch_price_history(pd.Timestamp("2026-12-30").date())
+    assert len(asked) == calls and len(waits) == calls - 1
+    assert got.loc[got["ticker"] == "AAPL", "close"].tolist() == [1.0, 2.0]
