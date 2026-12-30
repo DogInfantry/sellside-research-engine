@@ -927,7 +927,7 @@ function buildFlow() {
       if(i<4) { const s = step(i), x0 = x+NODE, x1 = X(i+1), keep = Math.min(s.a.v,s.b.v)*k, w = Math.max(s.by*k,1.5), y = Y0+keep, beside = !i&&w>50, DROP = beside?14:40, e = s.up ? x1-gapW*0.6 : x0+gapW*0.6, from = s.up?x1:x0, mid = (from+e)/2;
         shape(`M${x0} ${Y0}H${x1}v${keep}H${x0}z`,'url(#kept)',`${n.name} to ${s.b.name.toLowerCase()}: ${bn(Math.min(s.a.v,s.b.v))}`);
         shape(`M${from} ${y}C${mid} ${y} ${mid} ${y+DROP} ${e} ${y+DROP}v${w}C${mid} ${y+DROP+w} ${mid} ${y+w} ${from} ${y+w}z`,s.up?'url(#join)':'url(#leave)',`${s.why}: ${s.t}`);
-        const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36; ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
+        const ly = beside ? y+DROP+w/2-4 : y+DROP+w+20, lx = beside ? e+12 : s.up ? e : x0+gapW*0.36, ty = ly+18*wrap(lx,ly,s.why,(beside?0.72:0.95)*X(1)); text(lx,ty+2,s.t,'m'); h = Math.max(h,y+DROP+w,ty+8); low = i ? Math.max(low,ty+8) : low; }
       else shape(`M${x+NODE} ${Y0}H${W}v${t}H${x+NODE}z`,'url(#left)',`${n.name}: ${bn(n.v)}`);
       shape(`M${x} ${Y0}h${NODE}v${t}h${-NODE}z`,G,`${n.name}: ${bn(n.v)}${i?`, ${share(n.v)} of sales`:''}`); h = Math.max(h,Y0+t); });
     const two = X(1)<270 ? 18 : 0; h = Math.max(h,low+54+two);  // in the room below the thin end
@@ -979,7 +979,7 @@ function buildDupont() {
   put('dupontSub',`Gold is ${active}, ${peers ? `pink its ${peers} sector peer${peers===1?'':'s'}` : 'which has no sector peer here'}, grey the other names we cover.${D.through ? ` 12 months to ${monthOf(D.through)}, equity and assets at the end of that month.` : ''} At right: its figure and rank, highest first.`);
   const F = DATA.tickers[active], y12 = DATA.comps?.[active]?.roe;
   put('dupontNote',(short.length ? `${short.join(', ')} show${short.length>1?'':'s'} leverage only: Yahoo has no 4 complete quarters in a row for ${short.length>1?'them':'it'}. ` : '')+`${first===final ? `All 12 months end in ${final}.` : `The 12 months end between ${first} and ${final}, depending on the name.`}`
-    + (ok(D.roe)&&ok(y12)&&Math.abs(y12-D.roe)>=0.5 ? ` Peers and sector tables show ${pc(y12,1)}: Yahoo's own figure, which divides by average equity.` : '')
+    + (ok(D.roe)&&ok(y12)&&Math.abs(y12-D.roe)>=0.5 ? ` Peers and sector tables show ${pc(y12,1)}: Yahoo's own figure, worked out differently.` : '')
     + (ok(D.net_margin)&&ok(F.financials.net_margin)&&Math.abs(F.financials.net_margin-D.net_margin)>=0.1 ? ` Yahoo's own net margin is ${pc(F.financials.net_margin,1)}${F.financials.through&&F.financials.through!==D.through ? `, for the 12 months to ${monthOf(F.financials.through)}` : ', from another definition of sales or profit'}.` : ''));
   el.innerHTML = `<svg height="${f(top,0)}" viewBox="0 0 ${W} ${f(top,0)}" role="img" aria-label="${active}: ${PARTS.map(([n,k,,fmt])=>`${n.toLowerCase()} ${fmt(D[k])}`).join(', ')}, against ${all.length-1} other names.">${out.join('')}</svg>`;
 }
@@ -1337,7 +1337,7 @@ function buildComps() {
       + tr('agg',`${active} vs median`,COMPS.map(([,k,,vs])=>vs(v[k],v[k+'_median']))) : ''}
     </tbody></table>
     ${peers.length ? '' : `<div class="signal-box" style="margin:12px">n/a: no other ${sector??''} names in the universe, so no peer median</div>`}
-    <div class="caption" style="padding:0 var(--gut) 24px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. Net margin and ROE are Yahoo's own 12 month figures${d.financials.through ? `, the margin of ${active} to ${monthOf(d.financials.through)}` : ''}. This ROE divides by average equity, the return on equity chart above by equity at the end of the period. FCF yield is 12 month operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
+    <div class="caption" style="padding:0 var(--gut) 24px">EV multiples, net debt/EBITDA and FCF yield are n/a for banks, brokers and insurers. A peer median needs values for at least half the peers. Net margin and ROE are Yahoo's own 12 month figures${d.financials.through ? `, the margin of ${active} to ${monthOf(d.financials.through)}` : ''}. This ROE can differ from the return on equity chart above, which divides by equity at the end of the period. FCF yield is 12 month operating cash flow less capex over market cap, and can be negative. PEG uses consensus EPS growth +1y, n/a when it is not positive.</div>`;
 }
 
 // ─── UNIVERSE SCATTERS: gold = selected, white = sector peers (labeled), grey = the rest ─
