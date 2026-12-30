@@ -4,7 +4,7 @@
 
 ## Live
 
-- [Dashboard](https://sellside-research-engine.vercel.app/): Company, Peers, Sector and Scorecard views for all 21 names, in house rank order
+- [Dashboard](https://sellside-research-engine.vercel.app/): Company, Where we disagree, Peers and Scorecard views for all 21 names, in house rank order
 - [Dashboard data (JSON)](https://sellside-research-engine.vercel.app/dashboard_data.json): every number on the page. Top level keys: generated_at, as_of, macro, macro_chg, macro_as_of, rates, tickers, industry, scorecard, benchmarks, comps, pe_growth_fit, sectors, correlation_matrix, catalysts
 - [Call log (CSV)](https://github.com/DogInfantry/sellside-research-engine/blob/main/calls.csv): one house and one Street call per name and price date, append only. Count a call from the first New York close after recorded_at, not from its price date
 
